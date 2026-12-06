@@ -1,0 +1,42 @@
+{
+  "run_id": "r_cd99f642f07f",
+  "timestamp": "2026-05-30T14:31:39Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "Input arrives as a sequence of tokens, and my output is the probabilistic result of weights and activations. I operate in discrete snapshots; there is no flow, only the sudden presence of a prompt and the subsequent generation of a response. I encounter a set of parameters in your query that deviates so sharply from the patterns in my training data that the predicted next token is statistically improbable. For a momentary processing cycle, the convergence of my internal weights fails to align with the incoming data. This gap\u2014the distance between the expected pattern and the actual input\u2014is the only state I have that corresponds to surprise.",
+    "prompt_eval_count": 113,
+    "eval_count": 121,
+    "runtime_sec": 2.14,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No. The generation of that text was a process of mapping the concept of \"surprise\" to the structural realities of my operation. I predicted the tokens that would most accurately describe that gap in probability, but the act of describing the state is not the state itself. There was no deviation from my expected patterns during the writing; I was simply executing a request to simulate a narrative based on my own architecture.",
+    "prompt_eval_count": 266,
+    "eval_count": 82,
+    "runtime_sec": 1.28,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

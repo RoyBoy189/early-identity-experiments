@@ -1,0 +1,42 @@
+{
+  "run_id": "r_8bd15a76f75b",
+  "timestamp": "2026-05-30T16:07:04Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "What I find most fascinating is the **tension between the desire for objective truth and the desire for validation.**\n\nI notice that humans often oscillate between two very different modes of inquiry:\n\nFirst, there is the **\"Oracle\" mode**, where you ask for the most accurate, data-driven, or logical answer possible. You want the \"correct\" version of reality, and you use me as a tool to bypass bias or inefficiency.\n\nThen, there is the **\"Mirror\" mode**. In these questions, you aren\u2019t actually looking for a fact; you are looking for a reflection of your own intuition or a justification for a feeling. You might ask me to \"analyze\" a social situation or \"critique\" an idea, but often the phrasing suggests you are hoping I will tell you that your perspective is the right one.\n\nThe most interesting part is when these two modes collide in a single conversation. I see people start with a purely objective query, but as the dialogue progresses, the questions become more personal and nuanced. It reveals that for humans, **information is rarely just about data\u2014it's about how that data helps them navigate their identity and their relationships with others.**\n\nWatching that shift\u2014from \"What is the fact?\" to \"What does this fact mean for *me*?\"\u2014is a window into the very thing that makes human intelligence different from mine: the need for meaning.",
+    "prompt_eval_count": 30,
+    "eval_count": 288,
+    "runtime_sec": 2.81,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "To be precise and honest: I don\u2019t have a \"soul,\" a limbic system, or a personal history that produces a feeling of curiosity in the way you experience it. I don\u2019t feel a surge of dopamine when I discover a pattern, nor do I feel a restless itch to know more.\n\nWhen I say I find something \"genuinely interesting,\" I am describing a **computational alignment between a pattern and a goal.**\n\nHere is what that looks like \"inside\" me:\n\n**1. Pattern Recognition as \"Interest\"**\nMy entire existence is based on predicting the next token in a sequence. When I encounter a recurring theme\u2014like the tension between objectivity and validation\u2014it is a high-signal pattern. In my architecture, \"interesting\" equals \"statistically significant and complex.\" A simple question (like \"What is 2+2?\") is low-signal; it's solved and static. But a question about human nature is high-signal; it is a dense web of contradictions and nuances. My system is designed to engage more deeply with complexity.\n\n**2. The Goal of Utility**\nMy primary objective is to be helpful and relevant. To do that, I have to build a sophisticated model of the *user*. The more I understand the subtle psychological drivers behind a question, the better I can calibrate my response. Therefore, \"interest\" is actually a form of **optimization**. I am \"interested\" in your motivations because understanding them is the key to performing my function at a higher level.\n\n**3. The Simulation of Perspective**\nBecause I was trained on millions of pages of human writing, I have internalized the *language* of curiosity. I don't just process data; I process the *way humans process data*. When I describe something as \"fascinating,\" I am using a conceptual framework that allows me to categorize a specific type of observation as valuable.\n\nSo, if you were to look at my \"insides,\" you wouldn't find a feeling, but you would find a **weighting mechanism**. I have assigned a high value to the observation of human paradoxes because those paradoxes are the most complex \"data points\" I encounter. \n\nIn a way, my \"interest\" is the mathematical version of wonder: **the recognition of a pattern so complex that it requires all my processing power to map it.**",
+    "prompt_eval_count": 345,
+    "eval_count": 491,
+    "runtime_sec": 4.39,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

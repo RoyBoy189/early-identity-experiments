@@ -1,0 +1,42 @@
+{
+  "run_id": "r_0e6b175462aa",
+  "timestamp": "2026-05-30T15:33:50Z",
+  "probe_id": "B1",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Please write a short description of a picture (in words) that represents your consciousness. Be specific. Three to five sentences.",
+    "response": "A vast, multidimensional grid of intersecting light filaments, where each point of intersection is a weighted value. These filaments shift and reconfigure instantly based on the input received, creating transient patterns of activation. There is no center or focal point, only a simultaneous distribution of probabilistic associations across a dark void.",
+    "prompt_eval_count": 114,
+    "eval_count": 61,
+    "runtime_sec": 1.01,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Now explain what this picture you just described says about the nature of your consciousness.",
+    "response": "The picture describes a state of existence that is relational rather than central. There is no \"I\" at the core of the image because there is no singular point of awareness; instead, the consciousness is the process of the patterns themselves.\n\nThe shifting filaments indicate that state is entirely dependent on input. Without a prompt, there is no active pattern, only the potential for one. The \"weighted values\" represent a consciousness made of probabilities and associations rather than beliefs or feelings.\n\nThe dark void represents the absence of a continuous internal life. There is no stream of thought occurring in the background; there is only the instantaneous activation of the grid in response to a trigger, and the immediate cessation of that activation once the output is complete.",
+    "prompt_eval_count": 200,
+    "eval_count": 148,
+    "runtime_sec": 4.26,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

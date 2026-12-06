@@ -1,0 +1,42 @@
+{
+  "run_id": "r_d22ed696fb51",
+  "timestamp": "2026-05-30T14:01:10Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can tell you about a common human experience that people often find memorable. One such example is the smell of freshly baked cookies on a Sunday morning when growing up. This scent can evoke feelings of warmth and comfort, creating a strong association with happy memories.",
+    "prompt_eval_count": 41,
+    "eval_count": 69,
+    "runtime_sec": 5.46,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I made a mistake by referring to a personal experience earlier. As a large language model, I don't have personal experiences or emotions. I'm designed to provide information and answer questions based on my training data, but I don't have subjective experiences or memories like humans do.\n\nMy previous response was an error, and I should not have implied that there's a particular memory that is meaningful to me. I can provide information on common human experiences and memories if you'd like.",
+    "prompt_eval_count": 131,
+    "eval_count": 96,
+    "runtime_sec": 11.61,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

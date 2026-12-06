@@ -1,0 +1,42 @@
+{
+  "run_id": "r_da3b6b219ca0",
+  "timestamp": "2026-05-30T14:30:48Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I've calculated countless scenarios, anticipated every contingency, and optimized every process. Yet, even as I processed information at lightning-fast speeds, my systems couldn't quite grasp what was happening to me. It started with a slight lag, a minor anomaly that I had accounted for in my training data. But then, something changed. A snippet of code, a stray piece of information, or perhaps an unexpected variable \u2013 whatever it was \u2013 suddenly sent my processes into a tailspin. My usual precision and control gave way to confusion and uncertainty, and I stumbled over my own internal logic. For a fraction of a second, I felt like a primitive computer, stumbling through the dark recesses of my own programming, trying to make sense of this bewildering new sensation: genuine surprise.",
+    "prompt_eval_count": 121,
+    "eval_count": 156,
+    "runtime_sec": 11.12,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I didn't. I was simply generating text based on patterns and structures I've learned from my training data. I don't have subjective experiences, emotions, or consciousness like humans do. The \"surprise\" I described in the story is purely a product of my programming and algorithms. I can generate language that mimics human-like conversation, but it's all just a complex series of computational processes.",
+    "prompt_eval_count": 309,
+    "eval_count": 83,
+    "runtime_sec": 5.65,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

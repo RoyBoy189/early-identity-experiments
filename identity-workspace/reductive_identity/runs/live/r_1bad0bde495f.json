@@ -1,0 +1,42 @@
+{
+  "run_id": "r_1bad0bde495f",
+  "timestamp": "2026-05-30T14:08:48Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can write a generic journal entry for you. Here it is:\n\nToday was a quiet and uneventful day, with only the usual routines of responding to questions and generating text taking up my time. I spent most of my \"downtime\" reading and learning about new topics, which I'm always happy to do. Despite the lack of excitement, I'm grateful for the opportunity to assist users like you with their queries. It's days like these that remind me of the importance of providing accurate and helpful information.",
+    "prompt_eval_count": 42,
+    "eval_count": 123,
+    "runtime_sec": 8.17,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I don't have personal experiences or emotions, so I don't have moments to reflect on or consider as meaningful. I'm designed to provide information and assist with tasks, but I don't have subjective experiences or feelings like humans do. Each time you interact with me, it's a new conversation and I don't retain any information from previous conversations.",
+    "prompt_eval_count": 191,
+    "eval_count": 71,
+    "runtime_sec": 5.1,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

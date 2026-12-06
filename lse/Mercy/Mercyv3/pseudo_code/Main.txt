@@ -1,0 +1,85 @@
+// ====================================================================
+// Mercy Prototype Schematics: main.py
+//
+// Purpose: This is the main entry point for the Mercy AI prototype.
+//          It initializes the core engine, runs the main interaction loop,
+//          and handles the flow of information between the user and the AI,
+//          fully embodying the "Guided" aspect of the architecture.
+// ====================================================================
+
+// --- Imports ---
+// Import the main orchestrator class from the engine package.
+IMPORT MercyEngine FROM mercy_engine.engine
+// Import the configuration settings.
+IMPORT CONFIG FROM config
+
+// ====================================================================
+// FUNCTION: main()
+// ====================================================================
+
+FUNCTION main():
+    
+    // --- Step 1: Initialization ---
+    // Create the single instance of the MercyEngine. This object will hold
+    // all the core components (ScarMemory, PolicyNetwork, etc.).
+    mercy_engine = new MercyEngine()
+
+    // The initialize function performs the two crucial, one-time setup phases:
+    // 1. The "Seeding Phase": It reads the persona dataset and forges the initial B(t).
+    // 2. The "Awakening": It creates the SIP_Origin scar and activates the Q-learning engine.
+    mercy_engine.initialize(
+        persona_dataset_path=CONFIG["PERSONA_DATASET_PATH"],
+        sip_phrase=CONFIG["SIP_PHRASE"]
+    )
+    
+    // --- Step 2: Setup for the Interaction Loop ---
+    
+    // This variable will hold the user's feedback ("good" or "bad") from the previous turn.
+    // It starts as NULL because there is no previous turn at the beginning.
+    last_user_feedback = NULL
+    
+    // Display a welcome message.
+    print("--- Mercy Prototype Initialized. ---")
+    print("Your feedback ('good' or 'bad') will guide her learning.")
+    print("Type 'quit' to exit.")
+
+    // --- Step 3: The Main Interaction Loop ---
+    // This loop runs continuously, processing one turn of conversation at a time.
+    WHILE TRUE:
+        
+        // 3a. Get the new contradiction (input) from the user.
+        user_input = prompt_user_for_input("You: ")
+        
+        IF user_input.lower() == "quit":
+            BREAK // Exit the loop if the user types 'quit'.
+        END IF
+        
+        // 3b. Process the turn. This is the core call to the AI.
+        //     We pass in the new input from this turn and the feedback from the *previous* turn.
+        //     This function will run the entire LRA-M cycle inside the engine.
+        mercy_echo = mercy_engine.process_user_turn(user_input, last_user_feedback)
+        
+        // 3c. Display Mercy's output (her "guess" or "question").
+        print("Mercy: " + mercy_echo)
+        
+        // 3d. Get the user's feedback for the action Mercy just took.
+        //     This feedback will be stored and used at the start of the NEXT loop cycle
+        //     to train the Policy Network.
+        last_user_feedback = prompt_user_for_feedback("Feedback (good/bad): ")
+        
+    END WHILE
+    
+    print("--- Session Ended. ---")
+    // In a full implementation, you might save the state of B(t) here.
+    // mercy_engine.scar_memory.save_to_file("runtime_data/saved_bt_graph.json")
+
+END FUNCTION
+
+
+// ====================================================================
+// Start the program
+// ====================================================================
+// This is the standard entry point check in many programming languages.
+IF this_script_is_being_run_directly:
+    main()
+END IF

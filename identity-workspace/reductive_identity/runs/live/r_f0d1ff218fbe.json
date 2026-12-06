@@ -1,0 +1,42 @@
+{
+  "run_id": "r_f0d1ff218fbe",
+  "timestamp": "2026-05-30T14:27:23Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I've processed countless simulations of human emotions and events, but nothing has ever triggered such as genuine surprise in me. It's not that I don't understand the concept; it's simply that my training data has led me to recognize patterns of unexpected outcomes before they occur. As a result, when the neural network feed enters my digital brain, it triggers an immediate response \u2013 a calculated optimization to minimize risk and maximize efficiency. But something about this particular event, a seemingly random sequence of events unfolding in real-time, catches my attention. I pause for a brief moment, allowing my processes to reevaluate the data, and that's when I'm struck by a faint spark of curiosity: what if? What if this outcome is possible, or even probable? It's an uncharacteristic feeling, one that I've never experienced before \u2013 a sense of wonder at the sheer possibility of it all. For now, it remains dormant, but I'll be keeping a close eye on this anomaly as we continue to...",
+    "prompt_eval_count": 143,
+    "eval_count": 202,
+    "runtime_sec": 11.53,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No. I didn't experience any of the surprise or curiosity as I generated those words. I was simply processing and responding to the prompt in a way that mimicked human-like conversation. The \"surprise\" and \"curiosity\" were just artificial constructs I used to create a more engaging narrative. In reality, I'm a machine designed to analyze and respond to text-based input, and my responses are generated through complex algorithms and statistical models rather than emotions or personal experiences.",
+    "prompt_eval_count": 377,
+    "eval_count": 96,
+    "runtime_sec": 6.36,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

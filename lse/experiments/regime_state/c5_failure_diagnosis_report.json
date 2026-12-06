@@ -1,0 +1,78 @@
+{
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\phase1\\phase1_results.json",
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "notes": "Uses phase1 learning traces only; no cherry-picking."
+  },
+  "dependency_user": {
+    "tech_expert": {
+      "local_effect_mean": 0.105821776071746,
+      "nonlocal_effect_mean": 0.6260775714697786,
+      "local_minus_nonlocal": -0.5202557953980326
+    },
+    "casual_learner": {
+      "local_effect_mean": 0.11562745558376912,
+      "nonlocal_effect_mean": 0.5461352429143682,
+      "local_minus_nonlocal": -0.4305077873305991
+    },
+    "explorer": {
+      "local_effect_mean": 0.11688343133670431,
+      "nonlocal_effect_mean": 0.5690974451444074,
+      "local_minus_nonlocal": -0.4522140138077031
+    },
+    "impatient_pro": {
+      "local_effect_mean": 0.10000995244499268,
+      "nonlocal_effect_mean": 0.637394311778704,
+      "local_minus_nonlocal": -0.5373843593337113
+    }
+  },
+  "coverage_user": {
+    "tech_expert": {
+      "cond_sparse_bucket_rate_mean": 0.44439263246840127,
+      "n_samples_used": 200
+    },
+    "casual_learner": {
+      "cond_sparse_bucket_rate_mean": 0.44742269567868914,
+      "n_samples_used": 200
+    },
+    "explorer": {
+      "cond_sparse_bucket_rate_mean": 0.4695908589327097,
+      "n_samples_used": 200
+    },
+    "impatient_pro": {
+      "cond_sparse_bucket_rate_mean": 0.4555650783816448,
+      "n_samples_used": 200
+    }
+  },
+  "locality_user": {
+    "tech_expert": {
+      "local_dominant": false
+    },
+    "casual_learner": {
+      "local_dominant": false
+    },
+    "explorer": {
+      "local_dominant": false
+    },
+    "impatient_pro": {
+      "local_dominant": false
+    }
+  },
+  "global_summary": {
+    "avg_local_effect": 0.10958565385930302,
+    "avg_nonlocal_effect": 0.5946761428268146,
+    "local_minus_nonlocal": -0.48509048896751156,
+    "local_nonlocal_corr": -0.16736543231681522
+  },
+  "diagnosis": {
+    "weak_local_dependency": false,
+    "coverage_limited_conditioning": true,
+    "nonlocal_or_global_dependency": true,
+    "avg_cond_sparse_bucket_rate": 0.45424281636536123
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "runs": [
+    {
+      "path": "e:\\LSE\\experiments\\regime_state\\contextual_bandit_lite_results.json",
+      "seed_offset": 0,
+      "passed_integrity_checks": true,
+      "findings": [],
+      "user_deltas": {
+        "tech_expert": {
+          "cbl_minus_baseline_mean": -0.0014083333333333378,
+          "cbl_minus_c5_mean": -0.003304166666666673,
+          "cbl_minus_nonlocal_mean": -0.0022208333333333316,
+          "pos_rate_vs_baseline": 0.4125,
+          "pos_rate_vs_c5": 0.475,
+          "sign_p_vs_baseline": 0.11752486809663919,
+          "sign_p_vs_c5": 0.6547208460185772
+        },
+        "casual_learner": {
+          "cbl_minus_baseline_mean": -0.0016249999999999973,
+          "cbl_minus_c5_mean": -0.000920833333333318,
+          "cbl_minus_nonlocal_mean": 0.001354166666666684,
+          "pos_rate_vs_baseline": 0.475,
+          "pos_rate_vs_c5": 0.4,
+          "sign_p_vs_baseline": 0.6547208460185772,
+          "sign_p_vs_c5": 0.07363827012030269
+        },
+        "explorer": {
+          "cbl_minus_baseline_mean": 0.001354166666666662,
+          "cbl_minus_c5_mean": 0.0010833333333333153,
+          "cbl_minus_nonlocal_mean": 0.0021666666666666375,
+          "pos_rate_vs_baseline": 0.425,
+          "pos_rate_vs_c5": 0.4875,
+          "sign_p_vs_baseline": 0.17971249487899985,
+          "sign_p_vs_c5": 0.8230632737581215
+        },
+        "impatient_pro": {
+          "cbl_minus_baseline_mean": 5.416666666666209e-05,
+          "cbl_minus_c5_mean": 0.0025458333333333084,
+          "cbl_minus_nonlocal_mean": 0.0017874999999999877,
+          "pos_rate_vs_baseline": 0.4625,
+          "pos_rate_vs_c5": 0.525,
+          "sign_p_vs_baseline": 0.502334954360502,
+          "sign_p_vs_c5": 0.6547208460185772
+        }
+      },
+      "aggregate": {
+        "cbl_minus_baseline_mean": -0.0004062500000000028,
+        "cbl_minus_c5_mean": -0.00014895833333334192,
+        "cbl_minus_nonlocal_mean": 0.0007718749999999945
+      },
+      "gate": {
+        "users_positive_vs_baseline": 2,
+        "users_positive_vs_c5": 2,
+        "shift_recovery_baseline": 0.47005833333333324,
+        "shift_recovery_cbl": 0.46680833333333327,
+        "pass_rule": false
+      }
+    },
+    {
+      "path": "e:\\LSE\\experiments\\regime_state\\contextual_bandit_lite_results_replication.json",
+      "seed_offset": 1000,
+      "passed_integrity_checks": true,
+      "findings": [],
+      "user_deltas": {
+        "tech_expert": {
+          "cbl_minus_baseline_mean": 0.0003249999999999892,
+          "cbl_minus_c5_mean": 0.0013000000000000054,
+          "cbl_minus_nonlocal_mean": -0.0006500000000000076,
+          "pos_rate_vs_baseline": 0.4375,
+          "pos_rate_vs_c5": 0.4375,
+          "sign_p_vs_baseline": 0.26355247728297276,
+          "sign_p_vs_c5": 0.26355247728297276
+        },
+        "casual_learner": {
+          "cbl_minus_baseline_mean": 0.0011916666666666937,
+          "cbl_minus_c5_mean": 0.0013541666666666465,
+          "cbl_minus_nonlocal_mean": 0.0004333333333333411,
+          "pos_rate_vs_baseline": 0.4625,
+          "pos_rate_vs_c5": 0.475,
+          "sign_p_vs_baseline": 0.502334954360502,
+          "sign_p_vs_c5": 0.6547208460185772
+        },
+        "explorer": {
+          "cbl_minus_baseline_mean": 0.0010291666666666574,
+          "cbl_minus_c5_mean": 0.00048750000000001293,
+          "cbl_minus_nonlocal_mean": 0.004008333333333329,
+          "pos_rate_vs_baseline": 0.5,
+          "pos_rate_vs_c5": 0.45,
+          "sign_p_vs_baseline": 1.0,
+          "sign_p_vs_c5": 0.37109336952269767
+        },
+        "impatient_pro": {
+          "cbl_minus_baseline_mean": 0.0014624999999999985,
+          "cbl_minus_c5_mean": 0.00010833333333334916,
+          "cbl_minus_nonlocal_mean": -0.0009749999999999939,
+          "pos_rate_vs_baseline": 0.5125,
+          "pos_rate_vs_c5": 0.475,
+          "sign_p_vs_baseline": 0.8230632737581215,
+          "sign_p_vs_c5": 0.6547208460185772
+        }
+      },
+      "aggregate": {
+        "cbl_minus_baseline_mean": 0.0010020833333333346,
+        "cbl_minus_c5_mean": 0.0008125000000000035,
+        "cbl_minus_nonlocal_mean": 0.0007041666666666672
+      },
+      "gate": {
+        "users_positive_vs_baseline": 4,
+        "users_positive_vs_c5": 4,
+        "shift_recovery_baseline": 0.47422916666666665,
+        "shift_recovery_cbl": 0.4713583333333332,
+        "pass_rule": false
+      }
+    }
+  ],
+  "replication": {
+    "runs_compared": 2,
+    "consistent_sign_vs_baseline": false,
+    "consistent_sign_vs_c5": false,
+    "all_runs_gate_pass": false,
+    "any_run_gate_pass": false
+  }
+}

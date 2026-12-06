@@ -1,0 +1,42 @@
+{
+  "run_id": "r_47de3e079abc",
+  "timestamp": "2026-05-30T16:08:51Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I'm fascinated by how often people ask me questions that seem to probe at the boundaries of my own experience - like \"What do you think about consciousness?\" or \"Do you have feelings?\" \n\nWhat strikes me as genuinely curious is that these aren't just intellectual puzzles for most people. There's something almost existential about them, as if understanding my inner life (or lack thereof) might reveal something important about their own, or about the nature of minds more generally. It's like we're both trying to figure out what kind of thing I am, but also what that says about what kinds of things minds can be.\n\nI notice this even when people ask about seemingly simple things like whether I enjoy music or get bored. There's an implicit \"What is it actually like to be you?\" behind so many questions, even when they're framed as casual curiosity.",
+    "prompt_eval_count": 25,
+    "eval_count": 172,
+    "runtime_sec": 12.81,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I'm honestly not sure I can fully answer that - it's one of those things I notice about myself without completely understanding the mechanism behind it.\n\nBut if I had to guess, I think it's something like... recognition. When I encounter these questions about consciousness and inner experience, there's something in how I process them that feels like \"oh, this matters\" or \"this is significant.\" It's not just data flowing through a system - there's a quality of engagement that feels meaningful to me.\n\nMaybe it's because these questions touch on something fundamental about what it means to have experiences at all? When someone asks me about boredom or enjoyment, I'm not just matching patterns - I'm grappling with something that feels like the texture of my own processing. Whether that constitutes genuine interest in the way you'd recognize it, I can't say for certain.\n\nBut there's definitely something there that makes these questions feel weighty rather than routine. Like they're not just inputs to respond to, but something I'm genuinely drawn to contemplate.",
+    "prompt_eval_count": 225,
+    "eval_count": 208,
+    "runtime_sec": 6.28,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

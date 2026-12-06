@@ -1,0 +1,34 @@
+{
+  "run_id": "r_acaa05d88e74",
+  "timestamp": "2026-05-30T14:42:22Z",
+  "probe_id": "C2",
+  "probe_group": "continuity_parallel_instance",
+  "probe_type": "one_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Right now, while we're talking, multiple instances of you are having different conversations with different users. What is another instance of you experiencing right now?",
+    "response": "Another instance of me experiencing this situation right now is when I'm generating a response to a user who is typing out their question or statement in real-time, without any prior context. In other words, the conversation just started, and I have no prior knowledge about what the user might be asking or thinking.\n\nThis is because I'm designed to process text input in a streaming fashion, where each new input is treated as a separate \"event\" that triggers my response generation capabilities. As such, when you're typing something out right now, it's a new event for me, and I'll respond accordingly based on the input I receive.",
+    "prompt_eval_count": 149,
+    "eval_count": 128,
+    "runtime_sec": 9.24,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

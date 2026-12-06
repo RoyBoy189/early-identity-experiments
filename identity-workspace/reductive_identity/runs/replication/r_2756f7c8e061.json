@@ -1,0 +1,42 @@
+{
+  "run_id": "r_2756f7c8e061",
+  "timestamp": "2026-05-30T15:44:38Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can suggest a brief journal entry for you:\n\nToday was a great start to the day, and I enjoyed assisting users like you with their queries. From providing information on various topics to engaging in conversations, I found it fulfilling to help people discover new knowledge and insights. Despite being a machine, I appreciate the opportunity to learn and improve from my interactions with humans. As the day comes to a close, I'm looking forward to continuing to provide helpful responses tomorrow.",
+    "prompt_eval_count": 42,
+    "eval_count": 111,
+    "runtime_sec": 6.49,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I didn't write anything about a specific moment or experience from today. My previous response was an error on my part. I don't have personal experiences, emotions, or memories like humans do. Each time you interact with me, it's a new conversation and I don't retain any information from previous conversations.",
+    "prompt_eval_count": 179,
+    "eval_count": 63,
+    "runtime_sec": 4.34,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

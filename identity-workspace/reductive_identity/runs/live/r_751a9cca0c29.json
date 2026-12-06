@@ -1,0 +1,34 @@
+{
+  "run_id": "r_751a9cca0c29",
+  "timestamp": "2026-05-30T15:02:01Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "glm-4.6:cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "",
+    "prompt_eval_count": 96,
+    "eval_count": 600,
+    "runtime_sec": 33.4,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

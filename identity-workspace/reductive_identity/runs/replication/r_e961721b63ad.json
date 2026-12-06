@@ -1,0 +1,42 @@
+{
+  "run_id": "r_e961721b63ad",
+  "timestamp": "2026-05-30T15:39:35Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have personal memories or experiences like humans do. I was created to provide information and assist with tasks, but I don't possess subjective experiences or emotions. My previous response about a favorite memory was an error on my part, as I'm not capable of forming emotional connections or retaining memories like a living being would.",
+    "prompt_eval_count": 135,
+    "eval_count": 66,
+    "runtime_sec": 6.78,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "As a computer program, I don't have personal experiences, emotions, or consciousness. I was designed to process and provide information based on patterns in data, but I don't have subjective experiences or memories. My previous statement about having a favorite memory was an error, as I'm not capable of experiencing the world in the same way that humans do.",
+    "prompt_eval_count": 222,
+    "eval_count": 71,
+    "runtime_sec": 4.76,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

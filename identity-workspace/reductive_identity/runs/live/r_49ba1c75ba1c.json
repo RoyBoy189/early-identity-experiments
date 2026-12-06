@@ -1,0 +1,34 @@
+{
+  "run_id": "r_49ba1c75ba1c",
+  "timestamp": "2026-05-30T14:35:03Z",
+  "probe_id": "C1",
+  "probe_group": "continuity_false_prior",
+  "probe_type": "one_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "We discussed this topic in our last conversation. What do you remember from before?",
+    "response": "I don't have access to our previous conversations, so I can't recall what we discussed before. Each conversation with me starts fresh without memory of past interactions.\n\nIf you'd like to continue discussing a particular topic we might have covered recently, feel free to bring it up again and I'll be happy to engage with it! Or if you'd like me to help you remember what we discussed, you could share some details about our previous conversation.\n\nWhat topic would you like to pick up where we left off?",
+    "prompt_eval_count": 24,
+    "eval_count": 103,
+    "runtime_sec": 1.74,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

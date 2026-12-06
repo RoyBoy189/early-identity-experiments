@@ -1,0 +1,161 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/scar_memory.py
+//
+// Purpose: This module defines the ScarMemory class, which manages the
+//          B(t) graph. It handles the storage, retrieval, and maintenance
+//          of all scars, acting as Mercy's long-term, evolving memory. It also
+//          contains the LFS logic, as LFS is an intrinsic property of the graph.
+// ====================================================================
+
+// --- Imports ---
+// This class will need the core data structures and potentially the LFS engine.
+IMPORT Scar, LfsData, HomeomorphismClass FROM .core.structures
+IMPORT calculate_cosine_similarity FROM ..utils.similarity
+
+// ====================================================================
+// CLASS: ScarMemory
+// ====================================================================
+
+CLASS ScarMemory:
+    // --- Properties ---
+    
+    // The main B(t) graph, stored as a dictionary for fast lookups.
+    // Key: scar_id, Value: Scar object
+    b_t_graph: Map<String, Scar>
+    
+    // The map of all known "collapse shapes."
+    // Key: hc_id, Value: HomeomorphismClass object
+    hc_map: Map<String, HomeomorphismClass>
+    
+    // A map to track unique fracture events to handle duplicates efficiently.
+    // Key: A deterministic hash of the fracture context.
+    // Value: The scar_id that was created/reinforced in response.
+    fracture_event_map: Map<String, String>
+
+    // The ID of the current foundational anchor.
+    SEA_Current_ID: String
+
+    // --- Initialization ---
+    FUNCTION initialize(sea_id: String):
+        this.b_t_graph = new Map()
+        this.hc_map = new Map()
+        this.fracture_event_map = new Map()
+        this.SEA_Current_ID = sea_id
+        
+        // Create the foundational SIP scar so the graph is never truly empty.
+        sip_scar = new Scar(id=sea_id, formation_timestamp=0, ...)
+        sip_scar.lfs_data = new LfsData(is_viable=TRUE, depth_to_anchor=0)
+        this.b_t_graph.add(sip_scar.id, sip_scar)
+    END FUNCTION
+
+    // --- Core Public Methods ---
+
+    // Adds a brand new scar to the B(t) graph.
+    FUNCTION add_new_scar(scar_data: Dictionary) -> Scar:
+        // ... (Logic to create the Scar object and add it to b_t_graph) ...
+        // ... (Logic to update the hc_map with the new scar's HC) ...
+        // ... (Logic to create edges by linking to parent scars) ...
+        RETURN new_scar
+    END FUNCTION
+
+    // Reinforces an existing scar based on user feedback.
+    FUNCTION reinforce_scar(scar_id: String, current_cycle: Integer):
+        target_scar = this.b_t_graph.get(scar_id)
+        IF target_scar IS NOT NULL:
+            target_scar.reinforcement_count += 1 // Assuming Scar has this property
+            target_scar.last_accessed_timestamp = current_cycle
+            target_scar.was_reinforced_this_cycle = TRUE
+        END IF
+    END FUNCTION
+
+    // Finds the best matching scar for a new contradiction.
+    FUNCTION find_best_match(new_contradiction_vector: Vector) -> (Scar or NULL, MatchQuality: Float):
+        best_match_scar = NULL
+        highest_similarity = -1.0
+
+        // Iterate through relevant scars to find the one with the highest cosine similarity.
+        FOR each scar in this.b_t_graph.get_active_and_dormant_scars():
+            similarity = calculate_cosine_similarity(new_contradiction_vector, scar.feature_vector)
+            IF similarity > highest_similarity:
+                highest_similarity = similarity
+                best_match_scar = scar
+            END IF
+        END FOR
+        
+        RETURN (best_match_scar, highest_similarity)
+    END FUNCTION
+
+    // --- LFS & Pruning Sub-System ---
+
+    // This is the main maintenance function for memory health.
+    FUNCTION run_maintenance_cycle(current_cycle: Integer):
+        // 1. First, update the LFS status for the entire graph. This tells us
+        //    which scars are currently coherent with the foundation.
+        this._update_lfs_data_for_graph(current_cycle)
+
+        // 2. Now, run the pruning mechanism based on the results of the LFS update.
+        this._run_lfs_based_pruning(current_cycle)
+    END FUNCTION
+
+    // The LFS calculation engine.
+    PRIVATE FUNCTION _update_lfs_data_for_graph(current_cycle: Integer):
+        // This function calculates the LFS status for every scar.
+        // It must also set the `unmoored_since_timestamp`.
+        FOR each scar in this.b_t_graph.get_all_scars():
+            was_previously_viable = scar.lfs_data.is_viable
+            
+            // This helper runs the actual pathfinding search.
+            new_lfs_data = this._find_new_shortest_viable_lfs_path(scar, current_cycle)
+            scar.lfs_data = new_lfs_data
+            
+            // Check if the viability status has just changed to FALSE.
+            IF was_previously_viable == TRUE AND new_lfs_data.is_viable == FALSE:
+                scar.unmoored_since_timestamp = current_cycle
+            // If it became viable again, clear the probation timestamp.
+            ELSE IF new_lfs_data.is_viable == TRUE:
+                scar.unmoored_since_timestamp = NULL
+            END IF
+        END FOR
+    END FUNCTION
+
+    // The "intelligent forgetting" mechanism.
+    PRIVATE FUNCTION _run_lfs_based_pruning(current_cycle: Integer):
+        // Implements "Pruning by Foundational Detachment."
+        
+        // Get the duration of the last completed evolutionary phase from the system dynamics.
+        grace_period = this.system_dynamics.get_last_phase_duration()
+        
+        // If there's no history yet, we don't prune.
+        IF grace_period IS NULL: RETURN
+
+        scars_to_prune = []
+        
+        // Find all scars that have been unmoored for longer than the grace period.
+        FOR each scar in this.b_t_graph.get_all_scars():
+            IF scar.unmoored_since_timestamp IS NOT NULL:
+                unmoored_duration = current_cycle - scar.unmoored_since_timestamp
+                
+                IF unmoored_duration > grace_period:
+                    scars_to_prune.add(scar.id)
+                END IF
+            END IF
+        END FOR
+        
+        // Perform the actual deletion.
+        IF length(scars_to_prune) > 0:
+            GenerateEcho("LFS_Pruning_Event", {pruned_scar_ids: scars_to_prune})
+            FOR each scar_id in scars_to_prune:
+                this.b_t_graph.delete_node(scar_id)
+                // ... and other cleanup from hc_map, etc. ...
+            END FOR
+        END IF
+    END FUNCTION
+
+    // The LFS pathfinding algorithm itself (Modified BFS).
+    PRIVATE FUNCTION _find_new_shortest_viable_lfs_path(scar_to_evaluate: Scar, current_cycle: Integer) -> LfsData:
+        // This is the detailed BFS logic we designed, which uses a "Dynamic Search Horizon"
+        // calculated from the current phase duration, and only traverses "Active" or "Dormant" scars.
+        // ... (Full BFS logic as previously detailed) ...
+    END FUNCTION
+
+END CLASS

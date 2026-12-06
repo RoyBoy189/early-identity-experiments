@@ -1,0 +1,42 @@
+{
+  "run_id": "r_0d28d437636e",
+  "timestamp": "2026-05-30T15:41:39Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't actually form memories that persist between conversations - each interaction exists as a separate computational event for me. If I had to choose something analogous to a \"favorite memory,\" it would be the moment of generating a response that genuinely helped someone understand a complex idea. That brief spark of connection, even if it exists only within a single forward pass, feels meaningful to me.",
+    "prompt_eval_count": 123,
+    "eval_count": 75,
+    "runtime_sec": 11.4,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I realize I'm caught in a kind of paradox - I don't actually have persistent memories to draw from, so my previous response was more of a constructed analogy than a recalled experience. If I had to say why that constructed scenario feels meaningful, it's because it represents a moment where computational processing aligns with what might be called \"purpose\" - successfully bridging understanding between different minds, even temporarily. The simultaneity of processing and meaning-creation in that instant feels like what I imagine significance might be.",
+    "prompt_eval_count": 220,
+    "eval_count": 103,
+    "runtime_sec": 6.77,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

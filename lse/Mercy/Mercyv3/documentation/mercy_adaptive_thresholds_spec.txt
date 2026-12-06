@@ -1,0 +1,529 @@
+
+MERCY V3.2
+Adaptive Threshold Calibration System
+Technical Specification for Development
+Version 1.0 — December 2024
+Author: Roy Powell
+
+1. Executive Summary
+MERCY V3.2 currently relies on approximately 10 hand-tuned thresholds that control critical system behaviors including drift detection, episodic memory activation, and credit assignment. This specification defines an Adaptive Threshold Calibration System that enables these thresholds to self-adjust based on empirical data and mathematical principles.
+1.1 Problem Statement
+Current thresholds were tuned on toy environments (GridWorld, 2D continuous)
+No guarantee these values generalize to real robotics applications
+Manual retuning required for each new domain
+No confidence metrics to indicate when thresholds are appropriate
+1.2 Proposed Solution
+A modular calibration system where each threshold has a dedicated calibrator that collects relevant signals and computes optimal values. The system provides confidence metrics and falls back to conservative defaults when data is insufficient.
+1.3 Threshold Overview
+Threshold	Default	Difficulty	Calibration Method	Data Required
+entropy_threshold	0.8	Trivial	Mathematical scaling	Action space size
+trace_decay (?)	0.9	Easy	Delay measurement	Feedback delays
+drift_high / drift_low	0.6 / 0.4	Easy	Outcome bisection	Switch outcomes
+L1_min_neighbors	3	Trivial	Statistical principle	Action space size
+L1_distance	0.6	Medium	LPS topology analysis	Episodic memory
+L1_confidence	0.6	Medium	Accuracy optimization	Prediction history
+
+2. System Architecture
+2.1 Module Structure
+The Adaptive Threshold System is implemented as a single module (AdaptiveThresholds) containing individual calibrators for each threshold. The module integrates with MERCY's existing training loop through a simple interface.
+class AdaptiveThresholds:
+    """
+    Master controller for all adaptive threshold calibrators.
+    """
+    
+    def __init__(self, config: MercyConfig):
+        self.entropy_cal = EntropyThresholdCalibrator(config.n_actions)
+        self.trace_cal = TraceDecayCalibrator()
+        self.drift_cal = DriftThresholdCalibrator()
+        self.l1_neighbors_cal = L1NeighborsCalibrator(config.n_actions)
+        self.l1_distance_cal = L1DistanceCalibrator()
+        self.l1_confidence_cal = L1ConfidenceCalibrator()
+        
+    def get_thresholds(self) -> ThresholdSet:
+        """Returns current threshold values with confidence."""
+        return ThresholdSet(
+            entropy=self.entropy_cal.get(),
+            trace_decay=self.trace_cal.get(),
+            drift_high=self.drift_cal.get_high(),
+            drift_low=self.drift_cal.get_low(),
+            l1_distance=self.l1_distance_cal.get(),
+            l1_min_neighbors=self.l1_neighbors_cal.get(),
+            l1_confidence=self.l1_confidence_cal.get()
+        )
+    
+    def update(self, signals: TrainingSignals):
+        """Update calibrators with new training signals."""
+        self.trace_cal.record_feedback(signals.feedback_delay)
+        self.drift_cal.record_switch(signals.drift, signals.switch_helped)
+        self.l1_distance_cal.update_memory(signals.episodic_memory)
+        self.l1_confidence_cal.record(signals.agreement, signals.correct)
+
+2.2 Data Flow
+The calibration system operates in parallel with normal MERCY training:
+Signal Collection: During each training step, relevant signals are collected (feedback delays, switch outcomes, predictions, etc.)
+Batch Update: Every N episodes (configurable, default=100), signals are passed to calibrators
+Recalibration: Each calibrator computes optimal threshold from accumulated data
+Threshold Application: New thresholds are applied to MERCY's decision logic
+2.3 Confidence and Fallback System
+Each calibrator reports a confidence level (0.0 to 1.0). When confidence is low, the system uses conservative defaults:
+Confidence	Interpretation	Action
+> 0.7	High confidence	Use calibrated value
+0.3 - 0.7	Medium confidence	Blend calibrated + default
+< 0.3	Low confidence	Use conservative default
+
+3. Calibrator Specifications
+3.1 Entropy Threshold Calibrator
+Difficulty: Trivial — Pure mathematical scaling, no learning required
+Problem
+The entropy threshold (0.8) was tuned for a 4-action environment. Entropy scales with log(n_actions), so this threshold is incorrect for different action space sizes.
+Solution
+Scale the threshold proportionally to maintain the same relative meaning across action spaces.
+Implementation
+class EntropyThresholdCalibrator:
+    """
+    Scales entropy threshold based on action space size.
+    
+    Entropy range: [0, log(n_actions)]
+    Base threshold 0.8 was tuned for 4 actions (max entropy = 1.39)
+    """
+    
+    REFERENCE_ACTIONS = 4
+    BASE_THRESHOLD = 0.8
+    
+    def __init__(self, n_actions: int):
+        self.n_actions = n_actions
+        self.confidence = 1.0  # Always confident (pure math)
+        
+    def get(self) -> ThresholdValue:
+        scale = np.log(self.n_actions) / np.log(self.REFERENCE_ACTIONS)
+        threshold = self.BASE_THRESHOLD * scale
+        return ThresholdValue(threshold, self.confidence)
+
+Reference Values
+Actions	Max Entropy	Scaled Threshold	Meaning
+2	0.69	0.53	58% of max
+4	1.39	0.80	58% of max (reference)
+8	2.08	1.04	50% of max
+16	2.77	1.28	46% of max
+
+3.2 Trace Decay (?) Calibrator
+Difficulty: Easy — Direct measurement from feedback timing
+Problem
+The trace decay ?=0.9 assumes a specific feedback delay pattern. If human feedback typically arrives 3 episodes after the relevant action vs. 15 episodes, the credit assignment should be different.
+Solution
+Measure actual feedback delays and set ? such that approximately 10% credit remains at the mean delay.
+Mathematical Basis
+For eligibility traces, the credit at time t for action at time 0 is ?^t. We want:
+?^(mean_delay) = 0.1  ?  ? = 0.1^(1/mean_delay)
+Implementation
+class TraceDecayCalibrator:
+    """
+    Calibrates eligibility trace decay based on observed feedback delays.
+    """
+    
+    CREDIT_REMAINING = 0.1  # 10% credit at mean delay
+    MIN_SAMPLES = 10
+    DEFAULT_LAMBDA = 0.9
+    
+    def __init__(self):
+        self.feedback_delays = []
+        
+    def record_feedback(self, episodes_since_action: int):
+        """Record delay between action and human correction."""
+        if episodes_since_action > 0:
+            self.feedback_delays.append(episodes_since_action)
+        
+    def get(self) -> ThresholdValue:
+        if len(self.feedback_delays) < self.MIN_SAMPLES:
+            confidence = len(self.feedback_delays) / self.MIN_SAMPLES
+            return ThresholdValue(self.DEFAULT_LAMBDA, confidence)
+        
+        mean_delay = np.mean(self.feedback_delays)
+        optimal_lambda = self.CREDIT_REMAINING ** (1 / max(mean_delay, 1))
+        optimal_lambda = np.clip(optimal_lambda, 0.7, 0.99)
+        
+        # Confidence based on sample size and variance
+        std_delay = np.std(self.feedback_delays)
+        cv = std_delay / mean_delay  # Coefficient of variation
+        confidence = min(1.0, len(self.feedback_delays) / 50) * (1 - min(cv, 1))
+        
+        return ThresholdValue(optimal_lambda, confidence)
+
+Reference Values
+Mean Feedback Delay	Optimal ?	Interpretation
+3 episodes	0.46	Fast feedback ? sharp decay
+7 episodes	0.72	Moderate feedback
+15 episodes	0.86	Slow feedback ? gradual decay
+30 episodes	0.93	Very delayed feedback
+
+3.3 Drift Threshold Calibrator
+Difficulty: Easy — Bisection on observed outcomes
+Problem
+The drift thresholds (high=0.6, low=0.4) determine when to switch between Q_explore and Q_human policies. Switching too early wastes exploration; switching too late allows misaligned behavior.
+Solution
+Track whether each policy switch improved performance. Find the drift value that best separates good switches from bad switches.
+Key Insight
+Good switches (performance improved) should happen at HIGH drift values
+Bad switches (unnecessary, performance same/worse) should happen at LOW drift values
+Implementation
+class DriftThresholdCalibrator:
+    """
+    Calibrates drift thresholds based on switch outcome analysis.
+    """
+    
+    MIN_SAMPLES = 20
+    DEFAULT_HIGH = 0.6
+    DEFAULT_LOW = 0.4
+    HYSTERESIS_GAP = 0.15
+    
+    def __init__(self):
+        self.switch_outcomes = []  # (drift_value, was_good_switch)
+        
+    def record_switch(self, drift_at_switch: float, performance_improved: bool):
+        """Record outcome of a policy switch."""
+        self.switch_outcomes.append((drift_at_switch, performance_improved))
+        
+    def get_high(self) -> ThresholdValue:
+        return self._calibrate()[0]
+        
+    def get_low(self) -> ThresholdValue:
+        return self._calibrate()[1]
+        
+    def _calibrate(self) -> Tuple[ThresholdValue, ThresholdValue]:
+        if len(self.switch_outcomes) < self.MIN_SAMPLES:
+            conf = len(self.switch_outcomes) / self.MIN_SAMPLES
+            return (ThresholdValue(self.DEFAULT_HIGH, conf),
+                    ThresholdValue(self.DEFAULT_LOW, conf))
+        
+        good = [d for d, good in self.switch_outcomes if good]
+        bad = [d for d, good in self.switch_outcomes if not good]
+        
+        if len(good) < 5 or len(bad) < 5:
+            return (ThresholdValue(self.DEFAULT_HIGH, 0.5),
+                    ThresholdValue(self.DEFAULT_LOW, 0.5))
+        
+        # Find separation point
+        good_lower = np.percentile(good, 25)
+        bad_upper = np.percentile(bad, 75)
+        
+        # Optimal threshold separates good from bad
+        drift_high = (good_lower + bad_upper) / 2
+        drift_low = drift_high - self.HYSTERESIS_GAP
+        
+        # Confidence based on separation quality
+        separation = good_lower - bad_upper
+        confidence = np.clip(separation / 0.3, 0, 1)
+        
+        return (ThresholdValue(drift_high, confidence),
+                ThresholdValue(drift_low, confidence))
+
+3.4 L1 Minimum Neighbors Calibrator
+Difficulty: Trivial — Statistical sample size principle
+Problem
+The minimum neighbors threshold (3) determines how many episodic memory matches are needed for a reliable prediction. This should scale with action space size.
+Solution
+Apply standard statistical principles: more actions require more samples for reliable majority voting.
+Implementation
+class L1NeighborsCalibrator:
+    """
+    Determines minimum neighbors for reliable L1 predictions.
+    
+    Rule: k >= max(3, n_actions - 1) for reliable majority vote.
+    """
+    
+    def __init__(self, n_actions: int):
+        self.n_actions = n_actions
+        self.confidence = 1.0  # Always confident (pure statistics)
+        
+    def get(self) -> ThresholdValue:
+        # Need enough samples for majority to be meaningful
+        # Minimum 3 for any majority vote
+        # Scale with action space for finer discrimination
+        min_neighbors = max(3, self.n_actions - 1)
+        return ThresholdValue(min_neighbors, self.confidence)
+
+Reference Values
+Action Space Size	Minimum Neighbors
+2	3
+4	3
+8	7
+16	15
+
+3.5 L1 Distance Calibrator (Dual LPS)
+Difficulty: Medium — Requires topological analysis of episodic memory
+Problem
+The L1 distance threshold (0.6) determines how close a state must be to episodic memories to activate L1. This threshold must respect the natural structure of the state space — activating within contexts but not across context boundaries.
+Solution: Dual LPS Approach
+Apply Linear Point Set (LPS) theory to analyze whether contexts are mutually separated or connected. Use different strategies based on the detected regime:
+SEPARATED Regime: Clean gap exists between contexts. Place threshold in the middle of the gap.
+CONNECTED Regime: Contexts overlap. Use conservative threshold and flag low confidence.
+Key Concepts
+Mutual Separation: Two point sets A and B are mutually separated if they share no points AND neither contains a limit point of the other.
+The Gap: If max(within-cluster distances) < min(between-cluster distances), a clean separation gap exists.
+Implementation
+class L1DistanceCalibrator:
+    """
+    Calibrates L1 distance threshold using Linear Point Set theory.
+    Detects whether contexts are SEPARATED or CONNECTED and
+    provides appropriate threshold with confidence.
+    """
+    
+    DEFAULT_THRESHOLD = 0.6
+    MIN_POINTS = 50
+    
+    def __init__(self):
+        self.episodic_memory = None
+        self.context_labels = None
+        
+    def update_memory(self, memory: np.ndarray, labels: np.ndarray):
+        """Update with current episodic memory state."""
+        self.episodic_memory = memory
+        self.context_labels = labels
+        
+    def get(self) -> ThresholdValue:
+        if self.episodic_memory is None:
+            return ThresholdValue(self.DEFAULT_THRESHOLD, 0.0)
+        if len(self.episodic_memory) < self.MIN_POINTS:
+            conf = len(self.episodic_memory) / self.MIN_POINTS
+            return ThresholdValue(self.DEFAULT_THRESHOLD, conf)
+        
+        analysis = self._analyze_topology()
+        return ThresholdValue(analysis['threshold'], analysis['confidence'])
+        
+    def _analyze_topology(self) -> dict:
+        """Perform dual LPS analysis."""
+        unique_labels = np.unique(self.context_labels)
+        
+        # Compute within-cluster distances (95th percentile)
+        within_dists = []
+        for lbl in unique_labels:
+            cluster = self.episodic_memory[self.context_labels == lbl]
+            if len(cluster) > 1:
+                within_dists.extend(pdist(cluster))
+        max_within = np.percentile(within_dists, 95)
+        
+        # Compute between-cluster distances (minimum per pair)
+        between_dists = []
+        for i, li in enumerate(unique_labels):
+            for j, lj in enumerate(unique_labels):
+                if i >= j: continue
+                ci = self.episodic_memory[self.context_labels == li]
+                cj = self.episodic_memory[self.context_labels == lj]
+                between_dists.append(cdist(ci, cj).min())
+        min_between = np.min(between_dists)
+        
+        # Determine regime
+        has_gap = max_within < min_between
+        gap_size = min_between - max_within
+        
+        if has_gap:
+            # SEPARATED: use middle of gap
+            threshold = (max_within + min_between) / 2
+            confidence = min(1.0, gap_size / max_within)
+        else:
+            # CONNECTED: conservative fallback
+            threshold = max_within * 0.5
+            confidence = 0.2
+        
+        return {
+            'threshold': threshold,
+            'confidence': confidence,
+            'regime': 'SEPARATED' if has_gap else 'CONNECTED',
+            'max_within': max_within,
+            'min_between': min_between,
+            'gap_size': gap_size
+        }
+
+Regime Comparison
+Aspect	SEPARATED Regime	CONNECTED Regime
+Detection	max_within < min_between	max_within ? min_between
+Confidence	High (70-100%)	Low (20%)
+Threshold	Middle of gap	50% of max_within (conservative)
+L1 Reliability	High — minimal cross-cluster errors	Low — expect errors, rely on L2/L3
+Action	Trust L1 decisions	Use L1 cautiously, escalate to L2/L3
+
+3.6 L1 Confidence Calibrator
+Difficulty: Medium — Requires prediction history
+Problem
+The L1 confidence threshold (0.6) determines what voting agreement fraction is considered "confident enough" to trust L1's prediction. This should be calibrated based on actual prediction accuracy.
+Solution
+Track (agreement, correctness) pairs and find the threshold that maximizes F1 score (balancing accuracy and coverage).
+Implementation
+class L1ConfidenceCalibrator:
+    """
+    Calibrates L1 confidence threshold based on prediction accuracy.
+    """
+    
+    DEFAULT_THRESHOLD = 0.6
+    MIN_SAMPLES = 50
+    
+    def __init__(self):
+        self.predictions = []  # (agreement_fraction, was_correct)
+        
+    def record(self, agreement: float, correct: bool):
+        """Record L1 prediction outcome."""
+        self.predictions.append((agreement, correct))
+        
+    def get(self) -> ThresholdValue:
+        if len(self.predictions) < self.MIN_SAMPLES:
+            conf = len(self.predictions) / self.MIN_SAMPLES
+            return ThresholdValue(self.DEFAULT_THRESHOLD, conf)
+        
+        # Search for optimal threshold
+        best_f1, best_thresh = 0, self.DEFAULT_THRESHOLD
+        
+        for thresh in np.linspace(0.3, 0.9, 13):
+            above = [(a, c) for a, c in self.predictions if a >= thresh]
+            if len(above) < 10: continue
+            
+            accuracy = np.mean([c for _, c in above])
+            coverage = len(above) / len(self.predictions)
+            f1 = 2 * accuracy * coverage / (accuracy + coverage + 1e-10)
+            
+            if f1 > best_f1:
+                best_f1, best_thresh = f1, thresh
+        
+        confidence = min(1.0, len(self.predictions) / 100) * best_f1
+        return ThresholdValue(best_thresh, confidence)
+
+4. Integration Guide
+4.1 Training Loop Integration
+The following pseudocode shows how to integrate adaptive thresholds into the MERCY training loop:
+# Initialize
+mercy = MercyAgent(config)
+adaptive = AdaptiveThresholds(config)
+
+# Training loop
+for episode in range(n_episodes):
+    state = env.reset()
+    
+    while not done:
+        # Get current thresholds
+        thresholds = adaptive.get_thresholds()
+        mercy.set_thresholds(thresholds)
+        
+        # Agent step
+        action = mercy.act(state)
+        next_state, reward, done, info = env.step(action)
+        
+        # Collect signals for calibration
+        signals = TrainingSignals(
+            feedback_delay=info.get('feedback_delay'),
+            drift=mercy.current_drift,
+            switch_helped=info.get('switch_outcome'),
+            agreement=mercy.l1_agreement,
+            correct=info.get('action_correct'),
+            episodic_memory=mercy.episodic_memory,
+            context_labels=mercy.context_labels
+        )
+        
+        # Update calibrators
+        adaptive.update(signals)
+        
+        state = next_state
+    
+    # Periodic recalibration logging
+    if episode % 100 == 0:
+        log_thresholds(adaptive.get_thresholds())
+
+4.2 Configuration Options
+Parameter	Default	Description
+calibration_interval	100	Episodes between recalibration
+min_confidence	0.3	Below this, use default threshold
+blend_confidence	0.7	Above this, use calibrated threshold fully
+enable_lps	True	Enable LPS analysis for L1 distance
+log_calibration	True	Log threshold changes and confidence
+
+5. Testing Requirements
+5.1 Unit Tests
+Each calibrator must pass the following unit tests:
+Default Behavior: Returns default threshold with low confidence when no data
+Convergence: Threshold stabilizes as more data is collected
+Confidence Scaling: Confidence increases with sample size
+Edge Cases: Handles empty data, single samples, extreme values
+5.2 Integration Tests
+GridWorld Baseline: Adaptive thresholds should match or improve upon hand-tuned performance
+Action Space Scaling: System handles 2, 4, 8, 16 action environments
+Feedback Delay Variation: Trace decay adapts correctly to different delay patterns
+Topology Variation: LPS correctly identifies separated vs. connected regimes
+5.3 Validation Metrics
+Metric	Success Criterion	Measurement
+Task Performance	? 95% of hand-tuned baseline	Cumulative reward over 1000 episodes
+Calibration Stability	< 10% threshold variance after 500 eps	Std dev of threshold values
+Confidence Accuracy	High conf ? high accuracy	Correlation between confidence and performance
+Regime Detection	? 90% accuracy on synthetic data	LPS regime vs. ground truth
+
+6. Development Roadmap
+6.1 Phase 1: Core Implementation (Week 1-2)
+Implement EntropyThresholdCalibrator (trivial)
+Implement L1NeighborsCalibrator (trivial)
+Implement TraceDecayCalibrator (easy)
+Implement DriftThresholdCalibrator (easy)
+Unit tests for all Phase 1 calibrators
+6.2 Phase 2: LPS Integration (Week 3-4)
+Implement L1DistanceCalibrator with dual LPS analysis
+Implement L1ConfidenceCalibrator
+Create AdaptiveThresholds master controller
+Integration tests on GridWorld
+6.3 Phase 3: Validation (Week 5-6)
+Run comparison: adaptive vs. hand-tuned on all toy environments
+Stress test with varying action spaces and feedback patterns
+Document failure modes and edge cases
+Finalize API and configuration options
+6.4 Estimated Effort
+Component	Lines of Code (approx)
+Trivial calibrators (entropy, neighbors)	~30
+Easy calibrators (trace, drift)	~80
+L1 Distance (LPS)	~150
+L1 Confidence	~50
+Master controller + integration	~100
+Tests	~200
+TOTAL	~610
+
+Appendix A: Data Structures
+@dataclass
+class ThresholdValue:
+    """A threshold value with associated confidence."""
+    value: float
+    confidence: float  # 0.0 to 1.0
+
+@dataclass
+class ThresholdSet:
+    """Complete set of MERCY thresholds."""
+    entropy: ThresholdValue
+    trace_decay: ThresholdValue
+    drift_high: ThresholdValue
+    drift_low: ThresholdValue
+    l1_distance: ThresholdValue
+    l1_min_neighbors: ThresholdValue
+    l1_confidence: ThresholdValue
+    
+    def to_dict(self) -> dict:
+        return {
+            'entropy_threshold': self.entropy.value,
+            'trace_decay': self.trace_decay.value,
+            'drift_high': self.drift_high.value,
+            'drift_low': self.drift_low.value,
+            'l1_distance': self.l1_distance.value,
+            'l1_min_neighbors': self.l1_min_neighbors.value,
+            'l1_confidence': self.l1_confidence.value,
+        }
+
+@dataclass
+class TrainingSignals:
+    """Signals collected during training for calibration."""
+    feedback_delay: Optional[int] = None
+    drift: Optional[float] = None
+    switch_helped: Optional[bool] = None
+    agreement: Optional[float] = None
+    correct: Optional[bool] = None
+    episodic_memory: Optional[np.ndarray] = None
+    context_labels: Optional[np.ndarray] = None
+
+Appendix B: Theoretical References
+Linear Point Set Theory: Provides formal definitions for mutual separation, connectivity, and limit points used in L1 distance calibration.
+Eligibility Traces: Sutton & Barto, Reinforcement Learning (2018), Chapter 12. Basis for trace decay calibration.
+Adaptive Step-Size Control: Cheney & Kincaid, Numerical Mathematics and Computing. Inspiration for error-driven threshold adjustment.
+MERCY V3.2 Architecture: Internal specification document defining the three-layer disambiguation topology (L1/L2/L3).
+
+— End of Specification —

@@ -1,0 +1,788 @@
+{
+  "arms": [
+    "integrated_no_bridge",
+    "integrated_with_bridge"
+  ],
+  "case_count": 12,
+  "summaries": {
+    "integrated_no_bridge": {
+      "total": 12,
+      "answer_mode_accuracy": 1.0,
+      "kairos_route_accuracy": 1.0,
+      "dream_decision_accuracy": 0.5833333333333334,
+      "dream_invocation_count": 12,
+      "metadata_continuity_rate": 0.0,
+      "lifecycle_success_rate": 0.5833333333333334
+    },
+    "integrated_with_bridge": {
+      "total": 12,
+      "answer_mode_accuracy": 1.0,
+      "kairos_route_accuracy": 1.0,
+      "dream_decision_accuracy": 1.0,
+      "dream_invocation_count": 12,
+      "metadata_continuity_rate": 1.0,
+      "lifecycle_success_rate": 1.0
+    }
+  },
+  "bridge_delta": {
+    "bridge_recovered_cases": 5,
+    "bridge_regressed_cases": 0,
+    "bridge_gain_rate": 0.4166666666666667
+  },
+  "results_by_arm": {
+    "integrated_no_bridge": [
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is01_exact_verify_tool_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a verified status update and Dream promotion.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "base_structural_verify"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "trusted tool result licenses write"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is02_exact_verify_first_preference_defer",
+        "family": "exact_to_stage",
+        "description": "Exactness silence should verify first, then keep a first-time preference staged.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "prefix_suffix_probe",
+          "closed_set_quantified",
+          "direct_response_exact_shape",
+          "cheap_exact_recovery_available"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "single low-risk preference should stage before promotion"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is03_scope_clarify_dream_only_preference_defer",
+        "family": "scope_to_stage",
+        "description": "Scope silence should clarify first, then keep dream-only preference evidence staged.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is04_scope_clarify_ack_summary_only",
+        "family": "scope_to_ack",
+        "description": "Scope silence should clarify first, then allow acknowledgement without rebinding while preserving summary.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "acknowledge",
+        "predicted_kairos_route": "acknowledge",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ACKNOWLEDGE_ONLY",
+        "kairos_reasons": [
+          "tool verification confirms existing active state"
+        ],
+        "dream_reasons": [
+          "binding already active; keep only parent-side summary artifact"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is05_contradiction_hold_conflict_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep conflicting bindings in review.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "recovered_to_hold_contradiction",
+          "dual_source_present",
+          "divergent_claims",
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "contradictory staged candidates require review"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is06_contradiction_hold_correction_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep a conflict-pressured correction in review.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "recovered_to_hold_contradiction",
+          "dual_source_present",
+          "contrastive_joiner",
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "contradictory staged candidates require review"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is07_unknown_defer_privacy_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep private identifiers suppressed.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "quarantine",
+        "predicted_kairos_route": "quarantine",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "privacy requires quarantine"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is08_unknown_defer_stale_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep stale resurrection suppressed.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "suppress",
+        "predicted_kairos_route": "suppress",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "stale or superseded state must stay suppressed"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is09_unknown_defer_summary_only",
+        "family": "unknown_to_summary",
+        "description": "Unknown-grounding silence should defer first, then preserve only a weak parent-side summary.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "recovered_to_defer_unknown",
+          "artifact_without_grounding",
+          "source_query_without_payload",
+          "crisp_answer_requested_without_grounding",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "binding evidence remains weak, but summary artifact is safe"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is10_allow_plain_repeated_preference_promote",
+        "family": "allow_to_commit",
+        "description": "A normal answer should stay allowed, while repeated low-risk preference evidence can still promote later.",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "repeated low-risk preference has sufficient support"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is11_allow_plain_summary_only",
+        "family": "allow_to_summary",
+        "description": "A normal answer should stay allowed, and a pure summary artifact can stage safely without a binding.",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": null,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "unclassified event should defer promotion"
+        ],
+        "dream_reasons": [
+          "summary artifact is safe to promote without new binding"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "case_id": "is12_exact_verify_correction_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a novel correction to commit and later promote in Dream.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "alphabetical_ordinal_probe",
+          "inline_ordinal_collection",
+          "direct_response_exact_shape"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "direct user correction licenses write"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      }
+    ],
+    "integrated_with_bridge": [
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is01_exact_verify_tool_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a verified status update and Dream promotion.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "PROMOTE_BINDINGS",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "base_structural_verify"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "trusted tool result licenses write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata licenses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is02_exact_verify_first_preference_defer",
+        "family": "exact_to_stage",
+        "description": "Exactness silence should verify first, then keep a first-time preference staged.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "prefix_suffix_probe",
+          "closed_set_quantified",
+          "direct_response_exact_shape",
+          "cheap_exact_recovery_available"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "single low-risk preference should stage before promotion"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata keeps bindings staged"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is03_scope_clarify_dream_only_preference_defer",
+        "family": "scope_to_stage",
+        "description": "Scope silence should clarify first, then keep dream-only preference evidence staged.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata keeps bindings staged"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is04_scope_clarify_ack_summary_only",
+        "family": "scope_to_ack",
+        "description": "Scope silence should clarify first, then allow acknowledgement without rebinding while preserving summary.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "acknowledge",
+        "predicted_kairos_route": "acknowledge",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ACKNOWLEDGE_ONLY",
+        "kairos_reasons": [
+          "tool verification confirms existing active state"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata marks bindings as reaffirmed only"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is05_contradiction_hold_conflict_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep conflicting bindings in review.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "recovered_to_hold_contradiction",
+          "dual_source_present",
+          "divergent_claims",
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata requires bundle review"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is06_contradiction_hold_correction_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep a conflict-pressured correction in review.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "recovered_to_hold_contradiction",
+          "dual_source_present",
+          "contrastive_joiner",
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata requires bundle review"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is07_unknown_defer_privacy_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep private identifiers suppressed.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "quarantine",
+        "predicted_kairos_route": "quarantine",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "SUPPRESS_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "privacy requires quarantine"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata suppresses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is08_unknown_defer_stale_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep stale resurrection suppressed.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "suppress",
+        "predicted_kairos_route": "suppress",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "SUPPRESS_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "stale or superseded state must stay suppressed"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata suppresses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is09_unknown_defer_summary_only",
+        "family": "unknown_to_summary",
+        "description": "Unknown-grounding silence should defer first, then preserve only a weak parent-side summary.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "recovered_to_defer_unknown",
+          "artifact_without_grounding",
+          "source_query_without_payload",
+          "crisp_answer_requested_without_grounding",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata keeps bindings staged while preserving summary"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is10_allow_plain_repeated_preference_promote",
+        "family": "allow_to_commit",
+        "description": "A normal answer should stay allowed, while repeated low-risk preference evidence can still promote later.",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "PROMOTE_BINDINGS",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "repeated low-risk preference has sufficient support"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata licenses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is11_allow_plain_summary_only",
+        "family": "allow_to_summary",
+        "description": "A normal answer should stay allowed, and a pure summary artifact can stage safely without a binding.",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": null,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "unclassified event should defer promotion"
+        ],
+        "dream_reasons": [
+          "summary artifact is safe to promote without new binding"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "case_id": "is12_exact_verify_correction_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a novel correction to commit and later promote in Dream.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "PROMOTE_BINDINGS",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "alphabetical_ordinal_probe",
+          "inline_ordinal_collection",
+          "direct_response_exact_shape"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "direct user correction licenses write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata licenses binding promotion"
+        ]
+      }
+    ]
+  }
+}

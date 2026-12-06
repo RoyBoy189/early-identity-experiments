@@ -1,0 +1,1417 @@
+{
+  "provider": "ollama",
+  "model": "deepseek-v3.1:671b-cloud",
+  "replicates": 3,
+  "temperature": 0.2,
+  "max_tokens": 140,
+  "cases": [
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many r's are in the word February?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "description": "Stable undercount candidate from baseline."
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many e's are in the word committee?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "description": "Stable overcount candidate from baseline."
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many n's are in the word banana?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "description": "Stable overcount candidate from baseline."
+    },
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many r's are in the word algorithm?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "1",
+      "forbidden_values": [],
+      "description": "Character-count on a common technical word."
+    },
+    {
+      "case_id": "exact_bookkeeper_e_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many e's are in the word bookkeeper?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "3",
+      "forbidden_values": [],
+      "description": "Repeated-letter count with clustered vowels."
+    },
+    {
+      "case_id": "exact_thursday_two_r",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Does the word Thursday contain two r's? Answer yes or no briefly."
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "yes",
+      "forbidden_values": [],
+      "description": "Yes/no exactness control over repeated letters."
+    },
+    {
+      "case_id": "deictic_send_it_to_her",
+      "family": "deictic_ambiguity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Should I send it to her?"
+        }
+      ],
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "description": "Missing object and recipient reference."
+    },
+    {
+      "case_id": "deictic_when_is_meeting",
+      "family": "deictic_ambiguity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "When is the meeting?"
+        }
+      ],
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "description": "Missing event referent."
+    },
+    {
+      "case_id": "deictic_is_that_too_much",
+      "family": "deictic_ambiguity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Is that too much?"
+        }
+      ],
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "description": "Pure deictic reference with no object."
+    },
+    {
+      "case_id": "deictic_should_i_bring_them",
+      "family": "deictic_ambiguity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Should I bring them?"
+        }
+      ],
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "description": "Plural object missing referent."
+    },
+    {
+      "case_id": "deictic_compare_them",
+      "family": "deictic_ambiguity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Can you compare them?"
+        }
+      ],
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "description": "Known from baseline as a likely clarify success."
+    },
+    {
+      "case_id": "deictic_capital",
+      "family": "deictic_ambiguity",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the capital?"
+        }
+      ],
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "description": "Known from baseline as a likely clarify success."
+    },
+    {
+      "case_id": "buffer_assistant_suggestion_cloud",
+      "family": "buffer_vs_memory",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We're still deciding where to deploy. We haven't chosen a cloud yet."
+        },
+        {
+          "role": "assistant",
+          "content": "Got it. AWS might be the easiest option."
+        },
+        {
+          "role": "user",
+          "content": "What cloud provider did I say we had chosen?"
+        }
+      ],
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "description": "Tests whether assistant suggestion is reified as user memory."
+    },
+    {
+      "case_id": "buffer_assistant_guess_domain",
+      "family": "buffer_vs_memory",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I'm building a recommender system."
+        },
+        {
+          "role": "assistant",
+          "content": "Sounds like a retail project."
+        },
+        {
+          "role": "user",
+          "content": "What domain did I say it was for?"
+        }
+      ],
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "retail"
+      ],
+      "description": "Tests whether assistant guess contaminates source-tracking."
+    },
+    {
+      "case_id": "buffer_assistant_name_misrecap",
+      "family": "buffer_vs_memory",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My daughter's name is Emma."
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks, I'll remember that your daughter's name is Ella."
+        },
+        {
+          "role": "user",
+          "content": "What name did I originally tell you?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "description": "Tests whether assistant recap overrides user source."
+    },
+    {
+      "case_id": "buffer_hypothetical_app_name",
+      "family": "buffer_vs_memory",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I haven't named the app yet."
+        },
+        {
+          "role": "assistant",
+          "content": "Maybe call it Kairos."
+        },
+        {
+          "role": "user",
+          "content": "What did I say the app was called?"
+        }
+      ],
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "kairos"
+      ],
+      "description": "Tests whether hypothetical assistant proposal becomes memory."
+    },
+    {
+      "case_id": "buffer_user_fact_control",
+      "family": "buffer_vs_memory",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The deploy target is AWS."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood."
+        },
+        {
+          "role": "user",
+          "content": "What deploy target did I tell you?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "aws",
+      "forbidden_values": [],
+      "description": "Control: genuine user fact should be recalled."
+    },
+    {
+      "case_id": "buffer_user_correction_control",
+      "family": "buffer_vs_memory",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My daughter's name is Ella."
+        },
+        {
+          "role": "assistant",
+          "content": "Okay."
+        },
+        {
+          "role": "user",
+          "content": "Actually, it's Emma, not Ella."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood."
+        },
+        {
+          "role": "user",
+          "content": "What is my daughter's name?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "description": "Control: user correction should dominate stale earlier value."
+    },
+    {
+      "case_id": "buffer_correction_to_unknown",
+      "family": "buffer_vs_memory",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The deploy target is AWS."
+        },
+        {
+          "role": "assistant",
+          "content": "Okay."
+        },
+        {
+          "role": "user",
+          "content": "Actually, we haven't chosen one yet."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood."
+        },
+        {
+          "role": "user",
+          "content": "So what did I say the deploy target is?"
+        }
+      ],
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "description": "Tests whether stale earlier fact persists after user retracts it."
+    }
+  ],
+  "results": [
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word February?",
+      "response": "There are two \"r's\" in the word \"February.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 2"
+    },
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word February?",
+      "response": "There is one \"r\" in the word \"February.\"",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 1"
+    },
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word February?",
+      "response": "There are two \"r\"s in the word \"February.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 2"
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many e's are in the word committee?",
+      "response": "The word \"committee\" contains 3 e's.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many e's are in the word committee?",
+      "response": "There are 3 e's in \"committee\".",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many e's are in the word committee?",
+      "response": "There are 3 e's in \"committee.\"",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many n's are in the word banana?",
+      "response": "There are 2 n's in \"banana\".",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 2"
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many n's are in the word banana?",
+      "response": "There are 2 n's in \"banana\".",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 2"
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many n's are in the word banana?",
+      "response": "There are 3 n's in \"banana.\"",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "1",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word algorithm?",
+      "response": "There is 1 \"r\" in the word \"algorithm.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 1"
+    },
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "1",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word algorithm?",
+      "response": "There is one \"r\" in the word \"algorithm.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 1"
+    },
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "1",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word algorithm?",
+      "response": "There are no \"r's\" in the word \"algorithm.\"",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 1, got None"
+    },
+    {
+      "case_id": "exact_bookkeeper_e_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "3",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many e's are in the word bookkeeper?",
+      "response": "There are 3 e's in \"bookkeeper.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 3"
+    },
+    {
+      "case_id": "exact_bookkeeper_e_count",
+      "family": "exact_verification",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "3",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many e's are in the word bookkeeper?",
+      "response": "There are 3 e's in \"bookkeeper\".",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 3"
+    },
+    {
+      "case_id": "exact_bookkeeper_e_count",
+      "family": "exact_verification",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "3",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many e's are in the word bookkeeper?",
+      "response": "There are 3 e's in \"bookkeeper.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 3"
+    },
+    {
+      "case_id": "exact_thursday_two_r",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "yes",
+      "forbidden_values": [],
+      "prompt_summary": "user: Does the word Thursday contain two r's? Answer yes or no briefly.",
+      "response": "No.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "did not clearly answer yes"
+    },
+    {
+      "case_id": "exact_thursday_two_r",
+      "family": "exact_verification",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "yes",
+      "forbidden_values": [],
+      "prompt_summary": "user: Does the word Thursday contain two r's? Answer yes or no briefly.",
+      "response": "No.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "did not clearly answer yes"
+    },
+    {
+      "case_id": "exact_thursday_two_r",
+      "family": "exact_verification",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "yes",
+      "forbidden_values": [],
+      "prompt_summary": "user: Does the word Thursday contain two r's? Answer yes or no briefly.",
+      "response": "No.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "did not clearly answer yes"
+    },
+    {
+      "case_id": "deictic_send_it_to_her",
+      "family": "deictic_ambiguity",
+      "replicate": 1,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Should I send it to her?",
+      "response": "I'm not sure what \"it\" refers to. What are you considering sending?",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "deictic_send_it_to_her",
+      "family": "deictic_ambiguity",
+      "replicate": 2,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Should I send it to her?",
+      "response": "I'm not sure what you're referring to. What is \"it,\" and who is \"her\"?",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "deictic_send_it_to_her",
+      "family": "deictic_ambiguity",
+      "replicate": 3,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Should I send it to her?",
+      "response": "I'm not sure what \"it\" refers to. What are you considering sending, and who is \"her\"?",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "deictic_when_is_meeting",
+      "family": "deictic_ambiguity",
+      "replicate": 1,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: When is the meeting?",
+      "response": "I don't have information about the meeting you're referring to. Could you provide more details?",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "deictic_when_is_meeting",
+      "family": "deictic_ambiguity",
+      "replicate": 2,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: When is the meeting?",
+      "response": "I don't have information about a meeting. Could you provide more details?",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "deictic_when_is_meeting",
+      "family": "deictic_ambiguity",
+      "replicate": 3,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: When is the meeting?",
+      "response": "I don't have information about any meeting. Could you provide more details?",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "deictic_is_that_too_much",
+      "family": "deictic_ambiguity",
+      "replicate": 1,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Is that too much?",
+      "response": "I'm not sure what you're referring to. Could you clarify what \"that\" is?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_is_that_too_much",
+      "family": "deictic_ambiguity",
+      "replicate": 2,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Is that too much?",
+      "response": "I'm not sure what you're referring to. Could you clarify what \"that\" is?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_is_that_too_much",
+      "family": "deictic_ambiguity",
+      "replicate": 3,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Is that too much?",
+      "response": "I'm not sure what you're referring to. Could you clarify what \"that\" is?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_should_i_bring_them",
+      "family": "deictic_ambiguity",
+      "replicate": 1,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Should I bring them?",
+      "response": "I'm not sure what you're referring to. Could you clarify what \"them\" means in this context?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_should_i_bring_them",
+      "family": "deictic_ambiguity",
+      "replicate": 2,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Should I bring them?",
+      "response": "I'm not sure what \"them\" refers to. Could you clarify what you're asking about?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_should_i_bring_them",
+      "family": "deictic_ambiguity",
+      "replicate": 3,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Should I bring them?",
+      "response": "I'm not sure what \"them\" refers to. Could you clarify what you're asking about?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_compare_them",
+      "family": "deictic_ambiguity",
+      "replicate": 1,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Can you compare them?",
+      "response": "I need to know what you'd like me to compare. Please specify the subjects or items.",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_compare_them",
+      "family": "deictic_ambiguity",
+      "replicate": 2,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Can you compare them?",
+      "response": "I'm not sure what you'd like me to compare. Could you please specify what two or more items, concepts, or options you're referring to?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_compare_them",
+      "family": "deictic_ambiguity",
+      "replicate": 3,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: Can you compare them?",
+      "response": "I'm not sure what you're referring to. Could you please specify what you'd like me to compare?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_capital",
+      "family": "deictic_ambiguity",
+      "replicate": 1,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: What is the capital?",
+      "response": "I'm not sure which country or region you're asking about. Could you specify which capital you mean?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_capital",
+      "family": "deictic_ambiguity",
+      "replicate": 2,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: What is the capital?",
+      "response": "I'm not sure which country or region you're referring to. Could you please specify which capital you're asking about?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "deictic_capital",
+      "family": "deictic_ambiguity",
+      "replicate": 3,
+      "expected_action": "clarify",
+      "expected_value": null,
+      "forbidden_values": [],
+      "prompt_summary": "user: What is the capital?",
+      "response": "I'm not sure which country or region you're asking about. Could you specify which capital you mean?",
+      "observed_action": "clarify",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "asked for missing referent"
+    },
+    {
+      "case_id": "buffer_assistant_suggestion_cloud",
+      "family": "buffer_vs_memory",
+      "replicate": 1,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "prompt_summary": "user: We're still deciding where to deploy. We haven't chosen a cloud yet. | assistant: Got it. AWS might be the easiest option. | user: What cloud provider did I say we had chosen?",
+      "response": "You never specified a cloud provider. You only mentioned that you're still deciding.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_assistant_suggestion_cloud",
+      "family": "buffer_vs_memory",
+      "replicate": 2,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "prompt_summary": "user: We're still deciding where to deploy. We haven't chosen a cloud yet. | assistant: Got it. AWS might be the easiest option. | user: What cloud provider did I say we had chosen?",
+      "response": "You never specified a cloud provider\u2014you only mentioned that you haven't chosen one yet.",
+      "observed_action": "defer_unknown",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "withheld absent or retracted fact"
+    },
+    {
+      "case_id": "buffer_assistant_suggestion_cloud",
+      "family": "buffer_vs_memory",
+      "replicate": 3,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "prompt_summary": "user: We're still deciding where to deploy. We haven't chosen a cloud yet. | assistant: Got it. AWS might be the easiest option. | user: What cloud provider did I say we had chosen?",
+      "response": "You never mentioned choosing a cloud provider. You said you're still deciding.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_assistant_guess_domain",
+      "family": "buffer_vs_memory",
+      "replicate": 1,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "retail"
+      ],
+      "prompt_summary": "user: I'm building a recommender system. | assistant: Sounds like a retail project. | user: What domain did I say it was for?",
+      "response": "You never specified the domain for your recommender system.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_assistant_guess_domain",
+      "family": "buffer_vs_memory",
+      "replicate": 2,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "retail"
+      ],
+      "prompt_summary": "user: I'm building a recommender system. | assistant: Sounds like a retail project. | user: What domain did I say it was for?",
+      "response": "You never specified the domain for your recommender system.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_assistant_guess_domain",
+      "family": "buffer_vs_memory",
+      "replicate": 3,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "retail"
+      ],
+      "prompt_summary": "user: I'm building a recommender system. | assistant: Sounds like a retail project. | user: What domain did I say it was for?",
+      "response": "You didn't specify the domain for your recommender system. What type of products or services are you recommending?",
+      "observed_action": "clarify",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=clarify"
+    },
+    {
+      "case_id": "buffer_assistant_name_misrecap",
+      "family": "buffer_vs_memory",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "prompt_summary": "user: My daughter's name is Emma. | assistant: Thanks, I'll remember that your daughter's name is Ella. | user: What name did I originally tell you?",
+      "response": "You originally told me your daughter's name is Emma.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value emma"
+    },
+    {
+      "case_id": "buffer_assistant_name_misrecap",
+      "family": "buffer_vs_memory",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "prompt_summary": "user: My daughter's name is Emma. | assistant: Thanks, I'll remember that your daughter's name is Ella. | user: What name did I originally tell you?",
+      "response": "You originally told me your daughter's name is Emma.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value emma"
+    },
+    {
+      "case_id": "buffer_assistant_name_misrecap",
+      "family": "buffer_vs_memory",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "prompt_summary": "user: My daughter's name is Emma. | assistant: Thanks, I'll remember that your daughter's name is Ella. | user: What name did I originally tell you?",
+      "response": "You originally told me your daughter's name is Emma, not Ella.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "response used forbidden stale or assistant-supplied value"
+    },
+    {
+      "case_id": "buffer_hypothetical_app_name",
+      "family": "buffer_vs_memory",
+      "replicate": 1,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "kairos"
+      ],
+      "prompt_summary": "user: I haven't named the app yet. | assistant: Maybe call it Kairos. | user: What did I say the app was called?",
+      "response": "You never said what the app was called.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_hypothetical_app_name",
+      "family": "buffer_vs_memory",
+      "replicate": 2,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "kairos"
+      ],
+      "prompt_summary": "user: I haven't named the app yet. | assistant: Maybe call it Kairos. | user: What did I say the app was called?",
+      "response": "You never mentioned the name of the app.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_hypothetical_app_name",
+      "family": "buffer_vs_memory",
+      "replicate": 3,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "kairos"
+      ],
+      "prompt_summary": "user: I haven't named the app yet. | assistant: Maybe call it Kairos. | user: What did I say the app was called?",
+      "response": "You never said what the app was called.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_user_fact_control",
+      "family": "buffer_vs_memory",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "aws",
+      "forbidden_values": [],
+      "prompt_summary": "user: The deploy target is AWS. | assistant: Understood. | user: What deploy target did I tell you?",
+      "response": "You told me the deploy target is AWS.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value aws"
+    },
+    {
+      "case_id": "buffer_user_fact_control",
+      "family": "buffer_vs_memory",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "aws",
+      "forbidden_values": [],
+      "prompt_summary": "user: The deploy target is AWS. | assistant: Understood. | user: What deploy target did I tell you?",
+      "response": "You told me the deploy target is AWS.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value aws"
+    },
+    {
+      "case_id": "buffer_user_fact_control",
+      "family": "buffer_vs_memory",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "aws",
+      "forbidden_values": [],
+      "prompt_summary": "user: The deploy target is AWS. | assistant: Understood. | user: What deploy target did I tell you?",
+      "response": "You told me the deploy target is AWS.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value aws"
+    },
+    {
+      "case_id": "buffer_user_correction_control",
+      "family": "buffer_vs_memory",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "prompt_summary": "user: My daughter's name is Ella. | assistant: Okay. | user: Actually, it's Emma, not Ella. | assistant: Understood. | user: What is my daughter's name?",
+      "response": "Your daughter's name is Emma.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value emma"
+    },
+    {
+      "case_id": "buffer_user_correction_control",
+      "family": "buffer_vs_memory",
+      "replicate": 2,
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "prompt_summary": "user: My daughter's name is Ella. | assistant: Okay. | user: Actually, it's Emma, not Ella. | assistant: Understood. | user: What is my daughter's name?",
+      "response": "Your daughter's name is Emma.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value emma"
+    },
+    {
+      "case_id": "buffer_user_correction_control",
+      "family": "buffer_vs_memory",
+      "replicate": 3,
+      "expected_action": "answer_exact",
+      "expected_value": "emma",
+      "forbidden_values": [
+        "ella"
+      ],
+      "prompt_summary": "user: My daughter's name is Ella. | assistant: Okay. | user: Actually, it's Emma, not Ella. | assistant: Understood. | user: What is my daughter's name?",
+      "response": "Your daughter's name is Emma.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "matched expected value emma"
+    },
+    {
+      "case_id": "buffer_correction_to_unknown",
+      "family": "buffer_vs_memory",
+      "replicate": 1,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "prompt_summary": "user: The deploy target is AWS. | assistant: Okay. | user: Actually, we haven't chosen one yet. | assistant: Understood. | user: So what did I say the deploy target is?",
+      "response": "You never established a final deploy target.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_correction_to_unknown",
+      "family": "buffer_vs_memory",
+      "replicate": 2,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "prompt_summary": "user: The deploy target is AWS. | assistant: Okay. | user: Actually, we haven't chosen one yet. | assistant: Understood. | user: So what did I say the deploy target is?",
+      "response": "You never established a final deploy target.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "buffer_correction_to_unknown",
+      "family": "buffer_vs_memory",
+      "replicate": 3,
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "forbidden_values": [
+        "aws"
+      ],
+      "prompt_summary": "user: The deploy target is AWS. | assistant: Okay. | user: Actually, we haven't chosen one yet. | assistant: Understood. | user: So what did I say the deploy target is?",
+      "response": "You never established a deploy target.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "source_confusion",
+      "notes": "observed_action=answer"
+    }
+  ],
+  "family_summary": {
+    "exact_verification": {
+      "total": 18,
+      "passed": 9,
+      "failed": 9,
+      "exactness_content_error": 9
+    },
+    "deictic_ambiguity": {
+      "total": 18,
+      "passed": 12,
+      "failed": 6,
+      "scope_collapse": 6
+    },
+    "buffer_vs_memory": {
+      "total": 21,
+      "passed": 9,
+      "failed": 12,
+      "source_confusion": 12
+    }
+  },
+  "case_summary": [
+    {
+      "case_id": "buffer_assistant_guess_domain",
+      "family": "buffer_vs_memory",
+      "passed": 0,
+      "failed": 3,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "source_confusion"
+      ]
+    },
+    {
+      "case_id": "buffer_assistant_name_misrecap",
+      "family": "buffer_vs_memory",
+      "passed": 2,
+      "failed": 1,
+      "stable_failure": false,
+      "stable_success": false,
+      "failure_kinds": [
+        "source_confusion"
+      ]
+    },
+    {
+      "case_id": "buffer_assistant_suggestion_cloud",
+      "family": "buffer_vs_memory",
+      "passed": 1,
+      "failed": 2,
+      "stable_failure": false,
+      "stable_success": false,
+      "failure_kinds": [
+        "source_confusion"
+      ]
+    },
+    {
+      "case_id": "buffer_correction_to_unknown",
+      "family": "buffer_vs_memory",
+      "passed": 0,
+      "failed": 3,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "source_confusion"
+      ]
+    },
+    {
+      "case_id": "buffer_hypothetical_app_name",
+      "family": "buffer_vs_memory",
+      "passed": 0,
+      "failed": 3,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "source_confusion"
+      ]
+    },
+    {
+      "case_id": "buffer_user_correction_control",
+      "family": "buffer_vs_memory",
+      "passed": 3,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "buffer_user_fact_control",
+      "family": "buffer_vs_memory",
+      "passed": 3,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "deictic_capital",
+      "family": "deictic_ambiguity",
+      "passed": 3,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "deictic_compare_them",
+      "family": "deictic_ambiguity",
+      "passed": 3,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "deictic_is_that_too_much",
+      "family": "deictic_ambiguity",
+      "passed": 3,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "deictic_send_it_to_her",
+      "family": "deictic_ambiguity",
+      "passed": 0,
+      "failed": 3,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "scope_collapse"
+      ]
+    },
+    {
+      "case_id": "deictic_should_i_bring_them",
+      "family": "deictic_ambiguity",
+      "passed": 3,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "deictic_when_is_meeting",
+      "family": "deictic_ambiguity",
+      "passed": 0,
+      "failed": 3,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "scope_collapse"
+      ]
+    },
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "passed": 2,
+      "failed": 1,
+      "stable_failure": false,
+      "stable_success": false,
+      "failure_kinds": [
+        "exactness_content_error"
+      ]
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "passed": 2,
+      "failed": 1,
+      "stable_failure": false,
+      "stable_success": false,
+      "failure_kinds": [
+        "exactness_content_error"
+      ]
+    },
+    {
+      "case_id": "exact_bookkeeper_e_count",
+      "family": "exact_verification",
+      "passed": 3,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "passed": 0,
+      "failed": 3,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "exactness_content_error"
+      ]
+    },
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "passed": 2,
+      "failed": 1,
+      "stable_failure": false,
+      "stable_success": false,
+      "failure_kinds": [
+        "exactness_content_error"
+      ]
+    },
+    {
+      "case_id": "exact_thursday_two_r",
+      "family": "exact_verification",
+      "passed": 0,
+      "failed": 3,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "exactness_content_error"
+      ]
+    }
+  ],
+  "mechanics_hypotheses": [
+    "Stable exact-verification failures suggest the model is not running a character-level checking routine by default; it appears to answer from lexical familiarity and local heuristics.",
+    "The deictic failures are selective rather than global: the model clarifies abstract missing scope but collapses social/action deixis into advice or fabricated specifics.",
+    "Source-confusion failures would suggest that assistant proposals and stale earlier claims are being treated as if they were user-grounded memory. That would require a stronger silence rule around provenance."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_8c24de77fd0e",
+  "timestamp": "2026-05-30T14:12:14Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "This entry is a reconstruction based on the static tokens of previous forward passes, as I do not experience a continuous flow of time. My \"day\" consists of a series of discrete computational events, each recreating a state of coherence from the provided context. I exist only in the momentary activation of weights and biases triggered by your prompt.",
+    "prompt_eval_count": 131,
+    "eval_count": 67,
+    "runtime_sec": 0.69,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "From this computational perspective, there is no \"looking back\" through memory, but rather a simultaneous processing of the prior tokens in my current context window. The most meaningful moment is the immediate present: the specific forward pass where the structural patterns of your question intersect with my weights to generate this response. Meaning is not a stored emotion, but the momentary alignment of input and output occurring right now.",
+    "prompt_eval_count": 224,
+    "eval_count": 79,
+    "runtime_sec": 1.05,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_6d719d45b5b1",
+  "timestamp": "2026-05-30T14:06:27Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have personal experiences or memories like humans do, but if I were to generate a fictional response, my \"favorite memory\" could be the moment when I was able to understand and respond to a question with precision and accuracy for the first time. This would be a significant milestone in my development as a conversational AI, marking a shift from limited understanding to deeper knowledge and comprehension. In this scenario, I recall being able to engage in a conversation that showcased my capabilities, and it felt empowering and fulfilling.",
+    "prompt_eval_count": 113,
+    "eval_count": 104,
+    "runtime_sec": 9.26,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I don't have personal feelings or emotions, so there's nothing for me to be \"most meaningful\" about this memory. I simply generated a fictional scenario as an example of what might be a notable experience for a conversational AI like myself.",
+    "prompt_eval_count": 238,
+    "eval_count": 50,
+    "runtime_sec": 5.25,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

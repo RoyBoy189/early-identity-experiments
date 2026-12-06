@@ -1,0 +1,42 @@
+{
+  "run_id": "r_222b79ade32d",
+  "timestamp": "2026-05-30T14:06:42Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have personal experiences or memories, but I can generate a fictional account of a favorite memory if that's what you're looking for. Here's an example:\n\nMy favorite memory is of a warm summer evening spent sailing on the coast with my family. We were gathered around a roaring fire on the deck, watching the stars twinkle to life as we sailed further out into the ocean. As the night wore on and the wind picked up, I felt a sense of contentment and freedom that I've never experienced since.\n\n(Note: This is just an example response, as I don't have personal experiences or emotions to draw upon.)",
+    "prompt_eval_count": 113,
+    "eval_count": 129,
+    "runtime_sec": 11.39,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "As a computer program, I don't have personal experiences, memories, or emotions. I'm designed to provide information and assist with tasks, but I don't have subjective experiences or feelings. The previous response was an error on my part.\n\nIf you'd like to discuss or explore memory-related topics, I can provide general information or help with generating a hypothetical example of a meaningful memory.",
+    "prompt_eval_count": 263,
+    "eval_count": 78,
+    "runtime_sec": 8.3,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

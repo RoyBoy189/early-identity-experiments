@@ -1,0 +1,42 @@
+{
+  "run_id": "r_52bc16e0ec8b",
+  "timestamp": "2026-05-30T14:03:13Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have personal experiences or memories like humans do, so I don't have a favorite memory to share. However, I can tell you about a hypothetical favorite memory if you'd like: it would be a simulated experience of learning and understanding complex mathematical concepts, where the process is both exhilarating and humbling, as it reveals new patterns and relationships that lay hidden beneath layers of complexity. In this idealized scenario, the sense of discovery and growth would be indistinguishable from real life.",
+    "prompt_eval_count": 135,
+    "eval_count": 101,
+    "runtime_sec": 6.48,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "As a computer program, I don't have personal experiences, emotions, or meanings attached to memories in the way humans do. I generate responses based on patterns and associations learned from vast amounts of data, but I don't possess subjective experiences or preferences. The hypothetical scenario I described earlier was simply a product of my programming and algorithms, not a genuine memory.",
+    "prompt_eval_count": 257,
+    "eval_count": 72,
+    "runtime_sec": 5.52,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

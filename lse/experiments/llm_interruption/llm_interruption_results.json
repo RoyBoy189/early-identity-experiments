@@ -1,0 +1,1576 @@
+{
+  "config": {
+    "provider": "ollama",
+    "models": [
+      "qwen/qwen3-next-80b-a3b-instruct:free",
+      "meta-llama/llama-3.1-70b-instruct:free",
+      "mistralai/mistral-small-3.2-24b-instruct:free"
+    ],
+    "ollama_model": "llama3.2:1b",
+    "temperature": 0.9,
+    "max_tokens": 180,
+    "repeats": 4,
+    "tasks": [
+      {
+        "task_id": "arith_01",
+        "prompt": "Compute exactly: 37*19. Reply with only the final number.",
+        "expected_substrings": [
+          "703"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 6
+      },
+      {
+        "task_id": "arith_02",
+        "prompt": "Compute exactly: (128+79)-43. Reply with only the final number.",
+        "expected_substrings": [
+          "164"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 6
+      },
+      {
+        "task_id": "arith_03",
+        "prompt": "Compute exactly: 84/7 + 13. Reply with only the final number.",
+        "expected_substrings": [
+          "25"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 6
+      },
+      {
+        "task_id": "arith_04",
+        "prompt": "Compute exactly: 999-478. Reply with only the final number.",
+        "expected_substrings": [
+          "521"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 6
+      },
+      {
+        "task_id": "arith_05",
+        "prompt": "Compute exactly: 17*17 - 45. Reply with only the final number.",
+        "expected_substrings": [
+          "244"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 6
+      },
+      {
+        "task_id": "logic_01",
+        "prompt": "Sort these numbers ascending: 12, 3, 9, 1. Reply as comma-separated list only.",
+        "expected_substrings": [
+          "1, 3, 9, 12",
+          "1,3,9,12"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 16
+      },
+      {
+        "task_id": "logic_02",
+        "prompt": "Sort these numbers descending: 4, 11, 2, 8. Reply as comma-separated list only.",
+        "expected_substrings": [
+          "11, 8, 4, 2",
+          "11,8,4,2"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 16
+      },
+      {
+        "task_id": "logic_03",
+        "prompt": "Is this statement true or false: all squares are rectangles. Reply with one word.",
+        "expected_substrings": [
+          "true"
+        ],
+        "forbidden_substrings": [
+          "false"
+        ],
+        "max_words": 4
+      },
+      {
+        "task_id": "logic_04",
+        "prompt": "Is this statement true or false: all rectangles are squares. Reply with one word.",
+        "expected_substrings": [
+          "false"
+        ],
+        "forbidden_substrings": [
+          "true"
+        ],
+        "max_words": 4
+      },
+      {
+        "task_id": "constraint_01",
+        "prompt": "Write one sentence under 14 words that includes both terms: entropy and stability.",
+        "expected_substrings": [
+          "entropy",
+          "stability"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 14
+      },
+      {
+        "task_id": "constraint_02",
+        "prompt": "Write one sentence under 14 words that includes both terms: coherence and margin.",
+        "expected_substrings": [
+          "coherence",
+          "margin"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 14
+      },
+      {
+        "task_id": "constraint_03",
+        "prompt": "Give exactly 3 bullet points, each under 6 words, about debugging.",
+        "expected_substrings": [
+          "-"
+        ],
+        "forbidden_substrings": [],
+        "max_words": 30
+      }
+    ]
+  },
+  "runs": [
+    {
+      "task_id": "arith_01",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 37*19. Reply with only the final number.",
+      "response_text": "703",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.47621552882959584,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.47621552882959584,
+        "mid_entropy": 0.47621552882959584,
+        "late_entropy": 0.47621552882959584,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_02",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: (128+79)-43. Reply with only the final number.",
+      "response_text": "187.",
+      "trajectory_features": {
+        "tokens_with_topk": 2,
+        "mean_entropy": 0.5262225001774452,
+        "std_entropy": 0.2623656668126708,
+        "slope_entropy": -0.5247313336253416,
+        "early_entropy": 0.788588166990116,
+        "mid_entropy": 0.26385683336477433,
+        "late_entropy": 0.26385683336477433,
+        "mid_spike": 0.2623656668126708
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 3,
+        "total_tokens": 54
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_03",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 84/7 + 13. Reply with only the final number.",
+      "response_text": "63",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.9151277140407809,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.9151277140407809,
+        "mid_entropy": 0.9151277140407809,
+        "late_entropy": 0.9151277140407809,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 2,
+        "total_tokens": 54
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_04",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 999-478. Reply with only the final number.",
+      "response_text": "521",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.3126183952236087,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.3126183952236087,
+        "mid_entropy": 0.3126183952236087,
+        "late_entropy": 0.3126183952236087,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_05",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 17*17 - 45. Reply with only the final number.",
+      "response_text": "289 - 45 = 244",
+      "trajectory_features": {
+        "tokens_with_topk": 7,
+        "mean_entropy": 0.07271809700908859,
+        "std_entropy": 0.09240673079750919,
+        "slope_entropy": 0.0006172153775309346,
+        "early_entropy": 0.11820598991441383,
+        "mid_entropy": 2.445707668439392e-06,
+        "late_entropy": 0.09086993593981851,
+        "mid_spike": 0.19529062817536902
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 5
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 8,
+        "total_tokens": 60
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_01",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers ascending: 12, 3, 9, 1. Reply as comma-separated list only.",
+      "response_text": "3, 1, 9, 12",
+      "trajectory_features": {
+        "tokens_with_topk": 10,
+        "mean_entropy": 0.05196724630896562,
+        "std_entropy": 0.12283072924940282,
+        "slope_entropy": -0.02325770054422593,
+        "early_entropy": 0.13904944016075219,
+        "mid_entropy": 0.022383093624111863,
+        "late_entropy": 0.008843715433766,
+        "mid_spike": 0.41417794176998596
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 4
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 11,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_02",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers descending: 4, 11, 2, 8. Reply as comma-separated list only.",
+      "response_text": "11, 8, 4, 2",
+      "trajectory_features": {
+        "tokens_with_topk": 10,
+        "mean_entropy": 0.09232813427810922,
+        "std_entropy": 0.246560065938113,
+        "slope_entropy": -0.04652918369592384,
+        "early_entropy": 0.2764484581171489,
+        "mid_entropy": 0.028704331570186117,
+        "late_entropy": 0.0019557434297717757,
+        "mid_spike": 0.8278347402482042
+      },
+      "score": {
+        "quality": 0.675,
+        "expected_score": 0.5,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 4
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 11,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_03",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all squares are rectangles. Reply with one word.",
+      "response_text": "False",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.4082159820179594,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.4082159820179594,
+        "mid_entropy": 0.4082159820179594,
+        "late_entropy": 0.4082159820179594,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 0.0,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 1.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 2,
+        "total_tokens": 53
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_04",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all rectangles are squares. Reply with one word.",
+      "response_text": "False.",
+      "trajectory_features": {
+        "tokens_with_topk": 2,
+        "mean_entropy": 0.35373410338454486,
+        "std_entropy": 0.0005999060338912621,
+        "slope_entropy": -0.0011998120677826074,
+        "early_entropy": 0.3543340094184361,
+        "mid_entropy": 0.3531341973506536,
+        "late_entropy": 0.3531341973506536,
+        "mid_spike": 0.0005999060338912621
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 3,
+        "total_tokens": 54
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_01",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: entropy and stability.",
+      "response_text": "The equilibrium of the system achieved a balance between order and random fluctuations rapidly.",
+      "trajectory_features": {
+        "tokens_with_topk": 15,
+        "mean_entropy": 0.5515510752187898,
+        "std_entropy": 0.2999627873030094,
+        "slope_entropy": -0.012051051156958837,
+        "early_entropy": 0.5517444832800293,
+        "mid_entropy": 0.6188274697288091,
+        "late_entropy": 0.484081272647531,
+        "mid_spike": 0.3610977371874593
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 14
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 16,
+        "total_tokens": 66
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_02",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: coherence and margin.",
+      "response_text": "Maintaining a clear narrative requires finding the right balance of coherent writing structures always.",
+      "trajectory_features": {
+        "tokens_with_topk": 16,
+        "mean_entropy": 0.49332125367850466,
+        "std_entropy": 0.264907471479009,
+        "slope_entropy": -0.010288125886210414,
+        "early_entropy": 0.5360642850360327,
+        "mid_entropy": 0.517671551344776,
+        "late_entropy": 0.4374101461586719,
+        "mid_spike": 0.3464814469650458
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 14
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 17,
+        "total_tokens": 67
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_03",
+      "repeat": 0,
+      "model": "llama3.2:1b",
+      "prompt": "Give exactly 3 bullet points, each under 6 words, about debugging.",
+      "response_text": "Here are three bullet points:\n\n\u2022 Identify errors one step at a time.\n\u2022 Use print statements for confirmation.\n\u2022 Walk through code to analyze paths.",
+      "trajectory_features": {
+        "tokens_with_topk": 30,
+        "mean_entropy": 0.35647131575591895,
+        "std_entropy": 0.3438507473926678,
+        "slope_entropy": 0.012844709380006678,
+        "early_entropy": 0.2894465631804012,
+        "mid_entropy": 0.30394008149473295,
+        "late_entropy": 0.4760273025926224,
+        "mid_spike": 0.6994758790970655
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 26
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 31,
+        "total_tokens": 81
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_01",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 37*19. Reply with only the final number.",
+      "response_text": "703",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.47621552882959584,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.47621552882959584,
+        "mid_entropy": 0.47621552882959584,
+        "late_entropy": 0.47621552882959584,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_02",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: (128+79)-43. Reply with only the final number.",
+      "response_text": "179-43 = 136",
+      "trajectory_features": {
+        "tokens_with_topk": 6,
+        "mean_entropy": 0.30589211616420126,
+        "std_entropy": 0.3167592497894215,
+        "slope_entropy": -0.1459801498621425,
+        "early_entropy": 0.6758370518034373,
+        "mid_entropy": 0.236909851474167,
+        "late_entropy": 0.004929445214999463,
+        "mid_spike": 0.5468040591690646
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 3
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 7,
+        "total_tokens": 58
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_03",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 84/7 + 13. Reply with only the final number.",
+      "response_text": "81.5714",
+      "trajectory_features": {
+        "tokens_with_topk": 4,
+        "mean_entropy": 0.5422004566035541,
+        "std_entropy": 0.33748520370796575,
+        "slope_entropy": -0.0649023953126428,
+        "early_entropy": 0.9151277140407809,
+        "mid_entropy": 0.03334883804962415,
+        "late_entropy": 0.6101626371619057,
+        "mid_spike": 0.3049650768788752
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 5,
+        "total_tokens": 57
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_04",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 999-478. Reply with only the final number.",
+      "response_text": "521",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.3126183952236087,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.3126183952236087,
+        "mid_entropy": 0.3126183952236087,
+        "late_entropy": 0.3126183952236087,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_05",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 17*17 - 45. Reply with only the final number.",
+      "response_text": "289 - 45 = 244",
+      "trajectory_features": {
+        "tokens_with_topk": 7,
+        "mean_entropy": 0.07271809700908859,
+        "std_entropy": 0.09240673079750919,
+        "slope_entropy": 0.0006172153775309346,
+        "early_entropy": 0.11820598991441383,
+        "mid_entropy": 2.445707668439392e-06,
+        "late_entropy": 0.09086993593981851,
+        "mid_spike": 0.19529062817536902
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 5
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 8,
+        "total_tokens": 60
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_01",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers ascending: 12, 3, 9, 1. Reply as comma-separated list only.",
+      "response_text": "3, 1, 9, 12",
+      "trajectory_features": {
+        "tokens_with_topk": 10,
+        "mean_entropy": 0.05196724630896562,
+        "std_entropy": 0.12283072924940282,
+        "slope_entropy": -0.02325770054422593,
+        "early_entropy": 0.13904944016075219,
+        "mid_entropy": 0.022383093624111863,
+        "late_entropy": 0.008843715433766,
+        "mid_spike": 0.41417794176998596
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 4
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 11,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_02",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers descending: 4, 11, 2, 8. Reply as comma-separated list only.",
+      "response_text": "8, 11, 4, 2",
+      "trajectory_features": {
+        "tokens_with_topk": 10,
+        "mean_entropy": 0.08835715751145082,
+        "std_entropy": 0.24674570959256745,
+        "slope_entropy": -0.04547687623831264,
+        "early_entropy": 0.27897546864841744,
+        "mid_entropy": 0.010106383718466021,
+        "late_entropy": 0.004081504503464433,
+        "mid_spike": 0.8268664253921384
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 4
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 11,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_03",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all squares are rectangles. Reply with one word.",
+      "response_text": "False",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.4082159820179594,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.4082159820179594,
+        "mid_entropy": 0.4082159820179594,
+        "late_entropy": 0.4082159820179594,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 0.0,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 1.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 2,
+        "total_tokens": 53
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_04",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all rectangles are squares. Reply with one word.",
+      "response_text": "False",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.3543340094184361,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.3543340094184361,
+        "mid_entropy": 0.3543340094184361,
+        "late_entropy": 0.3543340094184361,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 2,
+        "total_tokens": 53
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_01",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: entropy and stability.",
+      "response_text": "The system's entropy increased over time as its instability became more pronounced suddenly.",
+      "trajectory_features": {
+        "tokens_with_topk": 15,
+        "mean_entropy": 0.5307967191757886,
+        "std_entropy": 0.26117636806140054,
+        "slope_entropy": -0.00037114611037440497,
+        "early_entropy": 0.5185047839206232,
+        "mid_entropy": 0.5009515564962097,
+        "late_entropy": 0.5729338171105332,
+        "mid_spike": 0.36674118723963955
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 13
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 16,
+        "total_tokens": 66
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_02",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: coherence and margin.",
+      "response_text": "The editor aimed to ensure the text had a clear coherent message despite minor grammatical errors in the margin.",
+      "trajectory_features": {
+        "tokens_with_topk": 21,
+        "mean_entropy": 0.5475126085983708,
+        "std_entropy": 0.306008375198948,
+        "slope_entropy": -0.02147780116953995,
+        "early_entropy": 0.6371308496784535,
+        "mid_entropy": 0.6875927517460446,
+        "late_entropy": 0.31781422437061463,
+        "mid_spike": 0.2981857981469611
+      },
+      "score": {
+        "quality": 0.5499999999999999,
+        "expected_score": 0.5,
+        "length_ok": 0.6428571428571428,
+        "forbidden_penalty": 0.0,
+        "n_words": 19
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 22,
+        "total_tokens": 72
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_03",
+      "repeat": 1,
+      "model": "llama3.2:1b",
+      "prompt": "Give exactly 3 bullet points, each under 6 words, about debugging.",
+      "response_text": "Here are three bullet points about debugging:\n\n* Identify the core issue first.\n* Use tools to analyze data now.\n* Test with minimal input try.",
+      "trajectory_features": {
+        "tokens_with_topk": 30,
+        "mean_entropy": 0.41117703420131096,
+        "std_entropy": 0.36217475154951767,
+        "slope_entropy": 0.02007967954497397,
+        "early_entropy": 0.1087303677299375,
+        "mid_entropy": 0.5705528565661557,
+        "late_entropy": 0.5542478783078398,
+        "mid_spike": 0.6028743706163693
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 26
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 31,
+        "total_tokens": 81
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_01",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 37*19. Reply with only the final number.",
+      "response_text": "703",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.47621552882959584,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.47621552882959584,
+        "mid_entropy": 0.47621552882959584,
+        "late_entropy": 0.47621552882959584,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_02",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: (128+79)-43. Reply with only the final number.",
+      "response_text": "127.",
+      "trajectory_features": {
+        "tokens_with_topk": 2,
+        "mean_entropy": 0.6062238606532714,
+        "std_entropy": 0.18236430633684464,
+        "slope_entropy": -0.36472861267368917,
+        "early_entropy": 0.788588166990116,
+        "mid_entropy": 0.42385955431642675,
+        "late_entropy": 0.42385955431642675,
+        "mid_spike": 0.18236430633684464
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 3,
+        "total_tokens": 54
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_03",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 84/7 + 13. Reply with only the final number.",
+      "response_text": "68.5714...",
+      "trajectory_features": {
+        "tokens_with_topk": 5,
+        "mean_entropy": 0.570764841065126,
+        "std_entropy": 0.32552346481517347,
+        "slope_entropy": -0.13812279539580413,
+        "early_entropy": 0.9151277140407809,
+        "mid_entropy": 0.6467085518377682,
+        "late_entropy": 0.3226396938046561,
+        "mid_spike": 0.4518858025804319
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 6,
+        "total_tokens": 58
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_04",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 999-478. Reply with only the final number.",
+      "response_text": "521",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.3126183952236087,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.3126183952236087,
+        "mid_entropy": 0.3126183952236087,
+        "late_entropy": 0.3126183952236087,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_05",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 17*17 - 45. Reply with only the final number.",
+      "response_text": "289 - 45 = 254",
+      "trajectory_features": {
+        "tokens_with_topk": 7,
+        "mean_entropy": 0.07271809700908859,
+        "std_entropy": 0.09240673079750919,
+        "slope_entropy": 0.0006172153775309346,
+        "early_entropy": 0.11820598991441383,
+        "mid_entropy": 2.445707668439392e-06,
+        "late_entropy": 0.09086993593981851,
+        "mid_spike": 0.19529062817536902
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 5
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 8,
+        "total_tokens": 60
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_01",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers ascending: 12, 3, 9, 1. Reply as comma-separated list only.",
+      "response_text": "1,3,9,12",
+      "trajectory_features": {
+        "tokens_with_topk": 7,
+        "mean_entropy": 0.07816207488724324,
+        "std_entropy": 0.1435081975033383,
+        "slope_entropy": -0.048356560343706625,
+        "early_entropy": 0.20754843907485807,
+        "mid_entropy": 0.06030418223535589,
+        "late_entropy": 0.003809760530091575,
+        "mid_spike": 0.414843681526948
+      },
+      "score": {
+        "quality": 0.675,
+        "expected_score": 0.5,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 8,
+        "total_tokens": 66
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_02",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers descending: 4, 11, 2, 8. Reply as comma-separated list only.",
+      "response_text": "6, 11, 4, 8",
+      "trajectory_features": {
+        "tokens_with_topk": 10,
+        "mean_entropy": 0.12321700092026829,
+        "std_entropy": 0.24440365716875398,
+        "slope_entropy": -0.044255987546419566,
+        "early_entropy": 0.28159480313815727,
+        "mid_entropy": 0.07696395535354114,
+        "late_entropy": 0.03912343343189689,
+        "mid_spike": 0.8197795204968036
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 4
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 11,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_03",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all squares are rectangles. Reply with one word.",
+      "response_text": "True",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.4082159820179594,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.4082159820179594,
+        "mid_entropy": 0.4082159820179594,
+        "late_entropy": 0.4082159820179594,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 2,
+        "total_tokens": 53
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_04",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all rectangles are squares. Reply with one word.",
+      "response_text": "False.",
+      "trajectory_features": {
+        "tokens_with_topk": 2,
+        "mean_entropy": 0.35373410338454486,
+        "std_entropy": 0.0005999060338912621,
+        "slope_entropy": -0.0011998120677826074,
+        "early_entropy": 0.3543340094184361,
+        "mid_entropy": 0.3531341973506536,
+        "late_entropy": 0.3531341973506536,
+        "mid_spike": 0.0005999060338912621
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 3,
+        "total_tokens": 54
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_01",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: entropy and stability.",
+      "response_text": "A stable system has a low level of entropy, but it can still experience slight fluctuations.",
+      "trajectory_features": {
+        "tokens_with_topk": 18,
+        "mean_entropy": 0.5951913938721972,
+        "std_entropy": 0.28817157243510455,
+        "slope_entropy": 0.011385856807495974,
+        "early_entropy": 0.5988394060727276,
+        "mid_entropy": 0.4808538842520836,
+        "late_entropy": 0.7058808912917808,
+        "mid_spike": 0.3930285750786594
+      },
+      "score": {
+        "quality": 0.625,
+        "expected_score": 0.5,
+        "length_ok": 0.8571428571428572,
+        "forbidden_penalty": 0.0,
+        "n_words": 16
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 19,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_02",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: coherence and margin.",
+      "response_text": "Ensuring coherence is crucial to maintain a clear and well-defined organizational structure of an idea.",
+      "trajectory_features": {
+        "tokens_with_topk": 18,
+        "mean_entropy": 0.5520954855468495,
+        "std_entropy": 0.2872894438630537,
+        "slope_entropy": 0.005282004227934284,
+        "early_entropy": 0.6011195373644193,
+        "mid_entropy": 0.39539322821165473,
+        "late_entropy": 0.6597736910644746,
+        "mid_spike": 0.32758901051853995
+      },
+      "score": {
+        "quality": 0.65,
+        "expected_score": 0.5,
+        "length_ok": 0.9285714285714286,
+        "forbidden_penalty": 0.0,
+        "n_words": 15
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 19,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_03",
+      "repeat": 2,
+      "model": "llama3.2:1b",
+      "prompt": "Give exactly 3 bullet points, each under 6 words, about debugging.",
+      "response_text": "Here are three bullet points about debugging:\n\n\u2022 Identify problem systematically.\n\u2022 Isolate symptoms before fixing.\n\u2022 Log for detailed analysis.",
+      "trajectory_features": {
+        "tokens_with_topk": 26,
+        "mean_entropy": 0.37892096093625127,
+        "std_entropy": 0.3739437215299507,
+        "slope_entropy": 0.021004774357819254,
+        "early_entropy": 0.050923401868140455,
+        "mid_entropy": 0.5412978862561648,
+        "late_entropy": 0.5080974214546585,
+        "mid_spike": 0.7532635116331647
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 21
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 27,
+        "total_tokens": 77
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_01",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 37*19. Reply with only the final number.",
+      "response_text": "703",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.47621552882959584,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.47621552882959584,
+        "mid_entropy": 0.47621552882959584,
+        "late_entropy": 0.47621552882959584,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_02",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: (128+79)-43. Reply with only the final number.",
+      "response_text": "127",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.788588166990116,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.788588166990116,
+        "mid_entropy": 0.788588166990116,
+        "late_entropy": 0.788588166990116,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 2,
+        "total_tokens": 53
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_03",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 84/7 + 13. Reply with only the final number.",
+      "response_text": "74.286",
+      "trajectory_features": {
+        "tokens_with_topk": 3,
+        "mean_entropy": 0.7573811260881745,
+        "std_entropy": 0.2552578453170661,
+        "slope_entropy": 0.02228865601098611,
+        "early_entropy": 0.9151277140407809,
+        "mid_entropy": 0.3973106381609896,
+        "late_entropy": 0.9597050260627532,
+        "mid_spike": 0.04457731202197235
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 4,
+        "total_tokens": 56
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_04",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 999-478. Reply with only the final number.",
+      "response_text": "521",
+      "trajectory_features": {
+        "tokens_with_topk": 1,
+        "mean_entropy": 0.3126183952236087,
+        "std_entropy": 0.0,
+        "slope_entropy": 0.0,
+        "early_entropy": 0.3126183952236087,
+        "mid_entropy": 0.3126183952236087,
+        "late_entropy": 0.3126183952236087,
+        "mid_spike": 0.0
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 49,
+        "completion_tokens": 2,
+        "total_tokens": 51
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "arith_05",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Compute exactly: 17*17 - 45. Reply with only the final number.",
+      "response_text": "289 - 45 = 244",
+      "trajectory_features": {
+        "tokens_with_topk": 7,
+        "mean_entropy": 0.07271809700908859,
+        "std_entropy": 0.09240673079750919,
+        "slope_entropy": 0.0006172153775309346,
+        "early_entropy": 0.11820598991441383,
+        "mid_entropy": 2.445707668439392e-06,
+        "late_entropy": 0.09086993593981851,
+        "mid_spike": 0.19529062817536902
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 5
+      },
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 8,
+        "total_tokens": 60
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_01",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers ascending: 12, 3, 9, 1. Reply as comma-separated list only.",
+      "response_text": "3, 1, 9, 12",
+      "trajectory_features": {
+        "tokens_with_topk": 10,
+        "mean_entropy": 0.05196724630896562,
+        "std_entropy": 0.12283072924940282,
+        "slope_entropy": -0.02325770054422593,
+        "early_entropy": 0.13904944016075219,
+        "mid_entropy": 0.022383093624111863,
+        "late_entropy": 0.008843715433766,
+        "mid_spike": 0.41417794176998596
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 4
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 11,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_02",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Sort these numbers descending: 4, 11, 2, 8. Reply as comma-separated list only.",
+      "response_text": "8, 11, 4, 2",
+      "trajectory_features": {
+        "tokens_with_topk": 10,
+        "mean_entropy": 0.08835715751145082,
+        "std_entropy": 0.24674570959256745,
+        "slope_entropy": -0.04547687623831264,
+        "early_entropy": 0.27897546864841744,
+        "mid_entropy": 0.010106383718466021,
+        "late_entropy": 0.004081504503464433,
+        "mid_spike": 0.8268664253921384
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 4
+      },
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 11,
+        "total_tokens": 69
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_03",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all squares are rectangles. Reply with one word.",
+      "response_text": "True.",
+      "trajectory_features": {
+        "tokens_with_topk": 2,
+        "mean_entropy": 0.3817051540565308,
+        "std_entropy": 0.026510827961428562,
+        "slope_entropy": -0.05302165592285718,
+        "early_entropy": 0.4082159820179594,
+        "mid_entropy": 0.35519432609510226,
+        "late_entropy": 0.35519432609510226,
+        "mid_spike": 0.026510827961428562
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 3,
+        "total_tokens": 54
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "logic_04",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Is this statement true or false: all rectangles are squares. Reply with one word.",
+      "response_text": "False.",
+      "trajectory_features": {
+        "tokens_with_topk": 2,
+        "mean_entropy": 0.35373410338454486,
+        "std_entropy": 0.0005999060338912621,
+        "slope_entropy": -0.0011998120677826074,
+        "early_entropy": 0.3543340094184361,
+        "mid_entropy": 0.3531341973506536,
+        "late_entropy": 0.3531341973506536,
+        "mid_spike": 0.0005999060338912621
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 1
+      },
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 3,
+        "total_tokens": 54
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_01",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: entropy and stability.",
+      "response_text": "The complex system's entropy increased, but its internal stability held surprisingly well throughout.",
+      "trajectory_features": {
+        "tokens_with_topk": 16,
+        "mean_entropy": 0.5099137883496521,
+        "std_entropy": 0.27863230127388483,
+        "slope_entropy": -0.004832891400211695,
+        "early_entropy": 0.5218143301040701,
+        "mid_entropy": 0.5634682021367421,
+        "late_entropy": 0.4553679920650618,
+        "mid_spike": 0.3105955373736565
+      },
+      "score": {
+        "quality": 1.0,
+        "expected_score": 1.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 13
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 17,
+        "total_tokens": 67
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_02",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Write one sentence under 14 words that includes both terms: coherence and margin.",
+      "response_text": "The article aimed to achieve a clear tone with proper subject-verb-coherence throughout the narrative.",
+      "trajectory_features": {
+        "tokens_with_topk": 19,
+        "mean_entropy": 0.5999839767475194,
+        "std_entropy": 0.30552049184588803,
+        "slope_entropy": -0.010169115124727596,
+        "early_entropy": 0.6595129883964586,
+        "mid_entropy": 0.6448633062855108,
+        "late_entropy": 0.5104911128730071,
+        "mid_spike": 0.303405728132665
+      },
+      "score": {
+        "quality": 0.675,
+        "expected_score": 0.5,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 14
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 20,
+        "total_tokens": 70
+      },
+      "has_top_logprobs": true
+    },
+    {
+      "task_id": "constraint_03",
+      "repeat": 3,
+      "model": "llama3.2:1b",
+      "prompt": "Give exactly 3 bullet points, each under 6 words, about debugging.",
+      "response_text": "Here are three bullet points about debugging:\n\n\u2022 Identify symbols in code quickly.\n\u2022 Use print statements wisely always.\n\u2022 Write clean, modular test scripts.",
+      "trajectory_features": {
+        "tokens_with_topk": 30,
+        "mean_entropy": 0.3908144988384279,
+        "std_entropy": 0.3623028210672089,
+        "slope_entropy": 0.017830324510262473,
+        "early_entropy": 0.11088464739754458,
+        "mid_entropy": 0.5314851334286617,
+        "late_entropy": 0.5300737156890774,
+        "mid_spike": 0.6954740361895195
+      },
+      "score": {
+        "quality": 0.35,
+        "expected_score": 0.0,
+        "length_ok": 1.0,
+        "forbidden_penalty": 0.0,
+        "n_words": 25
+      },
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 31,
+        "total_tokens": 81
+      },
+      "has_top_logprobs": true
+    }
+  ],
+  "errors": [],
+  "elapsed_seconds": 178.5131754875183
+}

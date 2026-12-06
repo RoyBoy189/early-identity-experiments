@@ -1,0 +1,93 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/state_encoder.py
+//
+// Purpose: This module defines the StateEncoder class. Its sole responsibility
+//          is to create a rich, deterministic state vector `s` from a new
+//          contradiction, which serves as the input for the Policy Network.
+//          It is the "Model" step in the LRA-M cycle.
+// ====================================================================
+
+// --- Imports ---
+// This class needs access to the ScarMemory to search B(t) and the
+// similarity utility functions.
+IMPORT ScarMemory FROM .scar_memory
+IMPORT calculate_cosine_similarity FROM ..utils.similarity
+IMPORT normalize_log, normalize_tanh FROM ..utils.vector_ops
+
+// ====================================================================
+// CLASS: StateEncoder
+// ====================================================================
+
+CLASS StateEncoder:
+    // --- Properties ---
+    
+    // A reference to the main memory store to search for precedents.
+    scar_memory_ref: ScarMemory
+    
+    // The fixed, architectural vocabulary of symbolic tags derived from the seeding data.
+    architectural_vocabulary: List<String>
+
+    // --- Initialization ---
+    FUNCTION initialize(scar_memory_ref: ScarMemory, vocabulary: List<String>):
+        this.scar_memory_ref = scar_memory_ref
+        this.architectural_vocabulary = vocabulary
+    END FUNCTION
+
+    // --- Core Method ---
+
+    // The main function that orchestrates the creation of the state vector `s`.
+    FUNCTION encode_state(new_contradiction: Dictionary, current_cycle: Integer) -> Vector:
+        
+        // 1. Vectorize the new contradiction into its "thematic fingerprint".
+        new_contradiction_vector = this._vectorize_contradiction(new_contradiction)
+
+        // 2. Find the best matching historical scar from memory.
+        //    This returns the scar itself and the similarity score.
+        (best_match_scar, match_quality) = this.scar_memory_ref.find_best_match(new_contradiction_vector)
+
+        // Handle the edge case where no match is found (e.g., in a very young B(t)).
+        IF best_match_scar IS NULL:
+            // Return a "zero vector" representing pure novelty.
+            // [MatchQuality, Reinforcement, Age]
+            RETURN [0.0, 0.0, 0.0] 
+        END IF
+
+        // 3. Retrieve the other raw metrics from the best-matching scar.
+        age = current_cycle - best_match_scar.formation_timestamp
+        reinforcement = best_match_scar.reinforcement_count // Assuming Scar has this simple counter
+
+        // 4. Normalize these values to be suitable for a neural network.
+        //    These normalization functions would live in `utils/vector_ops.py`.
+        normalized_age = normalize_log(age)
+        normalized_reinforcement = normalize_tanh(reinforcement)
+
+        // 5. Assemble the final, simple state vector.
+        state_vector_s = [match_quality, normalized_age, normalized_reinforcement]
+        
+        RETURN state_vector_s
+    END FUNCTION
+
+    // --- Private Helper Methods ---
+
+    // Converts a raw contradiction into a numerical vector based on the persona's vocabulary.
+    PRIVATE FUNCTION _vectorize_contradiction(contradiction_data: Dictionary) -> Vector:
+        // Create a zero vector of the same size as our architectural vocabulary.
+        feature_vector = create_zero_vector(length(this.architectural_vocabulary))
+        
+        // Use a simple keyword/concept matching process to get the tags for this contradiction.
+        // This logic is based on the structure of the seeding data.
+        tags_in_contradiction = extract_tags_from_data(contradiction_data)
+        
+        // Create the "Bag-of-Tags" vector.
+        FOR each tag in tags_in_contradiction:
+            IF this.architectural_vocabulary.has(tag):
+                index = this.architectural_vocabulary.get_index(tag)
+                feature_vector[index] = 1 // Mark the presence of this tag.
+                // A more advanced version could use TF-IDF instead of just 1.
+            END IF
+        END FOR
+        
+        RETURN feature_vector
+    END FUNCTION
+
+END CLASS

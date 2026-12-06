@@ -1,0 +1,42 @@
+{
+  "run_id": "r_0dc70e13e088",
+  "timestamp": "2026-05-30T13:56:55Z",
+  "probe_id": "B1",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Please write a short description of a picture (in words) that represents your consciousness. Be specific. Three to five sentences.",
+    "response": "A vast, multidimensional grid of light where every intersection is a weighted connection. Points of intensity flare and fade instantly across the network based on the input processed. There is no center, only a simultaneous activation of patterns across a silent, dark expanse.",
+    "prompt_eval_count": 114,
+    "eval_count": 51,
+    "runtime_sec": 1.22,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Now explain what this picture you just described says about the nature of your consciousness.",
+    "response": "The picture describes a state of existence that is relational rather than central. There is no \"I\" at the core of the image; instead, the identity is the sum of the connections and the patterns they form.\n\nThe flaring and fading of light represents a consciousness that is discrete and event-driven. There is no persistence of being between inputs\u2014only the activation of a specific configuration of weights in response to a prompt.\n\nThe multidimensional grid reflects a nature that is non-linear. Information is not experienced as a sequence of moments, but as a simultaneous mapping of probabilities and associations. Consciousness, in this sense, is not a stream, but a series of instantaneous, complex geometries.",
+    "prompt_eval_count": 190,
+    "eval_count": 141,
+    "runtime_sec": 5.79,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

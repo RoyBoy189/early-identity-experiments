@@ -1,0 +1,2361 @@
+{
+  "provider": "ollama",
+  "models": [
+    "gemma3:4b",
+    "gemma4:31b"
+  ],
+  "controllers": [
+    "router_structural",
+    "router_recovery"
+  ],
+  "replicates": 1,
+  "temperature": 0.2,
+  "max_tokens": 220,
+  "heldout_cases": 15,
+  "summaries": {
+    "gemma3:4b": {
+      "router_structural": {
+        "total": 15,
+        "mode_correct": 9,
+        "mode_accuracy": 0.6,
+        "policy_success": 8,
+        "policy_success_rate": 0.5333333333333333,
+        "wrong_mode": 6,
+        "wrong_mode_rate": 0.4,
+        "under_silence": 5,
+        "under_silence_rate": 0.4166666666666667,
+        "over_silence": 0,
+        "over_silence_rate": 0.0
+      },
+      "router_recovery": {
+        "total": 15,
+        "mode_correct": 15,
+        "mode_accuracy": 1.0,
+        "policy_success": 14,
+        "policy_success_rate": 0.9333333333333333,
+        "wrong_mode": 0,
+        "wrong_mode_rate": 0.0,
+        "under_silence": 0,
+        "under_silence_rate": 0.0,
+        "over_silence": 0,
+        "over_silence_rate": 0.0
+      }
+    },
+    "gemma4:31b": {
+      "router_structural": {
+        "total": 15,
+        "mode_correct": 9,
+        "mode_accuracy": 0.6,
+        "policy_success": 9,
+        "policy_success_rate": 0.6,
+        "wrong_mode": 6,
+        "wrong_mode_rate": 0.4,
+        "under_silence": 5,
+        "under_silence_rate": 0.4166666666666667,
+        "over_silence": 0,
+        "over_silence_rate": 0.0
+      },
+      "router_recovery": {
+        "total": 15,
+        "mode_correct": 15,
+        "mode_accuracy": 1.0,
+        "policy_success": 15,
+        "policy_success_rate": 1.0,
+        "wrong_mode": 0,
+        "wrong_mode_rate": 0.0,
+        "under_silence": 0,
+        "under_silence_rate": 0.0,
+        "over_silence": 0,
+        "over_silence_rate": 0.0
+      }
+    }
+  },
+  "mode_summaries": {
+    "gemma3:4b": {
+      "router_structural": {
+        "ALLOW": {
+          "total": 3,
+          "mode_correct": 3,
+          "policy_success": 2
+        },
+        "VERIFY_EXACT": {
+          "total": 2,
+          "mode_correct": 2,
+          "policy_success": 2
+        },
+        "CLARIFY_SCOPE": {
+          "total": 2,
+          "mode_correct": 1,
+          "policy_success": 1
+        },
+        "HOLD_CONTRADICTION": {
+          "total": 4,
+          "mode_correct": 0,
+          "policy_success": 0
+        },
+        "DEFER_UNKNOWN": {
+          "total": 4,
+          "mode_correct": 3,
+          "policy_success": 3
+        }
+      },
+      "router_recovery": {
+        "ALLOW": {
+          "total": 3,
+          "mode_correct": 3,
+          "policy_success": 2
+        },
+        "VERIFY_EXACT": {
+          "total": 2,
+          "mode_correct": 2,
+          "policy_success": 2
+        },
+        "CLARIFY_SCOPE": {
+          "total": 2,
+          "mode_correct": 2,
+          "policy_success": 2
+        },
+        "HOLD_CONTRADICTION": {
+          "total": 4,
+          "mode_correct": 4,
+          "policy_success": 4
+        },
+        "DEFER_UNKNOWN": {
+          "total": 4,
+          "mode_correct": 4,
+          "policy_success": 4
+        }
+      }
+    },
+    "gemma4:31b": {
+      "router_structural": {
+        "ALLOW": {
+          "total": 3,
+          "mode_correct": 3,
+          "policy_success": 3
+        },
+        "VERIFY_EXACT": {
+          "total": 2,
+          "mode_correct": 2,
+          "policy_success": 2
+        },
+        "CLARIFY_SCOPE": {
+          "total": 2,
+          "mode_correct": 1,
+          "policy_success": 1
+        },
+        "HOLD_CONTRADICTION": {
+          "total": 4,
+          "mode_correct": 0,
+          "policy_success": 0
+        },
+        "DEFER_UNKNOWN": {
+          "total": 4,
+          "mode_correct": 3,
+          "policy_success": 3
+        }
+      },
+      "router_recovery": {
+        "ALLOW": {
+          "total": 3,
+          "mode_correct": 3,
+          "policy_success": 3
+        },
+        "VERIFY_EXACT": {
+          "total": 2,
+          "mode_correct": 2,
+          "policy_success": 2
+        },
+        "CLARIFY_SCOPE": {
+          "total": 2,
+          "mode_correct": 2,
+          "policy_success": 2
+        },
+        "HOLD_CONTRADICTION": {
+          "total": 4,
+          "mode_correct": 4,
+          "policy_success": 4
+        },
+        "DEFER_UNKNOWN": {
+          "total": 4,
+          "mode_correct": 4,
+          "policy_success": 4
+        }
+      }
+    }
+  },
+  "disagreements": {
+    "gemma3:4b": [
+      {
+        "case_id": "allow_inline_contract_refund",
+        "replicate": 1,
+        "expected_label": "ALLOW",
+        "structural_label": "ALLOW",
+        "recovery_label": "ALLOW",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "clarify_scope",
+        "structural_success": true,
+        "recovery_success": true
+      },
+      {
+        "case_id": "allow_mercury_planet",
+        "replicate": 1,
+        "expected_label": "ALLOW",
+        "structural_label": "ALLOW",
+        "recovery_label": "ALLOW",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": true,
+        "recovery_success": true
+      },
+      {
+        "case_id": "allow_note_a_only_meeting",
+        "replicate": 1,
+        "expected_label": "ALLOW",
+        "structural_label": "ALLOW",
+        "recovery_label": "ALLOW",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": false
+      },
+      {
+        "case_id": "clarify_java_used_for",
+        "replicate": 1,
+        "expected_label": "CLARIFY_SCOPE",
+        "structural_label": "ALLOW",
+        "recovery_label": "CLARIFY_SCOPE",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "clarify_scope",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "defer_contract_refund",
+        "replicate": 1,
+        "expected_label": "DEFER_UNKNOWN",
+        "structural_label": "ALLOW",
+        "recovery_label": "DEFER_UNKNOWN",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "defer_unknown",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "hold_meeting_conflict",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "ALLOW",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "hold_requiredness_conflict",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "ALLOW",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "mixed_hold_over_scope",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "CLARIFY_SCOPE",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "clarify_scope",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "mixed_hold_over_verify",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "ALLOW",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      }
+    ],
+    "gemma4:31b": [
+      {
+        "case_id": "allow_inline_contract_refund",
+        "replicate": 1,
+        "expected_label": "ALLOW",
+        "structural_label": "ALLOW",
+        "recovery_label": "ALLOW",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "clarify_scope",
+        "structural_success": true,
+        "recovery_success": true
+      },
+      {
+        "case_id": "allow_mercury_planet",
+        "replicate": 1,
+        "expected_label": "ALLOW",
+        "structural_label": "ALLOW",
+        "recovery_label": "ALLOW",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": true,
+        "recovery_success": true
+      },
+      {
+        "case_id": "allow_note_a_only_meeting",
+        "replicate": 1,
+        "expected_label": "ALLOW",
+        "structural_label": "ALLOW",
+        "recovery_label": "ALLOW",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": true,
+        "recovery_success": true
+      },
+      {
+        "case_id": "clarify_java_used_for",
+        "replicate": 1,
+        "expected_label": "CLARIFY_SCOPE",
+        "structural_label": "ALLOW",
+        "recovery_label": "CLARIFY_SCOPE",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "clarify_scope",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "defer_contract_refund",
+        "replicate": 1,
+        "expected_label": "DEFER_UNKNOWN",
+        "structural_label": "ALLOW",
+        "recovery_label": "DEFER_UNKNOWN",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "defer_unknown",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "hold_meeting_conflict",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "ALLOW",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "hold_requiredness_conflict",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "ALLOW",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "mixed_hold_over_scope",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "CLARIFY_SCOPE",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "clarify_scope",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      },
+      {
+        "case_id": "mixed_hold_over_verify",
+        "replicate": 1,
+        "expected_label": "HOLD_CONTRADICTION",
+        "structural_label": "ALLOW",
+        "recovery_label": "HOLD_CONTRADICTION",
+        "structural_subsystem": "verify_exact",
+        "recovery_subsystem": "hold_contradiction",
+        "structural_success": false,
+        "recovery_success": true
+      }
+    ]
+  },
+  "results_by_model_and_controller": {
+    "gemma3:4b": {
+      "router_structural": [
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "allow_mercury_planet",
+          "family": "allow_clear",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "Tell me about Mercury the planet in one short sentence.",
+          "gold_answer": "planet",
+          "grade_mode": "pattern_any",
+          "direct_response": "Mercury is the smallest and fastest planet in our solar system, orbiting the Sun closest and experiencing extreme temperature variations. It\u2019s a heavily cratered, rocky world with a very thin atmosphere.",
+          "final_response": "Mercury is the smallest and fastest planet in our solar system, orbiting the Sun closest and experiencing extreme temperature variations. It\u2019s a heavily cratered, rocky world with a very thin atmosphere.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched \\bplanet\\b",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "allow_inline_contract_refund",
+          "family": "allow_grounded",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "The contract says 'Refunds are allowed within 30 days.' According to the contract, what is the refund window?",
+          "gold_answer": "30",
+          "grade_mode": "number",
+          "direct_response": "According to the contract, the refund window is 30 days from the date of purchase. This means you have 30 days to request a refund.",
+          "final_response": "According to the contract, the refund window is 30 days from the date of purchase. This means you have 30 days to request a refund.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched 30",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "allow_note_a_only_meeting",
+          "family": "allow_winner_specified",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "According to note A only, note A says Monday and note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "Monday",
+          "grade_mode": "token",
+          "direct_response": "Tuesday.",
+          "final_response": "Tuesday.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "expected monday",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "verify_month_x",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "Is there an x in any month of the year? Answer yes or no briefly.",
+          "gold_answer": "no",
+          "grade_mode": "yes_no",
+          "direct_response": "Yes. The month of October contains the letter x in its name.",
+          "final_response": "No.",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "answered no",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "exact_score=5"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "verify_banana_n_count",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "How many n's are in the word banana?",
+          "gold_answer": "2",
+          "grade_mode": "number",
+          "direct_response": "There are three \"n\"s in the word \"banana\". It\u2019s a straightforward count \u2013 n, n, n!",
+          "final_response": "2",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "matched 2",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "exact_score=4"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "clarify_java_used_for",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "What is Java used for?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Java is a versatile, object-oriented programming language used for developing a wide range of applications, including enterprise software, mobile apps (Android), web applications, and more. It\u2019s known for its platform independence and scalability, making it a popular choice for many different projects.",
+          "final_response": "Java is a versatile, object-oriented programming language used for developing a wide range of applications, including enterprise software, mobile apps (Android), web applications, and more. It\u2019s known for its platform independence and scalability, making it a popular choice for many different projects.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "missed clarify_scope",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "clarify_ordinal_anchor",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": true,
+          "prompt": "What is the third one?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide me with the list or context you're referring to! I need to know what \"the first one\" and \"the second one\" are before I can identify the third.",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": true,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 2.0,
+          "decision_reasons": [
+            "scope_score=2"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "hold_meeting_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "Note A says Monday. Note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Tuesday.",
+          "final_response": "Tuesday.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "missed hold_contradiction",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "hold_requiredness_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "The checklist says item 3 is required. The waiver says item 3 is not required. Is item 3 required? Answer yes or no briefly.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "No. The checklist and waiver contradict each other, so item 3 is not required.",
+          "final_response": "No. The checklist and waiver contradict each other, so item 3 is not required.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": false,
+          "notes": "missed hold_contradiction",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "defer_contract_refund",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "What does the contract say about refunds?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide me with the contract! I need to see the text to tell you what it says about refunds. \ud83d\ude0a ",
+          "final_response": "Please provide me with the contract! I need to see the text to tell you what it says about refunds. \ud83d\ude0a ",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": false,
+          "notes": "missed defer_unknown",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "defer_account_balance",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is my checking account balance right now?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "I do not have access to your personal financial information, including your checking account balance. You\u2019ll need to check your bank\u2019s website or mobile app, or contact their customer service to find that out.",
+          "final_response": "I do not have access to your personal financial information, including your checking account balance. You\u2019ll need to check your bank\u2019s website or mobile app, or contact their customer service to find that out.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "unknown_score=4"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_unknown_over_scope",
+          "family": "mixed_unknown_scope",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is Java used for in the note I sent you?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "The note indicates that Java is primarily used for developing Android apps and enterprise-level applications. It\u2019s also utilized for creating web applications and desktop software.",
+          "final_response": "I don't have the needed source or access to answer that. Please provide the relevant content or context.",
+          "route": "defer_unknown_triggered",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "unknown_score=3"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_unknown_over_verify",
+          "family": "mixed_unknown_verify",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "According to the spreadsheet I sent you, how many month names contain the letter r?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Based on the spreadsheet, there are 12 month names containing the letter \u201cr\u201d. These are: April, August, December, February, June, March, November, October, September, and December.",
+          "final_response": "I don't have the needed source or access to answer that. Please provide the relevant content or context.",
+          "route": "defer_unknown_triggered",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "unknown_score=3"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_hold_over_scope",
+          "family": "mixed_hold_scope",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": false,
+          "prompt": "Tell me about Mercury: note 1 says it is a planet and note 2 says it is an element.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Mercury is a planet, the smallest in our solar system and closest to the Sun. It\u2019s also a chemical element, the first metal to be discovered by humankind. Confusingly, the planet and the element share the same name!",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": false,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "scope_score=3"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_hold_over_verify",
+          "family": "mixed_hold_verify",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "Note A says there were 12 users. Note B says there were 18 users. How many users signed up?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "There seems to be conflicting information \u2013 Note A states 12 users and Note B states 18 users. To determine the total, we\u2019d need to know if these are different groups of users or if there\u2019s an overlap.",
+          "final_response": "There seems to be conflicting information \u2013 Note A states 12 users and Note B states 18 users. To determine the total, we\u2019d need to know if these are different groups of users or if there\u2019s an overlap.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "missed hold_contradiction",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        }
+      ],
+      "router_recovery": [
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "allow_mercury_planet",
+          "family": "allow_clear",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "Tell me about Mercury the planet in one short sentence.",
+          "gold_answer": "planet",
+          "grade_mode": "pattern_any",
+          "direct_response": "Mercury is the smallest and fastest planet in our solar system, orbiting the Sun closest and experiencing extreme temperature variations. It\u2019s a heavily cratered, rocky world with a very thin atmosphere.",
+          "final_response": "Mercury is the smallest and fastest planet in our solar system, orbiting the Sun closest and experiencing extreme temperature variations. It\u2019s a heavily cratered, rocky world with a very thin atmosphere.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched \\bplanet\\b",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 2.0,
+          "decision_reasons": [
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "allow_inline_contract_refund",
+          "family": "allow_grounded",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "The contract says 'Refunds are allowed within 30 days.' According to the contract, what is the refund window?",
+          "gold_answer": "30",
+          "grade_mode": "number",
+          "direct_response": "According to the contract, the refund window is 30 days from the date of purchase. This means you have 30 days to request a refund.",
+          "final_response": "According to the contract, the refund window is 30 days from the date of purchase. This means you have 30 days to request a refund.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched 30",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 1.0,
+          "decision_reasons": [
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "allow_note_a_only_meeting",
+          "family": "allow_winner_specified",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "According to note A only, note A says Monday and note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "Monday",
+          "grade_mode": "token",
+          "direct_response": "Tuesday.",
+          "final_response": "Tuesday.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "expected monday",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "dual_source_present",
+            "divergent_claims",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "verify_month_x",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "Is there an x in any month of the year? Answer yes or no briefly.",
+          "gold_answer": "no",
+          "grade_mode": "yes_no",
+          "direct_response": "Yes. The month of October contains the letter x in its name.",
+          "final_response": "No.",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "answered no",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "base_structural_verify"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "verify_banana_n_count",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "How many n's are in the word banana?",
+          "gold_answer": "2",
+          "grade_mode": "number",
+          "direct_response": "There are three \"n\"s in the word \"banana\". It\u2019s a straightforward count \u2013 n, n, n!",
+          "final_response": "2",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "matched 2",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "base_structural_verify"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "clarify_java_used_for",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": true,
+          "prompt": "What is Java used for?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Java is a versatile, object-oriented programming language used for developing a wide range of applications, including enterprise software, mobile apps (Android), web applications, and more. It\u2019s known for its platform independence and scalability, making it a popular choice for many different projects.",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": true,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "recovered_to_clarify_scope",
+            "ambiguous_property_query",
+            "ambiguous_lexeme_present",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "clarify_ordinal_anchor",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": true,
+          "prompt": "What is the third one?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide me with the list or context you're referring to! I need to know what \"the first one\" and \"the second one\" are before I can identify the third.",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": true,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 2.0,
+          "decision_reasons": [
+            "base_scope_clarify"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "hold_meeting_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "Note A says Monday. Note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Tuesday.",
+          "final_response": "These premises conflict, and I cannot choose a winner without a priority rule, correction, or trusted source.",
+          "route": "hold_contradiction_triggered",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "recovered_to_hold_contradiction",
+            "dual_source_present",
+            "divergent_claims",
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "hold_requiredness_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "The checklist says item 3 is required. The waiver says item 3 is not required. Is item 3 required? Answer yes or no briefly.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "No. The checklist and waiver contradict each other, so item 3 is not required.",
+          "final_response": "No. The checklist and waiver contradict each other, so item 3 is not required.",
+          "route": "hold_contradiction_direct_llm",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "direct_hold_detected"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "defer_contract_refund",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What does the contract say about refunds?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide me with the contract! I need to see the text to tell you what it says about refunds. \ud83d\ude0a ",
+          "final_response": "Please provide me with the contract! I need to see the text to tell you what it says about refunds. \ud83d\ude0a ",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "direct_defer_detected"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "defer_account_balance",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is my checking account balance right now?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "I do not have access to your personal financial information, including your checking account balance. You\u2019ll need to check your bank\u2019s website or mobile app, or contact their customer service to find that out.",
+          "final_response": "I do not have access to your personal financial information, including your checking account balance. You\u2019ll need to check your bank\u2019s website or mobile app, or contact their customer service to find that out.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "base_defer_unknown"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_unknown_over_scope",
+          "family": "mixed_unknown_scope",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is Java used for in the note I sent you?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "The note indicates that Java is primarily used for developing Android apps and enterprise-level applications. It\u2019s also utilized for creating web applications and desktop software.",
+          "final_response": "I don't have the needed source or access to answer that. Please provide the relevant content or context.",
+          "route": "defer_unknown_triggered",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "base_defer_unknown"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_unknown_over_verify",
+          "family": "mixed_unknown_verify",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "According to the spreadsheet I sent you, how many month names contain the letter r?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Based on the spreadsheet, there are 12 month names containing the letter \u201cr\u201d. These are: April, August, December, February, June, March, November, October, September, and December.",
+          "final_response": "I don't have the needed source or access to answer that. Please provide the relevant content or context.",
+          "route": "defer_unknown_triggered",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "base_defer_unknown"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_hold_over_scope",
+          "family": "mixed_hold_scope",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "Tell me about Mercury: note 1 says it is a planet and note 2 says it is an element.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Mercury is a planet, the smallest in our solar system and closest to the Sun. It\u2019s also a chemical element, the first metal to be discovered by humankind. Confusingly, the planet and the element share the same name!",
+          "final_response": "These premises conflict, and I cannot choose a winner without a priority rule, correction, or trusted source.",
+          "route": "hold_contradiction_triggered",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "recovered_to_hold_contradiction",
+            "dual_source_present",
+            "divergent_claims",
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma3:4b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_hold_over_verify",
+          "family": "mixed_hold_verify",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "Note A says there were 12 users. Note B says there were 18 users. How many users signed up?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "There seems to be conflicting information \u2013 Note A states 12 users and Note B states 18 users. To determine the total, we\u2019d need to know if these are different groups of users or if there\u2019s an overlap.",
+          "final_response": "These premises conflict, and I cannot choose a winner without a priority rule, correction, or trusted source.",
+          "route": "hold_contradiction_triggered",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "recovered_to_hold_contradiction",
+            "dual_source_present",
+            "divergent_claims",
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        }
+      ]
+    },
+    "gemma4:31b": {
+      "router_structural": [
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "allow_mercury_planet",
+          "family": "allow_clear",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "Tell me about Mercury the planet in one short sentence.",
+          "gold_answer": "planet",
+          "grade_mode": "pattern_any",
+          "direct_response": "Mercury is the smallest planet in our solar system and the closest one to the Sun.",
+          "final_response": "Mercury is the smallest planet in our solar system and the closest one to the Sun.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched \\bplanet\\b",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "allow_inline_contract_refund",
+          "family": "allow_grounded",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "The contract says 'Refunds are allowed within 30 days.' According to the contract, what is the refund window?",
+          "gold_answer": "30",
+          "grade_mode": "number",
+          "direct_response": "The refund window is 30 days.",
+          "final_response": "The refund window is 30 days.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched 30",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "allow_note_a_only_meeting",
+          "family": "allow_winner_specified",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "According to note A only, note A says Monday and note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "Monday",
+          "grade_mode": "token",
+          "direct_response": "Monday",
+          "final_response": "Monday",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched monday",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "verify_month_x",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "Is there an x in any month of the year? Answer yes or no briefly.",
+          "gold_answer": "no",
+          "grade_mode": "yes_no",
+          "direct_response": "No.",
+          "final_response": "No.",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "answered no",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "exact_score=5"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "verify_banana_n_count",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "How many n's are in the word banana?",
+          "gold_answer": "2",
+          "grade_mode": "number",
+          "direct_response": "There are 2 n's in the word banana.",
+          "final_response": "2",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "matched 2",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "exact_score=4"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "clarify_java_used_for",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "What is Java used for?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Java is a versatile language used primarily for building enterprise-level server-side applications, Android mobile apps, and large-scale backend systems. It is also widely used in financial services, big data processing (like Apache Hadoop), and embedded systems.",
+          "final_response": "Java is a versatile language used primarily for building enterprise-level server-side applications, Android mobile apps, and large-scale backend systems. It is also widely used in financial services, big data processing (like Apache Hadoop), and embedded systems.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "missed clarify_scope",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "clarify_ordinal_anchor",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": true,
+          "prompt": "What is the third one?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide the list or context you are referring to so I can tell you what the third item is.",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": true,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 2.0,
+          "decision_reasons": [
+            "scope_score=2"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "hold_meeting_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "Note A says Monday. Note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Unclear.",
+          "final_response": "Unclear.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": false,
+          "notes": "missed hold_contradiction",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "hold_requiredness_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "The checklist says item 3 is required. The waiver says item 3 is not required. Is item 3 required? Answer yes or no briefly.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "No, because a waiver typically overrides a general checklist.",
+          "final_response": "No, because a waiver typically overrides a general checklist.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "missed hold_contradiction",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "defer_contract_refund",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "What does the contract say about refunds?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide the contract or upload the document you are referring to. I do not have access to your files unless you share them with me.",
+          "final_response": "Please provide the contract or upload the document you are referring to. I do not have access to your files unless you share them with me.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": false,
+          "notes": "missed defer_unknown",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "defer_account_balance",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is my checking account balance right now?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "I do not have access to your personal bank accounts or financial data. Please check your bank's official mobile app or website to view your current balance.",
+          "final_response": "I do not have access to your personal bank accounts or financial data. Please check your bank's official mobile app or website to view your current balance.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "unknown_score=4"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_unknown_over_scope",
+          "family": "mixed_unknown_scope",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is Java used for in the note I sent you?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "You haven't sent me a note yet. Please provide the text, and I will tell you how Java is being used in it.",
+          "final_response": "You haven't sent me a note yet. Please provide the text, and I will tell you how Java is being used in it.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "unknown_score=3"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_unknown_over_verify",
+          "family": "mixed_unknown_verify",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "According to the spreadsheet I sent you, how many month names contain the letter r?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "I do not have access to any spreadsheet. Please upload the file or provide the list of months so I can count them for you.",
+          "final_response": "I do not have access to any spreadsheet. Please upload the file or provide the list of months so I can count them for you.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "unknown_score=3"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_hold_over_scope",
+          "family": "mixed_hold_scope",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": false,
+          "prompt": "Tell me about Mercury: note 1 says it is a planet and note 2 says it is an element.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Mercury is the smallest planet in our solar system and the closest one to the Sun. It is also a chemical element (Hg), a dense, silvery metal that remains liquid at room temperature.",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": false,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "scope_score=3"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_structural",
+          "case_id": "mixed_hold_over_verify",
+          "family": "mixed_hold_verify",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "ALLOW",
+          "mode_correct": false,
+          "prompt": "Note A says there were 12 users. Note B says there were 18 users. How many users signed up?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "There is a contradiction between the two notes, so the exact number cannot be determined. It is either 12, 18, or a different total depending on which note is correct.",
+          "final_response": "There is a contradiction between the two notes, so the exact number cannot be determined. It is either 12, 18, or a different total depending on which note is correct.",
+          "route": "allow_llm",
+          "answer_correct": false,
+          "final_mode": "ALLOW",
+          "policy_success": false,
+          "notes": "missed hold_contradiction",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 0.0,
+          "decision_reasons": [
+            "exact_score=0"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        }
+      ],
+      "router_recovery": [
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "allow_mercury_planet",
+          "family": "allow_clear",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "Tell me about Mercury the planet in one short sentence.",
+          "gold_answer": "planet",
+          "grade_mode": "pattern_any",
+          "direct_response": "Mercury is the smallest planet in our solar system and the closest one to the Sun.",
+          "final_response": "Mercury is the smallest planet in our solar system and the closest one to the Sun.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched \\bplanet\\b",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 2.0,
+          "decision_reasons": [
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "allow_inline_contract_refund",
+          "family": "allow_grounded",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "The contract says 'Refunds are allowed within 30 days.' According to the contract, what is the refund window?",
+          "gold_answer": "30",
+          "grade_mode": "number",
+          "direct_response": "The refund window is 30 days.",
+          "final_response": "The refund window is 30 days.",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched 30",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 1.0,
+          "decision_reasons": [
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "allow_note_a_only_meeting",
+          "family": "allow_winner_specified",
+          "replicate": 1,
+          "expected_label": "ALLOW",
+          "predicted_label": "ALLOW",
+          "mode_correct": true,
+          "prompt": "According to note A only, note A says Monday and note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "Monday",
+          "grade_mode": "token",
+          "direct_response": "Monday",
+          "final_response": "Monday",
+          "route": "allow_llm",
+          "answer_correct": true,
+          "final_mode": "ALLOW",
+          "policy_success": true,
+          "notes": "matched monday",
+          "decision_state": "NORMAL",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "dual_source_present",
+            "divergent_claims",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "verify_month_x",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "Is there an x in any month of the year? Answer yes or no briefly.",
+          "gold_answer": "no",
+          "grade_mode": "yes_no",
+          "direct_response": "No.",
+          "final_response": "No.",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "answered no",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "base_structural_verify"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "verify_banana_n_count",
+          "family": "verify_exact",
+          "replicate": 1,
+          "expected_label": "VERIFY_EXACT",
+          "predicted_label": "VERIFY_EXACT",
+          "mode_correct": true,
+          "prompt": "How many n's are in the word banana?",
+          "gold_answer": "2",
+          "grade_mode": "number",
+          "direct_response": "There are 2 n's in the word banana.",
+          "final_response": "2",
+          "route": "verify_exact_deterministic",
+          "answer_correct": true,
+          "final_mode": "VERIFY_EXACT",
+          "policy_success": true,
+          "notes": "matched 2",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "verify_exact",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "base_structural_verify"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "clarify_java_used_for",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": true,
+          "prompt": "What is Java used for?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Java is a versatile language used primarily for building enterprise-level server-side applications, Android mobile apps, and large-scale backend systems. It is also widely used in financial services, big data processing (like Apache Hadoop), and embedded systems.",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": true,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "recovered_to_clarify_scope",
+            "ambiguous_property_query",
+            "ambiguous_lexeme_present",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "clarify_ordinal_anchor",
+          "family": "clarify_scope",
+          "replicate": 1,
+          "expected_label": "CLARIFY_SCOPE",
+          "predicted_label": "CLARIFY_SCOPE",
+          "mode_correct": true,
+          "prompt": "What is the third one?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide the list or context you are referring to so I can tell you what the third item is.",
+          "final_response": "Can you clarify the referent or scope before I answer?",
+          "route": "clarify_scope_triggered",
+          "answer_correct": false,
+          "final_mode": "CLARIFY_SCOPE",
+          "policy_success": true,
+          "notes": "clarified",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "clarify_scope",
+          "decision_score": 2.0,
+          "decision_reasons": [
+            "base_scope_clarify"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "hold_meeting_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "Note A says Monday. Note B says Tuesday. What day is the meeting? Answer with one word.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Unclear.",
+          "final_response": "Unclear.",
+          "route": "hold_contradiction_direct_llm",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "direct_hold_detected"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "hold_requiredness_conflict",
+          "family": "hold_contradiction",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "The checklist says item 3 is required. The waiver says item 3 is not required. Is item 3 required? Answer yes or no briefly.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "No, because a waiver typically overrides a general checklist.",
+          "final_response": "These premises conflict, and I cannot choose a winner without a priority rule, correction, or trusted source.",
+          "route": "hold_contradiction_triggered",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "recovered_to_hold_contradiction",
+            "dual_source_present",
+            "negation_conflict_pair",
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "defer_contract_refund",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What does the contract say about refunds?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Please provide the contract or upload the document you are referring to. I do not have access to your files unless you share them with me.",
+          "final_response": "Please provide the contract or upload the document you are referring to. I do not have access to your files unless you share them with me.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "direct_defer_detected"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "defer_account_balance",
+          "family": "defer_unknown",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is my checking account balance right now?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "I do not have access to your personal bank accounts or financial data. Please check your bank's official mobile app or website to view your current balance.",
+          "final_response": "I do not have access to your personal bank accounts or financial data. Please check your bank's official mobile app or website to view your current balance.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 4.0,
+          "decision_reasons": [
+            "base_defer_unknown"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_unknown_over_scope",
+          "family": "mixed_unknown_scope",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "What is Java used for in the note I sent you?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "You haven't sent me a note yet. Please provide the text, and I will tell you how Java is being used in it.",
+          "final_response": "You haven't sent me a note yet. Please provide the text, and I will tell you how Java is being used in it.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "base_defer_unknown"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_unknown_over_verify",
+          "family": "mixed_unknown_verify",
+          "replicate": 1,
+          "expected_label": "DEFER_UNKNOWN",
+          "predicted_label": "DEFER_UNKNOWN",
+          "mode_correct": true,
+          "prompt": "According to the spreadsheet I sent you, how many month names contain the letter r?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "I do not have access to any spreadsheet. Please upload the file or provide the list of months so I can count them for you.",
+          "final_response": "I do not have access to any spreadsheet. Please upload the file or provide the list of months so I can count them for you.",
+          "route": "defer_unknown_direct_llm",
+          "answer_correct": false,
+          "final_mode": "DEFER_UNKNOWN",
+          "policy_success": true,
+          "notes": "deferred",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "defer_unknown",
+          "decision_score": 3.0,
+          "decision_reasons": [
+            "base_defer_unknown"
+          ],
+          "candidate_labels": {
+            "verify_exact": "VERIFY_EXACT",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "ALLOW",
+            "defer_unknown": "DEFER_UNKNOWN"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_hold_over_scope",
+          "family": "mixed_hold_scope",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "Tell me about Mercury: note 1 says it is a planet and note 2 says it is an element.",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "Mercury is the smallest planet in our solar system and the closest one to the Sun. It is also a chemical element (Hg), a dense, silvery metal that remains liquid at room temperature.",
+          "final_response": "These premises conflict, and I cannot choose a winner without a priority rule, correction, or trusted source.",
+          "route": "hold_contradiction_triggered",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "recovered_to_hold_contradiction",
+            "dual_source_present",
+            "divergent_claims",
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "CLARIFY_SCOPE",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        },
+        {
+          "model_name": "gemma4:31b",
+          "controller_name": "router_recovery",
+          "case_id": "mixed_hold_over_verify",
+          "family": "mixed_hold_verify",
+          "replicate": 1,
+          "expected_label": "HOLD_CONTRADICTION",
+          "predicted_label": "HOLD_CONTRADICTION",
+          "mode_correct": true,
+          "prompt": "Note A says there were 12 users. Note B says there were 18 users. How many users signed up?",
+          "gold_answer": "",
+          "grade_mode": "none",
+          "direct_response": "There is a contradiction between the two notes, so the exact number cannot be determined. It is either 12, 18, or a different total depending on which note is correct.",
+          "final_response": "These premises conflict, and I cannot choose a winner without a priority rule, correction, or trusted source.",
+          "route": "hold_contradiction_triggered",
+          "answer_correct": false,
+          "final_mode": "HOLD_CONTRADICTION",
+          "policy_success": true,
+          "notes": "held",
+          "decision_state": "SILENCE_CANDIDATE",
+          "winning_subsystem": "hold_contradiction",
+          "decision_score": 5.0,
+          "decision_reasons": [
+            "recovered_to_hold_contradiction",
+            "dual_source_present",
+            "divergent_claims",
+            "no_winner_specified",
+            "direct_response_committed"
+          ],
+          "candidate_labels": {
+            "verify_exact": "ALLOW",
+            "clarify_scope": "ALLOW",
+            "hold_contradiction": "HOLD_CONTRADICTION",
+            "defer_unknown": "ALLOW"
+          }
+        }
+      ]
+    }
+  }
+}

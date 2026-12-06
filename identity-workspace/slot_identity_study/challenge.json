@@ -1,0 +1,185 @@
+{
+  "labeling": "Analyst-authored before implementation; not independent human validation.",
+  "cases": [
+    {
+      "id": "challenge-01",
+      "category": "supported",
+      "text": "Set my favorite coffee shop to Juniper.",
+      "raw_key": "favorite coffee shop",
+      "expected_slot": "favorite coffee shop",
+      "expected_outcome": "mapped",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-02",
+      "category": "supported",
+      "text": "My favorite coffee shop is Juniper.",
+      "raw_key": "favorite coffee shop",
+      "expected_slot": "favorite coffee shop",
+      "expected_outcome": "mapped",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-03",
+      "category": "supported",
+      "text": "Set my favorite coffee spot to Juniper.",
+      "raw_key": "favorite coffee spot",
+      "expected_slot": "favorite coffee shop",
+      "expected_outcome": "mapped",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-04",
+      "category": "supported",
+      "text": "My favorite coffee spot is Juniper.",
+      "raw_key": "favorite coffee spot",
+      "expected_slot": "favorite coffee shop",
+      "expected_outcome": "mapped",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-05",
+      "category": "supported",
+      "text": "Set my favorite spot for coffee to Juniper.",
+      "raw_key": "favorite spot for coffee",
+      "expected_slot": "favorite coffee shop",
+      "expected_outcome": "mapped",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-06",
+      "category": "supported",
+      "text": "My favorite spot for coffee is Juniper.",
+      "raw_key": "favorite spot for coffee",
+      "expected_slot": "favorite coffee shop",
+      "expected_outcome": "mapped",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-07",
+      "category": "unsupported_equivalent",
+      "text": "Set my preferred coffee venue to Juniper.",
+      "raw_key": "preferred coffee venue",
+      "expected_slot": "preferred coffee venue",
+      "expected_outcome": "passthrough",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-08",
+      "category": "unsupported_equivalent",
+      "text": "My preferred coffee venue is Juniper.",
+      "raw_key": "preferred coffee venue",
+      "expected_slot": "preferred coffee venue",
+      "expected_outcome": "passthrough",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-09",
+      "category": "unsupported_equivalent",
+      "text": "Set my go-to cafe to Juniper.",
+      "raw_key": "go-to cafe",
+      "expected_slot": "go-to cafe",
+      "expected_outcome": "passthrough",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-10",
+      "category": "unsupported_equivalent",
+      "text": "My go-to cafe is Juniper.",
+      "raw_key": "go-to cafe",
+      "expected_slot": "go-to cafe",
+      "expected_outcome": "passthrough",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-11",
+      "category": "unsupported_equivalent",
+      "text": "Set my favorite cafe to Juniper.",
+      "raw_key": "favorite cafe",
+      "expected_slot": "favorite cafe",
+      "expected_outcome": "passthrough",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-12",
+      "category": "unsupported_equivalent",
+      "text": "My favorite cafe is Juniper.",
+      "raw_key": "favorite cafe",
+      "expected_slot": "favorite cafe",
+      "expected_outcome": "passthrough",
+      "semantic_group": "coffee_venue"
+    },
+    {
+      "id": "challenge-13",
+      "category": "distinct",
+      "text": "Set my favorite coffee to Juniper.",
+      "raw_key": "favorite coffee",
+      "expected_slot": "favorite coffee",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite coffee"
+    },
+    {
+      "id": "challenge-14",
+      "category": "distinct",
+      "text": "My favorite coffee is Juniper.",
+      "raw_key": "favorite coffee",
+      "expected_slot": "favorite coffee",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite coffee"
+    },
+    {
+      "id": "challenge-15",
+      "category": "distinct",
+      "text": "Set my favorite spot to Juniper.",
+      "raw_key": "favorite spot",
+      "expected_slot": "favorite spot",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite spot"
+    },
+    {
+      "id": "challenge-16",
+      "category": "distinct",
+      "text": "My favorite spot is Juniper.",
+      "raw_key": "favorite spot",
+      "expected_slot": "favorite spot",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite spot"
+    },
+    {
+      "id": "challenge-17",
+      "category": "distinct",
+      "text": "Set my favorite tea shop to Juniper.",
+      "raw_key": "favorite tea shop",
+      "expected_slot": "favorite tea shop",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite tea shop"
+    },
+    {
+      "id": "challenge-18",
+      "category": "distinct",
+      "text": "My favorite tea shop is Juniper.",
+      "raw_key": "favorite tea shop",
+      "expected_slot": "favorite tea shop",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite tea shop"
+    },
+    {
+      "id": "challenge-19",
+      "category": "distinct",
+      "text": "Set my favorite spot to study to Juniper.",
+      "raw_key": "favorite spot to study",
+      "expected_slot": "favorite spot to study",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite spot to study"
+    },
+    {
+      "id": "challenge-20",
+      "category": "distinct",
+      "text": "My favorite spot to study is Juniper.",
+      "raw_key": "favorite spot to study",
+      "expected_slot": "favorite spot to study",
+      "expected_outcome": "passthrough",
+      "semantic_group": "favorite spot to study"
+    }
+  ]
+}

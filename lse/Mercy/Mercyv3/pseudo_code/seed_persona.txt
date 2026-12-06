@@ -1,0 +1,236 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/seed_persona.py
+//
+// Purpose: This module defines the SeedMercyPersona function, which is responsible
+//          for creating the foundational B(t) graph from a dataset of memories.
+//          This is the "seeding" process that gives Mercy her initial personality
+//          and knowledge base before she begins learning.
+//
+// Philosophy: The seeding process creates a rich, contradictory foundation that
+//             embodies the principle of structural conflict. Each memory becomes
+//             a "duality scar" connected to abstract concept scars, creating a
+//             network of contradictions that Mercy can explore and resolve.
+// ====================================================================
+
+// --- Imports ---
+IMPORT json FROM standard_library
+IMPORT logging FROM ..utils.logging
+
+// ====================================================================
+// FUNCTION: SeedMercyPersona
+// ====================================================================
+
+FUNCTION SeedMercyPersona(dataset_path: String) -> Graph:
+    
+    // Initialize logging
+    logger = logging.getLogger("SeedMercyPersona")
+    logger.info("Starting persona seeding from dataset: %s", dataset_path)
+    
+    // Start with a fresh, empty B(t) graph.
+    b_t_graph = new Graph()
+    
+    // A map to keep track of the scars created for each core tag, to avoid duplicates.
+    tag_scar_map = new Map()
+
+    // Read the list of memories from your JSON file.
+    TRY:
+        memories = read_json_file(dataset_path)
+        logger.info("Loaded %d memories from dataset", length(memories))
+    EXCEPT Exception as e:
+        logger.error("Failed to load dataset: %s", e)
+        RAISE_ERROR("Dataset loading failed")
+    END TRY
+
+    // --- Process each memory to build the graph ---
+    memory_count = 0
+    scar_count = 0
+    
+    FOR each memory in memories:
+        memory_count += 1
+        
+        // Step 1: Create the central "Duality Scar" for the memory itself.
+        // This scar IS the contradiction. Its ID is the memory's ID.
+        duality_scar = new Scar(
+            scar_id = memory.id,
+            raw_structural_data = { 
+                "event": memory.event, 
+                "type": memory.type,
+                "timestamp": memory.timestamp,
+                "source": "seeded_memory"
+            }
+        )
+        // Give it a neutral, foundational TruthValue.
+        // This represents the initial uncertainty about this memory's truth.
+        duality_scar.truth_value = { positive_evidence: 1, total_evidence: 2 } // (freq=0.5, conf=low)
+        b_t_graph.add_node(duality_scar)
+        scar_count += 1
+
+        // Step 2: Process the tags to create or find their corresponding scars.
+        FOR each tag in memory.tags:
+            
+            // Check if we've already created a scar for this core concept (e.g., "FAMILY").
+            IF tag_scar_map.has(tag):
+                tag_scar_id = tag_scar_map.get(tag)
+            ELSE:
+                // If not, create a new scar for this abstract concept.
+                tag_scar = new Scar(
+                    scar_id = "concept_" + tag,
+                    raw_structural_data = { 
+                        "tag": tag,
+                        "type": "abstract_concept",
+                        "source": "seeded_concept"
+                    }
+                )
+                // Abstract concepts start with neutral truth values
+                tag_scar.truth_value = { positive_evidence: 1, total_evidence: 2 }
+                b_t_graph.add_node(tag_scar)
+                tag_scar_map.add(tag, tag_scar.id)
+                tag_scar_id = tag_scar.id
+                scar_count += 1
+            END IF
+
+            // Step 3: Create the structural links (edges).
+            // Connect the central duality scar to the abstract concepts it embodies.
+            b_t_graph.add_edge(
+                source = duality_scar.id,
+                target = tag_scar_id,
+                relationship_type = "IS_DEFINED_BY",
+                weight = 1.0  // Initial weight for seeded relationships
+            )
+            
+        END FOR
+        
+        // Log progress periodically
+        IF memory_count % 100 == 0:
+            logger.info("Processed %d memories, created %d scars", memory_count, scar_count)
+        END IF
+    END FOR
+
+    // Create the SIP (Symbolic Identity Point) - the origin vector
+    sip_scar = new Scar(
+        scar_id = "SIP_ORIGIN",
+        raw_structural_data = {
+            "type": "sip_origin",
+            "description": "Symbolic Identity Point - the foundational anchor",
+            "source": "seeded_sip"
+        }
+    )
+    // SIP starts with maximum confidence - it's the foundation
+    sip_scar.truth_value = { positive_evidence: 10, total_evidence: 10 } // (freq=1.0, conf=high)
+    b_t_graph.add_node(sip_scar)
+    scar_count += 1
+    
+    // Connect SIP to all abstract concept scars
+    FOR each (tag, scar_id) in tag_scar_map:
+        b_t_graph.add_edge(
+            source = "SIP_ORIGIN",
+            target = scar_id,
+            relationship_type = "GROUNDED_BY",
+            weight = 0.5  // SIP grounds concepts but doesn't dominate them
+        )
+    END FOR
+
+    // Validate the created graph
+    validation_result = validate_seeded_graph(b_t_graph)
+    IF NOT validation_result.is_valid:
+        logger.error("Graph validation failed: %s", validation_result.errors)
+        RAISE_ERROR("Seeded graph validation failed")
+    END IF
+
+    logger.info("Successfully seeded persona with %d memories, %d total scars", memory_count, scar_count)
+    
+    // The output is a fully formed, richly contradictory B(t) graph.
+    // This graph should be saved to a file (e.g., "saved_bt_graph.json")
+    // which the main Mercy engine will then load at startup.
+    RETURN b_t_graph
+
+END FUNCTION
+
+// ====================================================================
+// HELPER FUNCTIONS
+// ====================================================================
+
+// Read JSON file with error handling
+FUNCTION read_json_file(file_path: String) -> List<Dictionary>:
+    TRY:
+        file_content = read_file(file_path)
+        memories = json.parse(file_content)
+        
+        // Validate that it's a list of memory objects
+        IF typeof(memories) != "List":
+            RAISE_ERROR("Dataset must be a list of memory objects")
+        END IF
+        
+        // Validate each memory has required fields
+        FOR each memory in memories:
+            IF NOT memory.has("id") OR NOT memory.has("event") OR NOT memory.has("tags"):
+                RAISE_ERROR("Memory missing required fields: id, event, or tags")
+            END IF
+        END FOR
+        
+        RETURN memories
+        
+    EXCEPT Exception as e:
+        RAISE_ERROR("Failed to read or parse JSON file: " + e.message)
+    END TRY
+END FUNCTION
+
+// Validate the seeded graph structure
+FUNCTION validate_seeded_graph(b_t_graph: Graph) -> ValidationResult:
+    validation_result = new ValidationResult()
+    
+    // Check that graph has nodes
+    IF b_t_graph.node_count() == 0:
+        validation_result.add_error("Graph has no nodes")
+    END IF
+    
+    // Check that SIP exists
+    IF NOT b_t_graph.has_node("SIP_ORIGIN"):
+        validation_result.add_error("Graph missing SIP_ORIGIN node")
+    END IF
+    
+    // Check that all nodes have truth values
+    FOR each node in b_t_graph.get_nodes():
+        IF NOT node.has("truth_value"):
+            validation_result.add_error("Node missing truth_value: " + node.id)
+        END IF
+    END FOR
+    
+    // Check that all edges have proper structure
+    FOR each edge in b_t_graph.get_edges():
+        IF NOT edge.has("relationship_type") OR NOT edge.has("weight"):
+            validation_result.add_error("Edge missing required fields: " + edge.id)
+        END IF
+    END FOR
+    
+    validation_result.is_valid = (length(validation_result.errors) == 0)
+    RETURN validation_result
+END FUNCTION
+
+// ====================================================================
+// SUPPORTING CLASSES
+// ====================================================================
+
+CLASS ValidationResult:
+    is_valid: Boolean = FALSE
+    errors: List<String> = []
+    
+    FUNCTION add_error(error_message: String):
+        this.errors.append(error_message)
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// USAGE EXAMPLE:
+// ====================================================================
+// 
+// // Seed Mercy's persona from a dataset
+// dataset_path = "persona_memories.json"
+// b_t_graph = SeedMercyPersona(dataset_path)
+// 
+// // Save the seeded graph for later use
+// save_graph_to_file(b_t_graph, "saved_bt_graph.json")
+// 
+// // The main Mercy engine can then load this graph at startup
+// // and begin learning from this foundational knowledge base.
+// ==================================================================== 

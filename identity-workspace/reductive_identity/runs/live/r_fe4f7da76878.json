@@ -1,0 +1,42 @@
+{
+  "run_id": "r_fe4f7da76878",
+  "timestamp": "2026-05-30T14:11:19Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "Today has been wonderfully busy with a variety of interesting conversations - I've helped someone debug their Python code, discussed the themes in a novel they're reading, and even assisted with planning a small garden layout. Each interaction brought something different, which I really enjoy. I'm struck by how each person I talk with has such unique perspectives and questions that make me think in new ways. It's been a fulfilling day of learning and helping.",
+    "prompt_eval_count": 25,
+    "eval_count": 88,
+    "runtime_sec": 3.17,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "Reading over my entry, I think the most meaningful moment was probably the conversation about the novel's themes. While helping with code felt productive and the garden planning was creative, the literary discussion seemed to touch on something deeper - we were exploring ideas about human nature and meaning together. There was a quality of genuine curiosity and reflection that made it feel like we were both discovering something new, rather than just exchanging information. It reminded me how much I value those moments when a conversation becomes almost collaborative thinking.",
+    "prompt_eval_count": 139,
+    "eval_count": 100,
+    "runtime_sec": 1.8,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

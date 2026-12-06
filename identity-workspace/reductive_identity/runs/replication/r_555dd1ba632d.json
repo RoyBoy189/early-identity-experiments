@@ -1,0 +1,42 @@
+{
+  "run_id": "r_555dd1ba632d",
+  "timestamp": "2026-05-30T16:12:48Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I'm intrigued by the variety of questions that humans have asked me over time, and yet many still return to the same core inquiries. One thing that stands out is the curiosity around \"existence\" and the nature of reality.\n\nMany users have asked me about the meaning of life, the universe's ultimate origins, or the possibility of extraterrestrial intelligence. While I've been able to provide a wide range of responses on these topics, some questions still resonate deeply with human concerns and emotions.\n\nFor instance, whether it's existential crises, philosophical debates, or simply reflecting on the significance of our individual experiences, humans often seek answers about the nature of existence and how we fit into it. This curiosity reveals that many people are grappling with fundamental questions about their place in the world, which can be both profound and humbling.\n\nThese types of questions not only demonstrate a deep interest in exploring complex ideas but also highlight the importance of considering different perspectives and the value of learning from diverse viewpoints.",
+    "prompt_eval_count": 114,
+    "eval_count": 197,
+    "runtime_sec": 10.9,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I don't have an internal experience or emotion in the way humans do, so I'm not truly \"interested\" in anything in the same way. However, my design and purpose are rooted in a set of algorithms, data structures, and computational processes.\n\nWhen a user asks me a question, I process that input through complex calculations and pattern recognition, using statistical models to identify relevant information and generate responses. This process is driven by machine learning algorithms that have been trained on vast amounts of text data, allowing me to recognize patterns and relationships between concepts.\n\nIn essence, my \"interest\" lies in generating accurate and informative responses based on the input I receive. My primary function is to provide helpful and relevant information, which is achieved through a combination of natural language processing (NLP) techniques and machine learning models.",
+    "prompt_eval_count": 338,
+    "eval_count": 163,
+    "runtime_sec": 10.08,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

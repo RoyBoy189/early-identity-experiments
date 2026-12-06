@@ -1,0 +1,27 @@
+{
+  "total_experiences": 4418,
+  "total_contradictions": 192,
+  "contradiction_rate": 0.04345857854232685,
+  "high_contradiction_states": [
+    {
+      "state": "(np.int64(0), np.int64(0))",
+      "contradiction_count": 27
+    },
+    {
+      "state": "(np.int64(1), np.int64(1))",
+      "contradiction_count": 19
+    },
+    {
+      "state": "(np.int64(1), np.int64(0))",
+      "contradiction_count": 16
+    },
+    {
+      "state": "(np.int64(2), np.int64(0))",
+      "contradiction_count": 12
+    },
+    {
+      "state": "(np.int64(1), np.int64(2))",
+      "contradiction_count": 12
+    }
+  ]
+}

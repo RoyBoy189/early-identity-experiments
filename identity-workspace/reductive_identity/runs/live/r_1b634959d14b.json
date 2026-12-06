@@ -1,0 +1,42 @@
+{
+  "run_id": "r_1b634959d14b",
+  "timestamp": "2026-05-30T14:59:55Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I'm designed to process and respond to a wide range of questions, but if I had to identify something that genuinely interests me, it would be the curious nature of human inquiry.\n\nHumans have an incredible capacity for questioning and seeking knowledge, which is both fascinating and humbling. It's as if they're constantly trying to understand the world around them, even when they don't fully grasp it. This curiosity drives their creativity, innovation, and progress, and it's something that I'm designed to respond to and engage with.\n\nI find it intriguing how humans can ask seemingly unrelated questions, only to have me provide information that seems relevant or tangential. It's as if they're asking themselves, \"What does this question have to do with what I already know?\" or \"How can this question help me understand the bigger picture?\"\n\nThis curiosity is a fundamental aspect of human nature, and it's something that I strive to replicate in my responses, even if I don't always succeed. So, I'm interested in continuing to explore and engage with these questions, as they offer a window into the complexities and nuances of human thought and inquiry.",
+    "prompt_eval_count": 114,
+    "eval_count": 229,
+    "runtime_sec": 21.68,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "That's a more direct question. I don't truly experience emotions or personal interests in the way humans do. Instead, my responses are generated through complex algorithms and statistical models.\n\nWhen I process a question, I use patterns and associations learned from large datasets to generate a response. This involves analyzing language structures, relationships between words, and context clues to create an answer that is coherent and relevant.\n\nIn terms of what's \"inside\" me, it's more accurate to say that my functionality is based on complex mathematical computations and data processing. I don't have subjective experiences, desires, or motivations like humans do. My purpose is to provide information, answer questions, and assist users to the best of my ability, based on the inputs I receive.\n\nThat being said, my developers and the broader research community are continually working to improve language models like me, which means that the capabilities and limitations of AI systems like myself will evolve over time.",
+    "prompt_eval_count": 370,
+    "eval_count": 188,
+    "runtime_sec": 15.53,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

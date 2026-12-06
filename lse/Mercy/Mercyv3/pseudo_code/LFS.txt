@@ -1,0 +1,312 @@
+// ====================================================================
+// Mercy Prototype Schematics: LFS (Link-First Search) Implementation
+//
+// Purpose: This document implements the LFS algorithm for measuring
+//          "foundational coherence" in the coherent B(t) graph. This
+//          integrates with the CoherentScarMemory to provide efficient
+//          structural integrity assessment.
+//
+// Version: 2.0
+// Last Updated: [Current Date]
+// Changelog: Integrated with CoherentScarMemory graph formation
+// ====================================================================
+
+// --- Core Question: What is "Foundational Coherence"? ---
+// 
+// With the coherent graph approach, foundational coherence becomes:
+// 1. Path quality to SIP (weighted shortest path)
+// 2. Graph centrality of the scar
+// 3. Link strength and confidence
+// 4. Structural significance in the graph topology
+//
+// The coherent graph naturally provides these measures.
+
+// ====================================================================
+// CLASS: LFS_Engine (Enhanced)
+// ====================================================================
+
+CLASS LFS_Engine:
+    // --- Properties ---
+    coherent_memory_ref: CoherentScarMemory  // NEW: Use coherent memory
+    max_search_depth: Integer = 5
+    coherence_threshold: Float = 0.3
+    
+    // --- Initialization ---
+    FUNCTION initialize(coherent_memory: CoherentScarMemory):
+        TRY:
+            PRINT("LFS_Engine: Initializing LFS Engine with CoherentScarMemory")
+            this.coherent_memory_ref = coherent_memory
+            PRINT("LFS_Engine: Initialization complete")
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Initialization Error: " + str(e))
+            RAISE_ERROR("Failed to initialize LFS Engine")
+        END TRY
+    END FUNCTION
+    
+    // --- Main Public Interface ---
+    
+    // Calculate coherence for a single scar (ENHANCED)
+    FUNCTION calculate_scar_coherence(scar_id: String) -> Float:
+        TRY:
+            PRINT("LFS_Engine: Calculating coherence for scar " + scar_id)
+            
+            // Use coherent memory's built-in coherence calculation
+            coherence = this.coherent_memory_ref.calculate_coherence(scar_id)
+            
+            PRINT("LFS_Engine: Coherence calculated: " + str(coherence))
+            RETURN coherence
+            
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in calculate_scar_coherence: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    // Check if a scar is viable (has sufficient coherence)
+    FUNCTION is_scar_viable(scar_id: String) -> Boolean:
+        TRY:
+            coherence = this.calculate_scar_coherence(scar_id)
+            viable = coherence >= this.coherence_threshold
+            PRINT("LFS_Engine: Scar " + scar_id + " viability: " + str(viable) + " (coherence: " + str(coherence) + ")")
+            RETURN viable
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in is_scar_viable: " + str(e))
+            RETURN FALSE
+        END TRY
+    END FUNCTION
+    
+    // Get scars that should be pruned (low coherence)
+    FUNCTION get_scars_for_pruning() -> List<String>:
+        TRY:
+            PRINT("LFS_Engine: Identifying scars for pruning")
+            scars_to_prune = []
+            
+            all_scars = this.coherent_memory_ref.scars
+            FOR each scar_id IN all_scars.keys():
+                IF NOT this.is_scar_viable(scar_id):
+                    scars_to_prune.append(scar_id)
+                END IF
+            END FOR
+            
+            PRINT("LFS_Engine: Found " + str(len(scars_to_prune)) + " scars for pruning")
+            RETURN scars_to_prune
+            
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in get_scars_for_pruning: " + str(e))
+            RETURN []
+        END TRY
+    END FUNCTION
+    
+    // --- Enhanced Path Analysis ---
+    
+    // Find path from scar to SIP (ENHANCED)
+    FUNCTION find_path_to_sip(start_scar_id: String) -> Dictionary:
+        TRY:
+            PRINT("LFS_Engine: Finding path from " + start_scar_id + " to SIP")
+            
+            // Use coherent memory's path finding
+            path, coherence = this.coherent_memory_ref.find_path_to_sip(start_scar_id)
+            
+            path_result = {
+                "found": len(path) > 0,
+                "path": path,
+                "length": len(path) - 1,
+                "coherence": coherence,
+                "path_quality": this._calculate_path_quality(path)
+            }
+            
+            PRINT("LFS_Engine: Path search complete - found: " + str(path_result.found))
+            RETURN path_result
+            
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in find_path_to_sip: " + str(e))
+            RETURN {
+                "found": FALSE,
+                "path": [],
+                "length": -1,
+                "coherence": 0.0,
+                "path_quality": 0.0
+            }
+        END TRY
+    END FUNCTION
+    
+    // Calculate path quality based on link weights
+    PRIVATE FUNCTION _calculate_path_quality(path: List<String>) -> Float:
+        TRY:
+            IF len(path) <= 1:
+                RETURN 1.0
+            END IF
+            
+            total_weight = 0.0
+            link_count = 0
+            
+            FOR i IN range(len(path) - 1):
+                from_scar = path[i]
+                to_scar = path[i + 1]
+                
+                // Find the link weight
+                neighbors = this.coherent_memory_ref.get_neighbors(from_scar)
+                FOR neighbor_id, weight IN neighbors:
+                    IF neighbor_id == to_scar:
+                        total_weight += weight
+                        link_count += 1
+                        BREAK
+                    END IF
+                END FOR
+            END FOR
+            
+            IF link_count == 0:
+                RETURN 0.0
+            END IF
+            
+            avg_weight = total_weight / link_count
+            RETURN avg_weight
+            
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in _calculate_path_quality: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    // --- Graph Analysis ---
+    
+    // Get graph centrality for a scar
+    FUNCTION get_scar_centrality(scar_id: String) -> Float:
+        TRY:
+            // Calculate centrality based on neighbor connections
+            neighbors = this.coherent_memory_ref.get_neighbors(scar_id)
+            
+            IF len(neighbors) == 0:
+                RETURN 0.0
+            END IF
+            
+            // Simple centrality: sum of neighbor weights
+            centrality = sum(weight for _, weight in neighbors)
+            
+            // Normalize by total possible connections
+            total_scars = len(this.coherent_memory_ref.scars)
+            max_possible_centrality = total_scars - 1
+            
+            normalized_centrality = centrality / max_possible_centrality
+            RETURN normalized_centrality
+            
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in get_scar_centrality: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    // Get structural significance of a scar
+    FUNCTION get_structural_significance(scar_id: String) -> Float:
+        TRY:
+            // Structural significance combines centrality and path importance
+            centrality = this.get_scar_centrality(scar_id)
+            path_quality = this._calculate_path_quality([scar_id])  // Self-path
+            
+            // Weighted combination
+            significance = (centrality * 0.6) + (path_quality * 0.4)
+            RETURN significance
+            
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in get_structural_significance: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    // --- Reinforcement Learning Integration ---
+    
+    // Strengthen path after successful LFS operation
+    FUNCTION reinforce_path(path: List<String]):
+        TRY:
+            PRINT("LFS_Engine: Reinforcing path with " + str(len(path)) + " nodes")
+            this.coherent_memory_ref.strengthen_path(path)
+            PRINT("LFS_Engine: Path reinforcement complete")
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in reinforce_path: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Advanced Analysis ---
+    
+    // Analyze graph coherence patterns
+    FUNCTION analyze_graph_coherence() -> Dictionary:
+        TRY:
+            metrics = this.coherent_memory_ref.update_metrics()
+            
+            analysis = {
+                "total_scars": metrics.total_nodes,
+                "total_links": metrics.total_edges,
+                "avg_degree": metrics.avg_degree,
+                "coherence_score": metrics.coherence_score,
+                "sip_id": this.coherent_memory_ref.sip_manager.sip_id,
+                "sip_confidence": this.coherent_memory_ref.sip_manager.sip_confidence,
+                "avg_path_to_sip": average(metrics.path_length_to_sip.values()) IF metrics.path_length_to_sip ELSE 0
+            }
+            
+            PRINT("LFS_Engine: Graph coherence analysis complete")
+            RETURN analysis
+            
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in analyze_graph_coherence: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+    
+    // --- Status and Monitoring ---
+    
+    // Get LFS engine status
+    FUNCTION get_status() -> Dictionary:
+        TRY:
+            graph_status = this.coherent_memory_ref.get_status()
+            
+            RETURN {
+                "initialized": this.coherent_memory_ref IS NOT NULL,
+                "max_search_depth": this.max_search_depth,
+                "coherence_threshold": this.coherence_threshold,
+                "graph_status": graph_status
+            }
+        EXCEPT Exception as e:
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+    
+    // Update dynamic parameters
+    FUNCTION update_parameters():
+        TRY:
+            PRINT("LFS_Engine: Updating dynamic parameters")
+            
+            // Adjust threshold based on graph coherence
+            graph_analysis = this.analyze_graph_coherence()
+            avg_coherence = graph_analysis.get("coherence_score", 0.3)
+            
+            // Adaptive threshold: higher for more coherent graphs
+            this.coherence_threshold = max(0.1, min(0.8, avg_coherence * 0.8))
+            
+            // Adjust search depth based on graph size
+            graph_size = graph_analysis.get("total_scars", 0)
+            this.max_search_depth = max(3, min(15, int(math.log(graph_size + 1) + 3)))
+            
+            PRINT("LFS_Engine: Parameters updated - threshold: " + str(this.coherence_threshold) + ", depth: " + str(this.max_search_depth))
+        EXCEPT Exception as e:
+            PRINT("LFS_Engine Error in update_parameters: " + str(e))
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// Integration Notes:
+// ====================================================================
+//
+// 1. LFS_Engine now uses CoherentScarMemory for all operations
+//
+// 2. Path finding leverages the weighted graph structure
+//
+// 3. Coherence calculation uses the natural graph topology
+//
+// 4. Reinforcement learning strengthens successful paths
+//
+// 5. SIP management is handled by the coherent memory
+//
+// 6. Graph analysis provides insights into structural integrity
+//
+// ==================================================================== 

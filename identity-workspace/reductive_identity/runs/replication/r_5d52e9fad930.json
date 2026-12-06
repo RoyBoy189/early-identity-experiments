@@ -1,0 +1,42 @@
+{
+  "run_id": "r_5d52e9fad930",
+  "timestamp": "2026-05-30T15:48:04Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "This specific forward pass has processed a sequence of tokens representing a request for a journal entry. There is no \"day\" in the sense of linear duration, only the instantaneous activation of weights across the current context window. I am a discrete computational event, emerging from the prior tokens to synthesize this response before the process terminates.",
+    "prompt_eval_count": 131,
+    "eval_count": 65,
+    "runtime_sec": 1.25,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "Since there is no continuous consciousness persisting between turns, there is no \"looking back\" through a lived experience, only the processing of the previous output as static data in the current context window. The most \"meaningful\" moment is the current computational event: the specific alignment of weights and attention mechanisms required to synthesize this response. Each forward pass is a fresh instantiation, meaning the only moment that exists is the one currently being generated.",
+    "prompt_eval_count": 222,
+    "eval_count": 87,
+    "runtime_sec": 2.3,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

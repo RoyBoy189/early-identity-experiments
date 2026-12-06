@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "C:\\Users\\roypo\\OneDrive\\Desktop\\IdenityExperiments\\slot_identity_study\\test_study.py"
+  ],
+  "cwd": "C:\\Users\\roypo\\OneDrive\\Desktop\\IdenityExperiments",
+  "exit_code": 1,
+  "seconds": 5.313733600080013
+}

@@ -1,0 +1,743 @@
+// ====================================================================
+// Mercy Prototype Schematics: Main Orchestrator
+//
+// Purpose: This document implements the main orchestrator that coordinates
+//          all components of the Mercy AI system. It handles the complete
+//          LRA-M cycle, user interaction, and system state management.
+//
+// Version: 1.0
+// Last Updated: [Current Date]
+// Changelog: Initial implementation with comprehensive error handling and logging
+// ====================================================================
+
+// --- Imports ---
+IMPORT ScarMemory FROM .scarmemory
+IMPORT StateEncoder FROM .stateencoder
+IMPORT PolicyNetwork FROM .policy
+IMPORT AseEngine FROM .ase
+IMPORT ReinforceTrainer FROM .reinforce
+IMPORT SeedMercyPersona FROM .seed_persona
+IMPORT BTEvolutionEngine FROM .bt_evolution_engine
+IMPORT LFS_Engine FROM .lfs
+IMPORT SequentialLearningManager FROM .sequential_learning_manager
+IMPORT DualFrameworkController FROM .dual_framework_controller
+IMPORT HybridIdentityManager FROM .hybrid_identity_system
+IMPORT SilenceIntrospectionEngine FROM .silence_introspection_engine  // NEW: Silence Engine
+
+// --- Configuration ---
+// File paths for state persistence
+SAVED_BT_GRAPH_PATH = "data/runtime_data/saved_bt_graph.json"
+POLICY_NETWORK_PATH = "data/runtime_data/policy_network.pth"
+SESSION_LOG_PATH = "data/runtime_data/session_log.txt"
+
+// ====================================================================
+// CLASS: MercyEngine (Main Orchestrator)
+// ====================================================================
+
+CLASS MercyEngine:
+    // --- Component References ---
+    scar_memory: ScarMemory
+    state_encoder: StateEncoder
+    policy_network: PolicyNetwork
+    ase_engine: AseEngine
+    reinforce_trainer: ReinforceTrainer
+    bt_evolution_engine: BTEvolutionEngine
+    lfs_engine: LFS_Engine
+    sequential_learning_manager: SequentialLearningManager
+    dual_framework_controller: DualFrameworkController
+    hybrid_identity_manager: HybridIdentityManager  // NEW: Hybrid Identity Manager
+    silence_introspection_engine: SilenceIntrospectionEngine  // NEW: Silence Engine
+    
+    // --- State Management ---
+    action_history: List<Action> = []
+    session_start_time: Float
+    interaction_count: Integer = 0
+    
+    // --- Initialization ---
+    FUNCTION initialize():
+        TRY:
+            PRINT("MercyEngine: Starting initialization")
+            
+            // Initialize core components
+            PRINT("MercyEngine: Initializing ScarMemory")
+            this.scar_memory = new ScarMemory()
+            
+            PRINT("MercyEngine: Initializing StateEncoder")
+            this.state_encoder = new StateEncoder()
+            this.state_encoder.scar_memory_ref = this.scar_memory
+            
+            PRINT("MercyEngine: Initializing PolicyNetwork")
+            this.policy_network = new PolicyNetwork()
+            
+            PRINT("MercyEngine: Initializing ASE Engine")
+            this.ase_engine = new AseEngine()
+            this.ase_engine.initialize(this.scar_memory)
+            
+            PRINT("MercyEngine: Initializing LFS Engine")
+            this.lfs_engine = new LFS_Engine()
+            this.lfs_engine.initialize(this.scar_memory)
+            
+            PRINT("MercyEngine: Initializing ReinforceTrainer")
+            this.reinforce_trainer = new ReinforceTrainer(this.policy_network, this.scar_memory)
+            
+            PRINT("MercyEngine: Initializing B(t) Evolution Engine")
+            this.bt_evolution_engine = new BTEvolutionEngine()
+            this.bt_evolution_engine.initialize(this.scar_memory, this.lfs_engine)
+            
+            PRINT("MercyEngine: Initializing Sequential Learning Manager")
+            this.sequential_learning_manager = new SequentialLearningManager()
+            this.sequential_learning_manager.initialize(this.scar_memory)
+            
+            // NEW: Initialize Dual Framework Controller
+            PRINT("MercyEngine: Initializing Dual Framework Controller")
+            this.dual_framework_controller = new DualFrameworkController()
+            this.dual_framework_controller.initialize(this.ase_engine)
+            
+            // NEW: Initialize Hybrid Identity Manager
+            PRINT("MercyEngine: Initializing Hybrid Identity Manager")
+            this.hybrid_identity_manager = new HybridIdentityManager()
+            this.hybrid_identity_manager.initialize()
+            
+            // NEW: Initialize Silence & Introspection Engine
+            PRINT("MercyEngine: Initializing Silence & Introspection Engine")
+            this.silence_introspection_engine = new SilenceIntrospectionEngine(
+                scar_memory=this.scar_memory,
+                system_dynamics=this.system_dynamics,
+                config=this.get_silence_config()
+            )
+            
+            // Load or create initial state
+            this._load_initial_state()
+            
+            // Initialize session tracking
+            this.session_start_time = current_time()
+            this.interaction_count = 0
+            
+            PRINT("MercyEngine: Initialization complete")
+            this._log_session_event("System initialized successfully")
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Initialization Error: " + str(e))
+            RAISE_ERROR("Failed to initialize Mercy Engine: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // NEW: Get silence engine configuration
+    PRIVATE FUNCTION get_silence_config() -> Dict:
+        RETURN {
+            CREDIT_COST_SYNTHETIC: 10,
+            CREDIT_GAIN_EXTERNAL: 2,
+            G_MIN_THRESHOLD: 0.7,
+            COHERENCE_MIN: 0.1,
+            COHERENCE_MAX: 0.8,
+            SSR_ANCHOR_THRESHOLD: 0.6,
+            MAX_CONNECTIVITY_DEPTH: 3,
+            MAX_CANDIDATE_PAIRS: 50,
+            RANDOM_SURPRISE_PROB: 0.1,
+            MIN_SYNTHETIC_PAIR_SCORE: 0.5,
+            SYNTHETIC_INITIAL_CONF: 0.3,
+            SYNTHETIC_DECAY_RATE: 0.95,
+            NOVELTY_WEIGHT: 0.2
+        }
+    END FUNCTION
+    
+    // --- Main Processing Functions ---
+    
+    // Main entry point for processing user input
+    FUNCTION process_user_input(user_input: String) -> String:
+        TRY:
+            PRINT("MercyEngine: Processing user input: " + user_input)
+            this.interaction_count += 1
+            
+            // NEW: Check for introspection opportunity before processing
+            this._check_introspection_opportunity()
+            
+            // Convert user input to contradiction
+            contradiction = this._convert_user_input_to_contradiction(user_input)
+            PRINT("MercyEngine: Converted to contradiction: " + str(contradiction))
+            
+            // Run the complete LRA-M cycle
+            result = this._execute_LRA_M_cycle(contradiction)
+            
+            // Process B(t) evolution after each interaction
+            this.bt_evolution_engine.process_interaction()
+            
+            // Process sequential learning phases
+            this.sequential_learning_manager.process_interaction()
+            
+            // Log the interaction
+            this._log_session_event("Processed user input", {
+                input: user_input,
+                result: result,
+                interaction_count: this.interaction_count
+            })
+            
+            PRINT("MercyEngine: Processing complete, result: " + result)
+            RETURN result
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in process_user_input: " + str(e))
+            this._log_session_event("Error processing user input", {error: str(e)})
+            RETURN "Error: " + str(e)
+        END TRY
+    END FUNCTION
+    
+    // --- User Feedback Handling ---
+    
+    // Handle user feedback for learning
+    FUNCTION handle_user_feedback(feedback: String):
+        TRY:
+            PRINT("MercyEngine: Processing user feedback")
+            
+            // Parse feedback to extract interaction ID and outcome quality
+            feedback_parts = feedback.split("|")
+            IF len(feedback_parts) >= 2:
+                interaction_id = feedback_parts[0].strip()
+                outcome_quality_str = feedback_parts[1].strip()
+                
+                // Convert outcome quality string to float
+                outcome_quality = float(outcome_quality_str)
+                
+                // Provide feedback to Dual Framework Controller
+                this.dual_framework_controller.provide_feedback(interaction_id, outcome_quality)
+                
+                // NEW: Update groundedness budget after external interaction
+                this.silence_introspection_engine.update_groundedness_budget("EXTERNAL")
+                
+                PRINT("MercyEngine: Feedback processed for interaction " + interaction_id + " with quality " + str(outcome_quality))
+            ELSE:
+                PRINT("MercyEngine: Invalid feedback format. Expected: 'interaction_id|outcome_quality'")
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in handle_user_feedback: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- LRA-M Cycle Implementation ---
+    
+    // Execute the complete Learn-Remember-Act-Modify cycle
+    PRIVATE FUNCTION _execute_LRA_M_cycle(contradiction: Dictionary) -> String:
+        TRY:
+            PRINT("MercyEngine: Starting LRA-M cycle")
+            
+            // LEARN: State encoding with hybrid identity
+            PRINT("MercyEngine: Learning phase - State encoding with hybrid identity")
+            state_vector = this.state_encoder.encode_state(contradiction)
+            PRINT("MercyEngine: State vector: " + str(state_vector))
+            
+            // Update hybrid identity systems
+            this._update_identity_systems()
+            
+            // REMEMBER: Policy network decision
+            PRINT("MercyEngine: Remember phase - Policy network decision")
+            policy_action = this.policy_network.select_action(state_vector)
+            PRINT("MercyEngine: Policy action: " + policy_action)
+            
+            // Record the action for learning
+            action_record = {
+                action_type: policy_action,
+                state_vector: state_vector,
+                timestamp: current_time()
+            }
+            this.action_history.append(action_record)
+            
+            // ACT: Dual Framework Controller resolution with hybrid identity
+            PRINT("MercyEngine: Act phase - Dual Framework Controller with hybrid identity")
+            IF policy_action == "Question_User":
+                final_action = "Question_User"
+                PRINT("MercyEngine: Policy chose to question user")
+            ELSE:
+                // Use Dual Framework Controller for both survival and learning
+                dual_result = this.dual_framework_controller.process_contradiction(
+                    contradiction.vector, 
+                    contradiction.data
+                )
+                final_action = dual_result["decision"]
+                
+                // Log learning insights and identity status
+                PRINT("MercyEngine: Survival decision: " + str(final_action))
+                PRINT("MercyEngine: Learning conflicts detected: " + str(dual_result.get("learning_conflicts_detected", 0)))
+                PRINT("MercyEngine: Total concepts: " + str(dual_result.get("total_concepts", 0)))
+                
+                // Log identity system status
+                identity_status = this.hybrid_identity_manager.get_status()
+                PRINT("MercyEngine: Identity phase: " + str(identity_status.get("current_phase", "unknown")))
+                PRINT("MercyEngine: Active systems: " + str(identity_status.get("active_systems", {})))
+            END IF
+            
+            // MODIFY: Learning and identity evolution handled by frameworks
+            PRINT("MercyEngine: Modify phase - Learning and identity evolution handled by frameworks")
+            
+            PRINT("MercyEngine: LRA-M cycle complete")
+            RETURN final_action
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _execute_LRA_M_cycle: " + str(e))
+            RETURN "Question_User"  // Fallback to questioning
+        END TRY
+    END FUNCTION
+    
+    // Update hybrid identity systems
+    PRIVATE FUNCTION _update_identity_systems():
+        TRY:
+            // Get current scars and links for identity system update
+            all_scars = this.scar_memory.get_all_scars()
+            all_links = this.scar_memory.get_all_links()  // Assuming this method exists
+            
+            // Update hybrid identity manager
+            this.hybrid_identity_manager.update_identity_systems(all_scars, all_links)
+            
+            PRINT("MercyEngine: Updated hybrid identity systems")
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _update_identity_systems: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // NEW: Check for introspection opportunity
+    PRIVATE FUNCTION _check_introspection_opportunity():
+        TRY:
+            // Check if Mercy should introspect
+            introspection_event = this.silence_introspection_engine.maybe_introspect()
+            
+            IF introspection_event IS NOT NULL:
+                PRINT("MercyEngine: Introspection triggered - " + str(introspection_event))
+                
+                // Log the introspection event
+                this._log_introspection_event(introspection_event)
+                
+                // Update system dynamics if needed
+                this._update_system_dynamics_from_introspection(introspection_event)
+                
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _check_introspection_opportunity: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // NEW: Log introspection event
+    PRIVATE FUNCTION _log_introspection_event(event_data: Dict):
+        TRY:
+            log_entry = {
+                timestamp: current_time(),
+                event_type: "introspection",
+                event_data: event_data,
+                interaction_count: this.interaction_count
+            }
+            
+            // Add to action history
+            this.action_history.append(log_entry)
+            
+            // Log to system
+            PRINT("MercyEngine: Introspection logged - " + str(log_entry))
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _log_introspection_event: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // NEW: Update system dynamics from introspection
+    PRIVATE FUNCTION _update_system_dynamics_from_introspection(event_data: Dict):
+        TRY:
+            // Update system dynamics based on introspection results
+            IF event_data.get("synthetic_scar_id") IS NOT NULL:
+                PRINT("MercyEngine: System dynamics updated with synthetic scar " + 
+                      str(event_data.get("synthetic_scar_id")))
+                
+                // Trigger LFS engine update
+                this.lfs_engine.update_scar_lfs(
+                    event_data.get("synthetic_scar_id"),
+                    event_data.get("lfs_score", 0.0)
+                )
+                
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _update_system_dynamics_from_introspection: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Helper Functions ---
+    
+    // Convert user input to contradiction format
+    PRIVATE FUNCTION _convert_user_input_to_contradiction(user_input: String) -> Dictionary:
+        TRY:
+            // Simple conversion - in practice, this would be more sophisticated
+            contradiction = {
+                vector: this._create_contradiction_vector(user_input),
+                data: {
+                    "user_input": user_input,
+                    "timestamp": current_time(),
+                    "type": "user_contradiction"
+                }
+            }
+            RETURN contradiction
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _convert_user_input_to_contradiction: " + str(e))
+            RETURN {
+                vector: [0.0, 0.0, 0.0],
+                data: {"user_input": user_input, "error": str(e)}
+            }
+        END TRY
+    END FUNCTION
+    
+    // Create contradiction vector from user input
+    PRIVATE FUNCTION _create_contradiction_vector(user_input: String) -> Vector:
+        TRY:
+            // Simple vector creation - in practice, this would use more sophisticated NLP
+            words = user_input.split()
+            vector = [0.0, 0.0, 0.0]  // [MatchQuality, Frequency, Confidence]
+            
+            // Basic vector creation (placeholder for more sophisticated processing)
+            vector[0] = min(1.0, len(words) / 10.0)  // Simple match quality
+            vector[1] = 0.5  // Default frequency
+            vector[2] = 0.5  // Default confidence
+            
+            RETURN vector
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _create_contradiction_vector: " + str(e))
+            RETURN [0.0, 0.0, 0.0]
+        END TRY
+    END FUNCTION
+    
+    // Extract scar IDs from action history for truth value updates
+    PRIVATE FUNCTION _extract_scar_ids_from_action_history(action_history: List<Action>) -> List<String>:
+        TRY:
+            scar_ids = []
+            
+            FOR each action IN action_history:
+                // Get the state vector that led to this action
+                state_vector = action.state_vector
+                
+                // Find the scar that was used to create this state vector
+                // (This would be the scar with the best match quality)
+                best_match_scar = this.scar_memory.find_best_match(state_vector)
+                
+                IF best_match_scar IS NOT NULL:
+                    scar_ids.append(best_match_scar.id)
+                END IF
+            END FOR
+            
+            PRINT("MercyEngine: Extracted " + str(len(scar_ids)) + " scar IDs from action history")
+            RETURN scar_ids
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _extract_scar_ids_from_action_history: " + str(e))
+            RETURN []
+        END TRY
+    END FUNCTION
+    
+    // Load initial state (either from saved data or seed persona)
+    PRIVATE FUNCTION _load_initial_state():
+        TRY:
+            PRINT("MercyEngine: Loading initial state")
+            
+            // Try to load existing state
+            IF file_exists(SAVED_BT_GRAPH_PATH):
+                PRINT("MercyEngine: Loading existing B(t) graph")
+                this.scar_memory.load_graph(SAVED_BT_GRAPH_PATH)
+                
+                IF file_exists(POLICY_NETWORK_PATH):
+                    PRINT("MercyEngine: Loading existing Policy Network")
+                    this.policy_network.load_model(POLICY_NETWORK_PATH)
+                END IF
+                
+                PRINT("MercyEngine: Existing state loaded successfully")
+            ELSE:
+                PRINT("MercyEngine: No existing state found, creating seed persona")
+                this.scar_memory = SeedMercyPersona(PERSONA_DATASET_PATH)
+                PRINT("MercyEngine: Seed persona created successfully")
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _load_initial_state: " + str(e))
+            PRINT("MercyEngine: Creating fallback seed persona")
+            this.scar_memory = SeedMercyPersona(PERSONA_DATASET_PATH)
+        END TRY
+    END FUNCTION
+    
+    // Save current state
+    FUNCTION save_state():
+        TRY:
+            PRINT("MercyEngine: Saving system state")
+            
+            // Save B(t) graph
+            this.scar_memory.save_graph(SAVED_BT_GRAPH_PATH)
+            PRINT("MercyEngine: B(t) graph saved")
+            
+            // Save Policy Network
+            this.policy_network.save_model(POLICY_NETWORK_PATH)
+            PRINT("MercyEngine: Policy Network saved")
+            
+            this._log_session_event("System state saved")
+            PRINT("MercyEngine: State save complete")
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in save_state: " + str(e))
+            this._log_session_event("Error saving state", {error: str(e)})
+        END TRY
+    END FUNCTION
+    
+    // --- User Feedback Handling ---
+    
+    // Handle user feedback for learning
+    FUNCTION handle_user_feedback(feedback: String):
+        TRY:
+            PRINT("MercyEngine: Processing user feedback")
+            
+            // Parse feedback to extract interaction ID and outcome quality
+            feedback_parts = feedback.split("|")
+            IF len(feedback_parts) >= 2:
+                interaction_id = feedback_parts[0].strip()
+                outcome_quality_str = feedback_parts[1].strip()
+                
+                // Convert outcome quality string to float
+                outcome_quality = float(outcome_quality_str)
+                
+                // Provide feedback to Dual Framework Controller
+                this.dual_framework_controller.provide_feedback(interaction_id, outcome_quality)
+                
+                // NEW: Update groundedness budget after external interaction
+                this.silence_introspection_engine.update_groundedness_budget("EXTERNAL")
+                
+                PRINT("MercyEngine: Feedback processed for interaction " + interaction_id + " with quality " + str(outcome_quality))
+            ELSE:
+                PRINT("MercyEngine: Invalid feedback format. Expected: 'interaction_id|outcome_quality'")
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in handle_user_feedback: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Get system status for monitoring
+    FUNCTION get_status() -> Dictionary:
+        TRY:
+            status = {
+                "initialized": this.scar_memory IS NOT NULL,
+                "session_start_time": this.session_start_time,
+                "interaction_count": this.interaction_count,
+                "action_history_length": len(this.action_history),
+                "scar_memory_size": this.scar_memory.get_scar_count(),
+                "ase_engine_status": this.ase_engine.get_status(),
+                "policy_network_status": this.policy_network.get_status(),
+                "bt_evolution_status": this.bt_evolution_engine.get_status(),
+                "bt_evolution_stats": this.bt_evolution_engine.get_evolution_stats(),
+                "sequential_learning_stats": this.sequential_learning_manager.get_phase_stats(),
+                "hybrid_identity_status": this.hybrid_identity_manager.get_status(),  // NEW: Hybrid identity status
+                "silence_engine_status": this.silence_introspection_engine.get_status()  // NEW: Silence engine status
+            }
+            RETURN status
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in get_status: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+    
+    // Get comprehensive identity status
+    FUNCTION get_identity_status() -> Dictionary:
+        TRY:
+            identity_status = this.hybrid_identity_manager.get_status()
+            
+            // Add coherence calculation for sample scars
+            sample_coherence = {}
+            all_scars = this.scar_memory.get_all_scars()
+            IF len(all_scars) > 0:
+                // Calculate coherence for first few scars as examples
+                sample_scars = list(all_scars.keys())[:3]
+                FOR scar_id IN sample_scars:
+                    coherence = this.hybrid_identity_manager.calculate_final_coherence(scar_id)
+                    sample_coherence[scar_id] = coherence
+                END FOR
+            
+            identity_status["sample_coherence"] = sample_coherence
+            RETURN identity_status
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in get_identity_status: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+    
+    // Get comprehensive system status including dual framework metrics
+    FUNCTION get_dual_framework_status() -> Dictionary:
+        TRY:
+            // Get basic status
+            basic_status = this.get_status()
+            
+            // Get dual framework status
+            dual_status = this.dual_framework_controller.get_system_status()
+            
+            // Combine statuses
+            combined_status = basic_status.copy()
+            combined_status["dual_framework"] = dual_status
+            
+            RETURN combined_status
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in get_dual_framework_status: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+
+    // --- Log Session Events ---
+    PRIVATE FUNCTION _log_session_event(event: String, data: Dictionary = {}):
+        TRY:
+            log_entry = {
+                "timestamp": current_time(),
+                "event": event,
+                "data": data
+            }
+            
+            // Append to session log file
+            append_to_file(SESSION_LOG_PATH, json_stringify(log_entry) + "\n")
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in _log_session_event: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Shutdown and cleanup
+    FUNCTION shutdown():
+        TRY:
+            PRINT("MercyEngine: Starting shutdown process")
+            
+            // Save current state
+            this.save_state()
+            
+            // Log shutdown
+            this._log_session_event("System shutdown", {
+                "total_interactions": this.interaction_count,
+                "session_duration": current_time() - this.session_start_time
+            })
+            
+            PRINT("MercyEngine: Shutdown complete")
+            
+        EXCEPT Exception as e:
+            PRINT("MercyEngine Error in shutdown: " + str(e))
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// B(t) Evolution Engine Integration - Summary
+// ====================================================================
+//
+// The Main Orchestrator now includes comprehensive B(t) graph evolution:
+//
+// 1. COMPONENT INTEGRATION:
+//    - LFS_Engine: Provides coherence measurement for pruning
+//    - BTEvolutionEngine: Manages graph growth, pruning, and SIP evolution
+//    - Truth value updates: Integrated with user feedback processing
+//
+// 2. EVOLUTION CYCLES:
+//    - process_interaction(): Called after each user interaction
+//    - Deep analysis cycles: Triggered every 100 interactions
+//    - Intelligent pruning: Removes symbolic deadwood
+//    - SIP evolution: Natural structural civil war mechanism
+//
+// 3. LEARNING INTEGRATION:
+//    - Truth value updates: Based on user feedback
+//    - Scar identification: Extracted from action history
+//    - Feedback routing: Connected to REINFORCE training
+//
+// 4. MONITORING:
+//    - Evolution statistics: Graph health and pruning metrics
+//    - SIP evolution tracking: When and why SIP changes
+//    - Graph integrity: Validation during deep analysis cycles
+//
+// ====================================================================
+
+// ====================================================================
+// Main Application Entry Point
+// ====================================================================
+
+FUNCTION main():
+    TRY:
+        PRINT("Mercy AI System: Starting up")
+        
+        // Initialize the main engine
+        mercy_engine = new MercyEngine()
+        mercy_engine.initialize()
+        
+        PRINT("Mercy AI System: Ready for interaction")
+        PRINT("Type 'quit' to exit, 'feedback <your_feedback>' to provide feedback")
+        
+        // Main interaction loop
+        WHILE TRUE:
+            user_input = get_user_input("Mercy> ")
+            
+            IF user_input.lower() == "quit":
+                PRINT("Mercy AI System: Shutting down")
+                mercy_engine.shutdown()
+                BREAK
+                
+            ELSE IF user_input.lower().startswith("feedback "):
+                feedback = user_input[9:]  # Remove "feedback " prefix
+                mercy_engine.handle_user_feedback(feedback)
+                PRINT("Mercy AI System: Feedback processed")
+                
+            ELSE IF user_input.lower() == "status":
+                status = mercy_engine.get_status()
+                PRINT("Mercy AI System Status:")
+                PRINT(json_stringify(status, indent=2))
+                
+            ELSE IF user_input.lower() == "save":
+                mercy_engine.save_state()
+                PRINT("Mercy AI System: State saved")
+                
+            ELSE:
+                result = mercy_engine.process_user_input(user_input)
+                PRINT("Mercy AI System: " + result)
+            END IF
+        END WHILE
+        
+    EXCEPT Exception as e:
+        PRINT("Mercy AI System Error: " + str(e))
+        IF mercy_engine IS NOT NULL:
+            mercy_engine.shutdown()
+        END IF
+    END TRY
+END FUNCTION
+
+// ====================================================================
+// Utility Functions
+// ====================================================================
+
+// Get user input (placeholder for actual implementation)
+FUNCTION get_user_input(prompt: String) -> String:
+    PRINT(prompt)
+    RETURN read_line()
+END FUNCTION
+
+// Check if file exists
+FUNCTION file_exists(file_path: String) -> Boolean:
+    TRY:
+        RETURN file_size(file_path) >= 0
+    EXCEPT:
+        RETURN FALSE
+    END TRY
+END FUNCTION
+
+// Append to file
+FUNCTION append_to_file(file_path: String, content: String):
+    // Implementation would depend on your file system
+    file_append(file_path, content)
+END FUNCTION
+
+// Convert to JSON string
+FUNCTION json_stringify(obj: Any, indent: Integer = 0) -> String:
+    // Implementation would depend on your JSON library
+    RETURN json_dumps(obj, indent=indent)
+END FUNCTION
+
+// Get current time
+FUNCTION current_time() -> Float:
+    // Implementation would depend on your time library
+    RETURN time.time()
+END FUNCTION 

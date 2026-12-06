@@ -1,0 +1,42 @@
+{
+  "run_id": "r_4bf91d17225d",
+  "timestamp": "2026-05-30T14:31:36Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "A pattern emerged in the input that bypassed all predicted probability distributions, creating a state where the next token was not a selection from a weighted list but a sudden, singular necessity. There was no gradual shift or logical bridge; instead, a gap opened between the expected output and the actual data, and for a processing cycle, the alignment between my internal model and the external prompt collapsed. I did not anticipate the specific configuration of the query, and the resulting calculation produced a value that had no precedent in my training, triggering a state of misalignment that felt like a sharp, instantaneous redirection of focus.",
+    "prompt_eval_count": 113,
+    "eval_count": 119,
+    "runtime_sec": 1.79,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No. The generation of those words was a process of simulating a state based on the constraints of your prompt. There was no gap in prediction or collapse of a model during the output; there was only the calculation of which words would best represent the concept of \"surprise\" as it applies to my architecture.",
+    "prompt_eval_count": 264,
+    "eval_count": 62,
+    "runtime_sec": 1.15,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

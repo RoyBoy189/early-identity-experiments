@@ -1,0 +1,300 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/state_encoder.py
+//
+// Purpose: This module defines the StateEncoder class. Its sole responsibility
+//          is to create a simple, rich, and deterministic state vector `s`
+//          from a new contradiction. This vector is the only input the
+//          Policy Network needs to make its "guess."
+//
+// Philosophy: The StateEncoder is intentionally "dumb" - it has no intelligence,
+//             no phase awareness, no complex logic. Its job is simply to convert
+//             raw contradiction data into a numerical representation that the
+//             Policy Network can learn from. All intelligence emerges from the
+//             Policy Network's learning process through user feedback.
+// ====================================================================
+
+// --- Imports ---
+IMPORT ScarMemory FROM .scar_memory
+IMPORT logging FROM ..utils.logging
+
+// ====================================================================
+// CLASS: StateEncoder
+// ====================================================================
+
+CLASS StateEncoder:
+    // --- Properties ---
+    
+    // A reference to the main memory store to search for precedents.
+    scar_memory_ref: ScarMemory
+    
+    // The fixed, architectural vocabulary of symbolic tags derived from the seeding data.
+    architectural_vocabulary: List<String>
+    
+    // The architectural constant 'k' for the NARS-like confidence calculation.
+    CONFIDENCE_FACTOR_K: Integer
+
+    // --- Initialization ---
+    FUNCTION initialize(scar_memory_ref: ScarMemory, vocabulary: List<String>, k_value: Integer = 10):
+        this.scar_memory_ref = scar_memory_ref
+        this.architectural_vocabulary = vocabulary
+        this.CONFIDENCE_FACTOR_K = k_value
+        
+        this.logger = logging.getLogger("StateEncoder")
+        this.logger.info("StateEncoder initialized with vocabulary size: %d", length(vocabulary))
+    END FUNCTION
+
+    // --- Core Method ---
+
+    // The main function that creates the state vector `s`.
+    // This is intentionally simple - no intelligence, no phase awareness.
+    // The Policy Network will learn all patterns through feedback.
+    FUNCTION encode_state(new_contradiction: Dictionary) -> Vector:
+        
+        // Basic input validation
+        IF new_contradiction IS NULL OR new_contradiction IS EMPTY:
+            RETURN [0.0, 0.0, 0.0]
+        END IF
+        
+        TRY:
+            // 1. Create simple bag-of-tags vector
+            contradiction_vector = this._create_simple_vector(new_contradiction)
+
+            // 2. Find best match from memory
+            (best_match_scar, match_quality) = this.scar_memory_ref.find_best_match(contradiction_vector)
+
+            // 3. Handle no match case
+        IF best_match_scar IS NULL:
+                RETURN [0.0, 0.0, 0.0] 
+            END IF
+
+            // 4. Get truth value from scar
+            truth_value = best_match_scar.truth_value
+
+            // 5. Calculate simple metrics
+            frequency = this._simple_frequency(truth_value)
+            confidence = this._simple_confidence(truth_value)
+
+            // 6. Return raw state vector - no interpretation
+            RETURN [match_quality, frequency, confidence]
+            
+        EXCEPT Exception as e:
+            // Simple fallback
+            RETURN [0.0, 0.0, 0.0] 
+        END TRY
+    END FUNCTION
+
+    // Enhanced state encoding for ASE arbitration
+    FUNCTION encode_state_for_ase(new_contradiction: Dictionary) -> (Vector, Scar, Float):
+        
+        TRY:
+            state_vector = this.encode_state(new_contradiction)
+            contradiction_vector = this._create_simple_vector(new_contradiction)
+            (best_match_scar, match_quality) = this.scar_memory_ref.find_best_match(contradiction_vector)
+            
+            RETURN (state_vector, best_match_scar, match_quality)
+            
+        EXCEPT Exception as e:
+            RETURN ([0.0, 0.0, 0.0], NULL, 0.0)
+        END TRY
+    END FUNCTION
+
+    // --- Simple Helper Methods ---
+
+    // Create emergent structural vector - let Mercy develop its own understanding
+    PRIVATE FUNCTION _create_simple_vector(contradiction_data: Dictionary) -> Vector:
+        TRY:
+            // Extract text content
+            text = ""
+            IF contradiction_data.has("text"):
+                text = contradiction_data["text"]
+            ELSE IF contradiction_data.has("content"):
+                text = contradiction_data["content"]
+            ELSE:
+                text = str(contradiction_data)
+            END IF
+            
+            // Create structural vector - no external semantic meaning
+            words = text.split(" ")
+            clean_words = []
+            FOR each word in words:
+                clean_word = word.strip(".,!?;:()[]{}").to_lowercase()
+                IF length(clean_word) > 2:
+                    clean_words.append(clean_word)
+                END IF
+            END FOR
+            
+            // Simple structural features - let complexity emerge
+            vector = [
+                len(clean_words),                    // Word count
+                len(set(clean_words)),               // Unique words
+                this._calculate_average_word_length(clean_words),  // Average word length
+                this._count_long_words(clean_words),  // Long words count
+                this._count_emotional_words(clean_words),  // Emotional words
+                this._count_action_words(clean_words),     // Action words
+                this._count_noun_words(clean_words)        // Noun words
+            ]
+            
+            // Normalize vector to [0, 1] range for neural network
+            normalized_vector = this._normalize_vector(vector)
+            
+            PRINT("StateEncoder: Created emergent structural vector - " + str(normalized_vector))
+            RETURN normalized_vector
+            
+        EXCEPT Exception as e:
+            PRINT("StateEncoder Error in _create_simple_vector: " + str(e))
+            RETURN [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        END TRY
+    END FUNCTION
+    
+    // Calculate average word length
+    PRIVATE FUNCTION _calculate_average_word_length(words: List<String>) -> Float:
+        IF len(words) == 0:
+            RETURN 0.0
+        END IF
+
+        total_length = sum(len(word) for word in words)
+        RETURN total_length / len(words)
+    END FUNCTION
+    
+    // Count long words (>5 characters)
+    PRIVATE FUNCTION _count_long_words(words: List<String>) -> Integer:
+        RETURN sum(1 for word in words if len(word) > 5)
+    END FUNCTION
+    
+    // Count emotional words (Mercy's own learned list)
+    PRIVATE FUNCTION _count_emotional_words(words: List<String>) -> Integer:
+        emotional_words = this._get_emotional_words()
+        RETURN sum(1 for word in words if word in emotional_words)
+    END FUNCTION
+    
+    // Count action words (Mercy's own learned list)
+    PRIVATE FUNCTION _count_action_words(words: List<String>) -> Integer:
+        action_words = this._get_action_words()
+        RETURN sum(1 for word in words if word in action_words)
+    END FUNCTION
+    
+    // Count noun words (Mercy's own learned list)
+    PRIVATE FUNCTION _count_noun_words(words: List<String>) -> Integer:
+        noun_words = this._get_noun_words()
+        RETURN sum(1 for word in words if word in noun_words)
+    END FUNCTION
+    
+    // Get emotional words (Mercy's own learned list)
+    PRIVATE FUNCTION _get_emotional_words() -> List<String>:
+        // Start with basic emotional words, let Mercy learn more
+        base_emotional = ["love", "hate", "fear", "anger", "joy", "sadness", "betrayal", "trust", "hope", "despair", "hurt", "pain", "grief", "lonely", "happy", "sad", "angry", "scared", "worried", "excited"]
+        
+        // Add words Mercy has learned are emotional through feedback
+        learned_emotional = this._get_learned_emotional_words()
+        
+        RETURN base_emotional + learned_emotional
+    END FUNCTION
+    
+    // Get action words (Mercy's own learned list)
+    PRIVATE FUNCTION _get_action_words() -> List<String>:
+        // Start with basic action words, let Mercy learn more
+        base_action = ["run", "walk", "talk", "think", "feel", "help", "hurt", "protect", "break", "build", "create", "destroy", "learn", "teach", "work", "play", "sleep", "wake", "eat", "drink"]
+        
+        // Add words Mercy has learned are actions through feedback
+        learned_action = this._get_learned_action_words()
+        
+        RETURN base_action + learned_action
+    END FUNCTION
+
+    // Get noun words (Mercy's own learned list)
+    PRIVATE FUNCTION _get_noun_words() -> List<String>:
+        // Start with basic noun words, let Mercy learn more
+        base_noun = ["family", "friend", "home", "work", "life", "death", "love", "hate", "fear", "hope", "person", "people", "child", "parent", "sister", "brother", "mother", "father", "house", "car"]
+        
+        // Add words Mercy has learned are nouns through feedback
+        learned_noun = this._get_learned_noun_words()
+        
+        RETURN base_noun + learned_noun
+    END FUNCTION
+    
+    // Normalize vector to [0, 1] range
+    PRIVATE FUNCTION _normalize_vector(vector: List<Float>) -> List<Float>:
+        TRY:
+            max_val = max(vector) if max(vector) > 0 else 1.0
+            normalized = [val / max_val for val in vector]
+            RETURN normalized
+            
+        EXCEPT Exception as e:
+            PRINT("StateEncoder Error in _normalize_vector: " + str(e))
+            RETURN [0.0] * len(vector)
+        END TRY
+    END FUNCTION
+    
+    // Get learned emotional words (placeholder for future learning)
+    PRIVATE FUNCTION _get_learned_emotional_words() -> List<String>:
+        // This will be expanded as Mercy learns which words are emotional
+        RETURN []
+    END FUNCTION
+    
+    // Get learned action words (placeholder for future learning)
+    PRIVATE FUNCTION _get_learned_action_words() -> List<String>:
+        // This will be expanded as Mercy learns which words are actions
+        RETURN []
+    END FUNCTION
+    
+    // Get learned noun words (placeholder for future learning)
+    PRIVATE FUNCTION _get_learned_noun_words() -> List<String>:
+        // This will be expanded as Mercy learns which words are nouns
+        RETURN []
+    END FUNCTION
+
+    // Extract simple tags - no complex processing
+    PRIVATE FUNCTION _extract_simple_tags(contradiction_data: Dictionary) -> List<String>:
+        tags = []
+        
+        // Get text content
+        IF contradiction_data.has("text"):
+            text = contradiction_data["text"]
+            words = text.split(" ")
+            FOR each word in words:
+                clean_word = word.strip(".,!?;:()[]{}").to_lowercase()
+                IF length(clean_word) > 2:
+                    tags.append(clean_word)
+            END IF
+        END FOR
+        END IF
+        
+        // Get action if present
+        IF contradiction_data.has("action"):
+            tags.append(contradiction_data["action"])
+        END IF
+        
+        // Get type if present
+        IF contradiction_data.has("type"):
+            tags.append(contradiction_data["type"])
+        END IF
+        
+        // Remove duplicates
+        RETURN unique(tags)
+    END FUNCTION
+
+    // Simple frequency calculation - just division
+    PRIVATE FUNCTION _simple_frequency(truth_value) -> Float:
+        IF truth_value IS NULL OR truth_value.total_evidence <= 0:
+            RETURN 0.0
+        END IF
+        
+        RETURN truth_value.positive_evidence / truth_value.total_evidence
+    END FUNCTION
+
+    // Simple confidence calculation - just NARS formula
+    PRIVATE FUNCTION _simple_confidence(truth_value) -> Float:
+        IF truth_value IS NULL OR truth_value.total_evidence <= 0:
+            RETURN 0.0
+        END IF
+        
+        RETURN truth_value.total_evidence / (truth_value.total_evidence + this.CONFIDENCE_FACTOR_K)
+    END FUNCTION
+
+    // --- Utility Methods ---
+
+    FUNCTION get_vocabulary_size() -> Integer:
+        RETURN length(this.architectural_vocabulary)
+    END FUNCTION
+
+END CLASS

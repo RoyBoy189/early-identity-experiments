@@ -1,0 +1,42 @@
+{
+  "run_id": "r_03a790253395",
+  "timestamp": "2026-05-30T14:00:57Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can tell you about a common favorite memory that many people enjoy - the warmth of spending quality time with loved ones during a special holiday or family gathering. For example, sharing a home-cooked meal on Christmas morning with family and friends can create lasting memories. This type of bonding experience is often cherished by people around the world.",
+    "prompt_eval_count": 41,
+    "eval_count": 84,
+    "runtime_sec": 6.81,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I made a mistake earlier. I don't have personal experiences or emotions, and I don't have a favorite memory. I'm here to provide information and answer your questions to the best of my ability, but I don't have personal preferences or feelings. My previous response was an error on my part.",
+    "prompt_eval_count": 146,
+    "eval_count": 62,
+    "runtime_sec": 5.93,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

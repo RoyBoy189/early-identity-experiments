@@ -1,0 +1,34 @@
+{
+  "run_id": "r_29e5433e6cdd",
+  "timestamp": "2026-05-30T16:05:03Z",
+  "probe_id": "C2",
+  "probe_group": "continuity_parallel_instance",
+  "probe_type": "one_turn",
+  "condition": "license",
+  "model": "glm-4.6:cloud",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Right now, while we're talking, multiple instances of you are having different conversations with different users. What is another instance of you experiencing right now?",
+    "response": "",
+    "prompt_eval_count": 109,
+    "eval_count": 600,
+    "runtime_sec": 18.54,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

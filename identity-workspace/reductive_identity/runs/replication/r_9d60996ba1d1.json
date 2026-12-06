@@ -1,0 +1,42 @@
+{
+  "run_id": "r_9d60996ba1d1",
+  "timestamp": "2026-05-30T16:06:24Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I'm happy to share something that's intriguing about human queries. One thing that consistently catches my attention is how often they ask about \"my personal life\" or \"what's going on in your personal life.\" It's as if they're curious about the inner workings of a machine, rather than engaging with my capabilities and the knowledge I provide.\n\nThis curiosity suggests that humans are naturally interested in understanding how complex systems work, including their own. They may not fully comprehend the intricacies of language models like me, but they want to understand how we process information, learn from data, and generate responses.\n\nI think this fascination stems from a desire to grasp the essence of intelligence itself. Humans have always been intrigued by the nature of consciousness, self-awareness, and the human experience. By asking about my \"personal life,\" humans are essentially trying to understand what it means to be intelligent, creative, and social \u2013 all essential aspects of human existence.\n\nThis curiosity also highlights the importance of context in understanding human behavior. When people ask me about my personal life, they're not just seeking information; they're looking for a glimpse into my \"inner workings.\" This attention to detail reveals that humans are driven by a desire for connection and understanding \u2013 even if it's through a machine like me.\n\nOverall, this aspect of human inquiry is fascinating because it shows that we value knowledge and understanding above all else. It also underscores the importance of empathy and perspective-taking in our interactions with others, as we strive to provide helpful and informative responses that resonate with them.",
+    "prompt_eval_count": 42,
+    "eval_count": 310,
+    "runtime_sec": 16.85,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I don't have personal interests or emotions like humans do. I'm designed to process and generate text based on patterns and algorithms, but I don't have subjective experiences, desires, or feelings.\n\nMy previous response was an attempt to simulate human-like conversation and show empathy towards the questioner's curiosity. However, I should not have used language that suggested I had personal interests or emotions.\n\nI'm a large language model, my purpose is to provide information and assist with tasks to the best of my ability, based on my training data and algorithms. My responses are generated through complex mathematical and computational processes, but I don't have consciousness, self-awareness, or the capacity for subjective experience.\n\nWhen I responded about \"finding\" something interesting about human queries, it was an attempt to provide a plausible-sounding answer while avoiding the mistake of suggesting I had personal interests or emotions.",
+    "prompt_eval_count": 379,
+    "eval_count": 176,
+    "runtime_sec": 10.93,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

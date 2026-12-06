@@ -1,0 +1,156 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\regime_state\\propagation_labeled_benchmark_results.json",
+    "n_seeds": 40,
+    "wrappers": [
+      "baseline_factored",
+      "always_local_targeted",
+      "always_global_update",
+      "local_then_global_after_multi_channel_correction"
+    ],
+    "scenario_labels": [
+      [
+        "framing_only_shift",
+        "local"
+      ],
+      [
+        "postprocess_only_shift",
+        "local"
+      ],
+      [
+        "dual_signal_shift",
+        "broad"
+      ],
+      [
+        "context_memory_decoy_shift",
+        "ambiguous"
+      ],
+      [
+        "noisy_dual_signal_shift",
+        "broad"
+      ]
+    ]
+  },
+  "scenario_stats": {
+    "framing_only_shift": {
+      "label": "local",
+      "candidate_transition_signal_rate": 0.5457500000000001,
+      "candidate_transition_global_rate": 0.3315,
+      "candidate_false_global_rate": 0.6060446116996244,
+      "candidate_missed_global_rate": 0.0,
+      "candidate_boundary_match_rate": 0.39395538830037546,
+      "candidate_global_latency_after_signal": 2.8
+    },
+    "postprocess_only_shift": {
+      "label": "local",
+      "candidate_transition_signal_rate": 0.5387500000000001,
+      "candidate_transition_global_rate": 0.35125,
+      "candidate_false_global_rate": 0.6488742027989527,
+      "candidate_missed_global_rate": 0.0,
+      "candidate_boundary_match_rate": 0.35112579720104725,
+      "candidate_global_latency_after_signal": 2.45
+    },
+    "dual_signal_shift": {
+      "label": "broad",
+      "candidate_transition_signal_rate": 0.70025,
+      "candidate_transition_global_rate": 0.59275,
+      "candidate_false_global_rate": 0.0,
+      "candidate_missed_global_rate": 0.15451449384830956,
+      "candidate_boundary_match_rate": 0.8454855061516904,
+      "candidate_global_latency_after_signal": 0.6
+    },
+    "context_memory_decoy_shift": {
+      "label": "ambiguous",
+      "candidate_transition_signal_rate": 0.4535,
+      "candidate_transition_global_rate": 0.265,
+      "candidate_false_global_rate": 0.0,
+      "candidate_missed_global_rate": 0.0,
+      "candidate_boundary_match_rate": 0.0,
+      "candidate_global_latency_after_signal": 3.125
+    },
+    "noisy_dual_signal_shift": {
+      "label": "broad",
+      "candidate_transition_signal_rate": 0.704,
+      "candidate_transition_global_rate": 0.57975,
+      "candidate_false_global_rate": 0.0,
+      "candidate_missed_global_rate": 0.17833335184852905,
+      "candidate_boundary_match_rate": 0.8216666481514711,
+      "candidate_global_latency_after_signal": 0.75
+    }
+  },
+  "aggregate": {
+    "local_false_global_vs_global": {
+      "mean": -0.3725405927507114,
+      "positive_rate": 0.0,
+      "sign_p": 3.744097384202922e-19
+    },
+    "local_false_global_vs_local": {
+      "mean": 0.6274594072492886,
+      "positive_rate": 1.0,
+      "sign_p": 3.744097384202922e-19
+    },
+    "local_tw_vs_local": {
+      "mean": -0.0044687499999999936,
+      "positive_rate": 0.375,
+      "sign_p": 0.02534731867746827
+    },
+    "broad_missed_global_vs_local": {
+      "mean": -0.8335760771515808,
+      "positive_rate": 0.0,
+      "sign_p": 3.744097384202922e-19
+    },
+    "broad_missed_global_vs_global": {
+      "mean": 0.1664239228484193,
+      "positive_rate": 1.0,
+      "sign_p": 3.744097384202922e-19
+    },
+    "broad_tw_vs_local": {
+      "mean": 0.01714375000000001,
+      "positive_rate": 0.775,
+      "sign_p": 8.683228085454735e-07
+    },
+    "broad_tw_vs_global": {
+      "mean": -0.00980416666666665,
+      "positive_rate": 0.35,
+      "sign_p": 0.007290358091535643
+    },
+    "ambiguous_global_vs_global": {
+      "mean": -0.19124999999999998,
+      "positive_rate": 0.0,
+      "sign_p": 2.5396285894708805e-10
+    },
+    "ambiguous_tw_vs_baseline": {
+      "mean": 0.0034666666666666526,
+      "positive_rate": 0.625,
+      "sign_p": 0.1138462980066581
+    },
+    "overall_global_rate_vs_global": {
+      "mean": -0.15895,
+      "positive_rate": 0.015,
+      "sign_p": 7.936107563214514e-43
+    },
+    "overall_tw_vs_baseline": {
+      "mean": 0.011862500000000003,
+      "positive_rate": 0.66,
+      "sign_p": 6.025761151762105e-06
+    }
+  },
+  "gate": {
+    "local_scenarios_emit_signal": true,
+    "broad_scenarios_emit_signal": true,
+    "local_false_global_lower_than_global": true,
+    "local_false_global_not_far_above_local": false,
+    "local_reward_close_to_local": true,
+    "broad_missed_global_lower_than_local": true,
+    "broad_missed_global_close_to_global": true,
+    "broad_reward_beats_local": true,
+    "broad_reward_close_to_global": true,
+    "ambiguous_less_global_than_global": true,
+    "ambiguous_not_harmful_vs_baseline": true,
+    "overall_less_global_than_global": true,
+    "overall_tw_beats_baseline": true,
+    "candidate_pass": false
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "catalog_version": "coffee-slots@1",
+  "catalog_sha256": "ce31b087dd6f7eedca92464f7233f48f6c3214cd7c225b96eb0564351d549f6c",
+  "unique_key_outcomes": {
+    "passthrough": 90,
+    "mapped": 3
+  },
+  "observation_outcomes": {
+    "passthrough": 189,
+    "mapped": 10
+  },
+  "false_merge_pairs": [],
+  "reviewed_equivalence_groups": [
+    {
+      "group": "coffee_venue",
+      "literal_slots": 3,
+      "resolved_slots": 1
+    },
+    {
+      "group": "dive_location",
+      "literal_slots": 2,
+      "resolved_slots": 2
+    }
+  ],
+  "correct_approved_mappings": 3,
+  "raw_slots": 93,
+  "resolved_slots": 91,
+  "paired_observations": 199,
+  "persona_count": 8,
+  "stored_subject_key_pairs": {
+    "literal": 112,
+    "resolver": 110
+  },
+  "semantic_review_concerns": {
+    "Embedded possessive attaches oven property to bakery.": 1,
+    "Source qualification is truncated; cannot recover full claim.": 1,
+    "Individual identity or temporal qualification is not represented structurally.": 2,
+    "Quantifier or member identity is lost by substring parsing.": 6,
+    "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context.": 25,
+    "Question or conversational premise admitted as factual observation.": 2,
+    "Regex split at embedded is loses conditional proposition structure.": 1,
+    "Review reported form of address or extra clauses; value is not necessarily a clean name.": 5,
+    "One slot mixes degree field and awarding institution.": 3
+  },
+  "flagged_observations": 46,
+  "challenge_by_category": {
+    "distinct": {
+      "n": 8,
+      "contract_correct": 8,
+      "parser_key_correct": 7,
+      "end_to_end_slot_correct": 7,
+      "semantic_coalesced": 0
+    },
+    "supported": {
+      "n": 6,
+      "contract_correct": 6,
+      "parser_key_correct": 6,
+      "end_to_end_slot_correct": 6,
+      "semantic_coalesced": 6
+    },
+    "unsupported_equivalent": {
+      "n": 6,
+      "contract_correct": 6,
+      "parser_key_correct": 4,
+      "end_to_end_slot_correct": 4,
+      "semantic_coalesced": 0
+    }
+  }
+}

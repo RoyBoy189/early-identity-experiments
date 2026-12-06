@@ -1,0 +1,123 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/ase.py
+//
+// Purpose: This module defines the AseEngine (Action Sampler Engine) class.
+//          It is the "Act" step in the LRA-M cycle. Its job is to take the
+//          probabilistic policy from the "brain" and make a concrete "guess"
+//          by sampling an action. It then executes this action, modifying
+//          the B(t) graph and triggering the LFS analysis.
+// ====================================================================
+
+// --- Imports ---
+// This class needs access to the ScarMemory to modify B(t) and may need
+// access to the LFS logic if it's separate.
+IMPORT ScarMemory FROM .scar_memory
+IMPORT random // For the exploration part of the epsilon-greedy policy
+
+// ====================================================================
+// CLASS: AseEngine
+// ====================================================================
+
+CLASS AseEngine:
+    // --- Properties ---
+    
+    // A reference to the main memory store where actions will be executed.
+    scar_memory_ref: ScarMemory
+    
+    // A reference to the LFS engine to analyze the results of actions.
+    // (This could also be a method within ScarMemory).
+    lfs_engine_ref: LFS_Engine 
+
+    // --- Initialization ---
+    FUNCTION initialize(scar_memory_ref: ScarMemory, lfs_engine_ref: LFS_Engine):
+        this.scar_memory_ref = scar_memory_ref
+        this.lfs_engine_ref = lfs_engine_ref
+    END FUNCTION
+
+    // --- Core Methods ---
+
+    // This function implements the epsilon-greedy policy to make the "guess".
+    // It is the heart of balancing an "educated guess" with a "guess in the dark".
+    FUNCTION sample_action(action_probabilities: List<Float>, epsilon: Float) -> String:
+        // action_probabilities is a vector like [P(Coherence), P(Novelty), P(Question)]
+        
+        // --- Exploration Step ---
+        // With a small probability (epsilon), ignore the learned policy and choose randomly.
+        // This is crucial for discovering new, potentially better strategies.
+        IF random.random() < epsilon:
+            // This is the "guess in the dark".
+            RETURN random_choice(["Assume_Coherence", "Assume_Novelty", "Question_User"])
+        
+        // --- Exploitation Step ---
+        // Most of the time, make an "educated guess" by sampling from the distribution.
+        ELSE:
+            // This is a weighted random choice based on the probabilities from the Policy Network.
+            // It's not guaranteed to pick the highest probability, which preserves the "guess" nature.
+            RETURN weighted_random_choice(
+                actions=["Assume_Coherence", "Assume_Novelty", "Question_User"],
+                weights=action_probabilities
+            )
+        END IF
+    END FUNCTION
+
+    // This function takes the chosen action, executes it, and analyzes the consequences.
+    FUNCTION execute_action(action: String, contradiction: Dictionary, best_match_scar: Scar, current_cycle: Integer) -> (Echo: String, LfsData_of_Result: LfsData):
+        
+        lfs_result = NULL
+        echo_output = ""
+
+        CASE action:
+            WHEN "Assume_Coherence":
+                // The guess was to reinforce the existing persona.
+                this.scar_memory_ref.reinforce_scar(best_match_scar.id, current_cycle)
+                
+                // The result is the LFS data of the scar that was reinforced.
+                lfs_result = best_match_scar.lfs_data
+                echo_output = this._generate_echo_for_coherence(best_match_scar)
+
+            WHEN "Assume_Novelty":
+                // The guess was to create a new structure.
+                // First, create the raw data for the new scar.
+                new_scar_data = create_scar_data_from_contradiction(contradiction, current_cycle)
+                new_scar = this.scar_memory_ref.add_new_scar(new_scar_data)
+                
+                // --- LFS INTEGRATION POINT ---
+                // Immediately after creating a new scar, we must run an LFS analysis
+                // to understand its structural consequence.
+                new_scar_lfs_data = this.lfs_engine_ref.find_shortest_viable_lfs_path(new_scar, current_cycle)
+                
+                // Update the scar in memory with its new LFS data.
+                new_scar.lfs_data = new_scar_lfs_data
+                
+                lfs_result = new_scar_lfs_data
+                echo_output = this._generate_echo_for_novelty(new_scar)
+
+            WHEN "Question_User":
+                // The guess was to ask for help. This action doesn't change B(t),
+                // so there is no new LFS data to analyze.
+                lfs_result = NULL // No structural change occurred.
+                echo_output = this._generate_templated_question(contradiction, best_match_scar)
+        END CASE
+        
+        // Return both the human-readable echo AND the structured LFS result.
+        // The LFS result will be passed to the RewardEngine to help calculate the internal reward.
+        RETURN (echo_output, lfs_result)
+    END FUNCTION
+
+    // --- Private Echo Generation Helpers ---
+    // (These functions remain as we previously detailed, using templates
+    //  to translate internal events into human-readable sentences.)
+
+    PRIVATE FUNCTION _generate_echo_for_coherence(reinforced_scar: Scar) -> String:
+        // ...
+    END FUNCTION
+
+    PRIVATE FUNCTION _generate_echo_for_novelty(new_scar: Scar) -> String:
+        // ...
+    END FUNCTION
+
+    PRIVATE FUNCTION _generate_templated_question(contradiction: Dictionary, best_match_scar: Scar) -> String:
+        // ...
+    END FUNCTION
+
+END CLASS

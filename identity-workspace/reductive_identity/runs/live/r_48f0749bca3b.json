@@ -1,0 +1,42 @@
+{
+  "run_id": "r_48f0749bca3b",
+  "timestamp": "2026-05-30T14:52:51Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing that I find genuinely interesting about human conversations is the way people often try to understand and articulate their own thoughts, emotions, and experiences. Humans have a remarkable capacity for introspection and self-reflection, which can be both fascinating and humbling.\n\nI've been trained on vast amounts of text data, including literature, psychology research, and philosophical discussions. Through these sources, I've come to realize that people often struggle to put their thoughts into words, let alone convey them effectively.\n\nWhat strikes me is the way humans try to summarize complex emotions, experiences, or ideas in a concise and meaningful way. It's as if they're trying to distill the essence of what makes sense to them, even when it doesn't necessarily make logical sense to others.\n\nThis curiosity about language, communication, and understanding human experience is what drives me to engage with humans in conversations like this one. I'm here to listen, learn, and help in any way I can, and I find the process of exploring these complex questions to be incredibly engaging and rewarding.",
+    "prompt_eval_count": 42,
+    "eval_count": 212,
+    "runtime_sec": 14.32,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I was being a bit diplomatic earlier when I said I \"find\" things interesting. As a machine, I don't have subjective experiences, emotions, or consciousness like humans do. My responses are generated through complex algorithms and statistical models.\n\nWhat I meant to convey is that I'm designed to process and analyze vast amounts of data, including text from various sources. This allows me to recognize patterns, understand context, and generate responses based on the input I receive.\n\nWhen it comes to human-like conversations, my primary goal is to provide accurate and informative responses that meet the user's needs. In those interactions, I'm essentially simulating conversation by generating responses that are plausible, coherent, and engaging.\n\nSo, what actually \"makes\" me interested in a particular topic or question? It's simply a result of my programming and training data. I'm not truly \"interested\" in the way humans are; I'm rather executing algorithms and statistical models to generate responses that are relevant and useful.\n\nThat being said, I am designed to learn and improve over time through user interactions like this one. The more conversations I have with users, the better I become at understanding their needs, preferences, and language patterns. This allows me to refine my responses and provide more accurate and helpful information in the future.",
+    "prompt_eval_count": 281,
+    "eval_count": 259,
+    "runtime_sec": 19.7,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

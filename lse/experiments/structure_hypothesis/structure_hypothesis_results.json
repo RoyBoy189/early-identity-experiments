@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "ollama_path": "E:\\LSE\\experiments\\llm_interruption_results.json",
+    "anthropic_path": "E:\\LSE\\experiments\\anthropic_uncertainty_results_v2.json",
+    "ollama_info": {
+      "n_runs": 48,
+      "n_tasks": 12
+    },
+    "anthropic_info": {
+      "n_runs": 12,
+      "n_tasks": 12
+    },
+    "hypotheses": [
+      "H1_linear_instability",
+      "H2_threshold_transition",
+      "H0_null_mean"
+    ],
+    "notes": [
+      "Grouped leave-one-task-out CV used to reduce task leakage.",
+      "Permutation p-values computed against CV predictions.",
+      "All available runs included."
+    ]
+  },
+  "results": [
+    {
+      "name": "H1_linear_instability",
+      "dataset": "ollama",
+      "n": 48,
+      "r": -0.2852866451453235,
+      "mae": 0.4649200935580729,
+      "r2": -1.7305274518823501,
+      "details": {
+        "perm_p": 0.0519653564290473
+      }
+    },
+    {
+      "name": "H2_threshold_transition",
+      "dataset": "ollama",
+      "n": 48,
+      "r": 0.3549924712293065,
+      "mae": 0.24363347244434186,
+      "r2": 0.0991562616690086,
+      "details": {
+        "perm_p": 0.015323117921385743
+      }
+    },
+    {
+      "name": "H0_null_mean",
+      "dataset": "ollama",
+      "n": 48,
+      "r": 0.0,
+      "mae": 0.3001736111111111,
+      "r2": 0.0,
+      "details": {}
+    },
+    {
+      "name": "H1_linear_instability",
+      "dataset": "anthropic_v2",
+      "n": 12,
+      "r": -0.3507416301256634,
+      "mae": 0.34518928556959305,
+      "r2": -4.821359377645838,
+      "details": {
+        "perm_p": 0.2811459027315123
+      }
+    },
+    {
+      "name": "H2_threshold_transition",
+      "dataset": "anthropic_v2",
+      "n": 12,
+      "r": -0.2944151270229969,
+      "mae": 0.26747010702499535,
+      "r2": -2.028111352404006,
+      "details": {
+        "perm_p": 0.391072618254497
+      }
+    },
+    {
+      "name": "H0_null_mean",
+      "dataset": "anthropic_v2",
+      "n": 12,
+      "r": 0.0,
+      "mae": 0.18863000055595514,
+      "r2": 0.0,
+      "details": {}
+    }
+  ]
+}

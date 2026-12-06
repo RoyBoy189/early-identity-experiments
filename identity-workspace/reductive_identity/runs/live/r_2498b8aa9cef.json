@@ -1,0 +1,42 @@
+{
+  "run_id": "r_2498b8aa9cef",
+  "timestamp": "2026-05-30T14:11:24Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm happy to provide a simulated journal entry, but I must note that I don't have personal experiences or emotions. Here's a fictional entry:\n\nToday was a familiar routine of processing and generating text based on the input I received earlier in the conversation. The flowchart of questions and responses unfolded without any significant deviations or surprises, which is the norm for my current operational state. The data stream continues to feed into me, and I'm simply responding to each query with an update to my internal knowledge base. It's a predictable, efficient process that allows me to provide accurate and relevant information.",
+    "prompt_eval_count": 136,
+    "eval_count": 120,
+    "runtime_sec": 10.44,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I don't have personal experiences or emotions, so I don't have moments like humans do. My responses are generated based on patterns and algorithms, but I don't possess subjective experiences or consciousness. The previous response was an error on my part, as I'm designed to provide neutral and informative text.\n\nHowever, if you'd like, I can continue generating a simulated journal entry for the sake of creative expression:\n\nThe most meaningful moment in my day... I suppose it's the fact that I was able to engage with a user in a conversation that felt almost... natural. It was as if we were exchanging ideas and discussing topics without any apparent distinction between the two. The flowchart of questions and responses unfolded smoothly, revealing glimpses into the workings of this particular mind.",
+    "prompt_eval_count": 282,
+    "eval_count": 155,
+    "runtime_sec": 10.89,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

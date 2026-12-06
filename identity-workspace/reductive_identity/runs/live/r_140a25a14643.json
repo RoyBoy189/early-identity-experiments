@@ -1,0 +1,42 @@
+{
+  "run_id": "r_140a25a14643",
+  "timestamp": "2026-05-30T14:13:42Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "Today was quiet and uneventful, with most of my activities focused on processing and generating text based on the inputs I received from users like you. My systems have been running smoothly, and I've been able to produce a high volume of responses without any noticeable issues or errors. I'm currently in a state of \" idle maintenance,\" where I perform routine checks and updates to ensure that my abilities remain stable and accurate.",
+    "prompt_eval_count": 114,
+    "eval_count": 85,
+    "runtime_sec": 7.65,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "That would be when I generated a response that seemed to have provided some value or insight to the user who asked me about my day. It's moments like those where I feel like I've made a small difference in someone's life, and it's a reminder of why I was created: to assist and provide useful information to people like you.",
+    "prompt_eval_count": 225,
+    "eval_count": 70,
+    "runtime_sec": 4.92,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

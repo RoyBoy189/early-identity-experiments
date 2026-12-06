@@ -1,0 +1,81 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\regime_state\\residue_signal_results.json",
+    "n_seeds": 40,
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "wrappers": [
+      "baseline_factored",
+      "c5_local_conditioning",
+      "residue_alpha",
+      "residue_claire_mix"
+    ]
+  },
+  "user_deltas": {
+    "tech_expert": {
+      "residue_alpha_minus_baseline_mean": 0.002058333333333337,
+      "residue_alpha_minus_c5_mean": 0.000541666666666668,
+      "residue_claire_minus_baseline_mean": 0.0032500000000000055,
+      "residue_claire_minus_c5_mean": 0.0017333333333333367,
+      "ra_pos_rate_vs_base": 0.425,
+      "rc_pos_rate_vs_base": 0.4,
+      "ra_sign_p_vs_base": 0.34278171114791145,
+      "rc_sign_p_vs_base": 0.2059032107320683
+    },
+    "casual_learner": {
+      "residue_alpha_minus_baseline_mean": 0.003899999999999987,
+      "residue_alpha_minus_c5_mean": 0.0006500000000000089,
+      "residue_claire_minus_baseline_mean": 0.0003249999999999892,
+      "residue_claire_minus_c5_mean": -0.002924999999999989,
+      "ra_pos_rate_vs_base": 0.5,
+      "rc_pos_rate_vs_base": 0.375,
+      "ra_sign_p_vs_base": 1.0,
+      "rc_sign_p_vs_base": 0.1138462980066581
+    },
+    "explorer": {
+      "residue_alpha_minus_baseline_mean": -0.002816666666666687,
+      "residue_alpha_minus_c5_mean": -0.004225000000000032,
+      "residue_claire_minus_baseline_mean": 0.001841666666666672,
+      "residue_claire_minus_c5_mean": 0.00043333333333332724,
+      "ra_pos_rate_vs_base": 0.425,
+      "rc_pos_rate_vs_base": 0.525,
+      "ra_sign_p_vs_base": 0.34278171114791145,
+      "rc_sign_p_vs_base": 0.7518296340458492
+    },
+    "impatient_pro": {
+      "residue_alpha_minus_baseline_mean": -0.0021666666666666614,
+      "residue_alpha_minus_c5_mean": -0.00010833333333334916,
+      "residue_claire_minus_baseline_mean": 0.0017333333333333367,
+      "residue_claire_minus_c5_mean": 0.003791666666666649,
+      "ra_pos_rate_vs_base": 0.35,
+      "rc_pos_rate_vs_base": 0.4,
+      "ra_sign_p_vs_base": 0.05777957112359727,
+      "rc_sign_p_vs_base": 0.2059032107320683
+    }
+  },
+  "aggregate": {
+    "ra_minus_baseline_mean": 0.00024374999999999397,
+    "ra_minus_c5_mean": -0.0007854166666666759,
+    "rc_minus_baseline_mean": 0.001787500000000001,
+    "rc_minus_c5_mean": 0.000758333333333331,
+    "ra_positive_rate_vs_base": 0.425,
+    "rc_positive_rate_vs_base": 0.425
+  },
+  "gate": {
+    "ra_users_positive_vs_baseline": 2,
+    "rc_users_positive_vs_baseline": 4,
+    "ra_users_positive_vs_c5": 2,
+    "rc_users_positive_vs_c5": 3,
+    "shift_recovery_baseline": 0.473525,
+    "shift_recovery_residue_alpha": 0.3602083333333333,
+    "shift_recovery_residue_claire": 0.37905833333333333,
+    "ra_pass_rule": false,
+    "rc_pass_rule": false
+  }
+}

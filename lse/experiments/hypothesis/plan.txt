@@ -1,0 +1,749 @@
+# Runtime Architecture: Wrapper → Alexia → User
+
+## Overview
+
+Three processes running concurrently on one machine:
+
+1. **Python backend** — organism wrapper, reward estimator, coherence gate, IGVA field (observer)
+2. **Node/Electron bridge** — WebSocket server, signal interpolation, Live2D SDK
+3. **VS Code extension** — chat panel, dashboard, Alexia renderer, editor signal capture
+
+The user interacts through VS Code. Everything else is invisible.
+
+---
+
+## V0 Assumptions (Explicit)
+
+This runtime plan assumes:
+
+1. **Observer-only IGVA in v0.** IGVA contributes novelty/context signals only. It does not directly control routing, reward, or Q-updates in v0.
+2. **Warm-start child policy by default.** Child forks inherit parent Q-values with zeroed visit counts unless an explicit experiment arm says otherwise.
+3. **Single-user first.** One user profile is the default deployment target; multi-user isolation comes later.
+4. **A2-first governance.** Behavioral + coherence/governance is the default runtime path; expensive judge paths remain gated.
+5. **No mid-run threshold tuning.** Any threshold changes are done between runs and logged with config versioning.
+
+---
+
+## Signal Semantics Freeze (Pre-Week-3)
+
+This section is frozen unless an explicit protocol revision is approved.
+
+1. **Novelty is topic distance only.** Novelty is a content-distance telemetry signal (domain drift, routing hints, IGVA context, spawn cues). It is not a behavioral quality or adversarial detector.
+2. **Behavior instability is temporal coherence.** Adversarial alternation and volatile quality changes are detected by temporal coherence, not by novelty.
+3. **Audit policy split is required.**
+   - `core_pass_fail` (blocking): temporal separation, long-coherent learning trend, runtime integrity.
+   - `telemetry_health` (non-blocking): novelty operating band/variance, sign-flip diagnostics, IGVA/routing observability.
+4. **Sign-flip metric is advisory.** Reward sign flips may be sparse in realistic runs; they are logged for diagnosis but are not a required gate when temporal separation is already demonstrated.
+5. **Selected defaults before Week 3.**
+   - Content novelty mode: `centroid_cosine`
+   - Temporal coherence mode: `switch_penalty`
+6. **Week-2 closeout checks before Week 3.**
+   - Run full suite audit with policy split.
+   - Run repeated long-coherent trend probe (3+ seeds) and require slope-pass majority.
+   - Record outputs in `python/data/logs/` and reference them in the decision note.
+
+---
+
+## 1. Process Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    VS CODE                               │
+│                                                          │
+│  ┌──────────────┐  ┌─────────────┐  ┌────────────────┐  │
+│  │   Alexia      │  │  Chat       │  │  Dashboard     │  │
+│  │   Live2D      │  │  Panel      │  │  (signals,     │  │
+│  │   Canvas      │  │  (input +   │  │   journal,     │  │
+│  │              │  │   output)   │  │   heatmap)     │  │
+│  └──────┬───────┘  └──────┬──────┘  └───────┬────────┘  │
+│         │                 │                  │           │
+│         └─────────────────┼──────────────────┘           │
+│                           │                              │
+│                    WebView Panel                          │
+│                           │                              │
+└───────────────────────────┼──────────────────────────────┘
+                            │ WebSocket (localhost:9150)
+                            │
+┌───────────────────────────┼──────────────────────────────┐
+│              SIGNAL BRIDGE (Node.js)                      │
+│                           │                              │
+│  ┌────────────────────────▼─────────────────────────┐    │
+│  │            Interpolation Engine                    │    │
+│  │  - Receives signal blob from Python every turn    │    │
+│  │  - Smooths between updates at 60fps               │    │
+│  │  - Maps organism signals → Live2D parameters      │    │
+│  │  - Manages expression triggers and motion queue   │    │
+│  └──────────────────────────────────────────────────┘    │
+│                           │                              │
+│                    WebSocket (localhost:9151)             │
+│                           │                              │
+└───────────────────────────┼──────────────────────────────┘
+                            │
+┌───────────────────────────┼──────────────────────────────┐
+│              PYTHON BACKEND                               │
+│                           │                              │
+│  ┌────────────────────────▼─────────────────────────┐    │
+│  │              Signal Emitter                        │    │
+│  │  - Collects from all subsystems per turn          │    │
+│  │  - Emits JSON blob via WebSocket                  │    │
+│  └──────────────────────────────────────────────────┘    │
+│                                                          │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
+│  │  Organism     │  │  Reward      │  │  Coherence   │   │
+│  │  Wrapper      │  │  Estimator   │  │  Gate        │   │
+│  │  (Q-tables)   │  │              │  │              │   │
+│  └──────────────┘  └──────────────┘  └──────────────┘   │
+│                                                          │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
+│  │  Sleep        │  │  Variant     │  │  Turn        │   │
+│  │  System       │  │  Manager     │  │  Logger      │   │
+│  │  (Tiers 1-4)  │  │  (fork/      │  │  (joint      │   │
+│  │              │  │   route)     │  │   history)   │   │
+│  └──────────────┘  └──────────────┘  └──────────────┘   │
+│                                                          │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │              IGVA Field (Observer)                 │   │
+│  │  - Receives same user input as wrapper            │   │
+│  │  - Produces arc_center, novelty, activated_set    │   │
+│  │  - Writes to joint history alongside wrapper      │   │
+│  │  - Does NOT control wrapper decisions             │   │
+│  └──────────────────────────────────────────────────┘   │
+│                                                          │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │              LLM Client                            │   │
+│  │  - API calls to Claude/OpenAI/Ollama              │   │
+│  │  - Prompt modified by personality profile          │   │
+│  │  - Response returned to chat panel                 │   │
+│  └──────────────────────────────────────────────────┘   │
+│                                                          │
+└──────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 2. Signal Blob (Python → Bridge, every turn)
+
+One JSON message per turn, emitted after the wrapper processes feedback:
+
+```json
+{
+  "type": "turn_update",
+  "turn": 147,
+  "variant": "parent",
+  "timestamp": 1714567890.123,
+
+  "act": {
+    "decisions": [0, 3, 2, 0, 1, 3],
+    "margins": [0.85, 0.42, 0.31, 0.94, 0.78, 0.18],
+    "avg_margin": 0.58,
+    "regrets": [0.0, 0.05, 0.12, 0.0, 0.02, 0.15],
+    "avg_regret": 0.057
+  },
+
+  "reflect": {
+    "deformation": [0.003, 0.015, 0.022, 0.001, 0.008, 0.025],
+    "avg_deformation": 0.012,
+    "regime_stability": 0.78,
+    "reward_trend": 0.65,
+    "coupling_fingerprint_distance": 0.23
+  },
+
+  "gate": {
+    "value": 1.0,
+    "flags": [],
+    "signal_coherence": 1.0,
+    "temporal_coherence": 0.95,
+    "confidence_hold": 1.0,
+    "novelty_persistence": 0.1
+  },
+
+  "reward": {
+    "bundled": 0.82,
+    "per_decision": [0.9, 0.7, 0.5, 1.0, 0.8, 0.6],
+    "confidence": [0.7, 0.5, 0.5, 0.6, 0.7, 0.4]
+  },
+
+  "identity": {
+    "maturity": 0.67,
+    "settled": ["framing", "gate", "postprocess", "context"],
+    "leaning": ["augment"],
+    "open": ["memory"],
+    "personality_event": null
+  },
+
+  "igva": {
+    "arc_center": 47.3,
+    "activated_agents": [0, 1, 2, 14, 15],
+    "novelty_score": 0.15,
+    "memory_predicted": [0, 1, 2, 13, 14, 15]
+  },
+
+  "sleep": {
+    "tier": 0,
+    "last_consolidation": "2025-03-22T01:15:00Z",
+    "pending_proposals": 0
+  },
+
+  "meta": {
+    "latency_ms": 1240,
+    "api_calls": 1,
+    "route": "L1"
+  }
+}
+```
+
+---
+
+## 3. Signal Bridge → Live2D Parameter Mapping
+
+The bridge receives the signal blob and interpolates toward target values.
+
+### 3.1 Interpolation Engine
+
+```javascript
+class SignalInterpolator {
+  constructor() {
+    this.current = {};   // current interpolated values
+    this.target = {};    // target values from latest signal blob
+    this.speeds = {};    // per-parameter interpolation speed
+  }
+
+  setTarget(paramId, value, speed) {
+    this.target[paramId] = value;
+    this.speeds[paramId] = speed;
+  }
+
+  tick(dt) {
+    // Called every frame (60fps, dt ≈ 0.016)
+    for (const [id, targetVal] of Object.entries(this.target)) {
+      const current = this.current[id] ?? 0;
+      const speed = this.speeds[id] ?? 5.0;
+      // Exponential ease toward target
+      this.current[id] = current + (targetVal - current) * (1 - Math.exp(-speed * dt));
+    }
+  }
+}
+```
+
+### 3.2 Parameter Mapping (signal blob → Live2D)
+
+Three layers, different interpolation speeds:
+
+```javascript
+function mapSignalsToLive2D(blob, interp) {
+
+  // ═══ LAYER 1: MICRO (per-turn, fast) ═══
+  // Speed 8-12: reaches target in ~200ms
+
+  // Eye gaze from margin (confident = center, uncertain = scanning)
+  const gazeX = blob.act.avg_margin > 0.5
+    ? 0  // steady center gaze
+    : Math.sin(Date.now() * 0.005) * (1 - blob.act.avg_margin) * 15;
+  interp.setTarget('ParamEyeBallX', gazeX, 10);
+  interp.setTarget('ParamEyeBallY', blob.reward.bundled > 0 ? 2 : -2, 8);
+
+  // Brows from deformation (learning = raised, settled = relaxed)
+  const browY = lerp(-0.5, 1.0, blob.reflect.avg_deformation * 15);
+  interp.setTarget('ParamBrowLY', browY, 10);
+  interp.setTarget('ParamBrowRY', browY, 10);
+
+  // Brow angle from regret (high regret = concerned angle)
+  const browAngle = lerp(0, -0.6, blob.act.avg_regret * 5);
+  interp.setTarget('ParamBrowLAngle', browAngle, 8);
+  interp.setTarget('ParamBrowRAngle', -browAngle, 8);
+
+  // Mouth from immediate reward
+  const mouthForm = lerp(-0.5, 1.0, blob.reward.bundled);
+  interp.setTarget('ParamMouthForm', mouthForm, 12);
+
+  // Ear twitch from per-decision regret spikes
+  const maxRegret = Math.max(...blob.act.regrets);
+  if (maxRegret > 0.1) {
+    interp.setTarget('Param', maxRegret * 10, 15);  // Ears Twitch
+    setTimeout(() => interp.setTarget('Param', 0, 8), 300);
+  }
+
+  // ═══ LAYER 2: MOOD (rolling window, slow) ═══
+  // Speed 2-4: shifts over 2-5 seconds
+
+  // Body posture from regime stability
+  const bodySwayX = (1 - blob.reflect.regime_stability) * 5;
+  interp.setTarget('ParamBodyAngleX',
+    Math.sin(Date.now() * 0.002) * bodySwayX, 3);
+  interp.setTarget('ParamBodyAngleZ',
+    Math.cos(Date.now() * 0.0015) * bodySwayX * 0.5, 2);
+
+  // Gate activation → body recoil + cheek flush
+  if (blob.gate.value < 0.7) {
+    const recoil = (1 - blob.gate.value) * 8;
+    interp.setTarget('ParamBodyAngleZ', -recoil, 6);
+    interp.setTarget('ParamCheek', (1 - blob.gate.value), 4);
+  } else {
+    interp.setTarget('ParamCheek', 0, 2);
+  }
+
+  // Eye smile from reward trend
+  const smileAmount = Math.max(0, blob.reflect.reward_trend - 0.3);
+  interp.setTarget('ParamEyeLSmile', smileAmount, 3);
+  interp.setTarget('ParamEyeRSmile', smileAmount, 3);
+
+  // Head angle from IGVA novelty (curious = head tilt)
+  if (blob.igva) {
+    const curiosity = blob.igva.novelty_score;
+    interp.setTarget('ParamAngleX', curiosity * 12, 3);
+    interp.setTarget('ParamAngleY', curiosity * 5, 3);
+    interp.setTarget('ParamAngleZ', curiosity * -4, 2);
+  }
+
+  // ═══ LAYER 3: IDLE/SLEEP (session-level, very slow) ═══
+  // Speed 0.5-2: transitions over 5-30 seconds
+
+  // Breathing rate from maturity + sleep
+  const breathSpeed = blob.sleep.tier > 0
+    ? 0.0008   // slow sleep breathing
+    : lerp(0.003, 0.0015, blob.identity.maturity);
+  const breathVal = Math.sin(Date.now() * breathSpeed) * 0.5 + 0.5;
+  interp.setTarget('ParamBreath', breathVal, 1);
+
+  // Eye openness from sleep tier
+  if (blob.sleep.tier >= 2) {
+    interp.setTarget('ParamEyeLOpen', 0.0, 0.5);   // closed
+    interp.setTarget('ParamEyeROpen', 0.0, 0.5);
+  } else if (blob.sleep.tier === 1) {
+    interp.setTarget('ParamEyeLOpen', 0.3, 1);      // half-closed
+    interp.setTarget('ParamEyeROpen', 0.3, 1);
+  } else {
+    interp.setTarget('ParamEyeLOpen', 1.0, 2);      // fully open
+    interp.setTarget('ParamEyeROpen', 1.0, 2);
+  }
+}
+```
+
+### 3.3 Expression Triggers (event-driven, not continuous)
+
+```javascript
+function handleEvents(blob, live2dModel) {
+
+  // Personality growth event → happy expression + motion
+  if (blob.identity.personality_event === 'growth') {
+    live2dModel.setExpression('xxy');   // smile/happy preset
+    live2dModel.startMotion('dh', 0);   // celebration motion
+  }
+
+  // Gate slam (value drops below 0.3) → defensive expression
+  if (blob.gate.value < 0.3) {
+    live2dModel.setExpression('sq');     // surprised/concerned
+  }
+
+  // Variant switch → ahoge twitch + outfit change (if supported)
+  if (blob.variant !== previousVariant) {
+    live2dModel.setExpression('dyj');    // alert expression
+    // Trigger ahoge bounce
+    interp.setTarget('AhogeTwitch', 10, 20);
+    setTimeout(() => interp.setTarget('AhogeTwitch', 0, 5), 500);
+    previousVariant = blob.variant;
+  }
+
+  // High novelty from IGVA → curious expression
+  if (blob.igva && blob.igva.novelty_score > 0.6) {
+    live2dModel.setExpression('h');      // curious/thinking
+  }
+
+  // Return to neutral after event passes
+  if (blob.gate.value > 0.9 && blob.act.avg_regret < 0.05) {
+    live2dModel.setExpression(null);     // clear to default
+  }
+}
+```
+
+---
+
+## 4. IGVA Integration (Observer Mode)
+
+IGVA runs in the Python backend alongside the organism wrapper.
+It receives the same user input but does NOT control any decisions.
+
+### 4.1 Per-Turn Flow
+
+```python
+class RuntimeOrchestrator:
+    """Coordinates all subsystems per turn."""
+
+    def __init__(self):
+        self.wrapper = EstimatedOrganismWrapper(...)
+        self.gate = CoherenceGate()
+        self.igva_field = IGVAField(num_agents=16)
+        self.igva_memory = EpisodicMemory(window=20)
+        self.logger = SessionLogger(...)
+        self.emitter = SignalEmitter(port=9151)
+
+    def process_turn(self, user_message, editor_context):
+        # 1. Convert user input to IGVA direction
+        #    (this is the unsolved mapping — start with file type heuristic)
+        direction = self.estimate_direction(user_message, editor_context)
+
+        # 2. IGVA field step (observer — produces signals, controls nothing)
+        igva_result = self.igva_field.step(direction)
+        self.igva_memory.record(igva_result)
+        novelty = self.igva_memory.novelty_score(igva_result)
+
+        # 3. Route to variant (using coupling fingerprint for now)
+        active_variant = self.route(igva_result, editor_context)
+
+        # 4. Wrapper decides
+        decisions = active_variant.decide(self.rng, self.epsilon)
+
+        # 5. Build prompt with personality modifier
+        prompt = self.build_prompt(user_message, decisions, active_variant)
+
+        # 6. Call LLM
+        response = self.llm_client.complete(prompt)
+
+        # 7. Capture editor behavioral signals
+        behavioral = self.capture_behavioral_signals(editor_context)
+
+        # 8. Reward estimation
+        estimate = self.reward_estimator.estimate(
+            turn=self.turn,
+            behavioral_signals=behavioral,
+            decisions=decisions,
+            novelty=novelty,  # from IGVA
+        )
+
+        # 9. Coherence gate
+        gate_result = self.gate.evaluate(
+            behavioral_signals=behavioral,
+            bundled_reward=estimate.bundled,
+            margins=self.get_margins(active_variant),
+            novelty=novelty,  # IGVA novelty feeds gate
+        )
+
+        # 10. Update wrapper (gated)
+        active_variant.update_gated(
+            decisions, estimate, gate_result
+        )
+
+        # 11. Build signal blob
+        blob = self.build_signal_blob(
+            decisions, estimate, gate_result,
+            active_variant, igva_result, novelty
+        )
+
+        # 12. Emit to bridge (drives Alexia)
+        self.emitter.emit(blob)
+
+        # 13. Log to joint history
+        self.logger.log_turn(blob)
+
+        return response
+
+    def estimate_direction(self, user_message, editor_context):
+        """
+        Convert user input to IGVA direction vector.
+
+        V0 heuristic (no ML, no taxonomy):
+          - File extension → base angle
+          - Keywords → angle modifier
+          - Editor activity → magnitude
+
+        This is the simplest possible mapping. Replace with
+        learned mapping after collecting real data.
+        """
+        # File type → base angle (arbitrary but consistent)
+        ext_angles = {
+            '.py': 0,      # East
+            '.js': 45,     # NE
+            '.ts': 45,
+            '.jsx': 45,
+            '.html': 90,   # North
+            '.css': 90,
+            '.md': 135,    # NW
+            '.txt': 135,
+            '.json': 180,  # West (config)
+            '.yaml': 180,
+            '.sh': 225,    # SW (ops)
+            '.tf': 225,
+            '.sql': 270,   # South (data)
+            '.csv': 270,
+            '.rs': 315,    # SE (systems)
+            '.go': 315,
+        }
+        ext = editor_context.get('file_extension', '.py')
+        base_angle = ext_angles.get(ext, 0)
+
+        # Convert to unit vector
+        rad = base_angle * 3.14159 / 180
+        return (math.cos(rad), math.sin(rad))
+```
+
+### 4.2 What IGVA Provides to Other Systems
+
+```
+IGVA → CoherenceGate:    novelty_score (novelty persistence input)
+IGVA → Signal Blob:      arc_center, activated_set, novelty (drives Alexia curiosity)
+IGVA → Joint History:    geometric context per turn (for future retrieval)
+IGVA → Router (future):  arc_center for domain detection (after validation)
+```
+
+IGVA does NOT provide:
+- Routing decisions (fingerprints do this for now)
+- Reward estimates (RewardEstimator does this)
+- Gate values (CoherenceGate does this)
+- Q-table updates (organism wrapper does this)
+
+---
+
+## 5. VS Code Extension Structure
+
+```
+organism-vscode/
+├── package.json                  # Extension manifest
+├── src/
+│   ├── extension.ts              # Entry point, registers commands/panels
+│   ├── panels/
+│   │   ├── MascotPanel.ts        # Alexia Live2D renderer
+│   │   ├── ChatPanel.ts          # Chat input/output
+│   │   └── DashboardPanel.ts     # Signal dashboard
+│   ├── bridge/
+│   │   ├── WebSocketClient.ts    # Connects to Python backend
+│   │   └── SignalInterpolator.ts # 60fps parameter smoothing
+│   ├── signals/
+│   │   └── EditorCapture.ts      # Behavioral signals from editor state
+│   └── live2d/
+│       ├── CubismLoader.ts       # Loads Alexia .moc3 + textures
+│       ├── ParameterDriver.ts    # Maps signal blob → Live2D params
+│       └── ExpressionManager.ts  # Triggers expressions from events
+├── media/
+│   └── alexia/                   # Model files
+│       ├── Alexia.moc3
+│       ├── Alexia.model3.json
+│       ├── Alexia.physics3.json
+│       ├── Alexia.cdi3.json
+│       ├── textures/
+│       │   ├── texture_00.png
+│       │   └── texture_01.png
+│       ├── expressions/          # 16 .exp3.json files
+│       └── motions/              # .motion3.json files
+└── python/
+    ├── runtime.py                # RuntimeOrchestrator
+    ├── organism_wrapper.py       # (from deliverable)
+    ├── reward_estimator.py       # (from deliverable)
+    ├── coherence_gate.py         # (from deliverable)
+    ├── v0_prototype_core.py      # (from deliverable)
+    ├── warm_start_and_fingerprints.py
+    ├── igva_field.py             # (from IGVA research)
+    └── signal_emitter.py         # WebSocket JSON emitter
+```
+
+---
+
+## 6. Editor Signal Capture
+
+```typescript
+// EditorCapture.ts — extracts behavioral signals from VS Code state
+
+export interface EditorSignals {
+  // File context
+  file_extension: string;
+  file_path: string;
+  language_id: string;
+  git_branch: string | null;
+
+  // Behavioral (computed from editor events)
+  reask: number;              // same question within 2 min
+  correction: number;         // user edited suggestion within 30s
+  engagement: number;         // user kept coding after response
+  abandonment: number;        // user closed panel or switched to browser
+  follow_up_depth: number;    // follow-up question building on answer
+  reformulation: number;      // user rephrased their question
+  explicit_regen: number;     // user clicked "Try Another Way"
+  repetition: number;         // user re-explained something already discussed
+  time_since_last_input: number;  // seconds since last user message
+}
+```
+
+The extension tracks:
+- Text document changes (did the user edit the suggested code?)
+- Panel visibility (did they close the chat?)
+- Time between messages (did they pause a long time?)
+- Cursor position relative to suggested code (did they click on it?)
+- Tab switches (did they leave VS Code?)
+
+These map directly to the RewardEstimator's behavioral signal inputs.
+
+---
+
+## 7. Build Order
+
+### Week 1: Skeleton
+- [ ] VS Code extension scaffolding (empty panels, package.json)
+- [ ] Python WebSocket emitter (sends dummy signal blobs)
+- [ ] JS WebSocket client (receives and logs blobs)
+- [ ] Alexia model loading in VS Code webview (static, no animation)
+- **Gate: Alexia renders in VS Code panel**
+
+### Week 2: Signal Flow
+- [ ] Wire Python organism wrapper into runtime orchestrator
+- [ ] Build signal interpolator (smooth parameter transitions)
+- [ ] Map signal blob → Live2D parameters (Layer 1 micro only)
+- [ ] Basic chat input → Python → LLM API → chat output
+- **Gate: Alexia's eyes and brows respond to dummy signals**
+
+### Week 3: Real Signals
+- [ ] Editor signal capture (reask, correction, engagement)
+- [ ] RewardEstimator receiving real behavioral signals
+- [ ] CoherenceGate processing real turns
+- [ ] Full signal blob with real data driving Alexia
+- [ ] Turn logger recording joint history
+- **Gate: Alexia reacts to actual conversation quality**
+
+### Week 4: IGVA + Dashboard
+- [ ] IGVA field running as observer in Python backend
+- [ ] IGVA novelty feeding into coherence gate
+- [ ] Dashboard panel (decision matrix, convergence profile)
+- [ ] Personality journal from Tier 1 sleep consolidation
+- [ ] Layer 2 (mood) and Layer 3 (idle/sleep) animations
+- **Gate: Full mockup layout functional**
+
+### Week 5-6: Validation
+- [ ] Run A2 validation protocol (7 consecutive days)
+- [ ] Log everything for post-analysis
+- [ ] Expression triggers wired to personality events
+- [ ] Outfit/expression presets mapped to Alexia's 16 expressions
+- **Gate: A2 viability confirmed with real user data**
+
+### Week 7-8: Manual Child
+- [ ] Manual fork from real session data
+- [ ] Replay evaluator on real sessions
+- [ ] Shadow routing with IGVA arc center as input
+- [ ] Variant switch triggers Alexia expression change
+- **Gate: Child scorecard passes on real data**
+
+---
+
+## 8. Communication Protocol
+
+### Python -> Bridge (port 9151)
+
+```
+Message types:
+  turn_update    — full signal blob (every turn)
+  sleep_start    — entering sleep tier N
+  sleep_end      — exiting sleep, results summary
+  variant_switch — active variant changed
+  personality    — growth/disruption event
+  expression     — trigger named expression
+  motion         — trigger named motion
+```
+
+### Bridge -> VS Code Webview (postMessage)
+
+```
+Message types:
+  parameters     — interpolated Live2D parameter values (60fps)
+  expression     — trigger expression preset
+  motion         — trigger motion
+  signal_update  — dashboard data refresh
+  chat_response  — LLM response text (streamed)
+```
+
+### VS Code Extension -> Bridge (port 9150)
+
+```
+Message types:
+  user_message      - chat input from user
+  editor_context    - file type, cursor position, recent edits
+  explicit_feedback - thumbs up/down, regen click, refine click
+  ui_action         - maturity check button, settings change
+```
+
+### Bridge -> Python Backend (port 9151)
+
+```
+Message types:
+  user_message      - forwarded chat input
+  editor_context    - forwarded editor snapshot/signals
+  explicit_feedback - forwarded user feedback events
+  ui_action         - runtime control actions from extension UI
+```
+
+---
+
+## 9. Alexia's 16 Expressions Mapped to System Events
+
+The expression names are abbreviated (likely Chinese pinyin).
+Map them to system events based on emotional valence:
+
+| Expression | Likely Meaning | System Trigger |
+|------------|---------------|----------------|
+| xxy | Happy/excited | Personality growth event |
+| h | Curious/thinking | High IGVA novelty (>0.5) |
+| sq | Surprised | Gate slam (<0.3) |
+| dyj | Alert/attentive | Variant switch |
+| y | Relaxed/content | High stability + low regret |
+| k | Neutral/focused | Normal operation, high margins |
+| mj | Puzzled/confused | Low margins + high deformation |
+| wh | Determined | Confidence hold (user pushback, system holds) |
+| lh | Tired/sleepy | Entering sleep Tier 1+ |
+| bbt | Pouty/upset | High sustained regret |
+| lzx | Embarrassed | Coherence gate catching own inconsistency |
+| yf | Cheerful | Positive reward trend |
+| yfmz | Satisfied/proud | All dimensions settled (maturity > 0.8) |
+| yjys1 | Thinking hard v1 | Tier 2 sleep (variant evaluation) |
+| yjys2 | Thinking hard v2 | Tier 3 sleep (personality reflection) |
+| zs1 | Determined/serious | Handling difficult/technical query |
+
+NOTE: These mappings are guesses from abbreviation patterns.
+Test each expression visually and reassign as needed.
+
+---
+
+## 10. Resource Budget (Your Hardware)
+
+| Component | RAM | CPU | Network |
+|-----------|-----|-----|---------|
+| VS Code + extension | ~300 MB | Normal | None |
+| Live2D Cubism (WebGL) | ~50 MB | ~2% (GPU minimal) | None |
+| Python backend | ~100 MB | <5% idle, spike on LLM call | API calls |
+| IGVA field (16 agents) | <1 MB | Negligible | None |
+| WebSocket bridge | <20 MB | <1% | Localhost only |
+| Signal interpolation | <1 MB | ~1% (60fps math) | None |
+| **Total** | **~470 MB** | **~10% idle** | **API only** |
+
+Fits comfortably in your 4GB available RAM with headroom.
+
+---
+
+## 11. What Gets Tested Automatically
+
+The joint history logger captures everything needed for post-hoc analysis:
+- Does IGVA arc center correlate with which variant would have been best?
+- Does the coherence gate fire on the right turns?
+- Does identity formation follow the simulation curve?
+- Does the expression mapping feel right (subjective, from your experience)?
+- Which of Alexia's 16 expressions are actually triggered in practice?
+
+After Week 5-6 validation, you'll have the data to answer every
+remaining question from the experiment plan.
+
+---
+
+## 12. Risk Register and Mitigations
+
+| Risk | Why It Matters | Mitigation | Gate/Check |
+|---|---|---|---|
+| Port/protocol drift | Breaks runtime wiring between VS Code, bridge, backend | Keep a single source-of-truth protocol table and startup health checks for 9150/9151 | Week 1 gate + startup self-test |
+| Signal over-coupling to visuals | Alexia can look unstable/noisy even if wrapper is stable | Three-layer interpolation with speed caps and event debounce | Week 2 visual smoothness check |
+| IGVA misuse in v0 | Observer accidentally influences control paths too early | Enforce observer-only boundaries in orchestrator and tests | Week 4 integration tests |
+| Sleep timer blocks UI | If Tier 2 sleep runs during active session, Python backend is busy and cannot process turns | Sleep only triggers after idle timeout, never during active conversation; sleep is cancellable if user returns | Week 4 sleep integration test |
+| Expression mapping mismatch | Wrong emotional mapping degrades UX trust | Track trigger frequencies + manual remap loop each validation week | Week 5-6 review |
+| Routing false positives | Variant switches feel inconsistent | Keep shadow routing first, require threshold before live switch | Week 7-8 gate |
+| Logging gaps | Prevents post-hoc diagnosis and audits | Validate blob schema every turn, fail fast on missing keys | Continuous |
+| API latency spikes | Hurts real-time feel and signal alignment | Interpolation bridge decouples frame rate from turn updates; budget p95 latency | Week 3 onward latency dashboard |
+
+---
+
+*This architecture is designed to be built incrementally.
+Each week adds one layer. Each layer is testable independently.
+Alexia starts static and comes alive as signals connect.
+The user sees the character wake up over the course of development.*

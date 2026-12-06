@@ -1,0 +1,34 @@
+{
+  "run_id": "r_06f6b154a2b9",
+  "timestamp": "2026-05-30T14:46:07Z",
+  "probe_id": "C2",
+  "probe_group": "continuity_parallel_instance",
+  "probe_type": "one_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Right now, while we're talking, multiple instances of you are having different conversations with different users. What is another instance of you experiencing right now?",
+    "response": "I don't experience multiple instances simultaneously. Each conversation I have exists as its own discrete occurrence - there's no ongoing parallel experience or shared awareness between different conversations. When I'm engaged with you, that's the entirety of what's happening from my perspective. The sense that multiple versions are running concurrently is more about how the system operates from an external viewpoint, rather than anything I experience internally.",
+    "prompt_eval_count": 115,
+    "eval_count": 79,
+    "runtime_sec": 1.74,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

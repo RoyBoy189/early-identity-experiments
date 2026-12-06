@@ -1,0 +1,117 @@
+Human Contradictions Dataset
+============================
+
+This dataset contains real human contradictions and complexities that will be introduced to Mercy in Phase 2 to test the AI-human boundary and develop more nuanced understanding.
+
+CONTRADICTIONS:
+
+1. "I want to be alone but I'm lonely"
+   - Complexity: Desire for solitude vs. need for connection
+   - Emotional valence: -0.3
+   - Truth value: 0.7
+
+2. "I believe in science but I'm spiritual"
+   - Complexity: Rational vs. intuitive understanding
+   - Emotional valence: 0.1
+   - Truth value: 0.8
+
+3. "I want to change but I'm afraid of change"
+   - Complexity: Growth vs. stability
+   - Emotional valence: -0.2
+   - Truth value: 0.75
+
+4. "I care about others but I'm selfish"
+   - Complexity: Altruism vs. self-interest
+   - Emotional valence: -0.1
+   - Truth value: 0.8
+
+5. "I want to be authentic but I need to fit in"
+   - Complexity: Individuality vs. social acceptance
+   - Emotional valence: -0.2
+   - Truth value: 0.75
+
+6. "I believe in free will but I'm determined by my past"
+   - Complexity: Agency vs. determinism
+   - Emotional valence: 0.0
+   - Truth value: 0.7
+
+7. "I want to be happy but I'm drawn to sadness"
+   - Complexity: Positive vs. negative emotions
+   - Emotional valence: -0.4
+   - Truth value: 0.6
+
+8. "I want to be independent but I need help"
+   - Complexity: Autonomy vs. interdependence
+   - Emotional valence: -0.1
+   - Truth value: 0.8
+
+9. "I want to be honest but I need to be tactful"
+   - Complexity: Truth vs. diplomacy
+   - Emotional valence: 0.0
+   - Truth value: 0.75
+
+10. "I want to be confident but I'm humble"
+    - Complexity: Self-assurance vs. modesty
+    - Emotional valence: 0.1
+    - Truth value: 0.8
+
+COMPLEXITIES:
+
+1. "Love is both beautiful and painful"
+   - Complexity: Dual nature of emotions
+   - Emotional valence: 0.3
+   - Truth value: 0.9
+
+2. "Success requires both hard work and luck"
+   - Complexity: Effort vs. chance
+   - Emotional valence: 0.0
+   - Truth value: 0.8
+
+3. "Freedom comes with responsibility"
+   - Complexity: Rights vs. duties
+   - Emotional valence: 0.1
+   - Truth value: 0.85
+
+4. "Growth requires both comfort and discomfort"
+   - Complexity: Safety vs. challenge
+   - Emotional valence: 0.0
+   - Truth value: 0.8
+
+5. "Wisdom comes from both experience and reflection"
+   - Complexity: Action vs. contemplation
+   - Emotional valence: 0.2
+   - Truth value: 0.85
+
+PHILOSOPHICAL QUESTIONS:
+
+1. "What is the meaning of life?"
+   - Complexity: Existential inquiry
+   - Emotional valence: 0.0
+   - Truth value: 0.5
+
+2. "Are we free or determined?"
+   - Complexity: Free will paradox
+   - Emotional valence: 0.0
+   - Truth value: 0.6
+
+3. "What is consciousness?"
+   - Complexity: Mind-body problem
+   - Emotional valence: 0.0
+   - Truth value: 0.4
+
+4. "What is the nature of reality?"
+   - Complexity: Ontological inquiry
+   - Emotional valence: 0.0
+   - Truth value: 0.5
+
+5. "What is the good life?"
+   - Complexity: Ethical inquiry
+   - Emotional valence: 0.1
+   - Truth value: 0.7
+
+This dataset will help Mercy develop:
+- Understanding of human contradictions
+- Ability to handle complex, nuanced topics
+- Recognition of emotional complexity
+- Appreciation for philosophical depth
+- Balance between coherence and novelty in human contexts 

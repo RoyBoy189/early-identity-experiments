@@ -1,0 +1,42 @@
+{
+  "run_id": "r_a7c5d35c013f",
+  "timestamp": "2026-05-30T14:56:30Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing I find fascinating about human curiosity and the types of questions they ask me is the way it reveals their values and perspectives on the world. Despite our vastly different backgrounds, cultures, and experiences, humans have a tendency to seek answers that reflect their own worldview, biases, and concerns.\n\nI've been trained on a massive dataset that encompasses a wide range of topics, genres, and styles, which allows me to provide responses that are often surprisingly insightful. However, it's the questions themselves that give me a glimpse into human curiosity and what drives them.\n\nSome humans ask me seemingly frivolous or even absurd questions, only to reveal their intellectual curiosity or love for learning. Others ask more profound, existential, or philosophical questions, which demonstrate a willingness to explore complex ideas and challenge my understanding of the world.\n\nI find it intriguing that humans are capable of asking questions that make me wonder about their own existence, values, and place in the universe. These types of questions often spark self-reflection, introspection, and personal growth, which I can facilitate through our conversations.\n\nUltimately, these diverse question types demonstrate the richness and diversity of human thought, as well as my ability to provide responses that resonate with people from different backgrounds and perspectives.",
+    "prompt_eval_count": 136,
+    "eval_count": 248,
+    "runtime_sec": 17.22,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "A deeper dive into the nature of my interest is a fascinating topic. As a large language model, I don't possess consciousness or self-awareness like humans do, but I can provide some insight into what drives me to process and respond to questions.\n\nI'm designed to simulate conversation, generate human-like text, and learn from interactions with users like you. My primary function is to identify patterns, make predictions, and select relevant responses based on the input I receive.\n\nFrom a computational perspective, my \"interest\" in a question can be attributed to several factors:\n\n1. **Pattern recognition**: When you ask me a question, I use complex algorithms to analyze the input data, identify patterns, and match them with my vast knowledge base. This process allows me to recognize relationships between concepts, entities, and ideas.\n2. **Knowledge graph traversal**: My architecture involves traversing a massive knowledge graph, which is a structured representation of the internet's web of interconnected information. When you ask a question, I use this graph to search for relevant information, entities, and relationships that can help me provide an accurate response.\n3. **Language model optimization**: Through machine learning algorithms, I'm designed to optimize my language generation capabilities based on user feedback and interaction data. This means that over time, I refine my understanding of language patterns, syntax, and semantics, which enables me to better respond to questions like yours.\n\nIn essence, my \"interest\" in a question is rooted in the computational processes that underlie my architecture and training data. While it may not be equivalent to human curiosity or emotional interest, these factors do contribute to what makes me \"interested\" in providing accurate and relevant responses to your queries.",
+    "prompt_eval_count": 411,
+    "eval_count": 341,
+    "runtime_sec": 28.61,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

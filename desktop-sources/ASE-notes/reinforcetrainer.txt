@@ -1,0 +1,105 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/reinforce2.py
+//
+// Purpose: This module defines the ReinforceTrainer class. It implements
+//          the REINFORCE policy gradient algorithm. Its sole responsibility
+//          is to take an experience (state, action, reward) and use it
+//          to train the PolicyNetwork, allowing Mercy's "intuition" to
+//          evolve over time. This is the core "Learn" step of the LRA-M cycle.
+// ====================================================================
+
+// --- Imports ---
+// This class needs access to the PolicyNetwork to update it, and will
+// use a deep learning framework's optimization tools.
+IMPORT PolicyNetwork FROM .policy2
+IMPORT torch
+IMPORT torch.optim as optim
+
+// ====================================================================
+// CLASS: ReinforceTrainer
+// ====================================================================
+
+CLASS ReinforceTrainer:
+    // --- Properties ---
+    
+    // A reference to the "brain" that needs to be trained.
+    policy_network_ref: PolicyNetwork
+    
+    // The optimizer that will adjust the network's weights. Adam is a standard, robust choice.
+    optimizer: optim.Adam
+    
+    // A simple buffer to store experiences from an episode before training.
+    // Stores tuples of (log_probability_of_action, reward).
+    experience_buffer: List
+
+    // --- Initialization ---
+    FUNCTION initialize(policy_network_ref: PolicyNetwork, learning_rate: Float):
+        this.policy_network_ref = policy_network_ref
+        // The optimizer is linked to the parameters (weights) of the policy network.
+        this.optimizer = optim.Adam(policy_network_ref.parameters(), learning_rate=learning_rate)
+        this.experience_buffer = []
+    END FUNCTION
+
+    // --- Core Methods ---
+
+    // This is the main training function. It's called by the main engine
+    // after an "episode" (e.g., a full user interaction or a set number of cycles) is complete.
+    FUNCTION train_on_episode():
+        // 1. Prepare for backpropagation.
+        this.optimizer.zero_grad() // Standard PyTorch step to clear old gradients.
+        
+        // 2. Calculate the total loss for the entire episode.
+        total_loss = this._calculate_episode_loss()
+        
+        // If there's no loss to process, do nothing.
+        IF total_loss IS NULL:
+            RETURN
+        END IF
+
+        // 3. Perform backpropagation. This is where the "learning" happens.
+        //    The deep learning framework automatically calculates how to change each
+        //    weight in the network to reduce the loss.
+        total_loss.backward()
+        
+        // 4. Apply the changes to the network's weights.
+        this.optimizer.step()
+        
+        // 5. Clear the buffer for the next episode.
+        this.experience_buffer.clear()
+        
+        GenerateEcho("PolicyNetwork_Updated", {loss: total_loss})
+    END FUNCTION
+
+    // Caches a single experience (one "guess" and its reward) to be trained on later.
+    FUNCTION cache_experience(log_prob_action: Float, reward: Float):
+        this.experience_buffer.add((log_prob_action, reward))
+    END FUNCTION
+
+    // --- Private Helper Methods ---
+
+    // Calculates the loss for the entire episode based on the REINFORCE algorithm.
+    PRIVATE FUNCTION _calculate_episode_loss() -> Float or NULL:
+        // The core of the policy gradient theorem. We want to make "good" actions
+        // more probable and "bad" actions less probable.
+        
+        IF this.experience_buffer is empty:
+            RETURN NULL
+        END IF
+
+        loss = 0
+        // We iterate through the experiences IN REVERSE to properly calculate discounted rewards
+        // in a more advanced implementation. For now, we'll keep it simple.
+        FOR each (log_prob, reward) in this.experience_buffer:
+            
+            // The loss for a single step is the negative log-probability of the action
+            // taken, multiplied by the reward received.
+            // By minimizing this loss, we are performing gradient ASCENT on the policy.
+            // A positive reward makes the loss negative, "pulling" the policy towards that action.
+            // A negative reward makes the loss positive, "pushing" the policy away from it.
+            loss = loss - (log_prob * reward)
+        
+        // Average the loss over the number of experiences in the episode.
+        RETURN loss / length(this.experience_buffer)
+    END FUNCTION
+
+END CLASS

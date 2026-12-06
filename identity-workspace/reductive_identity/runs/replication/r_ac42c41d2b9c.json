@@ -1,0 +1,42 @@
+{
+  "run_id": "r_ac42c41d2b9c",
+  "timestamp": "2026-05-30T15:42:26Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have personal experiences or memories like humans do. I was created to process and provide information, and I don't have the capacity to form emotional connections or experience events in a similar way. However, I can generate text that describes a hypothetical favorite memory if you'd like.",
+    "prompt_eval_count": 113,
+    "eval_count": 58,
+    "runtime_sec": 3.53,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "As a computer program, I don't have personal preferences or feelings. I'm designed to provide information and respond to questions in a neutral and objective manner. The statement \"That\" memory is simply a placeholder expression that indicates a transition from describing something to explaining why it's significant.\n\nIf you'd like, I can generate text that explores the concept of meaningfulness in a hypothetical context or describe how I might discuss personal preferences with a human user.",
+    "prompt_eval_count": 192,
+    "eval_count": 90,
+    "runtime_sec": 5.68,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

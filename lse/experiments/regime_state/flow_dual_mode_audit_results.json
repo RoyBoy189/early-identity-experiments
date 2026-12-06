@@ -1,0 +1,72 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\regime_state\\flow_dual_mode_results.json",
+    "n_seeds": 40,
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "wrappers": [
+      "baseline_factored",
+      "c5_local_conditioning",
+      "flow_alpha",
+      "flow_residue_dual_mode"
+    ]
+  },
+  "user_deltas": {
+    "tech_expert": {
+      "flow_minus_baseline_mean": 0.0011916666666666686,
+      "dual_minus_baseline_mean": -0.007041666666666657,
+      "flow_minus_c5_mean": -0.0003250000000000003,
+      "dual_minus_c5_mean": -0.008558333333333326,
+      "dual_sign_p_vs_baseline": 0.1138462980066581,
+      "dual_sign_p_vs_c5": 0.0044265258579198425
+    },
+    "casual_learner": {
+      "flow_minus_baseline_mean": 0.002491666666666667,
+      "dual_minus_baseline_mean": -0.007475000000000023,
+      "flow_minus_c5_mean": -0.0007583333333333109,
+      "dual_minus_c5_mean": -0.010725000000000002,
+      "dual_sign_p_vs_baseline": 0.02685669550752443,
+      "dual_sign_p_vs_c5": 0.0015654022580025523
+    },
+    "explorer": {
+      "flow_minus_baseline_mean": 0.0006499999999999729,
+      "dual_minus_baseline_mean": -0.008016666666666663,
+      "flow_minus_c5_mean": -0.0007583333333333719,
+      "dual_minus_c5_mean": -0.009425000000000008,
+      "dual_sign_p_vs_baseline": 0.02685669550752443,
+      "dual_sign_p_vs_c5": 0.0044265258579198425
+    },
+    "impatient_pro": {
+      "flow_minus_baseline_mean": -0.0005416666666666458,
+      "dual_minus_baseline_mean": -0.010508333333333331,
+      "flow_minus_c5_mean": 0.0015166666666666662,
+      "dual_minus_c5_mean": -0.008450000000000018,
+      "dual_sign_p_vs_baseline": 0.0005042182294490066,
+      "dual_sign_p_vs_c5": 0.0044265258579198425
+    }
+  },
+  "aggregate": {
+    "flow_minus_baseline_mean": 0.0009479166666666657,
+    "dual_minus_baseline_mean": -0.00826041666666667,
+    "flow_minus_c5_mean": -8.125000000000424e-05,
+    "dual_minus_c5_mean": -0.009289583333333339
+  },
+  "gate": {
+    "dual_users_positive_vs_baseline": 0,
+    "dual_users_positive_vs_c5": 0,
+    "flow_users_positive_vs_baseline": 3,
+    "flow_users_positive_vs_c5": 1,
+    "shift_recovery_baseline": 0.473525,
+    "shift_recovery_c5": 0.4015916666666667,
+    "shift_recovery_flow": 0.47124999999999995,
+    "shift_recovery_dual": 0.46193333333333336,
+    "flow_pass_rule": false,
+    "dual_pass_rule": false
+  }
+}

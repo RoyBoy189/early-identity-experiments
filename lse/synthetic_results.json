@@ -1,0 +1,2822 @@
+{
+  "results": [
+    {
+      "trial": 0,
+      "num_candidates": 4,
+      "selected_utility": 0.38783746746117687,
+      "best_utility": 0.79808534148431,
+      "regret": 0.4102478740231331,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7918134949586539,
+      "avg_gate_score": 0.731443078361187
+    },
+    {
+      "trial": 1,
+      "num_candidates": 3,
+      "selected_utility": 0.3134725984778056,
+      "best_utility": 0.6008532523348082,
+      "regret": 0.2873806538570026,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8021330247130958,
+      "avg_gate_score": 0.6816357739674163
+    },
+    {
+      "trial": 2,
+      "num_candidates": 4,
+      "selected_utility": 0.1457302895447704,
+      "best_utility": 0.7761956887922277,
+      "regret": 0.6304653992474573,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9274321491593145,
+      "avg_gate_score": 0.5024626495618363
+    },
+    {
+      "trial": 3,
+      "num_candidates": 4,
+      "selected_utility": 0.4909860676238976,
+      "best_utility": 0.5374244451558597,
+      "regret": 0.046438377531962116,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6781094137997894,
+      "avg_gate_score": 0.6205239077655402
+    },
+    {
+      "trial": 4,
+      "num_candidates": 3,
+      "selected_utility": 0.12590981318159003,
+      "best_utility": 0.559726397177699,
+      "regret": 0.433816583996109,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6414641217932731,
+      "avg_gate_score": 0.6694255541062413
+    },
+    {
+      "trial": 5,
+      "num_candidates": 8,
+      "selected_utility": 0.2996336998138255,
+      "best_utility": 0.8909496536570045,
+      "regret": 0.591315953843179,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8431849163274981,
+      "avg_gate_score": 0.45407012080663695
+    },
+    {
+      "trial": 6,
+      "num_candidates": 5,
+      "selected_utility": 0.7723716354995439,
+      "best_utility": 0.7842093645333803,
+      "regret": 0.011837729033836397,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8004639540731406,
+      "avg_gate_score": 0.7015869388651325
+    },
+    {
+      "trial": 7,
+      "num_candidates": 6,
+      "selected_utility": 0.58466120973511,
+      "best_utility": 0.58466120973511,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.6762026497219671,
+      "avg_gate_score": 0.35937919543096836
+    },
+    {
+      "trial": 8,
+      "num_candidates": 5,
+      "selected_utility": 0.3113051601735098,
+      "best_utility": 0.7737856668383754,
+      "regret": 0.46248050666486556,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.86502398877914,
+      "avg_gate_score": 0.35148095652876304
+    },
+    {
+      "trial": 9,
+      "num_candidates": 5,
+      "selected_utility": 0.43652984599678735,
+      "best_utility": 0.783770562123968,
+      "regret": 0.34724071612718066,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7997110959007366,
+      "avg_gate_score": 0.6382657313980367
+    },
+    {
+      "trial": 10,
+      "num_candidates": 3,
+      "selected_utility": 0.3809262696650204,
+      "best_utility": 0.8552881199415822,
+      "regret": 0.47436185027656175,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7853574838426111,
+      "avg_gate_score": 0.6269512477847768
+    },
+    {
+      "trial": 11,
+      "num_candidates": 5,
+      "selected_utility": 0.43568046586967346,
+      "best_utility": 0.43568046586967346,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.8655930145476564,
+      "avg_gate_score": 0.5234308658970737
+    },
+    {
+      "trial": 12,
+      "num_candidates": 5,
+      "selected_utility": 0.5042535600778216,
+      "best_utility": 0.7495183053914343,
+      "regret": 0.24526474531361264,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7391747142176117,
+      "avg_gate_score": 0.6704705191488936
+    },
+    {
+      "trial": 13,
+      "num_candidates": 7,
+      "selected_utility": 0.34191240384421323,
+      "best_utility": 0.8523769749173373,
+      "regret": 0.5104645710731242,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9032178498144106,
+      "avg_gate_score": 0.41278731822139486
+    },
+    {
+      "trial": 14,
+      "num_candidates": 4,
+      "selected_utility": 0.6750520844564489,
+      "best_utility": 0.6750520844564489,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.8913835993436342,
+      "avg_gate_score": 0.7029096938452034
+    },
+    {
+      "trial": 15,
+      "num_candidates": 5,
+      "selected_utility": 0.7148333992286772,
+      "best_utility": 0.8824428193673084,
+      "regret": 0.16760942013863123,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7322959784137819,
+      "avg_gate_score": 0.6687590648537259
+    },
+    {
+      "trial": 16,
+      "num_candidates": 6,
+      "selected_utility": 0.7975166132568388,
+      "best_utility": 0.8675406505047353,
+      "regret": 0.07002403724789652,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9209476988013227,
+      "avg_gate_score": 0.5583887190095045
+    },
+    {
+      "trial": 17,
+      "num_candidates": 7,
+      "selected_utility": 0.4461636279143475,
+      "best_utility": 0.8501914605466554,
+      "regret": 0.4040278326323079,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8583149095389341,
+      "avg_gate_score": 0.5950750038658248
+    },
+    {
+      "trial": 18,
+      "num_candidates": 6,
+      "selected_utility": 0.3841114979610326,
+      "best_utility": 0.4300805899647474,
+      "regret": 0.045969092003714795,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7485577981954395,
+      "avg_gate_score": 0.5254038248321511
+    },
+    {
+      "trial": 19,
+      "num_candidates": 5,
+      "selected_utility": 0.8606700694272433,
+      "best_utility": 0.8606700694272433,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.7424169772325077,
+      "avg_gate_score": 0.6011157788230453
+    },
+    {
+      "trial": 20,
+      "num_candidates": 5,
+      "selected_utility": 0.3626020256914163,
+      "best_utility": 0.7534936148571079,
+      "regret": 0.39089158916569156,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7234565056971302,
+      "avg_gate_score": 0.4976678480778526
+    },
+    {
+      "trial": 21,
+      "num_candidates": 4,
+      "selected_utility": 0.6487860282228372,
+      "best_utility": 0.6487860282228372,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.5177051358631146,
+      "avg_gate_score": 0.5133899003783732
+    },
+    {
+      "trial": 22,
+      "num_candidates": 7,
+      "selected_utility": 0.18818560452183253,
+      "best_utility": 0.7653658974934231,
+      "regret": 0.5771802929715906,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9177478467019261,
+      "avg_gate_score": 0.5568794139100312
+    },
+    {
+      "trial": 23,
+      "num_candidates": 4,
+      "selected_utility": 0.7703500481054191,
+      "best_utility": 0.8473120865611795,
+      "regret": 0.07696203845576044,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7868369267764996,
+      "avg_gate_score": 0.7363262724816988
+    },
+    {
+      "trial": 24,
+      "num_candidates": 8,
+      "selected_utility": 0.49242551454969363,
+      "best_utility": 0.7962935551738379,
+      "regret": 0.3038680406241443,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8261808516167904,
+      "avg_gate_score": 0.48344231966667084
+    },
+    {
+      "trial": 25,
+      "num_candidates": 6,
+      "selected_utility": 0.16731247134983587,
+      "best_utility": 0.8431105563828212,
+      "regret": 0.6757980850329853,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9598746655551637,
+      "avg_gate_score": 0.44067545864655516
+    },
+    {
+      "trial": 26,
+      "num_candidates": 4,
+      "selected_utility": 0.5667878850120912,
+      "best_utility": 0.5667878850120912,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.920147683940479,
+      "avg_gate_score": 0.703116908359507
+    },
+    {
+      "trial": 27,
+      "num_candidates": 4,
+      "selected_utility": 0.4224562770130591,
+      "best_utility": 0.8067299730304724,
+      "regret": 0.38427369601741335,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8575911432429457,
+      "avg_gate_score": 0.505808782957295
+    },
+    {
+      "trial": 28,
+      "num_candidates": 3,
+      "selected_utility": 0.39208954961851317,
+      "best_utility": 0.6091067048436787,
+      "regret": 0.21701715522516551,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7195739096488423,
+      "avg_gate_score": 0.3290026780587043
+    },
+    {
+      "trial": 29,
+      "num_candidates": 7,
+      "selected_utility": 0.1979206722613358,
+      "best_utility": 0.7506075263424432,
+      "regret": 0.5526868540811074,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8474901067265046,
+      "avg_gate_score": 0.5490392653869939
+    },
+    {
+      "trial": 30,
+      "num_candidates": 8,
+      "selected_utility": 0.5265638497620816,
+      "best_utility": 0.6889996859820199,
+      "regret": 0.1624358362199383,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8876505291817973,
+      "avg_gate_score": 0.5827417302132238
+    },
+    {
+      "trial": 31,
+      "num_candidates": 7,
+      "selected_utility": 0.5147870377657073,
+      "best_utility": 0.7257662778408754,
+      "regret": 0.2109792400751681,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7311086716997808,
+      "avg_gate_score": 0.43413875639234123
+    },
+    {
+      "trial": 32,
+      "num_candidates": 6,
+      "selected_utility": 0.10832771592953039,
+      "best_utility": 0.8337837731566761,
+      "regret": 0.7254560572271457,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9610149945561427,
+      "avg_gate_score": 0.4316640987522127
+    },
+    {
+      "trial": 33,
+      "num_candidates": 5,
+      "selected_utility": 0.20730629285504404,
+      "best_utility": 0.8722471726403437,
+      "regret": 0.6649408797852996,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6499404473887131,
+      "avg_gate_score": 0.19729120836777642
+    },
+    {
+      "trial": 34,
+      "num_candidates": 5,
+      "selected_utility": 0.32505950253088234,
+      "best_utility": 0.8133120264863413,
+      "regret": 0.48825252395545893,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6301626928644882,
+      "avg_gate_score": 0.3954972794418449
+    },
+    {
+      "trial": 35,
+      "num_candidates": 3,
+      "selected_utility": 0.7714292242578833,
+      "best_utility": 0.7714292242578833,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.7183802403971934,
+      "avg_gate_score": 0.5841815678826315
+    },
+    {
+      "trial": 36,
+      "num_candidates": 4,
+      "selected_utility": 0.43615838716648536,
+      "best_utility": 0.7887723728468737,
+      "regret": 0.3526139856803884,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7372884518752685,
+      "avg_gate_score": 0.5298464672913101
+    },
+    {
+      "trial": 37,
+      "num_candidates": 5,
+      "selected_utility": 0.167875041551724,
+      "best_utility": 0.6804072438975115,
+      "regret": 0.5125322023457874,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7418890797259015,
+      "avg_gate_score": 0.579713065612818
+    },
+    {
+      "trial": 38,
+      "num_candidates": 4,
+      "selected_utility": 0.2539246124954292,
+      "best_utility": 0.8968628949971532,
+      "regret": 0.642938282501724,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6790711323876817,
+      "avg_gate_score": 0.6927126689485463
+    },
+    {
+      "trial": 39,
+      "num_candidates": 5,
+      "selected_utility": 0.18522022048522757,
+      "best_utility": 0.8961236585293221,
+      "regret": 0.7109034380440945,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7807308348572386,
+      "avg_gate_score": 0.5325484834288321
+    },
+    {
+      "trial": 40,
+      "num_candidates": 7,
+      "selected_utility": 0.8988709693009881,
+      "best_utility": 0.8988709693009881,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.822166237224765,
+      "avg_gate_score": 0.6806530285807935
+    },
+    {
+      "trial": 41,
+      "num_candidates": 4,
+      "selected_utility": 0.2490398484406562,
+      "best_utility": 0.8993388137924729,
+      "regret": 0.6502989653518167,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6368620661445272,
+      "avg_gate_score": 0.6178078806232126
+    },
+    {
+      "trial": 42,
+      "num_candidates": 8,
+      "selected_utility": 0.5286068459756412,
+      "best_utility": 0.8221657021589078,
+      "regret": 0.2935588561832666,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8860874399661258,
+      "avg_gate_score": 0.488943221146021
+    },
+    {
+      "trial": 43,
+      "num_candidates": 8,
+      "selected_utility": 0.3899117827044002,
+      "best_utility": 0.8659107476971412,
+      "regret": 0.47599896499274097,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8924904459333998,
+      "avg_gate_score": 0.6591236089236556
+    },
+    {
+      "trial": 44,
+      "num_candidates": 8,
+      "selected_utility": 0.5865392981642326,
+      "best_utility": 0.7147984436237295,
+      "regret": 0.1282591454594969,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8176673791063407,
+      "avg_gate_score": 0.6327348560356635
+    },
+    {
+      "trial": 45,
+      "num_candidates": 4,
+      "selected_utility": 0.2656276984616318,
+      "best_utility": 0.5870938129979697,
+      "regret": 0.3214661145363379,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.915436939294579,
+      "avg_gate_score": 0.4563435524375887
+    },
+    {
+      "trial": 46,
+      "num_candidates": 5,
+      "selected_utility": 0.8839115142948141,
+      "best_utility": 0.8839115142948141,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.8054548072974268,
+      "avg_gate_score": 0.6358303134430632
+    },
+    {
+      "trial": 47,
+      "num_candidates": 4,
+      "selected_utility": 0.4211922737987138,
+      "best_utility": 0.6277154019514349,
+      "regret": 0.2065231281527211,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.4909298859259513,
+      "avg_gate_score": 0.38261074983863386
+    },
+    {
+      "trial": 48,
+      "num_candidates": 7,
+      "selected_utility": 0.44726103959348573,
+      "best_utility": 0.8614269416357548,
+      "regret": 0.4141659020422691,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9440215873527356,
+      "avg_gate_score": 0.7387582815986419
+    },
+    {
+      "trial": 49,
+      "num_candidates": 6,
+      "selected_utility": 0.6964088108892331,
+      "best_utility": 0.8837351983264162,
+      "regret": 0.1873263874371831,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7543527284252944,
+      "avg_gate_score": 0.6722741550761983
+    },
+    {
+      "trial": 50,
+      "num_candidates": 4,
+      "selected_utility": 0.8501601454925867,
+      "best_utility": 0.8501601454925867,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.816511801126206,
+      "avg_gate_score": 0.6587937304008713
+    },
+    {
+      "trial": 51,
+      "num_candidates": 4,
+      "selected_utility": 0.45380794098466526,
+      "best_utility": 0.6963697909190871,
+      "regret": 0.24256184993442187,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.5640752114336933,
+      "avg_gate_score": 0.4732047032482759
+    },
+    {
+      "trial": 52,
+      "num_candidates": 5,
+      "selected_utility": 0.359968235722229,
+      "best_utility": 0.7107654687213424,
+      "regret": 0.35079723299911336,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7233748125933517,
+      "avg_gate_score": 0.34035413521787317
+    },
+    {
+      "trial": 53,
+      "num_candidates": 6,
+      "selected_utility": 0.3038570336740909,
+      "best_utility": 0.8671217364006775,
+      "regret": 0.5632647027265866,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8574740468274434,
+      "avg_gate_score": 0.7260925423064561
+    },
+    {
+      "trial": 54,
+      "num_candidates": 8,
+      "selected_utility": 0.6978824681878817,
+      "best_utility": 0.8809769785852566,
+      "regret": 0.1830945103973749,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8886967324364645,
+      "avg_gate_score": 0.6353714969601783
+    },
+    {
+      "trial": 55,
+      "num_candidates": 8,
+      "selected_utility": 0.31244215678900433,
+      "best_utility": 0.8655933362023163,
+      "regret": 0.5531511794133119,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7987660553477202,
+      "avg_gate_score": 0.5591988354952091
+    },
+    {
+      "trial": 56,
+      "num_candidates": 4,
+      "selected_utility": 0.47591663111682314,
+      "best_utility": 0.49298037645025217,
+      "regret": 0.017063745333429026,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8705060837878438,
+      "avg_gate_score": 0.655060895052757
+    },
+    {
+      "trial": 57,
+      "num_candidates": 6,
+      "selected_utility": 0.408549016549941,
+      "best_utility": 0.7008749660062604,
+      "regret": 0.2923259494563194,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6439371206585686,
+      "avg_gate_score": 0.46259386343524445
+    },
+    {
+      "trial": 58,
+      "num_candidates": 6,
+      "selected_utility": 0.45174574648626054,
+      "best_utility": 0.8097552242074684,
+      "regret": 0.35800947772120784,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9737189467174118,
+      "avg_gate_score": 0.6949917406176077
+    },
+    {
+      "trial": 59,
+      "num_candidates": 3,
+      "selected_utility": 0.8303809480389165,
+      "best_utility": 0.8303809480389165,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.6437242824965235,
+      "avg_gate_score": 0.5836197047030595
+    },
+    {
+      "trial": 60,
+      "num_candidates": 4,
+      "selected_utility": 0.46273746283993034,
+      "best_utility": 0.8924908584897332,
+      "regret": 0.42975339564980286,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8446571001141533,
+      "avg_gate_score": 0.5836391885239379
+    },
+    {
+      "trial": 61,
+      "num_candidates": 6,
+      "selected_utility": 0.7207531227589373,
+      "best_utility": 0.8699477028720632,
+      "regret": 0.14919458011312592,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.5979478590450052,
+      "avg_gate_score": 0.40258900853929874
+    },
+    {
+      "trial": 62,
+      "num_candidates": 5,
+      "selected_utility": 0.5153930649158757,
+      "best_utility": 0.7616705484309231,
+      "regret": 0.2462774835150474,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7897548831374284,
+      "avg_gate_score": 0.48574257310604374
+    },
+    {
+      "trial": 63,
+      "num_candidates": 5,
+      "selected_utility": 0.1838845364775276,
+      "best_utility": 0.7063876987589385,
+      "regret": 0.5225031622814109,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9470297236055996,
+      "avg_gate_score": 0.4831085274906501
+    },
+    {
+      "trial": 64,
+      "num_candidates": 3,
+      "selected_utility": 0.6237156887441604,
+      "best_utility": 0.6237156887441604,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.6145438486418153,
+      "avg_gate_score": 0.7173816530252136
+    },
+    {
+      "trial": 65,
+      "num_candidates": 7,
+      "selected_utility": 0.360402966064154,
+      "best_utility": 0.8866589004573857,
+      "regret": 0.5262559343932317,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8266705512625282,
+      "avg_gate_score": 0.5209473011939567
+    },
+    {
+      "trial": 66,
+      "num_candidates": 5,
+      "selected_utility": 0.7069516529281245,
+      "best_utility": 0.8489326335362873,
+      "regret": 0.1419809806081629,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9397225624769731,
+      "avg_gate_score": 0.676690307535756
+    },
+    {
+      "trial": 67,
+      "num_candidates": 7,
+      "selected_utility": 0.8687527965422247,
+      "best_utility": 0.8687527965422247,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.8008515227615731,
+      "avg_gate_score": 0.46142651999974726
+    },
+    {
+      "trial": 68,
+      "num_candidates": 5,
+      "selected_utility": 0.3184561075507938,
+      "best_utility": 0.8286920508714936,
+      "regret": 0.5102359433206998,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8078043775455062,
+      "avg_gate_score": 0.38666018805713687
+    },
+    {
+      "trial": 69,
+      "num_candidates": 4,
+      "selected_utility": 0.48121209003840404,
+      "best_utility": 0.8863729435859046,
+      "regret": 0.40516085354750053,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7726273666748806,
+      "avg_gate_score": 0.5395497762672937
+    },
+    {
+      "trial": 70,
+      "num_candidates": 4,
+      "selected_utility": 0.7562803924722955,
+      "best_utility": 0.8572031589419228,
+      "regret": 0.10092276646962728,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8578365962433764,
+      "avg_gate_score": 0.8053634921382242
+    },
+    {
+      "trial": 71,
+      "num_candidates": 3,
+      "selected_utility": 0.7515543443145107,
+      "best_utility": 0.7515543443145107,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.5726001000082479,
+      "avg_gate_score": 0.42880374261677995
+    },
+    {
+      "trial": 72,
+      "num_candidates": 6,
+      "selected_utility": 0.3968300076919843,
+      "best_utility": 0.8892819580303972,
+      "regret": 0.49245195033841294,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6584599659786231,
+      "avg_gate_score": 0.4244678962078721
+    },
+    {
+      "trial": 73,
+      "num_candidates": 6,
+      "selected_utility": 0.5544928008497025,
+      "best_utility": 0.8485477637165849,
+      "regret": 0.2940549628668824,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8721033677311387,
+      "avg_gate_score": 0.5426927745315184
+    },
+    {
+      "trial": 74,
+      "num_candidates": 8,
+      "selected_utility": 0.3767813866155125,
+      "best_utility": 0.6255475543886211,
+      "regret": 0.24876616777310856,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8477026451278626,
+      "avg_gate_score": 0.666541278218193
+    },
+    {
+      "trial": 75,
+      "num_candidates": 7,
+      "selected_utility": 0.3128640977567728,
+      "best_utility": 0.7898487713243936,
+      "regret": 0.47698467356762075,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8968857939126154,
+      "avg_gate_score": 0.5652936489142075
+    },
+    {
+      "trial": 76,
+      "num_candidates": 6,
+      "selected_utility": 0.6962249928832576,
+      "best_utility": 0.8253801737044629,
+      "regret": 0.12915518082120536,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8191752222652663,
+      "avg_gate_score": 0.5951415563039496
+    },
+    {
+      "trial": 77,
+      "num_candidates": 6,
+      "selected_utility": 0.46357164140159446,
+      "best_utility": 0.8542653495922475,
+      "regret": 0.3906937081906531,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8296090673918154,
+      "avg_gate_score": 0.5576482983403722
+    },
+    {
+      "trial": 78,
+      "num_candidates": 5,
+      "selected_utility": 0.8977643459137702,
+      "best_utility": 0.8977643459137702,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.8314804417982826,
+      "avg_gate_score": 0.6626241612594981
+    },
+    {
+      "trial": 79,
+      "num_candidates": 7,
+      "selected_utility": 0.2332290990650333,
+      "best_utility": 0.6129463978522101,
+      "regret": 0.37971729878717675,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7345650228804688,
+      "avg_gate_score": 0.518593753141977
+    },
+    {
+      "trial": 80,
+      "num_candidates": 8,
+      "selected_utility": 0.7695167877322319,
+      "best_utility": 0.8466856107279667,
+      "regret": 0.0771688229957348,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8600112706005505,
+      "avg_gate_score": 0.4720290838576845
+    },
+    {
+      "trial": 81,
+      "num_candidates": 7,
+      "selected_utility": 0.7821449710799748,
+      "best_utility": 0.8833943181926873,
+      "regret": 0.1012493471127125,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8708751624336171,
+      "avg_gate_score": 0.48910524694400204
+    },
+    {
+      "trial": 82,
+      "num_candidates": 5,
+      "selected_utility": 0.8841919879578352,
+      "best_utility": 0.8841919879578352,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.7510718434809349,
+      "avg_gate_score": 0.4375965945914001
+    },
+    {
+      "trial": 83,
+      "num_candidates": 3,
+      "selected_utility": 0.1380774936513495,
+      "best_utility": 0.5141383920857251,
+      "regret": 0.3760608984343756,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7282773106147635,
+      "avg_gate_score": 0.4013002901488529
+    },
+    {
+      "trial": 84,
+      "num_candidates": 5,
+      "selected_utility": 0.13014839467899852,
+      "best_utility": 0.8789918725606665,
+      "regret": 0.7488434778816679,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8581568601556716,
+      "avg_gate_score": 0.6710204688537039
+    },
+    {
+      "trial": 85,
+      "num_candidates": 7,
+      "selected_utility": 0.10046879995836538,
+      "best_utility": 0.7752313979815999,
+      "regret": 0.6747625980232346,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9469360898390403,
+      "avg_gate_score": 0.43543937390743154
+    },
+    {
+      "trial": 86,
+      "num_candidates": 6,
+      "selected_utility": 0.5137833156082028,
+      "best_utility": 0.896110303793531,
+      "regret": 0.3823269881853282,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8715748878056199,
+      "avg_gate_score": 0.5441847239433936
+    },
+    {
+      "trial": 87,
+      "num_candidates": 5,
+      "selected_utility": 0.42974872910196626,
+      "best_utility": 0.5923855765708383,
+      "regret": 0.16263684746887208,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.6928739688600367,
+      "avg_gate_score": 0.576036416988179
+    },
+    {
+      "trial": 88,
+      "num_candidates": 6,
+      "selected_utility": 0.2635771472106063,
+      "best_utility": 0.8890379955240136,
+      "regret": 0.6254608483134073,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.9557251509101152,
+      "avg_gate_score": 0.4772192838676261
+    },
+    {
+      "trial": 89,
+      "num_candidates": 8,
+      "selected_utility": 0.6280233041837404,
+      "best_utility": 0.8039172343985419,
+      "regret": 0.17589393021480149,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7718327905435949,
+      "avg_gate_score": 0.5285639715679142
+    },
+    {
+      "trial": 90,
+      "num_candidates": 7,
+      "selected_utility": 0.6096514611810603,
+      "best_utility": 0.8371055651140288,
+      "regret": 0.2274541039329685,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8962529823947684,
+      "avg_gate_score": 0.4247858080076677
+    },
+    {
+      "trial": 91,
+      "num_candidates": 6,
+      "selected_utility": 0.29050921592091694,
+      "best_utility": 0.8196370826261155,
+      "regret": 0.5291278667051985,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8241627005854808,
+      "avg_gate_score": 0.6271720637143999
+    },
+    {
+      "trial": 92,
+      "num_candidates": 8,
+      "selected_utility": 0.387519968916177,
+      "best_utility": 0.8337436078938488,
+      "regret": 0.4462236389776718,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8454893347925709,
+      "avg_gate_score": 0.7123587674825964
+    },
+    {
+      "trial": 93,
+      "num_candidates": 4,
+      "selected_utility": 0.24052504428811528,
+      "best_utility": 0.8591478440476771,
+      "regret": 0.6186227997595618,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7710614073248657,
+      "avg_gate_score": 0.3246916310728235
+    },
+    {
+      "trial": 94,
+      "num_candidates": 6,
+      "selected_utility": 0.637049995764002,
+      "best_utility": 0.6545902364524967,
+      "regret": 0.01754024068849469,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.8224497993260562,
+      "avg_gate_score": 0.6969576159080777
+    },
+    {
+      "trial": 95,
+      "num_candidates": 8,
+      "selected_utility": 0.11182579403599036,
+      "best_utility": 0.4487871188488255,
+      "regret": 0.33696132481283514,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.920406910370815,
+      "avg_gate_score": 0.6266138558040519
+    },
+    {
+      "trial": 96,
+      "num_candidates": 5,
+      "selected_utility": 0.6001695375795284,
+      "best_utility": 0.7879859996249969,
+      "regret": 0.18781646204546854,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.7002540985094594,
+      "avg_gate_score": 0.4104584780826423
+    },
+    {
+      "trial": 97,
+      "num_candidates": 8,
+      "selected_utility": 0.7853616428153221,
+      "best_utility": 0.7853616428153221,
+      "regret": 0,
+      "suppressed_best": 0.0,
+      "rejected_mass": 0.9708243902343364,
+      "avg_gate_score": 0.509078628870733
+    },
+    {
+      "trial": 98,
+      "num_candidates": 4,
+      "selected_utility": 0.1730855301431058,
+      "best_utility": 0.6449870858558548,
+      "regret": 0.47190155571274905,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.578768281384568,
+      "avg_gate_score": 0.5396773040598977
+    },
+    {
+      "trial": 99,
+      "num_candidates": 3,
+      "selected_utility": 0.7260111028889645,
+      "best_utility": 0.7622015723145684,
+      "regret": 0.03619046942560389,
+      "suppressed_best": 1.0,
+      "rejected_mass": 0.5167068871702203,
+      "avg_gate_score": 0.5061308606939617
+    }
+  ],
+  "audit_log": [
+    {
+      "timestamp": 1774914029.5694172,
+      "experiment": "residue_math_validation",
+      "type": "experiment_start",
+      "data": {
+        "num_trials": 100
+      }
+    },
+    {
+      "timestamp": 1774914029.5708036,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 0,
+        "result": {
+          "trial": 0,
+          "num_candidates": 4,
+          "selected_utility": 0.38783746746117687,
+          "best_utility": 0.79808534148431,
+          "regret": 0.4102478740231331,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7918134949586539,
+          "avg_gate_score": 0.731443078361187
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5709312,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 1,
+        "result": {
+          "trial": 1,
+          "num_candidates": 3,
+          "selected_utility": 0.3134725984778056,
+          "best_utility": 0.6008532523348082,
+          "regret": 0.2873806538570026,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8021330247130958,
+          "avg_gate_score": 0.6816357739674163
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5709915,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 2,
+        "result": {
+          "trial": 2,
+          "num_candidates": 4,
+          "selected_utility": 0.1457302895447704,
+          "best_utility": 0.7761956887922277,
+          "regret": 0.6304653992474573,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9274321491593145,
+          "avg_gate_score": 0.5024626495618363
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5710485,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 3,
+        "result": {
+          "trial": 3,
+          "num_candidates": 4,
+          "selected_utility": 0.4909860676238976,
+          "best_utility": 0.5374244451558597,
+          "regret": 0.046438377531962116,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6781094137997894,
+          "avg_gate_score": 0.6205239077655402
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5711079,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 4,
+        "result": {
+          "trial": 4,
+          "num_candidates": 3,
+          "selected_utility": 0.12590981318159003,
+          "best_utility": 0.559726397177699,
+          "regret": 0.433816583996109,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6414641217932731,
+          "avg_gate_score": 0.6694255541062413
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5711737,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 5,
+        "result": {
+          "trial": 5,
+          "num_candidates": 8,
+          "selected_utility": 0.2996336998138255,
+          "best_utility": 0.8909496536570045,
+          "regret": 0.591315953843179,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8431849163274981,
+          "avg_gate_score": 0.45407012080663695
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5712304,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 6,
+        "result": {
+          "trial": 6,
+          "num_candidates": 5,
+          "selected_utility": 0.7723716354995439,
+          "best_utility": 0.7842093645333803,
+          "regret": 0.011837729033836397,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8004639540731406,
+          "avg_gate_score": 0.7015869388651325
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.571294,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 7,
+        "result": {
+          "trial": 7,
+          "num_candidates": 6,
+          "selected_utility": 0.58466120973511,
+          "best_utility": 0.58466120973511,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.6762026497219671,
+          "avg_gate_score": 0.35937919543096836
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5713482,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 8,
+        "result": {
+          "trial": 8,
+          "num_candidates": 5,
+          "selected_utility": 0.3113051601735098,
+          "best_utility": 0.7737856668383754,
+          "regret": 0.46248050666486556,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.86502398877914,
+          "avg_gate_score": 0.35148095652876304
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5714018,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 9,
+        "result": {
+          "trial": 9,
+          "num_candidates": 5,
+          "selected_utility": 0.43652984599678735,
+          "best_utility": 0.783770562123968,
+          "regret": 0.34724071612718066,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7997110959007366,
+          "avg_gate_score": 0.6382657313980367
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5714555,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 10,
+        "result": {
+          "trial": 10,
+          "num_candidates": 3,
+          "selected_utility": 0.3809262696650204,
+          "best_utility": 0.8552881199415822,
+          "regret": 0.47436185027656175,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7853574838426111,
+          "avg_gate_score": 0.6269512477847768
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.571512,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 11,
+        "result": {
+          "trial": 11,
+          "num_candidates": 5,
+          "selected_utility": 0.43568046586967346,
+          "best_utility": 0.43568046586967346,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.8655930145476564,
+          "avg_gate_score": 0.5234308658970737
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.571566,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 12,
+        "result": {
+          "trial": 12,
+          "num_candidates": 5,
+          "selected_utility": 0.5042535600778216,
+          "best_utility": 0.7495183053914343,
+          "regret": 0.24526474531361264,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7391747142176117,
+          "avg_gate_score": 0.6704705191488936
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5716252,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 13,
+        "result": {
+          "trial": 13,
+          "num_candidates": 7,
+          "selected_utility": 0.34191240384421323,
+          "best_utility": 0.8523769749173373,
+          "regret": 0.5104645710731242,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9032178498144106,
+          "avg_gate_score": 0.41278731822139486
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5716755,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 14,
+        "result": {
+          "trial": 14,
+          "num_candidates": 4,
+          "selected_utility": 0.6750520844564489,
+          "best_utility": 0.6750520844564489,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.8913835993436342,
+          "avg_gate_score": 0.7029096938452034
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5717294,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 15,
+        "result": {
+          "trial": 15,
+          "num_candidates": 5,
+          "selected_utility": 0.7148333992286772,
+          "best_utility": 0.8824428193673084,
+          "regret": 0.16760942013863123,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7322959784137819,
+          "avg_gate_score": 0.6687590648537259
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5717862,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 16,
+        "result": {
+          "trial": 16,
+          "num_candidates": 6,
+          "selected_utility": 0.7975166132568388,
+          "best_utility": 0.8675406505047353,
+          "regret": 0.07002403724789652,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9209476988013227,
+          "avg_gate_score": 0.5583887190095045
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.571845,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 17,
+        "result": {
+          "trial": 17,
+          "num_candidates": 7,
+          "selected_utility": 0.4461636279143475,
+          "best_utility": 0.8501914605466554,
+          "regret": 0.4040278326323079,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8583149095389341,
+          "avg_gate_score": 0.5950750038658248
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5719004,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 18,
+        "result": {
+          "trial": 18,
+          "num_candidates": 6,
+          "selected_utility": 0.3841114979610326,
+          "best_utility": 0.4300805899647474,
+          "regret": 0.045969092003714795,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7485577981954395,
+          "avg_gate_score": 0.5254038248321511
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5719595,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 19,
+        "result": {
+          "trial": 19,
+          "num_candidates": 5,
+          "selected_utility": 0.8606700694272433,
+          "best_utility": 0.8606700694272433,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.7424169772325077,
+          "avg_gate_score": 0.6011157788230453
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5720146,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 20,
+        "result": {
+          "trial": 20,
+          "num_candidates": 5,
+          "selected_utility": 0.3626020256914163,
+          "best_utility": 0.7534936148571079,
+          "regret": 0.39089158916569156,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7234565056971302,
+          "avg_gate_score": 0.4976678480778526
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5720649,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 21,
+        "result": {
+          "trial": 21,
+          "num_candidates": 4,
+          "selected_utility": 0.6487860282228372,
+          "best_utility": 0.6487860282228372,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.5177051358631146,
+          "avg_gate_score": 0.5133899003783732
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5721302,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 22,
+        "result": {
+          "trial": 22,
+          "num_candidates": 7,
+          "selected_utility": 0.18818560452183253,
+          "best_utility": 0.7653658974934231,
+          "regret": 0.5771802929715906,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9177478467019261,
+          "avg_gate_score": 0.5568794139100312
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5721805,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 23,
+        "result": {
+          "trial": 23,
+          "num_candidates": 4,
+          "selected_utility": 0.7703500481054191,
+          "best_utility": 0.8473120865611795,
+          "regret": 0.07696203845576044,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7868369267764996,
+          "avg_gate_score": 0.7363262724816988
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.572243,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 24,
+        "result": {
+          "trial": 24,
+          "num_candidates": 8,
+          "selected_utility": 0.49242551454969363,
+          "best_utility": 0.7962935551738379,
+          "regret": 0.3038680406241443,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8261808516167904,
+          "avg_gate_score": 0.48344231966667084
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5722988,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 25,
+        "result": {
+          "trial": 25,
+          "num_candidates": 6,
+          "selected_utility": 0.16731247134983587,
+          "best_utility": 0.8431105563828212,
+          "regret": 0.6757980850329853,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9598746655551637,
+          "avg_gate_score": 0.44067545864655516
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5723522,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 26,
+        "result": {
+          "trial": 26,
+          "num_candidates": 4,
+          "selected_utility": 0.5667878850120912,
+          "best_utility": 0.5667878850120912,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.920147683940479,
+          "avg_gate_score": 0.703116908359507
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.572417,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 27,
+        "result": {
+          "trial": 27,
+          "num_candidates": 4,
+          "selected_utility": 0.4224562770130591,
+          "best_utility": 0.8067299730304724,
+          "regret": 0.38427369601741335,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8575911432429457,
+          "avg_gate_score": 0.505808782957295
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.57249,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 28,
+        "result": {
+          "trial": 28,
+          "num_candidates": 3,
+          "selected_utility": 0.39208954961851317,
+          "best_utility": 0.6091067048436787,
+          "regret": 0.21701715522516551,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7195739096488423,
+          "avg_gate_score": 0.3290026780587043
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5725846,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 29,
+        "result": {
+          "trial": 29,
+          "num_candidates": 7,
+          "selected_utility": 0.1979206722613358,
+          "best_utility": 0.7506075263424432,
+          "regret": 0.5526868540811074,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8474901067265046,
+          "avg_gate_score": 0.5490392653869939
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5726898,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 30,
+        "result": {
+          "trial": 30,
+          "num_candidates": 8,
+          "selected_utility": 0.5265638497620816,
+          "best_utility": 0.6889996859820199,
+          "regret": 0.1624358362199383,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8876505291817973,
+          "avg_gate_score": 0.5827417302132238
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5727842,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 31,
+        "result": {
+          "trial": 31,
+          "num_candidates": 7,
+          "selected_utility": 0.5147870377657073,
+          "best_utility": 0.7257662778408754,
+          "regret": 0.2109792400751681,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7311086716997808,
+          "avg_gate_score": 0.43413875639234123
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5728755,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 32,
+        "result": {
+          "trial": 32,
+          "num_candidates": 6,
+          "selected_utility": 0.10832771592953039,
+          "best_utility": 0.8337837731566761,
+          "regret": 0.7254560572271457,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9610149945561427,
+          "avg_gate_score": 0.4316640987522127
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5729363,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 33,
+        "result": {
+          "trial": 33,
+          "num_candidates": 5,
+          "selected_utility": 0.20730629285504404,
+          "best_utility": 0.8722471726403437,
+          "regret": 0.6649408797852996,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6499404473887131,
+          "avg_gate_score": 0.19729120836777642
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5729809,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 34,
+        "result": {
+          "trial": 34,
+          "num_candidates": 5,
+          "selected_utility": 0.32505950253088234,
+          "best_utility": 0.8133120264863413,
+          "regret": 0.48825252395545893,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6301626928644882,
+          "avg_gate_score": 0.3954972794418449
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5730205,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 35,
+        "result": {
+          "trial": 35,
+          "num_candidates": 3,
+          "selected_utility": 0.7714292242578833,
+          "best_utility": 0.7714292242578833,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.7183802403971934,
+          "avg_gate_score": 0.5841815678826315
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.573062,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 36,
+        "result": {
+          "trial": 36,
+          "num_candidates": 4,
+          "selected_utility": 0.43615838716648536,
+          "best_utility": 0.7887723728468737,
+          "regret": 0.3526139856803884,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7372884518752685,
+          "avg_gate_score": 0.5298464672913101
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5731125,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 37,
+        "result": {
+          "trial": 37,
+          "num_candidates": 5,
+          "selected_utility": 0.167875041551724,
+          "best_utility": 0.6804072438975115,
+          "regret": 0.5125322023457874,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7418890797259015,
+          "avg_gate_score": 0.579713065612818
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5731537,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 38,
+        "result": {
+          "trial": 38,
+          "num_candidates": 4,
+          "selected_utility": 0.2539246124954292,
+          "best_utility": 0.8968628949971532,
+          "regret": 0.642938282501724,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6790711323876817,
+          "avg_gate_score": 0.6927126689485463
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.573197,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 39,
+        "result": {
+          "trial": 39,
+          "num_candidates": 5,
+          "selected_utility": 0.18522022048522757,
+          "best_utility": 0.8961236585293221,
+          "regret": 0.7109034380440945,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7807308348572386,
+          "avg_gate_score": 0.5325484834288321
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5732455,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 40,
+        "result": {
+          "trial": 40,
+          "num_candidates": 7,
+          "selected_utility": 0.8988709693009881,
+          "best_utility": 0.8988709693009881,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.822166237224765,
+          "avg_gate_score": 0.6806530285807935
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.573286,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 41,
+        "result": {
+          "trial": 41,
+          "num_candidates": 4,
+          "selected_utility": 0.2490398484406562,
+          "best_utility": 0.8993388137924729,
+          "regret": 0.6502989653518167,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6368620661445272,
+          "avg_gate_score": 0.6178078806232126
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.573336,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 42,
+        "result": {
+          "trial": 42,
+          "num_candidates": 8,
+          "selected_utility": 0.5286068459756412,
+          "best_utility": 0.8221657021589078,
+          "regret": 0.2935588561832666,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8860874399661258,
+          "avg_gate_score": 0.488943221146021
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.573386,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 43,
+        "result": {
+          "trial": 43,
+          "num_candidates": 8,
+          "selected_utility": 0.3899117827044002,
+          "best_utility": 0.8659107476971412,
+          "regret": 0.47599896499274097,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8924904459333998,
+          "avg_gate_score": 0.6591236089236556
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5734353,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 44,
+        "result": {
+          "trial": 44,
+          "num_candidates": 8,
+          "selected_utility": 0.5865392981642326,
+          "best_utility": 0.7147984436237295,
+          "regret": 0.1282591454594969,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8176673791063407,
+          "avg_gate_score": 0.6327348560356635
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5734773,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 45,
+        "result": {
+          "trial": 45,
+          "num_candidates": 4,
+          "selected_utility": 0.2656276984616318,
+          "best_utility": 0.5870938129979697,
+          "regret": 0.3214661145363379,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.915436939294579,
+          "avg_gate_score": 0.4563435524375887
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5735219,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 46,
+        "result": {
+          "trial": 46,
+          "num_candidates": 5,
+          "selected_utility": 0.8839115142948141,
+          "best_utility": 0.8839115142948141,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.8054548072974268,
+          "avg_gate_score": 0.6358303134430632
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5735745,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 47,
+        "result": {
+          "trial": 47,
+          "num_candidates": 4,
+          "selected_utility": 0.4211922737987138,
+          "best_utility": 0.6277154019514349,
+          "regret": 0.2065231281527211,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.4909298859259513,
+          "avg_gate_score": 0.38261074983863386
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5736225,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 48,
+        "result": {
+          "trial": 48,
+          "num_candidates": 7,
+          "selected_utility": 0.44726103959348573,
+          "best_utility": 0.8614269416357548,
+          "regret": 0.4141659020422691,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9440215873527356,
+          "avg_gate_score": 0.7387582815986419
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5736709,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 49,
+        "result": {
+          "trial": 49,
+          "num_candidates": 6,
+          "selected_utility": 0.6964088108892331,
+          "best_utility": 0.8837351983264162,
+          "regret": 0.1873263874371831,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7543527284252944,
+          "avg_gate_score": 0.6722741550761983
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5737123,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 50,
+        "result": {
+          "trial": 50,
+          "num_candidates": 4,
+          "selected_utility": 0.8501601454925867,
+          "best_utility": 0.8501601454925867,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.816511801126206,
+          "avg_gate_score": 0.6587937304008713
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.573754,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 51,
+        "result": {
+          "trial": 51,
+          "num_candidates": 4,
+          "selected_utility": 0.45380794098466526,
+          "best_utility": 0.6963697909190871,
+          "regret": 0.24256184993442187,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.5640752114336933,
+          "avg_gate_score": 0.4732047032482759
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5737984,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 52,
+        "result": {
+          "trial": 52,
+          "num_candidates": 5,
+          "selected_utility": 0.359968235722229,
+          "best_utility": 0.7107654687213424,
+          "regret": 0.35079723299911336,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7233748125933517,
+          "avg_gate_score": 0.34035413521787317
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.573844,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 53,
+        "result": {
+          "trial": 53,
+          "num_candidates": 6,
+          "selected_utility": 0.3038570336740909,
+          "best_utility": 0.8671217364006775,
+          "regret": 0.5632647027265866,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8574740468274434,
+          "avg_gate_score": 0.7260925423064561
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5738971,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 54,
+        "result": {
+          "trial": 54,
+          "num_candidates": 8,
+          "selected_utility": 0.6978824681878817,
+          "best_utility": 0.8809769785852566,
+          "regret": 0.1830945103973749,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8886967324364645,
+          "avg_gate_score": 0.6353714969601783
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5739472,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 55,
+        "result": {
+          "trial": 55,
+          "num_candidates": 8,
+          "selected_utility": 0.31244215678900433,
+          "best_utility": 0.8655933362023163,
+          "regret": 0.5531511794133119,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7987660553477202,
+          "avg_gate_score": 0.5591988354952091
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5739887,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 56,
+        "result": {
+          "trial": 56,
+          "num_candidates": 4,
+          "selected_utility": 0.47591663111682314,
+          "best_utility": 0.49298037645025217,
+          "regret": 0.017063745333429026,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8705060837878438,
+          "avg_gate_score": 0.655060895052757
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5740356,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 57,
+        "result": {
+          "trial": 57,
+          "num_candidates": 6,
+          "selected_utility": 0.408549016549941,
+          "best_utility": 0.7008749660062604,
+          "regret": 0.2923259494563194,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6439371206585686,
+          "avg_gate_score": 0.46259386343524445
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5740848,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 58,
+        "result": {
+          "trial": 58,
+          "num_candidates": 6,
+          "selected_utility": 0.45174574648626054,
+          "best_utility": 0.8097552242074684,
+          "regret": 0.35800947772120784,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9737189467174118,
+          "avg_gate_score": 0.6949917406176077
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5741258,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 59,
+        "result": {
+          "trial": 59,
+          "num_candidates": 3,
+          "selected_utility": 0.8303809480389165,
+          "best_utility": 0.8303809480389165,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.6437242824965235,
+          "avg_gate_score": 0.5836197047030595
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.574167,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 60,
+        "result": {
+          "trial": 60,
+          "num_candidates": 4,
+          "selected_utility": 0.46273746283993034,
+          "best_utility": 0.8924908584897332,
+          "regret": 0.42975339564980286,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8446571001141533,
+          "avg_gate_score": 0.5836391885239379
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5742126,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 61,
+        "result": {
+          "trial": 61,
+          "num_candidates": 6,
+          "selected_utility": 0.7207531227589373,
+          "best_utility": 0.8699477028720632,
+          "regret": 0.14919458011312592,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.5979478590450052,
+          "avg_gate_score": 0.40258900853929874
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5742564,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 62,
+        "result": {
+          "trial": 62,
+          "num_candidates": 5,
+          "selected_utility": 0.5153930649158757,
+          "best_utility": 0.7616705484309231,
+          "regret": 0.2462774835150474,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7897548831374284,
+          "avg_gate_score": 0.48574257310604374
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5743043,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 63,
+        "result": {
+          "trial": 63,
+          "num_candidates": 5,
+          "selected_utility": 0.1838845364775276,
+          "best_utility": 0.7063876987589385,
+          "regret": 0.5225031622814109,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9470297236055996,
+          "avg_gate_score": 0.4831085274906501
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5743446,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 64,
+        "result": {
+          "trial": 64,
+          "num_candidates": 3,
+          "selected_utility": 0.6237156887441604,
+          "best_utility": 0.6237156887441604,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.6145438486418153,
+          "avg_gate_score": 0.7173816530252136
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5743926,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 65,
+        "result": {
+          "trial": 65,
+          "num_candidates": 7,
+          "selected_utility": 0.360402966064154,
+          "best_utility": 0.8866589004573857,
+          "regret": 0.5262559343932317,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8266705512625282,
+          "avg_gate_score": 0.5209473011939567
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.574436,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 66,
+        "result": {
+          "trial": 66,
+          "num_candidates": 5,
+          "selected_utility": 0.7069516529281245,
+          "best_utility": 0.8489326335362873,
+          "regret": 0.1419809806081629,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9397225624769731,
+          "avg_gate_score": 0.676690307535756
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5744832,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 67,
+        "result": {
+          "trial": 67,
+          "num_candidates": 7,
+          "selected_utility": 0.8687527965422247,
+          "best_utility": 0.8687527965422247,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.8008515227615731,
+          "avg_gate_score": 0.46142651999974726
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5745263,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 68,
+        "result": {
+          "trial": 68,
+          "num_candidates": 5,
+          "selected_utility": 0.3184561075507938,
+          "best_utility": 0.8286920508714936,
+          "regret": 0.5102359433206998,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8078043775455062,
+          "avg_gate_score": 0.38666018805713687
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.57457,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 69,
+        "result": {
+          "trial": 69,
+          "num_candidates": 4,
+          "selected_utility": 0.48121209003840404,
+          "best_utility": 0.8863729435859046,
+          "regret": 0.40516085354750053,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7726273666748806,
+          "avg_gate_score": 0.5395497762672937
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.574612,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 70,
+        "result": {
+          "trial": 70,
+          "num_candidates": 4,
+          "selected_utility": 0.7562803924722955,
+          "best_utility": 0.8572031589419228,
+          "regret": 0.10092276646962728,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8578365962433764,
+          "avg_gate_score": 0.8053634921382242
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5746503,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 71,
+        "result": {
+          "trial": 71,
+          "num_candidates": 3,
+          "selected_utility": 0.7515543443145107,
+          "best_utility": 0.7515543443145107,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.5726001000082479,
+          "avg_gate_score": 0.42880374261677995
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5746956,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 72,
+        "result": {
+          "trial": 72,
+          "num_candidates": 6,
+          "selected_utility": 0.3968300076919843,
+          "best_utility": 0.8892819580303972,
+          "regret": 0.49245195033841294,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6584599659786231,
+          "avg_gate_score": 0.4244678962078721
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.574741,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 73,
+        "result": {
+          "trial": 73,
+          "num_candidates": 6,
+          "selected_utility": 0.5544928008497025,
+          "best_utility": 0.8485477637165849,
+          "regret": 0.2940549628668824,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8721033677311387,
+          "avg_gate_score": 0.5426927745315184
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.574791,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 74,
+        "result": {
+          "trial": 74,
+          "num_candidates": 8,
+          "selected_utility": 0.3767813866155125,
+          "best_utility": 0.6255475543886211,
+          "regret": 0.24876616777310856,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8477026451278626,
+          "avg_gate_score": 0.666541278218193
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5748382,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 75,
+        "result": {
+          "trial": 75,
+          "num_candidates": 7,
+          "selected_utility": 0.3128640977567728,
+          "best_utility": 0.7898487713243936,
+          "regret": 0.47698467356762075,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8968857939126154,
+          "avg_gate_score": 0.5652936489142075
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5748873,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 76,
+        "result": {
+          "trial": 76,
+          "num_candidates": 6,
+          "selected_utility": 0.6962249928832576,
+          "best_utility": 0.8253801737044629,
+          "regret": 0.12915518082120536,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8191752222652663,
+          "avg_gate_score": 0.5951415563039496
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5749347,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 77,
+        "result": {
+          "trial": 77,
+          "num_candidates": 6,
+          "selected_utility": 0.46357164140159446,
+          "best_utility": 0.8542653495922475,
+          "regret": 0.3906937081906531,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8296090673918154,
+          "avg_gate_score": 0.5576482983403722
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.574979,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 78,
+        "result": {
+          "trial": 78,
+          "num_candidates": 5,
+          "selected_utility": 0.8977643459137702,
+          "best_utility": 0.8977643459137702,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.8314804417982826,
+          "avg_gate_score": 0.6626241612594981
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5750299,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 79,
+        "result": {
+          "trial": 79,
+          "num_candidates": 7,
+          "selected_utility": 0.2332290990650333,
+          "best_utility": 0.6129463978522101,
+          "regret": 0.37971729878717675,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7345650228804688,
+          "avg_gate_score": 0.518593753141977
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5750802,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 80,
+        "result": {
+          "trial": 80,
+          "num_candidates": 8,
+          "selected_utility": 0.7695167877322319,
+          "best_utility": 0.8466856107279667,
+          "regret": 0.0771688229957348,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8600112706005505,
+          "avg_gate_score": 0.4720290838576845
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5751324,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 81,
+        "result": {
+          "trial": 81,
+          "num_candidates": 7,
+          "selected_utility": 0.7821449710799748,
+          "best_utility": 0.8833943181926873,
+          "regret": 0.1012493471127125,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8708751624336171,
+          "avg_gate_score": 0.48910524694400204
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5751758,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 82,
+        "result": {
+          "trial": 82,
+          "num_candidates": 5,
+          "selected_utility": 0.8841919879578352,
+          "best_utility": 0.8841919879578352,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.7510718434809349,
+          "avg_gate_score": 0.4375965945914001
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5752141,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 83,
+        "result": {
+          "trial": 83,
+          "num_candidates": 3,
+          "selected_utility": 0.1380774936513495,
+          "best_utility": 0.5141383920857251,
+          "regret": 0.3760608984343756,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7282773106147635,
+          "avg_gate_score": 0.4013002901488529
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5752568,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 84,
+        "result": {
+          "trial": 84,
+          "num_candidates": 5,
+          "selected_utility": 0.13014839467899852,
+          "best_utility": 0.8789918725606665,
+          "regret": 0.7488434778816679,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8581568601556716,
+          "avg_gate_score": 0.6710204688537039
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5753043,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 85,
+        "result": {
+          "trial": 85,
+          "num_candidates": 7,
+          "selected_utility": 0.10046879995836538,
+          "best_utility": 0.7752313979815999,
+          "regret": 0.6747625980232346,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9469360898390403,
+          "avg_gate_score": 0.43543937390743154
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.575349,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 86,
+        "result": {
+          "trial": 86,
+          "num_candidates": 6,
+          "selected_utility": 0.5137833156082028,
+          "best_utility": 0.896110303793531,
+          "regret": 0.3823269881853282,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8715748878056199,
+          "avg_gate_score": 0.5441847239433936
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.575392,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 87,
+        "result": {
+          "trial": 87,
+          "num_candidates": 5,
+          "selected_utility": 0.42974872910196626,
+          "best_utility": 0.5923855765708383,
+          "regret": 0.16263684746887208,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.6928739688600367,
+          "avg_gate_score": 0.576036416988179
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5754402,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 88,
+        "result": {
+          "trial": 88,
+          "num_candidates": 6,
+          "selected_utility": 0.2635771472106063,
+          "best_utility": 0.8890379955240136,
+          "regret": 0.6254608483134073,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.9557251509101152,
+          "avg_gate_score": 0.4772192838676261
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5754907,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 89,
+        "result": {
+          "trial": 89,
+          "num_candidates": 8,
+          "selected_utility": 0.6280233041837404,
+          "best_utility": 0.8039172343985419,
+          "regret": 0.17589393021480149,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7718327905435949,
+          "avg_gate_score": 0.5285639715679142
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5755386,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 90,
+        "result": {
+          "trial": 90,
+          "num_candidates": 7,
+          "selected_utility": 0.6096514611810603,
+          "best_utility": 0.8371055651140288,
+          "regret": 0.2274541039329685,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8962529823947684,
+          "avg_gate_score": 0.4247858080076677
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5755847,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 91,
+        "result": {
+          "trial": 91,
+          "num_candidates": 6,
+          "selected_utility": 0.29050921592091694,
+          "best_utility": 0.8196370826261155,
+          "regret": 0.5291278667051985,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8241627005854808,
+          "avg_gate_score": 0.6271720637143999
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.575638,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 92,
+        "result": {
+          "trial": 92,
+          "num_candidates": 8,
+          "selected_utility": 0.387519968916177,
+          "best_utility": 0.8337436078938488,
+          "regret": 0.4462236389776718,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8454893347925709,
+          "avg_gate_score": 0.7123587674825964
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5756793,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 93,
+        "result": {
+          "trial": 93,
+          "num_candidates": 4,
+          "selected_utility": 0.24052504428811528,
+          "best_utility": 0.8591478440476771,
+          "regret": 0.6186227997595618,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7710614073248657,
+          "avg_gate_score": 0.3246916310728235
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5757244,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 94,
+        "result": {
+          "trial": 94,
+          "num_candidates": 6,
+          "selected_utility": 0.637049995764002,
+          "best_utility": 0.6545902364524967,
+          "regret": 0.01754024068849469,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.8224497993260562,
+          "avg_gate_score": 0.6969576159080777
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5757775,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 95,
+        "result": {
+          "trial": 95,
+          "num_candidates": 8,
+          "selected_utility": 0.11182579403599036,
+          "best_utility": 0.4487871188488255,
+          "regret": 0.33696132481283514,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.920406910370815,
+          "avg_gate_score": 0.6266138558040519
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5758214,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 96,
+        "result": {
+          "trial": 96,
+          "num_candidates": 5,
+          "selected_utility": 0.6001695375795284,
+          "best_utility": 0.7879859996249969,
+          "regret": 0.18781646204546854,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.7002540985094594,
+          "avg_gate_score": 0.4104584780826423
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5758739,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 97,
+        "result": {
+          "trial": 97,
+          "num_candidates": 8,
+          "selected_utility": 0.7853616428153221,
+          "best_utility": 0.7853616428153221,
+          "regret": 0,
+          "suppressed_best": 0.0,
+          "rejected_mass": 0.9708243902343364,
+          "avg_gate_score": 0.509078628870733
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5759318,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 98,
+        "result": {
+          "trial": 98,
+          "num_candidates": 4,
+          "selected_utility": 0.1730855301431058,
+          "best_utility": 0.6449870858558548,
+          "regret": 0.47190155571274905,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.578768281384568,
+          "avg_gate_score": 0.5396773040598977
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5759737,
+      "experiment": "residue_math_validation",
+      "type": "trial_complete",
+      "data": {
+        "trial": 99,
+        "result": {
+          "trial": 99,
+          "num_candidates": 3,
+          "selected_utility": 0.7260111028889645,
+          "best_utility": 0.7622015723145684,
+          "regret": 0.03619046942560389,
+          "suppressed_best": 1.0,
+          "rejected_mass": 0.5167068871702203,
+          "avg_gate_score": 0.5061308606939617
+        }
+      }
+    },
+    {
+      "timestamp": 1774914029.5759761,
+      "experiment": "residue_math_validation",
+      "type": "experiment_complete",
+      "data": {
+        "total_trials": 100
+      }
+    }
+  ]
+}

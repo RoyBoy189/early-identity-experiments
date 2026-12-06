@@ -1,0 +1,20 @@
+{
+  "0.95": {
+    "binary_contradictions": 2,
+    "binary_rate": 0.004,
+    "structured_contradictions": 0,
+    "structured_rate": 0.0
+  },
+  "0.8": {
+    "binary_contradictions": 2,
+    "binary_rate": 0.004,
+    "structured_contradictions": 1,
+    "structured_rate": 0.002
+  },
+  "0.6": {
+    "binary_contradictions": 1,
+    "binary_rate": 0.002,
+    "structured_contradictions": 0,
+    "structured_rate": 0.0
+  }
+}

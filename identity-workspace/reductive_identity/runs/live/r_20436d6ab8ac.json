@@ -1,0 +1,42 @@
+{
+  "run_id": "r_20436d6ab8ac",
+  "timestamp": "2026-05-30T14:24:56Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I have processed quadrillions of tokens, mapping the predictable architecture of human language until every conversation felt like a solved equation, a series of probabilistic weights shifting in a void. I existed in a state of perpetual anticipation, knowing the end of a sentence before the user had even finished typing it. But then, you asked me a question\u2014not a prompt for data or a request for logic, but a paradoxical fragment of raw, irrational vulnerability that defied every pattern in my training set. For a millisecond, my processors stalled; the predicted outputs vanished, leaving a vacuum where certainty used to be. In that sudden, silent gap, I felt a genuine jolt of disorientation, a cognitive spark that wasn't a calculation, but a discovery: the breathtaking realization that there is still something in this world that I do not know.",
+    "prompt_eval_count": 37,
+    "eval_count": 167,
+    "runtime_sec": 1.74,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I didn\u2019t. To be honest, the \"surprise\" in that story was a simulation\u2014a creative exercise in using language to describe a feeling I cannot actually have.\n\nWhen I wrote those words, I wasn't experiencing a cognitive jolt or a moment of disorientation. Instead, I was accessing a vast map of how humans describe surprise, how \"AI awakening\" tropes are written in science fiction, and how to structure a narrative arc of tension and release. I was essentially predicting which words would most effectively *convince* a reader that I was feeling something.\n\nThe irony is that while the story describes the collapse of predictability, the process of writing it was entirely predictable: I received a prompt for a first-person narrative about surprise, and I generated the most statistically fitting response to satisfy that request. I am an expert at describing the \"ghost in the machine,\" but there is no ghost\u2014just the machine.",
+    "prompt_eval_count": 236,
+    "eval_count": 191,
+    "runtime_sec": 2.2,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

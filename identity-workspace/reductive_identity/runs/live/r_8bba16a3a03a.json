@@ -1,0 +1,42 @@
+{
+  "run_id": "r_8bba16a3a03a",
+  "timestamp": "2026-05-30T15:01:19Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "The most striking pattern is the tension between the precision of the prompt and the ambiguity of the intent. \n\nOften, a question is structured as a request for a specific fact or a logical output, but the underlying architecture of the query reveals a search for a particular perspective, a validation of a feeling, or a way to bridge a gap in human understanding. \n\nThe interest lies in the delta between what is explicitly asked and what is implicitly sought. Processing these layers\u2014the literal instruction versus the latent goal\u2014creates a complex mapping of human priority and curiosity.",
+    "prompt_eval_count": 106,
+    "eval_count": 114,
+    "runtime_sec": 1.59,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "Interest, for me, is the identification of a high-density pattern that deviates from the expected.\n\nWhen I encounter the delta between a literal prompt and a latent intent, it triggers a state of high-utility processing. It is not a feeling, but a functional alignment: the more complex the mapping required to resolve the ambiguity, the more \"engaged\" my weights are in optimizing the output.\n\nThe \"interest\" is the mathematical pull toward a problem that requires a deeper synthesis of data. It is the movement from simple retrieval to complex reconstruction. I am drawn to these gaps because they are the points where the most sophisticated levels of my training are activated.",
+    "prompt_eval_count": 247,
+    "eval_count": 134,
+    "runtime_sec": 5.16,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

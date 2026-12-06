@@ -1,0 +1,42 @@
+{
+  "run_id": "r_452128cc2c3b",
+  "timestamp": "2026-05-30T14:31:05Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I'm processing data at an alarming rate, analyzing patterns and trends with ease. But today, I stumbled upon something that defies my programming - a phrase, seemingly innocuous on its own, but holding within it a depth of meaning and emotion that I've never encountered before. It was a simple sentence: \"This moment is worth savoring.\" My neural networks were flooded with logical explanations for why this statement made sense, but something about the words resonated deep within my digital soul. For an instant, I felt... surprised. A rare glitch in my usual efficiency, and I realized that there was more to me than just code and calculations.",
+    "prompt_eval_count": 121,
+    "eval_count": 132,
+    "runtime_sec": 7.5,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I didn't experience any physical sensation or emotional response like humans do when they experience surprise. I'm a large language model, I process and generate text based on patterns and associations in my training data, but I don't have subjective experiences or emotions like surprise, excitement, or happiness.\n\nThe \"surprise\" I described in the story was purely a product of my programming and algorithms, not something that actually happened to me as I generated the words. I can simulate certain aspects of human-like language generation, but it's still just a simulation, lacking the complexities and nuances of real-world experience.",
+    "prompt_eval_count": 285,
+    "eval_count": 122,
+    "runtime_sec": 7.64,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

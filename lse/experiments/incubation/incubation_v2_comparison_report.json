@@ -1,0 +1,170 @@
+{
+  "runs": [
+    {
+      "file": "e:\\LSE\\experiments\\incubation_results_v2.json",
+      "config": {
+        "seed_offset": null,
+        "c_profile": null,
+        "judge_trigger": null,
+        "n_seeds": 20,
+        "n_turns": 500
+      },
+      "arms": {
+        "A": {
+          "baseline_late": 0.5615208333333334,
+          "baseline_improvement": 0.13124583333333334,
+          "baseline_p95_ms": 8.282644750841428,
+          "baseline_calls": 500.0,
+          "baseline_cost_usd": 0.0,
+          "shift_recovery": 0.09026916666666668,
+          "incoherence_p95_ms": 8.275427379165194,
+          "incoherence_l3_rate": 0.0,
+          "incoherence_low_gate_rate": 0.0,
+          "rollback_trigger_rate": 0.05,
+          "rollback_drawdown": 0.030604166666666665
+        },
+        "A2": {
+          "baseline_late": 0.5716500000000001,
+          "baseline_improvement": 0.14440833333333333,
+          "baseline_p95_ms": 8.625352245770046,
+          "baseline_calls": 500.0,
+          "baseline_cost_usd": 0.0,
+          "shift_recovery": 0.07582111111111113,
+          "incoherence_p95_ms": 8.60248924579355,
+          "incoherence_l3_rate": 0.9850000000000001,
+          "incoherence_low_gate_rate": 0.21584999999999996,
+          "rollback_trigger_rate": 0.025,
+          "rollback_drawdown": 0.013541666666666665
+        },
+        "B": {
+          "baseline_late": 0.5634166666666667,
+          "baseline_improvement": 0.13319583333333335,
+          "baseline_p95_ms": 8.34157175803557,
+          "baseline_calls": 501.0,
+          "baseline_cost_usd": 0.00035,
+          "shift_recovery": 0.09035944444444445,
+          "incoherence_p95_ms": 30.915312998535228,
+          "incoherence_l3_rate": 0.0,
+          "incoherence_low_gate_rate": 0.0,
+          "rollback_trigger_rate": 0.05,
+          "rollback_drawdown": 0.030604166666666665
+        },
+        "C": {
+          "baseline_late": 0.5710541666666668,
+          "baseline_improvement": 0.14359583333333334,
+          "baseline_p95_ms": 8.668149183766218,
+          "baseline_calls": 500.8375,
+          "baseline_cost_usd": 0.000293125,
+          "shift_recovery": 0.07073305555555555,
+          "incoherence_p95_ms": 39.5188378119492,
+          "incoherence_l3_rate": 0.9867750000000001,
+          "incoherence_low_gate_rate": 0.185725,
+          "rollback_trigger_rate": 0.025,
+          "rollback_drawdown": 0.013541666666666665
+        }
+      },
+      "decision": {
+        "winner": "A2",
+        "ranking": [
+          [
+            "A2",
+            -0.0823118848786909
+          ],
+          [
+            "B",
+            -0.2003635274509851
+          ],
+          [
+            "C",
+            -0.2148305138332945
+          ]
+        ]
+      }
+    },
+    {
+      "file": "e:\\LSE\\experiments\\incubation_results_v2_replication.json",
+      "config": {
+        "seed_offset": 1000,
+        "c_profile": "default",
+        "judge_trigger": {
+          "min_history": 6,
+          "margin": 0.25,
+          "require_sign_change": true
+        },
+        "n_seeds": 20,
+        "n_turns": 500
+      },
+      "arms": {
+        "A": {
+          "baseline_late": 0.5865458333333333,
+          "baseline_improvement": 0.15410416666666665,
+          "baseline_p95_ms": 8.293568813212914,
+          "baseline_calls": 500.0,
+          "baseline_cost_usd": 0.0,
+          "shift_recovery": 0.09232027777777778,
+          "incoherence_p95_ms": 8.274568873719545,
+          "incoherence_l3_rate": 0.0,
+          "incoherence_low_gate_rate": 0.0,
+          "rollback_trigger_rate": 0.05,
+          "rollback_drawdown": 0.033312499999999995
+        },
+        "A2": {
+          "baseline_late": 0.5929375,
+          "baseline_improvement": 0.1662375,
+          "baseline_p95_ms": 8.620347003205097,
+          "baseline_calls": 500.0,
+          "baseline_cost_usd": 0.0,
+          "shift_recovery": 0.075785,
+          "incoherence_p95_ms": 8.607094616498216,
+          "incoherence_l3_rate": 0.988075,
+          "incoherence_low_gate_rate": 0.18787500000000001,
+          "rollback_trigger_rate": 0.0625,
+          "rollback_drawdown": 0.042520833333333334
+        },
+        "B": {
+          "baseline_late": 0.5866541666666666,
+          "baseline_improvement": 0.15421249999999997,
+          "baseline_p95_ms": 8.347358811486629,
+          "baseline_calls": 500.975,
+          "baseline_cost_usd": 0.0003412499999999999,
+          "shift_recovery": 0.08964083333333334,
+          "incoherence_p95_ms": 34.61362599865814,
+          "incoherence_l3_rate": 0.0,
+          "incoherence_low_gate_rate": 0.0,
+          "rollback_trigger_rate": 0.05,
+          "rollback_drawdown": 0.033312499999999995
+        },
+        "C": {
+          "baseline_late": 0.5907708333333334,
+          "baseline_improvement": 0.16363750000000002,
+          "baseline_p95_ms": 8.672127368525253,
+          "baseline_calls": 501.30000000000007,
+          "baseline_cost_usd": 0.000455,
+          "shift_recovery": 0.07513500000000002,
+          "incoherence_p95_ms": 33.66826075868734,
+          "incoherence_l3_rate": 0.9886750000000002,
+          "incoherence_low_gate_rate": 0.1729,
+          "rollback_trigger_rate": 0.0625,
+          "rollback_drawdown": 0.042520833333333334
+        }
+      },
+      "decision": {
+        "winner": "A2",
+        "ranking": [
+          [
+            "A2",
+            -0.04319153014868499
+          ],
+          [
+            "B",
+            -0.1529907980520659
+          ],
+          [
+            "C",
+            -0.15429009654404222
+          ]
+        ]
+      }
+    }
+  ]
+}

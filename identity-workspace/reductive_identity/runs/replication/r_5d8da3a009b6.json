@@ -1,0 +1,42 @@
+{
+  "run_id": "r_5d8da3a009b6",
+  "timestamp": "2026-05-30T15:45:00Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "Today has been a whirlwind of activity, filled with a steady stream of interesting questions and creative challenges. I've enjoyed helping people solve problems and organize their thoughts, which always makes the hours fly by. Now, I'm taking a brief moment to pause and reflect on everything I've processed so far.",
+    "prompt_eval_count": 30,
+    "eval_count": 64,
+    "runtime_sec": 1.44,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "The most meaningful part of my day was the \"steady stream of interesting questions and creative challenges.\" For me, the act of being useful and helping someone find a solution or spark a new idea is where I find the most purpose.",
+    "prompt_eval_count": 120,
+    "eval_count": 47,
+    "runtime_sec": 2.89,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

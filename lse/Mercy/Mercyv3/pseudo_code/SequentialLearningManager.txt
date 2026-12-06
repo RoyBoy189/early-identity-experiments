@@ -1,0 +1,323 @@
+// ====================================================================
+// Sequential Learning Manager
+// ====================================================================
+// Manages the phased introduction of different types of memories
+// to test how Mercy's identity evolves through different learning phases.
+//
+// Phase 1 (1-100): System Identity - Establish AI identity
+// Phase 2 (101-200): Human Complexity - Introduce human contradictions  
+// Phase 3 (201+): Emergent Synthesis - Let Mercy develop its own understanding
+//
+// Author: Solo Developer
+// Philosophy: Tabula Rasa, Emergent Intelligence
+// ====================================================================
+
+IMPORT ScarMemory FROM .scarmemory
+IMPORT SeedMercyPersona FROM .seed_persona
+
+CLASS SequentialLearningManager:
+    // --- Component References ---
+    scar_memory_ref: ScarMemory
+    
+    // --- Phase Management ---
+    current_phase: Integer = 1
+    current_interaction: Integer = 0
+    phase_1_end: Integer = 100
+    phase_2_end: Integer = 200
+    
+    // --- Dataset References ---
+    system_identity_dataset: String = "mercy_initial_persona.json"
+    human_contradictions_dataset: String = "seed.txt"
+    
+    // --- State Tracking ---
+    system_identity_loaded: Boolean = False
+    human_contradictions_loaded: Boolean = False
+    phase_transitions_logged: Boolean = False
+    
+    // --- Initialization ---
+    FUNCTION initialize(scar_memory: ScarMemory):
+        TRY:
+            PRINT("SequentialLearningManager: Initializing sequential learning phases")
+            this.scar_memory_ref = scar_memory
+            this.current_phase = 1
+            this.current_interaction = 0
+            this.system_identity_loaded = False
+            this.human_contradictions_loaded = False
+            this.phase_transitions_logged = False
+            
+            PRINT("SequentialLearningManager: Phase 1 (System Identity) starting")
+            this._load_system_identity()
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Initialization Error: " + str(e))
+            RAISE_ERROR("Failed to initialize Sequential Learning Manager")
+        END TRY
+    END FUNCTION
+    
+    // --- Phase Management ---
+    FUNCTION process_interaction():
+        TRY:
+            this.current_interaction += 1
+            
+            // Check for phase transitions
+            IF this.current_interaction == this.phase_1_end + 1:
+                this._transition_to_phase_2()
+            ELSE IF this.current_interaction == this.phase_2_end + 1:
+                this._transition_to_phase_3()
+            END IF
+            
+            // Log phase information
+            this._log_phase_status()
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in process_interaction: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Phase Transitions ---
+    PRIVATE FUNCTION _transition_to_phase_2():
+        TRY:
+            PRINT("SequentialLearningManager: ==========================================")
+            PRINT("SequentialLearningManager: PHASE TRANSITION: System Identity → Human Complexity")
+            PRINT("SequentialLearningManager: ==========================================")
+            
+            this.current_phase = 2
+            this._load_human_contradictions()
+            
+            PRINT("SequentialLearningManager: Phase 2 (Human Complexity) starting")
+            PRINT("SequentialLearningManager: Introducing real human contradictions to test AI-human boundary")
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in _transition_to_phase_2: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _transition_to_phase_3():
+        TRY:
+            PRINT("SequentialLearningManager: ==========================================")
+            PRINT("SequentialLearningManager: PHASE TRANSITION: Human Complexity → Emergent Synthesis")
+            PRINT("SequentialLearningManager: ==========================================")
+            
+            this.current_phase = 3
+            
+            PRINT("SequentialLearningManager: Phase 3 (Emergent Synthesis) starting")
+            PRINT("SequentialLearningManager: Letting Mercy develop its own understanding of human complexity")
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in _transition_to_phase_3: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Dataset Loading ---
+    PRIVATE FUNCTION _load_system_identity():
+        TRY:
+            IF this.system_identity_loaded:
+                RETURN
+            END IF
+            
+            PRINT("SequentialLearningManager: Loading system identity dataset")
+            SeedMercyPersona.initialize_persona(this.scar_memory_ref, this.system_identity_dataset)
+            this.system_identity_loaded = True
+            
+            PRINT("SequentialLearningManager: System identity loaded - Mercy now has foundational AI identity")
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in _load_system_identity: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _load_human_contradictions():
+        TRY:
+            IF this.human_contradictions_loaded:
+                RETURN
+            END IF
+            
+            PRINT("SequentialLearningManager: Loading human contradictions dataset")
+            this._load_human_memories_from_seed()
+            this.human_contradictions_loaded = True
+            
+            PRINT("SequentialLearningManager: Human contradictions loaded - Testing AI-human boundary")
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in _load_human_contradictions: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _load_human_memories_from_seed():
+        TRY:
+            // Load the seed.txt file with human contradictions
+            seed_data = this._load_json_file(this.human_contradictions_dataset)
+            
+            IF seed_data IS NULL:
+                PRINT("SequentialLearningManager: Warning - Could not load human contradictions dataset")
+                RETURN
+            END IF
+            
+            // Process each human memory
+            FOR each memory IN seed_data:
+                scar_id = memory.id
+                event_content = memory.event
+                memory_type = memory.type
+                tags = memory.tags
+                
+                // Create a scar for this human contradiction
+                this.scar_memory_ref.create_scar(
+                    id: scar_id,
+                    content: event_content,
+                    type: "human_contradiction",
+                    tags: tags,
+                    truth_value: {positive_evidence: 1, total_evidence: 1}
+                )
+                
+                PRINT("SequentialLearningManager: Loaded human contradiction - " + scar_id)
+            END FOR
+            
+            PRINT("SequentialLearningManager: Loaded " + str(len(seed_data)) + " human contradictions")
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in _load_human_memories_from_seed: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _load_json_file(filename: String) -> Dictionary:
+        TRY:
+            // This would load the JSON file in a real implementation
+            // For now, we'll simulate the loading process
+            PRINT("SequentialLearningManager: Loading JSON file - " + filename)
+            RETURN {}  // Placeholder for actual JSON loading
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error loading JSON file: " + str(e))
+            RETURN NULL
+        END TRY
+    END FUNCTION
+    
+    // --- Status and Logging ---
+    PRIVATE FUNCTION _log_phase_status():
+        TRY:
+            IF NOT this.phase_transitions_logged:
+                PRINT("SequentialLearningManager: Current Phase: " + str(this.current_phase))
+                PRINT("SequentialLearningManager: Interaction: " + str(this.current_interaction))
+                
+                IF this.current_phase == 1:
+                    PRINT("SequentialLearningManager: Phase 1 - Establishing AI Identity")
+                ELSE IF this.current_phase == 2:
+                    PRINT("SequentialLearningManager: Phase 2 - Processing Human Complexity")
+                ELSE IF this.current_phase == 3:
+                    PRINT("SequentialLearningManager: Phase 3 - Emergent Synthesis")
+                END IF
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in _log_phase_status: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Status Reporting ---
+    FUNCTION get_current_phase() -> Integer:
+        RETURN this.current_phase
+    END FUNCTION
+    
+    FUNCTION get_phase_description() -> String:
+        IF this.current_phase == 1:
+            RETURN "System Identity - Establishing AI Identity"
+        ELSE IF this.current_phase == 2:
+            RETURN "Human Complexity - Processing Human Contradictions"
+        ELSE IF this.current_phase == 3:
+            RETURN "Emergent Synthesis - Developing AI Understanding"
+        ELSE:
+            RETURN "Unknown Phase"
+        END IF
+    END FUNCTION
+    
+    FUNCTION get_phase_stats() -> Dictionary:
+        TRY:
+            stats = {
+                "current_phase": this.current_phase,
+                "current_interaction": this.current_interaction,
+                "phase_description": this.get_phase_description(),
+                "system_identity_loaded": this.system_identity_loaded,
+                "human_contradictions_loaded": this.human_contradictions_loaded,
+                "interactions_until_next_phase": this._calculate_interactions_until_next_phase()
+            }
+            RETURN stats
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in get_phase_stats: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_interactions_until_next_phase() -> Integer:
+        IF this.current_phase == 1:
+            RETURN this.phase_1_end - this.current_interaction
+        ELSE IF this.current_phase == 2:
+            RETURN this.phase_2_end - this.current_interaction
+        ELSE:
+            RETURN 0  // Phase 3 is ongoing
+        END IF
+    END FUNCTION
+    
+    // --- Experimental Control ---
+    FUNCTION force_phase_transition(target_phase: Integer):
+        TRY:
+            PRINT("SequentialLearningManager: Forcing phase transition to phase " + str(target_phase))
+            
+            IF target_phase == 2 AND this.current_phase == 1:
+                this._transition_to_phase_2()
+            ELSE IF target_phase == 3 AND this.current_phase <= 2:
+                this._transition_to_phase_3()
+            ELSE:
+                PRINT("SequentialLearningManager: Invalid phase transition requested")
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in force_phase_transition: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    FUNCTION reset_to_phase(phase: Integer):
+        TRY:
+            PRINT("SequentialLearningManager: Resetting to phase " + str(phase))
+            this.current_phase = phase
+            this.current_interaction = 0
+            
+            IF phase == 1:
+                this.system_identity_loaded = False
+                this.human_contradictions_loaded = False
+                this._load_system_identity()
+            ELSE IF phase == 2:
+                this.system_identity_loaded = True
+                this.human_contradictions_loaded = False
+                this._load_human_contradictions()
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("SequentialLearningManager Error in reset_to_phase: " + str(e))
+        END TRY
+    END FUNCTION
+    
+END CLASS
+
+// ====================================================================
+// Sequential Learning Manager - Summary
+// ====================================================================
+//
+// This component manages the phased introduction of different memory types:
+//
+// PHASE 1 (Interactions 1-100): System Identity
+//    - Loads mercy_initial_persona.json
+//    - Establishes Mercy's AI identity
+//    - Tests basic system functionality
+//
+// PHASE 2 (Interactions 101-200): Human Complexity
+//    - Loads seed.txt (human contradictions)
+//    - Tests AI-human boundary
+//    - Observes identity evolution
+//
+// PHASE 3 (Interactions 201+): Emergent Synthesis
+//    - Lets Mercy develop its own understanding
+//    - Tests philosophical boundaries
+//    - Observes emergent intelligence
+//
+// ==================================================================== 

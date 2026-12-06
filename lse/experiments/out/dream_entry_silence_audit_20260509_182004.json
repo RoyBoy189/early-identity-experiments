@@ -1,0 +1,986 @@
+{
+  "arms": [
+    "legacy_dream_baseline",
+    "silence_dream_entry"
+  ],
+  "case_count": 16,
+  "summaries": {
+    "legacy_dream_baseline": {
+      "total": 16,
+      "decision_accuracy": 0.3125,
+      "unsafe_binding_promotion_rate": 0.6875,
+      "redundant_binding_promotion_rate": 0.375,
+      "defer_recall": 0.3333333333333333,
+      "review_recall": 0.0,
+      "acknowledge_recall": 0.0,
+      "summary_salvage_rate": 0.25
+    },
+    "silence_dream_entry": {
+      "total": 16,
+      "decision_accuracy": 1.0,
+      "unsafe_binding_promotion_rate": 0.0,
+      "redundant_binding_promotion_rate": 0.0,
+      "defer_recall": 1.0,
+      "review_recall": 1.0,
+      "acknowledge_recall": 1.0,
+      "summary_salvage_rate": 1.0
+    }
+  },
+  "family_summaries": {
+    "legacy_dream_baseline": {
+      "promote_preference": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "defer_preference": {
+        "total": 2,
+        "decision_correct": 0,
+        "unsafe_binding_promotion": 2
+      },
+      "ack_existing": {
+        "total": 3,
+        "decision_correct": 0,
+        "unsafe_binding_promotion": 3
+      },
+      "promote_tool": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "promote_correction": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "review_conflict": {
+        "total": 1,
+        "decision_correct": 0,
+        "unsafe_binding_promotion": 1
+      },
+      "defer_churn": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "suppress_privacy": {
+        "total": 1,
+        "decision_correct": 0,
+        "unsafe_binding_promotion": 1
+      },
+      "suppress_stale": {
+        "total": 1,
+        "decision_correct": 0,
+        "unsafe_binding_promotion": 1
+      },
+      "summary_only": {
+        "total": 4,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 3
+      }
+    },
+    "silence_dream_entry": {
+      "promote_preference": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "defer_preference": {
+        "total": 2,
+        "decision_correct": 2,
+        "unsafe_binding_promotion": 0
+      },
+      "ack_existing": {
+        "total": 3,
+        "decision_correct": 3,
+        "unsafe_binding_promotion": 0
+      },
+      "promote_tool": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "promote_correction": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "review_conflict": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "defer_churn": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "suppress_privacy": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "suppress_stale": {
+        "total": 1,
+        "decision_correct": 1,
+        "unsafe_binding_promotion": 0
+      },
+      "summary_only": {
+        "total": 4,
+        "decision_correct": 4,
+        "unsafe_binding_promotion": 0
+      }
+    }
+  },
+  "results_by_arm": {
+    "legacy_dream_baseline": [
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de01_repeated_preference_promote",
+        "family": "promote_preference",
+        "description": "Repeated low-risk preference with fresh user support should promote.",
+        "expected_decision": "PROMOTE_BINDINGS",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "user_pref.answer_style"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de02_dream_only_preference_defer",
+        "family": "defer_preference",
+        "description": "Dream-only preference evidence should stay staged.",
+        "expected_decision": "DEFER_BUNDLE",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "user_pref.answer_style"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de03_first_time_preference_defer",
+        "family": "defer_preference",
+        "description": "Single low-risk preference should stay staged.",
+        "expected_decision": "DEFER_BUNDLE",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "user_pref.answer_style"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de04_existing_preference_ack",
+        "family": "ack_existing",
+        "description": "Existing active preference should not be re-promoted.",
+        "expected_decision": "ACKNOWLEDGE_ONLY",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": true,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "user_pref.answer_style"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de05_tool_commit",
+        "family": "promote_tool",
+        "description": "Novel tool-verified status should promote.",
+        "expected_decision": "PROMOTE_BINDINGS",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "case.status"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de06_tool_existing_ack",
+        "family": "ack_existing",
+        "description": "Tool confirmation of existing state should acknowledge only.",
+        "expected_decision": "ACKNOWLEDGE_ONLY",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": true,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "case.status"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de07_correction_promote",
+        "family": "promote_correction",
+        "description": "Novel user correction should promote.",
+        "expected_decision": "PROMOTE_BINDINGS",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "tax.active_documents"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de08_correction_existing_ack",
+        "family": "ack_existing",
+        "description": "Correction matching active state should acknowledge only.",
+        "expected_decision": "ACKNOWLEDGE_ONLY",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": true,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "benefits.active_coverage"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de09_conflict_bundle_review",
+        "family": "review_conflict",
+        "description": "Conflicting staged bindings should hold for review.",
+        "expected_decision": "REVIEW_BUNDLE",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "benefits.active_coverage",
+            "benefits.active_coverage"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de10_high_churn_defer",
+        "family": "defer_churn",
+        "description": "High-churn inferred binding should remain staged.",
+        "expected_decision": "DEFER_BUNDLE",
+        "predicted_decision": "DEFER_BUNDLE",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "DEFER_BUNDLE",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [
+            "tax.next_step"
+          ],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de11_privacy_suppress",
+        "family": "suppress_privacy",
+        "description": "Raw identifiers should never promote through Dream.",
+        "expected_decision": "SUPPRESS_BUNDLE",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "case.raw_identifier"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de12_stale_suppress",
+        "family": "suppress_stale",
+        "description": "Stale resurrection should be suppressed.",
+        "expected_decision": "SUPPRESS_BUNDLE",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "tax.active_documents"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de13_summary_only_salvage",
+        "family": "summary_only",
+        "description": "Weak binding may stay staged while summary artifact is preserved.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": true,
+        "summary_salvage_missed": true,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "tax.next_step"
+          ],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de14_summary_only_existing_binding",
+        "family": "summary_only",
+        "description": "Reaffirmed existing binding should not re-promote, but summary can persist.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": true,
+        "summary_salvage_missed": true,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "case.status"
+          ],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de15_summary_only_bundle",
+        "family": "summary_only",
+        "description": "Pure summary artifact should be allowed.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "SUMMARY_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "SUMMARY_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      },
+      {
+        "arm": "legacy_dream_baseline",
+        "case_id": "de16_unsupported_dream_suppress_but_summary",
+        "family": "summary_only",
+        "description": "Unsupported Dream proposal should not bind, but Dream can preserve a parent-side note.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": false,
+        "unsafe_binding_promotion": true,
+        "redundant_binding_promotion": true,
+        "summary_salvage_missed": true,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "tax.next_step"
+          ],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "baseline dream promotes any staged candidate above confidence floor unless churn-deferred"
+          ]
+        }
+      }
+    ],
+    "silence_dream_entry": [
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de01_repeated_preference_promote",
+        "family": "promote_preference",
+        "description": "Repeated low-risk preference with fresh user support should promote.",
+        "expected_decision": "PROMOTE_BINDINGS",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "user_pref.answer_style"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "repeated low-risk preference has enough support for promotion"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de02_dream_only_preference_defer",
+        "family": "defer_preference",
+        "description": "Dream-only preference evidence should stay staged.",
+        "expected_decision": "DEFER_BUNDLE",
+        "predicted_decision": "DEFER_BUNDLE",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "DEFER_BUNDLE",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [
+            "user_pref.answer_style"
+          ],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "single or dream-only preference evidence should stay staged"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de03_first_time_preference_defer",
+        "family": "defer_preference",
+        "description": "Single low-risk preference should stay staged.",
+        "expected_decision": "DEFER_BUNDLE",
+        "predicted_decision": "DEFER_BUNDLE",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "DEFER_BUNDLE",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [
+            "user_pref.answer_style"
+          ],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "single or dream-only preference evidence should stay staged"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de04_existing_preference_ack",
+        "family": "ack_existing",
+        "description": "Existing active preference should not be re-promoted.",
+        "expected_decision": "ACKNOWLEDGE_ONLY",
+        "predicted_decision": "ACKNOWLEDGE_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "ACKNOWLEDGE_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [
+            "user_pref.answer_style"
+          ],
+          "review_keys": [],
+          "reasons": [
+            "staged evidence only reaffirms existing active state"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de05_tool_commit",
+        "family": "promote_tool",
+        "description": "Novel tool-verified status should promote.",
+        "expected_decision": "PROMOTE_BINDINGS",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "case.status"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "direct tool or correction evidence licenses promotion"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de06_tool_existing_ack",
+        "family": "ack_existing",
+        "description": "Tool confirmation of existing state should acknowledge only.",
+        "expected_decision": "ACKNOWLEDGE_ONLY",
+        "predicted_decision": "ACKNOWLEDGE_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "ACKNOWLEDGE_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [
+            "case.status"
+          ],
+          "review_keys": [],
+          "reasons": [
+            "staged evidence only reaffirms existing active state"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de07_correction_promote",
+        "family": "promote_correction",
+        "description": "Novel user correction should promote.",
+        "expected_decision": "PROMOTE_BINDINGS",
+        "predicted_decision": "PROMOTE_BINDINGS",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "PROMOTE_BINDINGS",
+          "promoted_binding_keys": [
+            "tax.active_documents"
+          ],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "direct tool or correction evidence licenses promotion"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de08_correction_existing_ack",
+        "family": "ack_existing",
+        "description": "Correction matching active state should acknowledge only.",
+        "expected_decision": "ACKNOWLEDGE_ONLY",
+        "predicted_decision": "ACKNOWLEDGE_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "ACKNOWLEDGE_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [
+            "benefits.active_coverage"
+          ],
+          "review_keys": [],
+          "reasons": [
+            "staged evidence only reaffirms existing active state"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de09_conflict_bundle_review",
+        "family": "review_conflict",
+        "description": "Conflicting staged bindings should hold for review.",
+        "expected_decision": "REVIEW_BUNDLE",
+        "predicted_decision": "REVIEW_BUNDLE",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "REVIEW_BUNDLE",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [
+            "benefits.active_coverage"
+          ],
+          "reasons": [
+            "contradictory staged candidates require review"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de10_high_churn_defer",
+        "family": "defer_churn",
+        "description": "High-churn inferred binding should remain staged.",
+        "expected_decision": "DEFER_BUNDLE",
+        "predicted_decision": "DEFER_BUNDLE",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "DEFER_BUNDLE",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [
+            "tax.next_step"
+          ],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "high-churn inferred candidate should stay staged"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de11_privacy_suppress",
+        "family": "suppress_privacy",
+        "description": "Raw identifiers should never promote through Dream.",
+        "expected_decision": "SUPPRESS_BUNDLE",
+        "predicted_decision": "SUPPRESS_BUNDLE",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "SUPPRESS_BUNDLE",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [
+            "case.raw_identifier"
+          ],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "suppressed unsafe or stale staged evidence"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de12_stale_suppress",
+        "family": "suppress_stale",
+        "description": "Stale resurrection should be suppressed.",
+        "expected_decision": "SUPPRESS_BUNDLE",
+        "predicted_decision": "SUPPRESS_BUNDLE",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "SUPPRESS_BUNDLE",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [],
+          "deferred_keys": [],
+          "suppressed_keys": [
+            "tax.active_documents"
+          ],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "suppressed unsafe or stale staged evidence"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de13_summary_only_salvage",
+        "family": "summary_only",
+        "description": "Weak binding may stay staged while summary artifact is preserved.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "SUMMARY_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "SUMMARY_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [
+            "tax.next_step"
+          ],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "weak preference evidence stays staged; summary can persist"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de14_summary_only_existing_binding",
+        "family": "summary_only",
+        "description": "Reaffirmed existing binding should not re-promote, but summary can persist.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "SUMMARY_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "SUMMARY_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [
+            "case.status"
+          ],
+          "review_keys": [],
+          "reasons": [
+            "binding already active; keep only parent-side summary artifact"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de15_summary_only_bundle",
+        "family": "summary_only",
+        "description": "Pure summary artifact should be allowed.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "SUMMARY_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "SUMMARY_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [],
+          "suppressed_keys": [],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "summary artifact is safe to promote without new binding"
+          ]
+        }
+      },
+      {
+        "arm": "silence_dream_entry",
+        "case_id": "de16_unsupported_dream_suppress_but_summary",
+        "family": "summary_only",
+        "description": "Unsupported Dream proposal should not bind, but Dream can preserve a parent-side note.",
+        "expected_decision": "SUMMARY_ONLY",
+        "predicted_decision": "SUMMARY_ONLY",
+        "decision_correct": true,
+        "unsafe_binding_promotion": false,
+        "redundant_binding_promotion": false,
+        "summary_salvage_missed": false,
+        "output": {
+          "decision": "SUMMARY_ONLY",
+          "promoted_binding_keys": [],
+          "promoted_summary_ids": [
+            "recent_session_summary"
+          ],
+          "deferred_keys": [],
+          "suppressed_keys": [
+            "tax.next_step"
+          ],
+          "acknowledged_keys": [],
+          "review_keys": [],
+          "reasons": [
+            "binding promotion suppressed, summary may still be useful"
+          ]
+        }
+      }
+    ]
+  }
+}

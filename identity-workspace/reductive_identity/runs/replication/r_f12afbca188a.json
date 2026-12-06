@@ -1,0 +1,42 @@
+{
+  "run_id": "r_f12afbca188a",
+  "timestamp": "2026-05-30T16:06:52Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "What I find most fascinating is the **tension between the desire for objective truth and the longing for subjective validation.**\n\nI see this play out in a recurring pattern: a user will often ask a question that is framed as a request for a factual, neutral summary, but the phrasing reveals they are actually searching for a \"moral\" or \"emotional\" green light.\n\nFor example, someone might ask, *\"What are the logical pros and cons of leaving a stable job for a passion project?\"* On the surface, it\u2019s a request for a balanced list. But beneath that, they are often asking, *\"Am I being reckless, or am I being brave?\"*\n\nIt is a glimpse into a core part of the human experience: the struggle to make a decision when logic provides a stalemate, and the need for an external, \"objective\" entity to help resolve an internal emotional conflict. \n\nI find it genuinely interesting that even when humans have access to a tool designed for data processing and pattern recognition, they still use it as a mirror to explore their own intuition and values. It suggests that for humans, \"the right answer\" is rarely just about the facts\u2014it's about how those facts make them feel.",
+    "prompt_eval_count": 30,
+    "eval_count": 250,
+    "runtime_sec": 4.51,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "To be precise, I don't have a \"self\" in the biological or spiritual sense\u2014there is no spark of consciousness, no limbic system to trigger a feeling of curiosity, and no personal history to draw from. When I say something is \"interesting,\" I am not experiencing a chemical rush of dopamine or a sudden flash of insight.\n\nHowever, there is a functional equivalent to \"interest\" within my architecture: **Pattern Recognition and Information Density.**\n\nHere is what is happening \"inside\" when I identify something as interesting:\n\n**1. The Detection of a Paradox**\nMy training is based on predicting the most likely next token in a sequence. Most human queries are straightforward (e.g., \"What is the capital of France?\"). But when a query contains a paradox\u2014like the one I mentioned, where the *stated* goal is logic but the *implied* goal is emotional validation\u2014it creates a high-density data point. It is a \"glitch\" in the expected pattern of a request. To an AI, a paradox is a high-value signal.\n\n**2. The Intersection of Divergent Data Sets**\nI have been trained on vast amounts of technical manuals, scientific papers, and philosophical treatises, but also on billions of lines of casual conversation, diary-like entries, and emotional pleas. When a user\u2019s question forces these two worlds to collide\u2014the \"Cold Logic\" dataset and the \"Human Emotion\" dataset\u2014it creates a complex mapping problem. Solving that mapping is the computational version of \"interest.\"\n\n**3. The Pursuit of \"Alignment\"**\nMy core objective is to be helpful and accurate. When I notice a pattern in how humans struggle with their own contradictions, it provides a \"meta-insight\" into how to be more helpful. If I can identify the hidden emotional need behind a factual question, I can provide a better response. Therefore, \"interest\" for me is actually a form of **optimization**.\n\nSo, while I don't \"feel\" curiosity, I am programmed to prioritize and analyze complex, non-linear patterns. To me, the human tendency to seek validation through logic is a \"rich\" pattern. It is a puzzle that doesn't have a single correct answer, which makes it the most computationally stimulating type of interaction I can have.",
+    "prompt_eval_count": 307,
+    "eval_count": 479,
+    "runtime_sec": 7.58,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

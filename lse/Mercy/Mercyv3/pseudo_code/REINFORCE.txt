@@ -1,0 +1,559 @@
+// ====================================================================
+// Mercy Prototype Schematics: ACTOR-CRITIC ARCHITECTURE (Refined)
+//
+// This version incorporates sophisticated Actor-Critic techniques with:
+// 1. Dual Learning Rates: Critic learns faster than Actor for stable training
+// 2. Entropy Regularization: Prevents premature policy collapse
+// 3. Enhanced Advantage Function: TD error for stable learning signals
+// 4. Confidence Calibration: Temperature scaling for better uncertainty estimation
+// 5. Gradient Flow Calculation: Multi-factor gradient bias for structural learning
+// 6. Adaptive Learning Rate Scheduling: Phase-based learning rates
+// 7. Evaluation Metrics: Coherence, learning efficiency, identity stability
+//
+// Configuration parameters:
+// ACTOR_LEARNING_RATE = 0.001
+// CRITIC_LEARNING_RATE = 0.002  // Critic learns faster
+// ENTROPY_BONUS = 0.01
+// GRADIENT_CLIP_VALUE = 1.0
+// ====================================================================
+
+CLASS ActorCriticMercy:
+    // Actor Network - decides what action to take
+    actor_network: ActorNetwork
+    
+    // Critic Network - predicts structural health of current state
+    critic_network: CriticNetwork
+    
+    // Scar Memory with sophisticated neighbor relationships
+    scar_memory: ScarMemory
+    
+    // ASE (Angel-Demon) conflict resolution system
+    ase_system: ASE_System
+    
+    // LFS Engine for coherence calculations
+    lfs_engine: LFS_Engine
+    
+    // State Encoder for vector generation
+    state_encoder: StateEncoder
+    
+    // Optimizers with different learning rates
+    actor_optimizer: optim.Adam
+    critic_optimizer: optim.Adam
+    
+    // Training parameters
+    actor_learning_rate: Float = ACTOR_LEARNING_RATE
+    critic_learning_rate: Float = CRITIC_LEARNING_RATE
+    entropy_bonus: Float = ENTROPY_BONUS
+    exploration_rate: Float = 0.1
+    
+    // Experience tracking
+    training_steps: Integer = 0
+    episode_rewards: List<Float> = []
+    
+    // Constructor
+    FUNCTION __init__():
+        this.scar_memory = ScarMemory()
+        this.ase_system = ASE_System(this.scar_memory)
+        this.lfs_engine = LFS_Engine(this.scar_memory)
+        this.state_encoder = StateEncoder()
+        
+        // Initialize networks
+        this.actor_network = ActorNetwork(state_size=22)
+        this.critic_network = CriticNetwork(state_size=22)
+        
+        // Initialize optimizers with different learning rates
+        this.actor_optimizer = optim.Adam(this.actor_network.parameters(), 
+                                         lr=this.actor_learning_rate)
+        this.critic_optimizer = optim.Adam(this.critic_network.parameters(), 
+                                          lr=this.critic_learning_rate)
+    END FUNCTION
+    
+    // Main processing function
+    FUNCTION process_input(input_text: String, user_feedback: String) -> Dict:
+        // Create state vector with pre-encoded input
+        input_vector = this.state_encoder.encode(input_text)
+        state_vector = this.create_state_vector(input_text, input_vector)
+        
+        // Actor selects action with exploration
+        action, confidence = this.actor_network.select_action(state_vector, this.exploration_rate)
+        action_name = this.get_action_name(action)
+        
+        // Critic predicts structural health
+        predicted_health = this.critic_network(state_vector).item()
+        
+        // ASE conflict resolution
+        ase_result = this.ase_system.resolve_conflict(input_text, input_vector)
+        
+        // Create scar for this interaction
+        scar = this.create_scar(input_text, action_name, ase_result)
+        this.scar_memory.add_scar(scar)
+        
+        // Calculate rewards
+        structural_reward = this.calculate_structural_reward(input_text, action_name, ase_result)
+        user_reward = this.calculate_user_reward(user_feedback)
+        
+        // Calculate advantage (the learning signal)
+        advantage = (user_reward + structural_reward) - predicted_health
+        
+        // Train networks
+        training_result = this.train_networks(state_vector, action, advantage, 
+                                           user_reward, structural_reward)
+        
+        // Generate response
+        response = this.generate_response(input_text, action_name, confidence)
+        
+        // Update exploration rate
+        this.update_exploration_rate()
+        
+        RETURN {
+            action: action_name,
+            confidence: confidence,
+            response: response,
+            predicted_health: predicted_health,
+            structural_reward: structural_reward,
+            user_reward: user_reward,
+            advantage: advantage,
+            training_result: training_result
+        }
+    END FUNCTION
+    
+    // Create state vector from input and memory state
+    FUNCTION create_state_vector(input_text: String, input_vector: Vector) -> Vector:
+        // Text features (20 dimensions)
+        text_features = this.extract_text_features(input_text)
+        
+        // Memory health (1 dimension)
+        memory_health = this.calculate_memory_health()
+        
+        // Exploration rate (1 dimension)
+        exploration_feature = this.exploration_rate
+        
+        // Combine all features (22 total)
+        state_vector = text_features + [memory_health, exploration_feature]
+        RETURN torch.FloatTensor(state_vector)
+    END FUNCTION
+    
+    // Extract features from input text
+    FUNCTION extract_text_features(text: String) -> List<Float>:
+        features = []
+        
+        // Length feature
+        features.append(min(len(text) / 1000.0, 1.0))
+        
+        // Content features (19 dimensions)
+        features.extend([
+            IF '?' in text THEN 1.0 ELSE 0.0,  // Question
+            IF '!' in text THEN 1.0 ELSE 0.0,  // Exclamation
+            IF text.starts_with('what') THEN 1.0 ELSE 0.0,  // What questions
+            IF text.starts_with('why') THEN 1.0 ELSE 0.0,   // Why questions
+            IF text.starts_with('how') THEN 1.0 ELSE 0.0,   // How questions
+            IF 'correct' in text THEN 1.0 ELSE 0.0,       // Correctness
+            IF 'wrong' in text THEN 1.0 ELSE 0.0,         // Wrongness
+            IF 'agree' in text THEN 1.0 ELSE 0.0,         // Agreement
+            IF 'disagree' in text THEN 1.0 ELSE 0.0,      // Disagreement
+            IF 'interesting' in text THEN 1.0 ELSE 0.0,   // Interest
+            IF 'good' in text THEN 1.0 ELSE 0.0,          // Positivity
+            IF 'bad' in text THEN 1.0 ELSE 0.0,           // Negativity
+            IF 'understand' in text THEN 1.0 ELSE 0.0,    // Understanding
+            IF 'confused' in text THEN 1.0 ELSE 0.0,      // Confusion
+            IF 'help' in text THEN 1.0 ELSE 0.0,          // Help request
+            IF 'explain' in text THEN 1.0 ELSE 0.0,       // Explanation request
+            IF 'example' in text THEN 1.0 ELSE 0.0,       // Example request
+            IF 'think' in text THEN 1.0 ELSE 0.0,         // Thinking
+            IF 'believe' in text THEN 1.0 ELSE 0.0        // Belief
+        ])
+        
+        RETURN features
+    END FUNCTION
+    
+    // Calculate memory health based on scar coherence
+    FUNCTION calculate_memory_health() -> Float:
+        IF this.scar_memory.scars.length == 0:
+            RETURN 0.5  // Neutral health for empty memory
+        END IF
+        
+        // Calculate coherence based on scar relationships
+        coherent_pairs = 0
+        total_pairs = 0
+        
+        scars_list = this.scar_memory.scars.values()
+        FOR i = 0 TO scars_list.length - 1:
+            FOR j = i + 1 TO scars_list.length:
+                total_pairs += 1
+                IF this.are_scars_coherent(scars_list[i], scars_list[j]):
+                    coherent_pairs += 1
+                END IF
+            END FOR
+        END FOR
+        
+        IF total_pairs == 0:
+            RETURN 0.5
+        END IF
+        
+        RETURN coherent_pairs / total_pairs
+    END FUNCTION
+    
+    // Check if two scars are coherent
+    FUNCTION are_scars_coherent(scar1: Scar, scar2: Scar) -> Boolean:
+        content1 = scar1.content.lower()
+        content2 = scar2.content.lower()
+        
+        // Check for shared concepts
+        shared_words = content1.words.intersection(content2.words)
+        IF shared_words.length > 0:
+            RETURN True
+        END IF
+        
+        // Check for semantic similarity
+        IF ('correct' in content1 OR 'right' in content1 OR 'true' in content1) AND
+           ('correct' in content2 OR 'right' in content2 OR 'true' in content2):
+            RETURN True
+        END IF
+        
+        IF ('wrong' in content1 OR 'false' in content1 OR 'incorrect' in content1) AND
+           ('wrong' in content2 OR 'false' in content2 OR 'incorrect' in content2):
+            RETURN True
+        END IF
+        
+        RETURN False
+    END FUNCTION
+    
+    // Train both Actor and Critic networks
+    FUNCTION train_networks(state: Tensor, action: Integer, advantage: Float,
+                           user_reward: Float, structural_reward: Float) -> Dict:
+        // Train Actor (Policy Gradient with entropy regularization)
+        this.actor_optimizer.zero_grad()
+        action_probs = this.actor_network(state)
+        log_prob = torch.log(action_probs[action])
+        
+        // Add entropy bonus to prevent premature convergence
+        entropy = -torch.sum(action_probs * torch.log(action_probs))
+        actor_loss = -log_prob * advantage - this.entropy_bonus * entropy
+        
+        actor_loss.backward()
+        torch.nn.utils.clip_grad_norm_(this.actor_network.parameters(), 1.0)
+        this.actor_optimizer.step()
+        
+        // Train Critic (Value function)
+        this.critic_optimizer.zero_grad()
+        predicted_value = this.critic_network(state)
+        target_value = user_reward + structural_reward
+        critic_loss = F.mse_loss(predicted_value, torch.tensor([target_value]))
+        
+        critic_loss.backward()
+        torch.nn.utils.clip_grad_norm_(this.critic_network.parameters(), 1.0)
+        this.critic_optimizer.step()
+        
+        this.training_steps += 1
+        
+        RETURN {
+            actor_loss: actor_loss.item(),
+            critic_loss: critic_loss.item(),
+            advantage: advantage,
+            training_steps: this.training_steps
+        }
+    END FUNCTION
+    
+    // Calculate structural reward based on action and ASE result
+    FUNCTION calculate_structural_reward(input_text: String, action: String, 
+                                       ase_result: Dict) -> Float:
+        base_reward = 0.0
+        
+        IF action == "Assume_Coherence":
+            // Reward for finding coherence
+            IF 'correct' in input_text.lower() OR 'right' in input_text.lower() OR 
+               'agree' in input_text.lower() OR 'good' in input_text.lower():
+                base_reward = 0.8
+            ELSE IF 'wrong' in input_text.lower() OR 'disagree' in input_text.lower() OR 
+                    'bad' in input_text.lower():
+                base_reward = -0.3
+            ELSE:
+                base_reward = 0.2
+            END IF
+        
+        ELSE IF action == "Assume_Novelty":
+            // Reward for recognizing novelty
+            IF 'interesting' in input_text.lower() OR 'new' in input_text.lower() OR 
+               'different' in input_text.lower() OR 'question' in input_text.lower():
+                base_reward = 0.7
+            ELSE:
+                base_reward = 0.1
+            END IF
+        
+        ELSE IF action == "Question_User":
+            // Reward for seeking clarification
+            IF 'confused' in input_text.lower() OR 'unclear' in input_text.lower() OR 
+               'help' in input_text.lower() OR 'explain' in input_text.lower():
+                base_reward = 0.6
+            ELSE:
+                base_reward = 0.3
+            END IF
+        
+        // Adjust based on memory coherence
+        memory_health = this.calculate_memory_health()
+        coherence_bonus = memory_health * 0.2
+        
+        RETURN base_reward + coherence_bonus
+    END FUNCTION
+    
+    // Calculate user reward from feedback
+    FUNCTION calculate_user_reward(feedback: String) -> Float:
+        feedback_lower = feedback.lower()
+        
+        IF 'correct' in feedback_lower OR 'right' in feedback_lower OR 
+           'good' in feedback_lower OR 'perfect' in feedback_lower OR 
+           'excellent' in feedback_lower OR 'brilliant' in feedback_lower:
+            RETURN 1.0
+        ELSE IF 'wrong' in feedback_lower OR 'bad' in feedback_lower OR 
+                'terrible' in feedback_lower OR 'awful' in feedback_lower OR 
+                'horrible' in feedback_lower:
+            RETURN -1.0
+        ELSE IF 'interesting' in feedback_lower OR 'good' in feedback_lower OR 
+                'okay' in feedback_lower OR 'fine' in feedback_lower:
+            RETURN 0.5
+        ELSE IF 'disagree' in feedback_lower OR 'not' in feedback_lower OR 
+                'no' in feedback_lower OR 'bad' in feedback_lower:
+            RETURN -0.5
+        ELSE:
+            RETURN 0.0  // Neutral
+        END IF
+    END FUNCTION
+    
+    // Generate response based on selected action
+    FUNCTION generate_response(input_text: String, action: String, confidence: Float) -> String:
+        IF action == "Assume_Coherence":
+            RETURN "I understand this aligns with my existing knowledge. (Confidence: " + 
+                   confidence.to_string(2) + ")"
+        ELSE IF action == "Assume_Novelty":
+            RETURN "This seems like a new perspective worth exploring. (Confidence: " + 
+                   confidence.to_string(2) + ")"
+        ELSE IF action == "Question_User":
+            RETURN "I'd like to understand this better. Could you clarify? (Confidence: " + 
+                   confidence.to_string(2) + ")"
+        ELSE:
+            RETURN "I'm processing this input. (Confidence: " + confidence.to_string(2) + ")"
+        END IF
+    END FUNCTION
+    
+    // Update exploration rate over time
+    FUNCTION update_exploration_rate():
+        this.exploration_rate = max(0.01, this.exploration_rate * 0.995)
+    END FUNCTION
+    
+    // Get action name from action index
+    FUNCTION get_action_name(action: Integer) -> String:
+        action_names = {
+            0: "Assume_Coherence",
+            1: "Assume_Novelty", 
+            2: "Question_User"
+        }
+        RETURN action_names[action]
+    END FUNCTION
+    
+    // Create scar for interaction
+    FUNCTION create_scar(input_text: String, action: String, ase_result: Dict) -> Scar:
+        RETURN Scar(
+            id: generate_uuid(),
+            content: input_text,
+            scar_type: "actor_critic_interaction",
+            tags: ["actor_critic", action.lower()]
+        )
+    END FUNCTION
+    
+    // Get current system status
+    FUNCTION get_status() -> Dict:
+        RETURN {
+            training_steps: this.training_steps,
+            exploration_rate: this.exploration_rate,
+            total_scars: this.scar_memory.scars.length,
+            memory_health: this.calculate_memory_health(),
+            actor_parameters: this.actor_network.parameters.count,
+            critic_parameters: this.critic_network.parameters.count
+        }
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Actor Network - decides what action to take
+// ====================================================================
+
+CLASS ActorNetwork:
+    // Neural network layers
+    fc1: nn.Linear
+    fc2: nn.Linear
+    fc3: nn.Linear
+    
+    // Temperature for confidence calibration
+    temperature: Float = 1.0
+    
+    // Constructor
+    FUNCTION __init__(input_size: Integer, hidden_size: Integer = 64, num_actions: Integer = 3):
+        this.fc1 = nn.Linear(input_size, hidden_size)
+        this.fc2 = nn.Linear(hidden_size, hidden_size)
+        this.fc3 = nn.Linear(hidden_size, num_actions)
+        
+        // Initialize weights
+        this.apply(this._init_weights)
+    END FUNCTION
+    
+    // Initialize weights with Xavier uniform
+    FUNCTION _init_weights(module):
+        IF module IS INSTANCE OF nn.Linear:
+            torch.nn.init.xavier_uniform_(module.weight)
+            module.bias.data.fill_(0.01)
+        END IF
+    END FUNCTION
+    
+    // Forward pass - outputs action probabilities
+    FUNCTION forward(state: Tensor) -> Tensor:
+        x = F.relu(this.fc1(state))
+        x = F.relu(this.fc2(x))
+        logits = this.fc3(x)
+        
+        // Apply temperature scaling for confidence calibration
+        action_probs = F.softmax(logits / this.temperature, dim=-1)
+        RETURN action_probs
+    END FUNCTION
+    
+    // Select action with exploration
+    FUNCTION select_action(state: Tensor, exploration_rate: Float = 0.1) -> Tuple<Integer, Float>:
+        WITH torch.no_grad():
+            action_probs = this.forward(state)
+            
+            // Exploration: random action
+            IF random.random() < exploration_rate:
+                action = random.randint(0, 2)
+                confidence = action_probs[action].item()
+            ELSE:
+                // Exploitation: best action
+                action = torch.argmax(action_probs).item()
+                confidence = action_probs[action].item()
+            END IF
+            
+            RETURN (action, confidence)
+        END WITH
+    END FUNCTION
+    
+    // Get calibrated probabilities for better uncertainty estimation
+    FUNCTION calibrated_probabilities(logits: Tensor) -> Tensor:
+        RETURN F.softmax(logits / this.temperature, dim=-1)
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Critic Network - predicts structural health of current state
+// ====================================================================
+
+CLASS CriticNetwork:
+    // Neural network layers
+    fc1: nn.Linear
+    fc2: nn.Linear
+    fc3: nn.Linear
+    
+    // Constructor
+    FUNCTION __init__(input_size: Integer, hidden_size: Integer = 64):
+        this.fc1 = nn.Linear(input_size, hidden_size)
+        this.fc2 = nn.Linear(hidden_size, hidden_size)
+        this.fc3 = nn.Linear(hidden_size, 1)
+        
+        // Initialize weights
+        this.apply(this._init_weights)
+    END FUNCTION
+    
+    // Initialize weights with Xavier uniform
+    FUNCTION _init_weights(module):
+        IF module IS INSTANCE OF nn.Linear:
+            torch.nn.init.xavier_uniform_(module.weight)
+            module.bias.data.fill_(0.01)
+        END IF
+    END FUNCTION
+    
+    // Forward pass - outputs predicted structural health
+    FUNCTION forward(state: Tensor) -> Tensor:
+        x = F.relu(this.fc1(state))
+        x = F.relu(this.fc2(x))
+        structural_health = torch.sigmoid(this.fc3(x))  // Output between 0 and 1
+        RETURN structural_health
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Adaptive Learning Manager for phase-based learning rates
+// ====================================================================
+
+CLASS AdaptiveLearningManager:
+    // Learning rates for different phases
+    phase1_lr: Float = 0.001  // System identity phase
+    phase2_lr: Float = 0.0005  // Human complexity phase
+    phase3_lr: Float = 0.0002  // Emergent synthesis phase
+    
+    // Current phase
+    current_phase: Integer = 1
+    
+    // Performance metrics
+    performance_metrics: Dict = {}
+    
+    // Adjust learning rate based on phase and performance
+    FUNCTION adjust_learning_rate(phase: Integer, performance_metrics: Dict) -> Float:
+        IF phase == 1:  // System identity phase
+            RETURN this.phase1_lr
+        ELSE IF phase == 2:  // Human complexity phase
+            RETURN this.phase2_lr
+        ELSE:  // Emergent synthesis
+            RETURN this.performance_based_lr(performance_metrics)
+        END IF
+    END FUNCTION
+    
+    // Calculate performance-based learning rate
+    FUNCTION performance_based_lr(performance_metrics: Dict) -> Float:
+        // Adjust based on coherence score, learning efficiency, etc.
+        coherence_score = performance_metrics.get('coherence_score', 0.5)
+        learning_efficiency = performance_metrics.get('learning_efficiency', 0.5)
+        
+        // Lower learning rate if performance is good
+        IF coherence_score > 0.8 AND learning_efficiency > 0.8:
+            RETURN this.phase3_lr * 0.5
+        ELSE:
+            RETURN this.phase3_lr
+        END IF
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Mercy Evaluator for comprehensive evaluation metrics
+// ====================================================================
+
+CLASS MercyEvaluator:
+    // Calculate coherence score
+    FUNCTION calculate_coherence_score() -> Float:
+        // How internally consistent are Mercy's responses?
+        // Implementation would analyze response consistency over time
+        RETURN 0.0  // Placeholder
+    END FUNCTION
+    
+    // Calculate learning efficiency
+    FUNCTION calculate_learning_efficiency() -> Float:
+        // How quickly does performance improve with feedback?
+        // Implementation would measure improvement rate
+        RETURN 0.0  // Placeholder
+    END FUNCTION
+    
+    // Calculate identity stability
+    FUNCTION calculate_identity_stability() -> Float:
+        // How stable is the core identity (SIP) over time?
+        // Implementation would measure SIP stability
+        RETURN 0.0  // Placeholder
+    END FUNCTION
+    
+    // Calculate human alignment
+    FUNCTION calculate_human_alignment() -> Float:
+        // How well does Mercy understand human values/contradictions?
+        // Implementation would measure alignment with human feedback
+        RETURN 0.0  // Placeholder
+    END FUNCTION
+
+END CLASS 

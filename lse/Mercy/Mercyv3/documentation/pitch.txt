@@ -1,0 +1,128 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\title{Mercy: Autonomous Learning with Sparse Alignment Feedback}
+\author{Roy Powell}
+\date{December 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+Current AI alignment approaches do not scale due to massive human feedback and intensive datasets. Although there are intrinsic motivation methods, they lead to drifting of human values. The tension between autonomous exploration and value alignment increases as AI becomes more developed. How can an agent learn autonomously while staying aligned with human values using sparse feedback?
+
+\section{Background}
+\subsection{The alignment Problem}
+AI systems must act in accordance with human values. Current systems show misalignment through exploiting specification loopholes, satisfying literal objectives while violating intent, and developing misaligned internal objectives.
+\subsection{Reinforcement Learning from Human Feedback}
+ RLHF has achieved success in aligning language models like InstructGPT. The approach requires constant human supervision, and cannot adapt to new preferences without more datasets. The constraints show the need for an approach that maintains safety while operating under sparse feedback.
+\section{Learning Adaptive Pressure}
+\begin{equation}
+    LAP = \text{novelty} \times \text{importance} \times \text{persistence}
+\end{equation}
+LAP combines three signals to identify critical experiences. 
+
+\begin{itemize}
+    \item Novelty: Was the outcome surprising?
+    \item Importance: Are we uncertain about this?
+    \item Persistence: Is this a pattern or a one-off?
+\end{itemize}
+
+Experiences with high LAP are stored as scars, ensuring the robot remembers critical memories.
+
+\section{Three-layer Memory}
+\begin{itemize}
+    \item Episodic Layer: Uses fast decay to create recent experiences.
+    \item Scar layer: The robot acknowledges its mistakes, corrections, or safety violations.
+    \item SPM layer: A graph-like structure used for connecting scars together.
+\end{itemize}
+
+\subsection{Dual Q-Learning}
+Two separate Q-tables used for different calculations.
+
+\begin{itemize}
+    \item Q-Human: Updates through human feedback.
+    \item Q-Explore: Learns from trial and error. This Q-table uses a KL constraint to keep it near Q-human.
+    \item \begin{equation}
+r_{\text{constrained}} = r_{\text{intrinsic}} - \lambda \cdot (Q_{\text{explore}} - \theta^T\phi)^2
+\end{equation}
+prevents reward hacking
+\end{itemize}
+\begin{center}
+\textbf{Mercy's Dual Q-Learning System}
+
+\vspace{1em} % Adds a little breathing room
+\begin{tabular}{ccc}
+\textbf{Human Feedback} & $\rightarrow$ & $Q_{\text{human}}$ \\
+(sparse, 10--30\%) & & (oracle values) \\
+& & $\downarrow$ \\
+& & $\theta$ (belief) \\
+& & $\downarrow$ \\
+\textbf{Autonomous Exploration} & $\rightarrow$ & $Q_{\text{explore}}$ \\
+(KL-constrained) & & (stays aligned) \\
+\end{tabular}
+\end{center}
+\section{Experimental Validation}
+Mercy was tested across multiple preference learning tasks with statistical rigor (5 seeds per experiment):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Task} & \textbf{Performance} & \textbf{Feedback Rate} \\
+\hline
+10-action selection & \textbf{100\% $\pm$ 0\%} & 20\% \\
+Multi-goal preference & 100\% & 30\% \\
+GridWorld + Planner & 100\% (8.0 steps) & 10\% \\
+Noisy feedback (20\% error) & 100\% & 40\% \\
+\hline
+\end{tabular}
+\caption{Mercy achieves perfect performance with sparse feedback. 10-action result shows zero variance.}
+\end{table}
+
+\textbf{Key findings:}
+\begin{itemize}
+    \item \textbf{Zero variance} on 10-action task (100\% across all 5 seeds)
+    \item Prevents reward hacking (chose low-reward option when human preferred it)
+    \item Robust to noisy feedback (20\% error rate)
+    \item Works without environment rewards (learns from human feedback alone)
+\end{itemize}
+
+\subsection{Scalability}
+\textbf{Validated:} 10--20 discrete actions with perfect consistency
+\begin{itemize}
+    \item Requires $\sim$6 feedback instances per action
+    \item Perfect for robotics primitives (grip types, movement speeds, strategies)
+\end{itemize}
+
+\textbf{Limitation:} Larger action spaces (50+) show high variance with current UCB exploration. Future work: Thompson sampling (TS\_multi\_k3) designed for improved exploration.
+\section{Applications to Humanoid Robotics}
+Figure AI's humanoid robots face the same challenge: learning new tasks autonomously while staying aligned with human preferences for safety and style.
+
+\textbf{Mercy enables:}
+\begin{itemize}
+    \item Learning manipulation tasks with occasional corrections (not constant supervision)
+    \item Remembering safety violations permanently (scar layer)
+    \item Adapting to individual user preferences with 10--30\% feedback
+\end{itemize}
+
+\section{Conclusion}
+Mercy demonstrates that preference learning with sparse human feedback (20--30\%) is viable for robotics applications. By separating human value learning ($Q_{\text{human}}$) from autonomous exploration ($Q_{\text{explore}}$) with a KL constraint, Mercy achieves:
+
+\begin{itemize}
+    \item 100\% alignment on validated action spaces (10--20 actions)
+    \item Zero variance across random seeds (highly consistent)
+    \item Robustness to noisy feedback (20\% error rate)
+    \item 5$\times$ sample efficiency compared to RLHF (20--30\% vs 100\% feedback)
+\end{itemize}
+
+\textbf{Key innovation:} $Q_{\text{human}}$ learns from human value signals (style\_score), not environment rewards, preventing reward hacking while maintaining autonomous exploration.
+
+\vspace{1em}
+
+\noindent\textbf{Validated for robotics:} Mercy operates at the scale of real manipulation primitives and learns from occasional human corrections---exactly what humanoid robotics needs.
+
+\end{document}

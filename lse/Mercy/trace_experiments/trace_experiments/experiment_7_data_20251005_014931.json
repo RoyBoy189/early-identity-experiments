@@ -1,0 +1,37 @@
+{
+  "avg_reward": 0.19,
+  "parrot_queries": 157,
+  "vocabulary_size": 5,
+  "traumatic_words": {
+    "good": {
+      "intensity": 0.9,
+      "valence": "positive",
+      "reinforcement_count": 117,
+      "contexts_seen": 116
+    },
+    "rough": {
+      "intensity": 0.8,
+      "valence": "negative",
+      "reinforcement_count": -29,
+      "contexts_seen": 23
+    },
+    "slow": {
+      "intensity": 0.7,
+      "valence": "negative",
+      "reinforcement_count": -5,
+      "contexts_seen": 13
+    },
+    "aggressive": {
+      "intensity": 1.0,
+      "valence": "negative",
+      "reinforcement_count": -6,
+      "contexts_seen": 45
+    },
+    "gentle": {
+      "intensity": 1.0,
+      "valence": "positive",
+      "reinforcement_count": 0,
+      "contexts_seen": 3
+    }
+  }
+}

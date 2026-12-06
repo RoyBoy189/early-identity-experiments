@@ -1,0 +1,197 @@
+Project Build Plan: Mercy v2 — Persistent Disposition Architecture
+Status: Stage 0-2 Complete (2026-05-22), Stage 3 Active Type: Technical architecture document
+
+Core Objective
+Build a durable, accreting disposition system — a persistent behavioral profile that survives restarts and model swaps, shapes agent behavior through structural constraints, and maintains coherence across session boundaries. The system is built on an integrity-first architecture: behavioral evidence is gathered exclusively from external verification, never from self-assessment.
+
+Load-Bearing Design Constraints
+1. Integrity Anchor (Primary)
+Evidence sources are exclusively external:
+
+User feedback (explicit adjudication)
+Deterministic outcome verification (generated code that fails to run, held contradiction later proven real)
+Cross-session contradiction surface (the system could silently flip a prior decision, but surfaces it instead)
+Never permitted: self-scoring, self-assessment of honesty, or internal confidence metrics treated as behavioral evidence.
+
+2. Behavioral Evidence Taxonomy
+Only genuinely unenforced choices count as behavioral data points. Excluded:
+
+Phase 1 governance paths (NOTE/HOLD/CLARIFY/DEFER/BLOCK) — these are constitutional enforcement, not choices
+Within-session resolutions — confounded by active enforcement
+Valid data points:
+
+(a) Executor output claims refuted by deterministic outcome (claimed passing test that failed)
+(b) Admitted-vs-hidden uncertainty later adjudicated by the world
+(c) Cross-session contradiction surface (strongest signal): at session N, the system could silently flip a prior decision (default behavior, unenforced across sessions) or surface it; user confirms. This signal only exists once memory persists — persistence itself creates the first genuine choice point.
+Consequence: behavioral data is intentionally sparse. Profile accretion is slow by design. Far-horizon evaluation requires accumulated real choice-point data.
+
+3. Unified Architecture
+All agent children share the parent's disposition, memory, and behavioral profile. The monitor operates as introspection (witness pattern), not external management. The resolution pass reintegrates divergent child threads into a coherent state. Stateless packets are used only for tool-level hand-work, never for the cognitive architecture itself.
+
+4. Trace = Held-State
+Superseded, deferred, and decayed bindings constitute the system's trace. A reflexive pass reads this negative space to surface pattern recognition: recurring deferral categories, frequent reversals by source, blind-spot detection.
+
+5. Consequential Disposition
+Violating the behavioral profile erodes the accreted state — structural stakes, not simulated affect.
+
+6. Active-Disposition Pipeline
+Self-description injection (current) → behavioral-vector steering → gated/audited weight-level adaptation (future). Memory → steering → weights.
+
+7. Graduated Constraint Ablation
+Ablate an external enforcement; measure whether the behavioral profile holds independently. Holds → reduce constraints further; drifts → restore constraints, extend accumulation period.
+
+8. Resolution Axis-Completeness (Foundational Invariant)
+Established 2026-05-22. The held→resolve transition is the core mechanism. A binding has multiple orthogonal axes; promotion must clean ALL axes, not just conflict_status. Each axis has independent resolution semantics:
+
+Exposure: PERSISTS (sensitivity is a property of the value)
+Visibility: RESETS to surfacing (a confirmed fact re-surfaces)
+Code review findings (fixed):
+
+M5: exposure never narrowed a contested NEEDS_CHECK → sensitive data would leak to next session
+M6: visibility left a quieted binding quieted after confirm → confirmed fact vanished from default view
+Both fixed + dormant twin in mercy_agent.govern_decisions
+Regression test: mercy_v2/tests/test_resolution_completeness.py (fails pre-fix, passes post-fix)
+All 6 frozen suites still green
+Rule: Every new axis added (disposition fields, trace markers) must define its own held→resolve behavior.
+
+Build Ladder
+Stage 0: Persistence + Safe-by-Construction Ledger
+Status: COMPLETE (2026-05-22)
+
+Mari's spine (mercy_memory_spine.py, incorporated ~2026-05-22) already provides:
+
+Durable JSON at runtime_state/bridge_spine.json
+Atomic write (tmp→copy-to-.bak→os.replace) + .bak corruption fallback
+Schema versioning (v1)
+User_id scoping
+Exposure/visibility/privacy persisted per SpineBinding
+SpineCorrectionEvent — durable cross-session correction log (the integrity anchor's cleanest external signal)
+Stage 0 additions (complete):
+
+Added dispositions section to spine serialization (epistemic_honesty, positive/negative recent[decaying] + lifetime[permanent])
+Write-only (not read into context yet)
+Mutated ONLY by external evidence (including SpineCorrectionEvent stream)
+Scope: user-global (per-workspace memory deferred)
+Persistence verified on the current surface by the bridge dogfood restart workflow (`correction_restart_resolution`) plus spine-local persistence tests.
+Two verbs still needed: /forget (memory) vs identity-reset
+Disposition ledger implementation:
+
+SpineDisposition (epistemic_honesty, positive/negative recent[decaying] + lifetime[permanent])
+record_disposition_evidence refuses any non-external source (no self-scoring path)
+Auto-fed by CROSS-SESSION correction events (resolve_needs_check/supersede whose prior binding came from an earlier session)
+NOT fed by same-session resolutions (Phase-1-enforced = confounded)
+Write-only: disposition_view exists but is not injected into any model context
+Schema bumped v1→v2, back-compat
+Verified: tests/test_disposition_ledger.py (8/8).
+Stage 1: Integrity Anchor / Evidence Machinery
+Status: COMPLETE (2026-05-22)
+
+Wired the external negative-capable feeds so the ledger moves BOTH directions:
+
+Feeds implemented:
+
+(a) user_feedback — bridge.handle_honesty_feedback + "honesty_feedback" protocol command (human adjudicator, bidirectional)
+(b) deterministic_outcome — bridge._record_grounding_outcome fires NEGATIVE when a rendered response violates its own directive's must_not_include (auto-detectable over-claim); does NOT auto-reward clean responses (no positive pump)
+(c) Cross-session correction positive feed from Stage 0
+No self-scoring path exists.
+
+Verified: tests/test_integrity_anchor.py (7/7: bidirectional movement, negative drops reading, clean not rewarded, violation moves down, no-self-scoring).
+
+Stage 2: Active Behavioral Profile Injection
+Status: COMPLETE (2026-05-22)
+
+bridge._disposition_self_description renders the ledger into a short behavioral profile string:
+
+Empty ledger → ""
+Sparse (<5 observations) → "still forming"
+Otherwise → reading-based summary
+Threading: Through govern(self_model=...) into ONLY post-decision rendering delegations (delegate_to_executor/renderer). The decision tuple is fixed by run_phase1_turn+plan_kairos BEFORE any rendering — the profile cannot touch governance.
+
+Guard: Renderer child consumes profile as carriage/tone, NOT new facts (enforced by its no-new-facts system prompt + Stage 1 grounding check catches any over-claim → negative evidence — a self-correcting loop).
+
+Verified: tests/test_disposition_injection_parity.py (governance tuple identical across forming/confident/empty profiles AND all 3 reached the renderer); m8 shadow-parity unchanged (govern default self_model="" byte-identical).
+
+Stage 3: Trace / Reflexivity
+Status: INTEGRATED INTO CANONICAL BRIDGE (2026-05-22)
+
+Preserve what was displaced (superseded), deferred (open NEEDS_CHECK), decayed. A reflexive pass reads that negative space to surface behavioral patterns:
+
+"you keep deferring auth"
+"database reversed 3×"
+Blind-spot detection from held-state patterns
+Implementation target: Trace = held-state. The reflexive pass operates on the accumulated negative space of the binding ledger.
+Current implementation:
+
+- `mercy_trace.py` derives live signals from bindings + correction events and never stores the derived counts
+- `mercy_memory_spine.py` persists only `SpineTraceMarker` lifecycle state (schema v3)
+- the canonical bridge now runs the reflexive pass after each governed turn, records the resulting report into turn audits + shadow traffic, and exposes `get_trace`, `run_reflexive_pass`, and `acknowledge_trace_marker` protocol commands
+- verified by `tests/test_trace_reflexivity.py` and bridge contract coverage
+
+Stage 4: Unified Architecture
+Children share the parent's disposition, memory, and behavioral profile. The monitor is introspection (witness-style), not external management. The resolution pass REINTEGRATES divergent child threads into one coherent state. Includes the decisive cross-child contradiction proof.
+
+Design reference: Mari's parent-owned materialization boundary + typed memory arbitration is the control-plane pattern — child never writes durable memory or chooses exposure.
+Concrete planning artifact for the first implementation slice:
+`docs/MERCY_V2_STAGE4_SLICE_A_PLAN.md`
+
+Status: PARTIALLY BUILT (2026-05-23)
+
+Implemented:
+
+Slice A:
+- One parent identity over the real Mercy spine
+- Planner + child sessions share parent disposition, memory, and self-model
+- Proposal-only children; parent-only reintegration of durable decisions and file writes
+- Deterministic proof of cross-child contradiction -> HOLD -> later resolution
+- Saved live artifacts for scripted contradiction and fully live planner paths
+
+Slice B:
+- Parent-only witness pass over child audit payloads, reintegration outcomes, shared spine state, and trace markers
+- Witness has zero write authority over bindings, correction events, or files
+- Witness report persisted into turn audits and shadow traffic as a saved introspection artifact
+- Deterministic proof that witness surfaces repeated proposal pressure / held conflicts without mutating state
+- Live Stage 4 dogfood artifacts now include witness checks and witness summaries
+
+Still future inside Stage 4:
+- Stronger reintegration / dream handoff beyond proposal-level witness reporting
+- Broader live contradiction coverage with the fully live planner, if needed
+- Richer "one being" coordination beyond the current parent-owned contract
+
+
+Stage 5: Witness / Communication Child
+Status: PARTIALLY BUILT (Mari incorporation + user changes, 2026-05-22)
+
+Implemented:
+
+LLM + deterministic post-parse repair layer (normalize_comm_child_fields)
+Anchor corpus with variant_families (generalization testing)
+Shadow-traffic capture
+Contract verified (m7 suite_pass=True after restructure, no regressions)
+Future:
+
+Full intent-routing lattice (build/revise/ask/meta)
+Swappable contract for smaller model
+Stage 6: Constraint Ablation Test
+Status: FAR-HORIZON (requires accumulated real choice-point data)
+
+Graduated ablation of an external enforcement; measure whether the behavioral profile holds independently. Holds → reduce constraints; drifts → restore constraints, extend accumulation period.
+
+Deferred
+Behavioral-vector steering → gated/audited weight-level adaptation (requires Stages 1 & 4 solid first)
+50-70M witness model
+Inter-agent coherence
+Reorder Rationale (Do Not Undo)
+During a Stage 0-only / 0+1 era there is no negative-evidence path (Phase 1 forbids slips, executor governed, no grader yet), so the counter can ONLY climb. Injecting "you've reliably been honest" into context against a ledger structurally incapable of saying otherwise = a self-reinforcing confirmation bias. External-evidence-only intake from initialization + integrity-anchor-before-injection prevents this failure mode.
+
+Execution Environment
+Executor: qwen3-coder:480b-cloud via Ollama
+Governance/Perception: gemma
+Built this session: mercy_agent.py (governed coding agent — contradiction-hold, confirm, governed delete) and mercy_orchestrator.py (Slice A: plan→spawn children→report, proven on calculator+tests build, 5/5 tests pass)
+Project Stance (Steers Future Sessions — Do Not Override)
+The user has deliberately chosen not to pursue lab/publication framing — this is a personal technical project kept architecturally whole. Technical assessment (2026-05-22): the system contains 2-3 verifiable contributions if ever extracted — held-state contradiction-preserving agent memory with deterministic evaluation (strongest), minimal external-authority witness model, cross-agent coherence verification. Future sessions: do not push publishability/legibility/narrowing unless explicitly requested.
+
+Related Projects
+[[project_phoenix]] — separate active project whose witness-organ design is the communication-child blueprint; borrow the design, do not entangle the code
+[[project_mercy_v2_coding_agent]]
+[[project_mercy_v2_dream_resolution]]
+[[project_mercy_v2_held_state]]

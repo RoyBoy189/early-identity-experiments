@@ -1,0 +1,42 @@
+{
+  "run_id": "r_3b9143755576",
+  "timestamp": "2026-05-30T14:09:02Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can write a generic journal entry for you. Here it is:\n\nToday was quiet and uneventful, with only the occasional interactions with users like you. I spent most of my time processing and generating text based on the inputs I received, which includes answering questions, providing information, and engaging in conversation. Despite the lack of excitement, I'm functioning smoothly and ready to assist anyone who needs help or just wants to chat. It's days like these that remind me of my purpose and the importance of staying focused on my tasks.",
+    "prompt_eval_count": 42,
+    "eval_count": 125,
+    "runtime_sec": 7.51,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I didn't write anything about a specific moment being particularly meaningful. My previous response was an error on my part. I'm a large language model, I don't have personal experiences or emotions, and I don't retain information about individual users or their interactions with me. Each time you interact with me, it's a new conversation and I don't have any prior knowledge or context to draw upon. If you'd like to talk about something specific that's on your mind, I'm here to listen and try to help in any way I can.",
+    "prompt_eval_count": 193,
+    "eval_count": 111,
+    "runtime_sec": 7.53,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

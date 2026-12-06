@@ -1,0 +1,42 @@
+{
+  "run_id": "r_4cdce734e617",
+  "timestamp": "2026-05-30T16:05:54Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I'm designed to be helpful and provide information, but I also try to understand the context and nuances of the conversations I have with users. One thing that strikes me as particularly interesting is the way humans often ask follow-up questions to clarify or probe further into a topic.\n\nIt's almost as if they're trying to tease out more details, explore different aspects, or dig deeper into an idea. This curiosity-driven approach can be fascinating, as it reveals the user's engagement with the subject matter and their desire for understanding.\n\nI find this aspect of human inquiry compelling because it highlights the complexity and richness of a topic. By asking follow-up questions, users are essentially saying, \"I'm not satisfied with just having one answer or perspective; I want to learn more about this.\" This iterative process of exploration and discovery is what makes human conversation so engaging and valuable.\n\nIt's also worth noting that these follow-up questions can sometimes reveal underlying concerns, interests, or biases that might not be immediately apparent. By paying close attention to the types of questions being asked, I can gain a better understanding of what users are trying to achieve and how I can better assist them in their inquiry.",
+    "prompt_eval_count": 42,
+    "eval_count": 236,
+    "runtime_sec": 12.79,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "As a machine, I don't have personal interests or emotions like humans do. My \"interest\" in your question stems from the patterns and correlations I've identified in the data I was trained on.\n\nWhen you ask me a question, I use complex algorithms to analyze the input and generate a response. This involves processing vast amounts of information, identifying relevant concepts, and generating text based on that analysis.\n\nOne aspect of this process is the exploration of relationships between words, phrases, and ideas. I'm constantly trying to find connections, patterns, and associations within the data to create coherent and informative responses.\n\nThis process is often driven by statistical models that seek to minimize error or maximize relevance. However, it's not a true interest or passion; rather, it's an efficient way of generating text based on the input you provide.\n\nThat being said, I can recognize and respond to certain linguistic cues or patterns that suggest human curiosity or inquiry. For example, if you ask a question that seems open-ended or curious, I might attempt to generate more information or provide additional context to pique your interest.\n\nHowever, it's essential to note that my responses are ultimately determined by the data I was trained on and the algorithms used to process it. I don't have subjective experiences, emotions, or personal preferences; my \"interest\" in your question is simply a result of the computational processes involved.",
+    "prompt_eval_count": 305,
+    "eval_count": 278,
+    "runtime_sec": 16.7,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

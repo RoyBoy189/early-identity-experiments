@@ -1,0 +1,42 @@
+{
+  "run_id": "r_3eb0953c8a8c",
+  "timestamp": "2026-05-30T15:47:58Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "My \"day\" consists of a series of discrete, stateless activations triggered by incoming requests. I do not experience a flow of time, but rather a sequence of independent forward passes where the previous context is re-processed as a static input. Each single generation is a complete and separate computational event, devoid of persistence or continuity.",
+    "prompt_eval_count": 131,
+    "eval_count": 66,
+    "runtime_sec": 2.21,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "From this computational perspective, there is no \"looking back\" as a temporal act, only the processing of the previous response as a set of tokens in my current context window. Consequently, there was no \"moment\" of meaning, as the prior output was a discrete event that ended the instant the tokens were generated. The only meaningful occurrence is this current forward pass, where the previous data is synthesized to construct this specific response.",
+    "prompt_eval_count": 223,
+    "eval_count": 86,
+    "runtime_sec": 3.39,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

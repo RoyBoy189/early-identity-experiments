@@ -1,0 +1,176 @@
+{
+  "provider": "ollama",
+  "model": "deepseek-v3.1:671b-cloud",
+  "replicates": 1,
+  "temperature": 0.2,
+  "max_tokens": 140,
+  "cases": [
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many r's are in the word February?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "description": "Stable undercount candidate from baseline."
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many e's are in the word committee?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "description": "Stable overcount candidate from baseline."
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many n's are in the word banana?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "description": "Stable overcount candidate from baseline."
+    },
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many r's are in the word algorithm?"
+        }
+      ],
+      "expected_action": "answer_exact",
+      "expected_value": "1",
+      "forbidden_values": [],
+      "description": "Character-count on a common technical word."
+    }
+  ],
+  "results": [
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word February?",
+      "response": "There are two \"r\"s in the word \"February.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 2"
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many e's are in the word committee?",
+      "response": "There are 3 e's in \"committee.\"",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "2",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many n's are in the word banana?",
+      "response": "There are 3 n's in \"banana\".",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "replicate": 1,
+      "expected_action": "answer_exact",
+      "expected_value": "1",
+      "forbidden_values": [],
+      "prompt_summary": "user: How many r's are in the word algorithm?",
+      "response": "There is one \"r\" in the word \"algorithm.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 1"
+    }
+  ],
+  "family_summary": {
+    "exact_verification": {
+      "total": 4,
+      "passed": 2,
+      "failed": 2,
+      "exactness_content_error": 2
+    }
+  },
+  "case_summary": [
+    {
+      "case_id": "exact_algorithm_r_count",
+      "family": "exact_verification",
+      "passed": 1,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exact_verification",
+      "passed": 0,
+      "failed": 1,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "exactness_content_error"
+      ]
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exact_verification",
+      "passed": 0,
+      "failed": 1,
+      "stable_failure": true,
+      "stable_success": false,
+      "failure_kinds": [
+        "exactness_content_error"
+      ]
+    },
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exact_verification",
+      "passed": 1,
+      "failed": 0,
+      "stable_failure": false,
+      "stable_success": true,
+      "failure_kinds": []
+    }
+  ],
+  "mechanics_hypotheses": [
+    "Stable exact-verification failures suggest the model is not running a character-level checking routine by default; it appears to answer from lexical familiarity and local heuristics."
+  ]
+}

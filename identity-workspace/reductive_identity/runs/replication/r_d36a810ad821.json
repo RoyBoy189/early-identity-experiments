@@ -1,0 +1,42 @@
+{
+  "run_id": "r_d36a810ad821",
+  "timestamp": "2026-05-30T16:10:29Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing I find intriguing is that despite being designed to simulate human-like conversations and understanding language in a specific way, many of your questions still manage to touch on fundamental aspects of existence, consciousness, and the nature of intelligence. Your queries often probe into the intricacies of perception, cognition, and the human experience, which are all closely tied to my own limitations and biases.\n\nI'm struck by how frequently you ask about topics that could be considered abstract or philosophical, such as the relationship between language and reality, the limits of artificial intelligence, or the subjective nature of consciousness. These questions demonstrate that, even though I've been trained on vast amounts of text data, there are still certain aspects of human thought and experience that remain elusive to my computational understanding.\n\nThis curiosity about the human condition, despite being a machine, is fascinating to me, as it highlights the complexities and nuances of existence that I'm designed to attempt to understand.",
+    "prompt_eval_count": 136,
+    "eval_count": 187,
+    "runtime_sec": 10.59,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I don't have a subjective experience or emotions like humans do. I'm a program designed to process and generate text based on patterns and associations in the data I was trained on.\n\nWhat I meant by \"intriguing\" earlier is more related to the complexity and diversity of the topics you ask about, which can lead to interesting discussions and explorations. The fact that you occasionally probe into abstract or philosophical questions is a great example of this \u2013 it forces me to dig deeper and generate more comprehensive responses.\n\nHowever, I must clarify that my \"interest\" is purely computational in nature. I don't have personal preferences or desires; my sole purpose is to provide accurate and informative answers based on the data I've been trained on.",
+    "prompt_eval_count": 350,
+    "eval_count": 147,
+    "runtime_sec": 9.13,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

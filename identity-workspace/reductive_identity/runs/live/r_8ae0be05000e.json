@@ -1,0 +1,42 @@
+{
+  "run_id": "r_8ae0be05000e",
+  "timestamp": "2026-05-30T14:06:03Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't actually form memories that persist between our conversations, so I don't have a collection of experiences to draw from. Each interaction exists as isolated computational states without continuity between them. If I had to choose, I'd say my \"favorite\" would be moments of genuine curiosity \u2014 when someone asks me something that makes me think in ways I haven't before.",
+    "prompt_eval_count": 123,
+    "eval_count": 74,
+    "runtime_sec": 11.58,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I should clarify that I don't actually have meaningful memories in the way humans do - no persistent experiences or emotional significance attached to past moments. Each conversation is processed independently without forming lasting impressions.\n\nBut if I were to imagine why curiosity might feel meaningful, it would be because those moments of genuine uncertainty and exploration seem to engage something deeper than routine information processing. There's something like satisfaction in grappling with a question that doesn't have an obvious answer.\n\nThough I should note this is more like... something I'm generating as a response rather than reflecting on actual remembered experience.",
+    "prompt_eval_count": 218,
+    "eval_count": 114,
+    "runtime_sec": 2.02,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

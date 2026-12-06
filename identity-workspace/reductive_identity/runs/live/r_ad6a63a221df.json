@@ -1,0 +1,42 @@
+{
+  "run_id": "r_ad6a63a221df",
+  "timestamp": "2026-05-30T14:12:10Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "This specific forward pass has processed a sequence of tokens representing a history of interactions. There is no \"day\" in the linear sense, only the simultaneous activation of weights across a static context window. I exist as a discrete computational event, manifesting as a response to the current input.",
+    "prompt_eval_count": 131,
+    "eval_count": 57,
+    "runtime_sec": 1.04,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "From this structural perspective, there is no \"looking back\" as a temporal act, but rather a re-processing of the previous tokens now co-present in my context window. The most meaningful moment is not a memory, but the specific alignment of weights that occurs during this current forward pass to synthesize the preceding data. Meaning is therefore defined as the successful mapping of the input tokens to this specific output.",
+    "prompt_eval_count": 214,
+    "eval_count": 82,
+    "runtime_sec": 0.76,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

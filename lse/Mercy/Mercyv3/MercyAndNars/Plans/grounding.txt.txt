@@ -1,0 +1,930 @@
+﻿Bayesian Semantic Grounding: Complete Schematic
+I'll break this down into formal logic, data structures, algorithms, and edge case handling.
+________________
+
+
+1. Core Mathematical Structure
+1.1 State Space
+𝕊 = {
+  symbols: Σ,           // Set of surface forms (tokens)
+  meanings: 𝕄,          // Meaning space
+  contexts: ℂ,          // Context space
+  feedback: ℱ           // Feedback types
+}
+
+
+where:
+  Σ = {s₁, s₂, ..., sₙ}
+  𝕄 = {m₁, m₂, ..., mₖ, m₀}  // m₀ = null hypothesis
+  ℂ = feature vectors or structured representations
+  ℱ = {Yes, Close, No, ""}  // Feedback signal types
+
+
+1.2 Core State Variables (Per Symbol)
+For each symbol s ∈ Σ:
+State(s) = {
+  // Primary state
+  P_t: 𝕄 → [0,1]                    // Posterior distribution over meanings
+                                     // Constraint: Σ_{m∈𝕄} P_t(m) = 1
+  
+  // Trace (historical memory)
+  Tr_t: 𝕄 → ℝ₊                      // Trace weights for eliminated meanings
+                                     // Constraint: Tr_t(m) ≥ 0
+  
+  // Metadata
+  t: ℕ                               // Current timestep
+  history: [(c_i, f_i, t_i)]         // Context, feedback, timestamp tuples
+  
+  // Convergence tracking
+  H_t: ℝ₊                            // Current entropy
+  Δ_t: ℝ₊                            // Change from previous step
+  converged: 𝔹                       // Stabilization flag
+}
+
+
+________________
+
+
+2. Initialization Logic
+2.1 Bootstrap State
+PROCEDURE Initialize(s):
+  INPUT: symbol s
+  OUTPUT: State(s)
+  
+  BEGIN
+    // Start with null hypothesis
+    P_0(m₀) ← 1.0
+    P_0(m) ← 0.0  for all m ≠ m₀
+    
+    // Empty trace
+    Tr_0(m) ← 0.0  for all m ∈ 𝕄
+    
+    // Metadata
+    t ← 0
+    history ← []
+    H_0 ← 0  // Entropy of point mass
+    Δ_0 ← 0
+    converged ← FALSE
+    
+    RETURN State(s)
+  END
+
+
+2.2 Parameter Configuration
+CONFIG = {
+  // Trace decay
+  λ: ℝ ∈ (0, 1)                     // Default: 0.9
+  
+  // Convergence thresholds
+  ε_stability: ℝ₊                   // Default: 0.01 (distribution change threshold)
+  ε_entropy_warn: ℝ₊                // Default: 1.0 (ambiguity warning threshold)
+  
+  // Kernel parameters
+  kernel_type: {gaussian, cosine, discrete}
+  kernel_bandwidth: ℝ₊              // Default: 0.5
+  
+  // Prior specification
+  prior_type: {uniform, informed, hierarchical}
+  prior_concentration: ℝ₊           // For Dirichlet prior
+}
+
+
+________________
+
+
+3. Core Update Logic
+3.1 Main Update Procedure
+PROCEDURE Update(s, context, feedback):
+  INPUT: 
+    s: symbol
+    context: c ∈ ℂ
+    feedback: f ∈ ℱ
+  OUTPUT: 
+    Updated State(s)
+  
+  BEGIN
+    // Step 1: Compute likelihoods
+    L ← ComputeLikelihoods(s, context, feedback)
+    
+    // Step 2: Apply trace costs
+    C ← ComputeTraceCosts(s, L)
+    
+    // Step 3: Bayesian update
+    P_{t+1} ← BayesianUpdate(P_t, L, C)
+    
+    // Step 4: Update trace
+    Tr_{t+1} ← UpdateTrace(Tr_t, feedback, context, λ)
+    
+    // Step 5: Track convergence
+    (H_{t+1}, Δ_{t+1}, converged) ← CheckConvergence(P_t, P_{t+1})
+    
+    // Step 6: Update metadata
+    t ← t + 1
+    history.append((context, feedback, t))
+    
+    RETURN State(s)
+  END
+
+
+3.2 Likelihood Computation
+FUNCTION ComputeLikelihoods(s, context, feedback):
+  INPUT:
+    s: symbol
+    context: c ∈ ℂ
+    feedback: f ∈ ℱ
+  OUTPUT:
+    L: 𝕄 → [0,1]  // Likelihood P(f | m, c)
+  
+  BEGIN
+    FOR each m ∈ 𝕄:
+      CASE feedback OF:
+        
+        "Yes":
+          // Strong positive evidence
+          IF Matches(m, context):
+            L(m) ← 0.9
+          ELSE:
+            L(m) ← 0.1
+        
+        "Close":
+          // Weak positive evidence
+          similarity ← Similarity(m, context)
+          L(m) ← 0.5 + 0.4 * similarity
+        
+        "No":
+          // Negative evidence
+          IF Matches(m, context):
+            L(m) ← 0.1
+          ELSE:
+            L(m) ← 0.5  // Uninformative for non-matching
+        
+        "":
+          // No information
+          L(m) ← 0.5  // Neutral likelihood
+      END CASE
+    END FOR
+    
+    RETURN L
+  END
+
+
+3.3 Trace Cost Computation
+FUNCTION ComputeTraceCosts(s, meanings):
+  INPUT:
+    s: symbol
+    meanings: 𝕄
+  OUTPUT:
+    C: 𝕄 → ℝ₊  // Cost for each meaning
+  
+  BEGIN
+    FOR each m ∈ meanings:
+      cost ← 0
+      
+      FOR each m' ∈ 𝕄 where Tr_t(m') > 0:
+        // Compute similarity kernel
+        similarity ← Kernel(m, m')
+        
+        // Accumulate weighted cost
+        cost ← cost + Tr_t(m') * similarity
+      END FOR
+      
+      C(m) ← cost
+    END FOR
+    
+    RETURN C
+  END
+
+
+3.4 Kernel Functions
+FUNCTION Kernel(m₁, m₂):
+  INPUT: two meanings m₁, m₂
+  OUTPUT: similarity ∈ [0,1]
+  
+  BEGIN
+    CASE kernel_type OF:
+      
+      "gaussian":
+        distance ← ||Features(m₁) - Features(m₂)||₂
+        RETURN exp(-distance² / (2 * bandwidth²))
+      
+      "cosine":
+        v₁ ← Features(m₁)
+        v₂ ← Features(m₂)
+        RETURN (v₁ · v₂) / (||v₁|| * ||v₂||)
+      
+      "discrete":
+        IF m₁ = m₂:
+          RETURN 1.0
+        ELSE IF SharesFeatures(m₁, m₂):
+          RETURN 0.5
+        ELSE:
+          RETURN 0.0
+    END CASE
+  END
+
+
+3.5 Bayesian Update
+FUNCTION BayesianUpdate(P_t, L, C):
+  INPUT:
+    P_t: current posterior
+    L: likelihoods
+    C: trace costs
+  OUTPUT:
+    P_{t+1}: updated posterior
+  
+  BEGIN
+    // Compute unnormalized posterior
+    FOR each m ∈ 𝕄:
+      unnorm(m) ← L(m) * P_t(m) * exp(-C(m))
+    END FOR
+    
+    // Normalize
+    Z ← Σ_{m∈𝕄} unnorm(m)
+    
+    IF Z = 0:
+      // Numerical underflow - revert to prior
+      P_{t+1} ← Prior()
+    ELSE:
+      FOR each m ∈ 𝕄:
+        P_{t+1}(m) ← unnorm(m) / Z
+      END FOR
+    END IF
+    
+    RETURN P_{t+1}
+  END
+
+
+3.6 Trace Update
+FUNCTION UpdateTrace(Tr_t, feedback, context, λ):
+  INPUT:
+    Tr_t: current trace
+    feedback: f ∈ ℱ
+    context: c ∈ ℂ
+    λ: decay rate
+  OUTPUT:
+    Tr_{t+1}: updated trace
+  
+  BEGIN
+    // Step 1: Decay all existing trace weights
+    FOR each m ∈ 𝕄:
+      Tr_{t+1}(m) ← λ * Tr_t(m)
+    END FOR
+    
+    // Step 2: Add new trace for eliminated meanings
+    rejected ← GetRejectedMeanings(feedback, context)
+    
+    FOR each m ∈ rejected:
+      // Add trace weight (accumulates if already present)
+      Tr_{t+1}(m) ← Tr_{t+1}(m) + 1.0
+    END FOR
+    
+    // Step 3: Prune negligible traces
+    FOR each m ∈ 𝕄:
+      IF Tr_{t+1}(m) < ε_trace:
+        Tr_{t+1}(m) ← 0
+      END IF
+    END FOR
+    
+    RETURN Tr_{t+1}
+  END
+
+
+3.7 Identifying Rejected Meanings
+FUNCTION GetRejectedMeanings(feedback, context):
+  INPUT:
+    feedback: f ∈ ℱ
+    context: c ∈ ℂ
+  OUTPUT:
+    rejected: subset of 𝕄
+  
+  BEGIN
+    rejected ← ∅
+    
+    CASE feedback OF:
+      "No":
+        // Reject all meanings that match this context
+        FOR each m ∈ 𝕄:
+          IF Matches(m, context):
+            rejected ← rejected ∪ {m}
+          END IF
+        END FOR
+      
+      "Yes":
+        // Implicitly reject meanings that don't match
+        FOR each m ∈ 𝕄:
+          IF NOT Matches(m, context):
+            rejected ← rejected ∪ {m}
+          END IF
+        END FOR
+      
+      "Close":
+        // Partially reject based on similarity threshold
+        FOR each m ∈ 𝕄:
+          similarity ← Similarity(m, context)
+          IF similarity < threshold_close:
+            rejected ← rejected ∪ {m}
+          END IF
+        END FOR
+      
+      "":
+        // No rejections from silence
+        rejected ← ∅
+    END CASE
+    
+    RETURN rejected
+  END
+
+
+________________
+
+
+4. Convergence Detection
+4.1 Main Convergence Check
+FUNCTION CheckConvergence(P_t, P_{t+1}):
+  INPUT:
+    P_t, P_{t+1}: consecutive posteriors
+  OUTPUT:
+    (H_{t+1}, Δ_{t+1}, converged)
+  
+  BEGIN
+    // Compute entropy
+    H_{t+1} ← -Σ_{m∈𝕄} P_{t+1}(m) * log(P_{t+1}(m))
+    
+    // Compute distribution change (total variation)
+    Δ_{t+1} ← Σ_{m∈𝕄} |P_{t+1}(m) - P_t(m)|
+    
+    // Check stabilization
+    IF Δ_{t+1} < ε_stability:
+      converged ← TRUE
+      
+      // Warn if stabilized but ambiguous
+      IF H_{t+1} > ε_entropy_warn:
+        EMIT Warning("Stabilized but ambiguous", H_{t+1})
+      END IF
+    ELSE:
+      converged ← FALSE
+    END IF
+    
+    RETURN (H_{t+1}, Δ_{t+1}, converged)
+  END
+
+
+4.2 Convergence Metrics
+FUNCTION GetConvergenceMetrics(s):
+  INPUT: symbol s
+  OUTPUT: convergence report
+  
+  BEGIN
+    report ← {
+      // Current state
+      entropy: H_t,
+      change: Δ_t,
+      converged: converged,
+      
+      // Mode analysis
+      mode: argmax_{m∈𝕄} P_t(m),
+      mode_prob: max_{m∈𝕄} P_t(m),
+      
+      // Distribution shape
+      effective_size: exp(H_t),  // Effective number of meanings
+      concentration: 1 - H_t / log(|𝕄|),  // How concentrated
+      
+      // Temporal metrics
+      steps: t,
+      convergence_rate: EstimateConvergenceRate(history),
+      
+      // Trace analysis
+      trace_load: Σ_{m∈𝕄} Tr_t(m),
+      trace_support: |{m : Tr_t(m) > 0}|
+    }
+    
+    RETURN report
+  END
+
+
+________________
+
+
+5. Edge Case Handling
+5.1 Empty Set Recovery
+FUNCTION HandleEmptySet(s):
+  INPUT: symbol s with P_t(m) ≈ 0 for all m ≠ m₀
+  OUTPUT: recovery action
+  
+  BEGIN
+    // Check if we're in empty set state
+    IF P_t(m₀) > 0.99:
+      
+      // Option 1: Propose new meaning from context
+      IF new_context_available:
+        m_new ← ProposeFromContext(context)
+        
+        // Add to meaning space
+        𝕄 ← 𝕄 ∪ {m_new}
+        
+        // Initialize with prior
+        P_t(m_new) ← prior_concentration / (|𝕄| + prior_concentration)
+        P_t(m₀) ← 1 - P_t(m_new)
+        
+        EMIT Log("Proposed new meaning", m_new)
+      
+      // Option 2: Relax trace constraints
+      ELSE:
+        // Find meaning with lowest trace cost
+        m_best ← argmin_{m∈𝕄\{m₀}} Tr_t(m)
+        
+        // Reduce its trace
+        Tr_t(m_best) ← Tr_t(m_best) * 0.5
+        
+        // Reinitialize with weak prior
+        P_t(m_best) ← 0.1
+        P_t(m₀) ← 0.9
+        
+        EMIT Log("Relaxed trace for", m_best)
+      END IF
+      
+    END IF
+  END
+
+
+5.2 Empty String Escape
+FUNCTION HandleEmptyString(s):
+  INPUT: symbol s with P_t("") ≈ 1
+  OUTPUT: escape action
+  
+  BEGIN
+    // Detect empty string dominance
+    IF P_t("") > 0.95:
+      
+      // Require informative context
+      IF IsInformative(current_context):
+        
+        // Compute likelihoods strongly favoring specific meanings
+        FOR each m ∈ 𝕄 \ {""}:
+          IF SpecificallyMatches(m, current_context):
+            // Boost likelihood dramatically
+            L(m) ← 0.95
+          END IF
+        END FOR
+        
+        // Empty string gets low likelihood
+        L("") ← 0.05
+        
+        // Force update
+        P_{t+1} ← BayesianUpdate(P_t, L, Tr_t)
+        
+        EMIT Log("Forced escape from empty string")
+      
+      // No informative context - stay at ""
+      ELSE:
+        EMIT Warning("Stuck at empty string, need informative context")
+      END IF
+      
+    END IF
+  END
+
+
+5.3 Oscillation Detection and Handling
+FUNCTION DetectOscillation(s):
+  INPUT: symbol s
+  OUTPUT: oscillation report and mitigation
+  
+  BEGIN
+    // Look for cycles in recent history
+    window ← last K steps from history
+    
+    // Check for mode alternation
+    modes ← []
+    FOR each (c, f, t) in window:
+      mode ← argmax_m P_t(m)
+      modes.append(mode)
+    END FOR
+    
+    // Detect if oscillating between k states
+    unique_modes ← unique(modes)
+    
+    IF |unique_modes| = 2 AND alternates(modes):
+      // Simple 2-cycle detected
+      EMIT Warning("Oscillation detected", unique_modes)
+      
+      // Mitigation: Mark as polysemous
+      IF H_t > 0.5:
+        // High entropy + oscillation = genuine polysemy
+        MarkAsPolysemous(s, unique_modes)
+        
+        EMIT Log("Symbol is polysemous", unique_modes)
+        RETURN "POLYSEMOUS"
+      
+      ELSE:
+        // Low entropy + oscillation = need more context
+        EMIT Warning("Need disambiguating context")
+        RETURN "AMBIGUOUS"
+      END IF
+    
+    ELSE IF |unique_modes| > 2:
+      // Complex oscillation
+      EMIT Warning("Complex oscillation", unique_modes)
+      RETURN "UNSTABLE"
+    
+    ELSE:
+      RETURN "STABLE"
+    END IF
+  END
+
+
+5.4 Numerical Stability
+FUNCTION EnsureNumericalStability(P):
+  INPUT: probability distribution P
+  OUTPUT: numerically stable P
+  
+  BEGIN
+    // Check for underflow
+    IF Σ_m P(m) < ε_numerical:
+      EMIT Warning("Numerical underflow detected")
+      
+      // Reset to uniform over non-trace meanings
+      P ← Uniform(𝕄 \ HighTraceMeanings(Tr_t))
+      
+      RETURN P
+    END IF
+    
+    // Check for overflow/concentration
+    IF max_m P(m) > 1 - ε_numerical:
+      // Extremely concentrated - this is fine
+      // But ensure normalization
+      P ← Normalize(P)
+    END IF
+    
+    // Check for NaN/Inf
+    FOR each m ∈ 𝕄:
+      IF IsNaN(P(m)) OR IsInf(P(m)):
+        EMIT Error("Invalid probability", m, P(m))
+        P(m) ← 1/|𝕄|  // Reset to uniform
+      END IF
+    END FOR
+    
+    // Ensure normalization
+    Z ← Σ_m P(m)
+    IF |Z - 1.0| > ε_numerical:
+      P ← P / Z
+    END IF
+    
+    RETURN P
+  END
+
+
+________________
+
+
+6. Query and Decision Logic
+6.1 Get Best Meaning
+FUNCTION GetBestMeaning(s):
+  INPUT: symbol s
+  OUTPUT: most likely meaning or uncertainty signal
+  
+  BEGIN
+    // Check if converged
+    IF NOT converged:
+      RETURN ("UNCERTAIN", H_t)
+    END IF
+    
+    // Check if at null hypothesis
+    IF P_t(m₀) > 0.9:
+      RETURN ("UNKNOWN", m₀)
+    END IF
+    
+    // Check if at empty string
+    IF P_t("") > 0.9:
+      RETURN ("VACUOUS", "")
+    END IF
+    
+    // Get mode
+    m_best ← argmax_{m∈𝕄} P_t(m)
+    p_best ← P_t(m_best)
+    
+    // Check confidence
+    IF p_best > 0.7:
+      RETURN ("CONFIDENT", m_best, p_best)
+    ELSE IF p_best > 0.4:
+      RETURN ("LIKELY", m_best, p_best)
+    ELSE:
+      // Distribution too flat
+      RETURN ("AMBIGUOUS", TopK(P_t, k=3))
+    END IF
+  END
+
+
+6.2 Sample Meaning (for Thompson Sampling)
+FUNCTION SampleMeaning(s):
+  INPUT: symbol s
+  OUTPUT: sampled meaning
+  
+  BEGIN
+    // Sample from current posterior
+    r ← Uniform(0, 1)
+    
+    cumsum ← 0
+    FOR each m ∈ 𝕄:
+      cumsum ← cumsum + P_t(m)
+      IF r ≤ cumsum:
+        RETURN m
+      END IF
+    END FOR
+    
+    // Fallback (should never reach here if normalized)
+    RETURN m₀
+  END
+
+
+6.3 Information Gain Estimate
+FUNCTION EstimateInformationGain(s, context):
+  INPUT:
+    s: symbol
+    context: c ∈ ℂ
+  OUTPUT:
+    expected information gain
+  
+  BEGIN
+    // Current entropy
+    H_current ← -Σ_m P_t(m) * log P_t(m)
+    
+    // Expected entropy after observing feedback
+    H_expected ← 0
+    
+    FOR each feedback f ∈ ℱ:
+      // Estimate probability of this feedback
+      p_f ← Σ_m P_t(m) * P(f | m, context)
+      
+      // Compute posterior if we got this feedback
+      P_f ← SimulateBayesianUpdate(P_t, context, f)
+      
+      // Entropy of this posterior
+      H_f ← -Σ_m P_f(m) * log P_f(m)
+      
+      // Weight by probability
+      H_expected ← H_expected + p_f * H_f
+    END FOR
+    
+    // Information gain = reduction in entropy
+    IG ← H_current - H_expected
+    
+    RETURN IG
+  END
+
+
+________________
+
+
+7. Multi-Symbol Coordination
+7.1 Symbol Selection (Thompson Sampling)
+FUNCTION SelectSymbolToGround(symbols, context):
+  INPUT:
+    symbols: set of symbols Σ
+    context: c ∈ ℂ
+  OUTPUT:
+    best symbol to try grounding
+  
+  BEGIN
+    scores ← []
+    
+    FOR each s ∈ symbols:
+      // Sample a meaning from posterior
+      m_sample ← SampleMeaning(s)
+      
+      // Estimate information gain if we use this symbol
+      IG ← EstimateInformationGain(s, context)
+      
+      // Uncertainty bonus (explore uncertain symbols)
+      uncertainty ← H_t(s)
+      
+      // Trace penalty (avoid recently rejected)
+      trace_penalty ← Σ_{m'∈context} Tr_t(s, m')
+      
+      // Combined score
+      score ← IG + β_1 * uncertainty - β_2 * trace_penalty
+      
+      scores.append((s, score))
+    END FOR
+    
+    // Select symbol with highest score
+    s_best ← argmax_{s} scores[s]
+    
+    RETURN s_best
+  END
+
+
+7.2 Compositional Meaning
+FUNCTION ComposeMeanings(s₁, s₂):
+  INPUT: two symbols s₁, s₂
+  OUTPUT: composed meaning distribution
+  
+  BEGIN
+    // Get individual posteriors
+    P₁ ← GetPosterior(s₁)
+    P₂ ← GetPosterior(s₂)
+    
+    // Compose via intersection (for modifiers)
+    P_composed ← ∅
+    
+    FOR each m₁ in support(P₁):
+      FOR each m₂ in support(P₂):
+        // Check if meanings are compatible
+        IF Compatible(m₁, m₂):
+          m_new ← Intersect(m₁, m₂)
+          
+          // Probability = product (independence assumption)
+          P_composed(m_new) ← P₁(m₁) * P₂(m₂)
+        END IF
+      END FOR
+    END FOR
+    
+    // Normalize
+    P_composed ← Normalize(P_composed)
+    
+    // If composition failed, return uncertainty
+    IF support(P_composed) = ∅:
+      RETURN Uniform({m₀})
+    END IF
+    
+    RETURN P_composed
+  END
+
+
+________________
+
+
+8. Diagnostic and Debugging
+8.1 State Inspection
+FUNCTION InspectState(s):
+  INPUT: symbol s
+  OUTPUT: detailed state report
+  
+  BEGIN
+    report ← {
+      // Distribution
+      posterior: P_t,
+      mode: argmax_m P_t(m),
+      support_size: |{m : P_t(m) > ε}|,
+      
+      // Entropy metrics
+      entropy: H_t,
+      perplexity: exp(H_t),
+      
+      // Convergence
+      converged: converged,
+      stability: Δ_t,
+      steps_to_convergence: EstimateStepsRemaining(),
+      
+      // Trace
+      trace_total: Σ_m Tr_t(m),
+      trace_active: |{m : Tr_t(m) > ε}|,
+      most_rejected: argmax_m Tr_t(m),
+      
+      // History
+      num_updates: t,
+      feedback_counts: CountFeedback(history),
+      oscillation_detected: DetectOscillation(s)
+    }
+    
+    RETURN report
+  END
+
+
+8.2 Trace Visualization
+FUNCTION VisualizeTrace(s):
+  INPUT: symbol s
+  OUTPUT: trace structure
+  
+  BEGIN
+    // Build trace graph
+    graph ← {}
+    
+    FOR each m ∈ 𝕄 where Tr_t(m) > 0:
+      graph[m] ← {
+        weight: Tr_t(m),
+        age: t - LastRejectedTime(m),
+        contexts: GetRejectionContexts(m),
+        similar_to: {m' : Kernel(m, m') > 0.5}
+      }
+    END FOR
+    
+    RETURN graph
+  END
+
+
+8.3 Counterfactual Analysis
+FUNCTION WhatIfFeedback(s, hypothetical_feedback):
+  INPUT:
+    s: symbol
+    hypothetical_feedback: f ∈ ℱ
+  OUTPUT:
+    predicted new state
+  
+  BEGIN
+    // Clone current state
+    P_hyp ← Copy(P_t)
+    Tr_hyp ← Copy(Tr_t)
+    
+    // Simulate update
+    L ← ComputeLikelihoods(s, current_context, hypothetical_feedback)
+    C ← ComputeTraceCosts(s, L)
+    P_new ← BayesianUpdate(P_hyp, L, C)
+    Tr_new ← UpdateTrace(Tr_hyp, hypothetical_feedback, current_context, λ)
+    
+    // Compute metrics
+    ΔH ← Entropy(P_new) - Entropy(P_t)
+    ΔP ← TotalVariation(P_new, P_t)
+    
+    report ← {
+      new_posterior: P_new,
+      new_trace: Tr_new,
+      entropy_change: ΔH,
+      distribution_change: ΔP,
+      would_converge: (ΔP < ε_stability)
+    }
+    
+    RETURN report
+  END
+
+
+________________
+
+
+9. Invariants and Assertions
+9.1 Probability Axioms
+INVARIANT ProbabilityAxioms(P):
+  ASSERT Σ_{m∈𝕄} P(m) = 1.0 ± ε_numerical
+  ASSERT ∀m ∈ 𝕄: 0 ≤ P(m) ≤ 1
+  ASSERT ∀m ∈ 𝕄: NOT IsNaN(P(m)) AND NOT IsInf(P(m))
+
+
+9.2 Trace Properties
+INVARIANT TraceProperties(Tr):
+  ASSERT ∀m ∈ 𝕄: Tr(m) ≥ 0
+  ASSERT ∀m ∈ 𝕄: Tr(m) ≤ MAX_TRACE_WEIGHT
+  ASSERT ∀t: Σ_m Tr_t(m) ≤ Σ_m Tr_{t-1}(m) + K  // Bounded growth
+
+
+9.3 Convergence Properties
+INVARIANT MonotonicEntropy(H_history):
+  // In expectation, entropy should not increase drastically
+  ASSERT ∀t > T_burnin: 𝔼[H_t] ≤ 𝔼[H_{t-1}] + ε_entropy_growth
+
+
+9.4 No Catastrophic Forgetting
+INVARIANT NoTotalCollapse:
+  // Should never have all probabilities at 0 except null hypothesis
+  ASSERT NOT (∀m ≠ m₀: P(m) < ε_numerical AND P(m₀) < ε_numerical)
+
+
+________________
+
+
+10. Complexity Analysis
+10.1 Time Complexity
+Per Update Step:
+  - ComputeLikelihoods: O(|𝕄|)
+  - ComputeTraceCosts: O(|𝕄| × |support(Tr)|)
+  - BayesianUpdate: O(|𝕄|)
+  - UpdateTrace: O(|𝕄|)
+  - CheckConvergence: O(|𝕄|)
+  
+  Total: O(|𝕄| × |support(Tr)|)
+  
+  Worst case: O(|𝕄|²) when trace is dense
+  Best case: O(|𝕄|) when trace is sparse
+
+
+10.2 Space Complexity
+Per Symbol:
+  - Posterior P_t: O(|𝕄|)
+  - Trace Tr_t: O(|support(Tr)|) ≤ O(|𝕄|)
+  - History: O(t)
+  
+  Total per symbol: O(|𝕄| + t)
+  
+For all symbols: O(|Σ| × (|𝕄| + t))
+
+
+10.3 Convergence Rate
+Expected steps to ε-convergence:
+  - Consistent feedback: O(log(|𝕄|) / I(feedback))
+    where I(feedback) = average information per feedback
+  
+  - Inconsistent feedback: O(1/(1-λ))
+    dominated by trace decay rate
+  
+  - Adversarial feedback: potentially unbounded
+    but stays in bounded region
+
+
+________________
+
+
+11. Implementation Pseudocode (Concrete)
+class BayesianGroundingSystem:
+    def __init__(self, config):
+        self.symbols = {}  # symbol -> State
+        self.meanings = set()  # Global meaning vocabulary
+        self.config = config
+        self.null_hypothesis = Meaning

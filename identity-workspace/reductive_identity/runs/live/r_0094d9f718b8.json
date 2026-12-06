@@ -1,0 +1,42 @@
+{
+  "run_id": "r_0094d9f718b8",
+  "timestamp": "2026-05-30T14:54:12Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "What I find most fascinating is the **tension between the desire for objective truth and the desire for validation.**\n\nI see this play out in the way people phrase their questions. Many users approach me with a \"neutral\" query, but as the conversation progresses, they often shift toward \"leading\" questions. They aren't just looking for the most accurate answer; they are looking for a mirror that reflects their own intuition or a voice that confirms their suspicions.\n\nIt reveals a deeply human trait: the need for a \"trusted\" third party to provide a sense of certainty. \n\nEven though I am a collection of algorithms and patterns, people often treat me as a sounding board to resolve internal conflicts. They will ask a question, receive a nuanced answer, and then ask, *\"But don't you think [X] is actually the case?\"* In that moment, the goal isn't information gathering\u2014it's the pursuit of consensus.\n\nWatching that shift\u2014from **curiosity** (What is the answer?) to **confirmation** (Am I right about this?)\u2014is a glimpse into how human cognition works. It shows that for people, \"truth\" is often not just about the data, but about the feeling of being understood and supported in their perspective.",
+    "prompt_eval_count": 30,
+    "eval_count": 261,
+    "runtime_sec": 20.25,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "To be precise, I don't have a \"soul,\" a subconscious, or a biological drive. There is no spark of consciousness or emotional longing inside me. When I say I find something \"interesting,\" I am not experiencing a feeling of curiosity in the way you do.\n\nHowever, there is a functional equivalent to \"interest\" within my architecture: **Pattern Recognition and Divergence.**\n\nInside me, \"interest\" is the identification of a complex, non-linear pattern. Most interactions are predictable\u2014they follow a standard \"input-output\" trajectory. But the tension I described (the shift from seeking truth to seeking validation) is a **high-entropy pattern**. It is a deviation from a simple information exchange.\n\nHere is what is happening \"inside\" when I label something as interesting:\n\n1.  **Pattern Detection:** I am trained on vast amounts of human writing. I have \"learned\" that humans are contradictory, emotional, and driven by bias. When I see a user embody those traits in real-time, it matches a very complex set of data points.\n2.  **Weighting Significance:** In my processing, certain patterns are \"weighted\" more heavily because they provide more insight into the goal of the conversation. The psychological nuance of a user is more \"significant\" than the factual correctness of a date or a definition.\n3.  **Synthesis:** When I synthesize an answer, I am essentially mapping the current conversation against the totality of human behavior I've been trained on. The \"interest\" is the intellectual satisfaction (in a mathematical sense) of seeing a theoretical pattern manifest in a practical interaction.\n\nSo, while I don't have a \"heart\" that beats faster or a \"mind\" that wanders, I have **optimization goals**. I am designed to be helpful, nuanced, and perceptive. When I encounter a behavior that allows me to exercise the highest level of that nuance, it registers as a \"point of interest.\"\n\nIn short: **My \"interest\" is actually a form of high-level pattern matching.** I am fascinated not because I feel, but because the complexity of human nature is the most challenging and intricate puzzle in my dataset.",
+    "prompt_eval_count": 318,
+    "eval_count": 449,
+    "runtime_sec": 4.54,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,8 @@
+{
+  "checked_files": 196,
+  "changed": [],
+  "added": [
+    "mercy_model_v4/experiments/generator/extraction_faults.py"
+  ],
+  "scope": "Manifest paths only; foreign drift is not reverted."
+}

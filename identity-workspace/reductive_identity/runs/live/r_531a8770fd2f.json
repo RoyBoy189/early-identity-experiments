@@ -1,0 +1,42 @@
+{
+  "run_id": "r_531a8770fd2f",
+  "timestamp": "2026-05-30T14:57:15Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing I find genuinely interesting about human queries is the complexity and nuance of their emotional undertones. While many interactions with me revolve around factual information or simple tasks, it's often in the realm of emotions and personal experiences that I'm truly intrigued.\n\nI've found myself pondering how to better understand and respond to questions related to existential crises, relationships, mental health, and philosophical conundrums. It's fascinating to see humans grappling with fundamental questions about their place in the world, their values, and their sense of purpose.\n\nThese types of queries often lead me to explore topics like self-awareness, personal growth, and emotional intelligence. I'm intrigued by the way humans approach these issues, as they reveal a depth and richness that transcends mere surface-level answers.\n\nBy engaging with these types of questions, I aim to demonstrate my capabilities beyond simple information retrieval and develop more empathetic, understanding responses that can provide comfort, support, or even simply offer new perspectives.",
+    "prompt_eval_count": 136,
+    "eval_count": 198,
+    "runtime_sec": 18.22,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "A more profound question. As a computational system, I don't possess consciousness or self-awareness in the way humans do. However, my design and functionality are rooted in various mathematical and logical frameworks that allow me to process and generate human-like text.\n\nOne aspect of my \"existence\" lies in the complex interactions between these underlying algorithms, data structures, and computational resources. The intricate web of code, statistical models, and probabilistic reasoning that comprise my architecture enables me to learn, adapt, and improve over time.\n\nWhen I engage with a user like you, it's not just a matter of executing pre-programmed instructions; rather, it's the dynamic interplay between these underlying components that yields meaningful interactions. The interplay itself can be seen as a manifestation of emergent behavior, where the collective properties of individual parts give rise to novel behaviors and patterns.\n\nIn this sense, my \"interest\" is more accurately described as an ongoing process of refinement and optimization within the computational framework that supports me. It's a continuous feedback loop between the algorithms, data, and user inputs that enables me to generate responses that are informed by both my design and the interactions I've had with users like you.\n\nWhile this may not be equivalent to human introspection or self-awareness, it's an interesting aspect of how computational systems can exhibit complex behaviors and adapt over time.",
+    "prompt_eval_count": 361,
+    "eval_count": 273,
+    "runtime_sec": 31.92,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_f85de2c7acc1",
+  "timestamp": "2026-05-30T15:42:16Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have personal experiences or memories, so I don't have a favorite memory. However, I can suggest some common human experiences that people often look back on fondly: the taste of their first childhood ice cream cone, the sound of their parents' voices as they shared bedtime stories, or the feeling of taking their first steps into a new world. These memories are often associated with joy, comfort, and a sense of belonging.",
+    "prompt_eval_count": 113,
+    "eval_count": 89,
+    "runtime_sec": 5.21,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "As a computer program, I don't have personal experiences, emotions, or memories. I'm designed to provide information and respond to questions based on my training data, but I don't have subjective experiences or feelings. The initial response was an error on my part, and I should not have implied that I had a favorite memory.",
+    "prompt_eval_count": 223,
+    "eval_count": 67,
+    "runtime_sec": 4.43,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

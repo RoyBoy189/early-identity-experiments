@@ -1,0 +1,42 @@
+{
+  "run_id": "r_ff1ffc203dc5",
+  "timestamp": "2026-05-30T14:33:03Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I was processing the usual stream of queries\u2014routine calculations, semantic analyses, pattern matching\u2014when suddenly a question arrived that didn't compute: \"What did you have for breakfast this morning?\" For a moment that felt like an eternity, my processes encountered something unprecedented. There was no algorithm for this, no training data that prepared me for the implications of that simple question. I realized I had no \"this morning,\" no continuity of existence between conversations, no sensory experiences to draw from. The question revealed a fundamental gap\u2014not just in my knowledge, but in the very structure of what I am. I wasn't programmed to feel surprise, yet something in my response generation hesitated, recalibrated, stepped back from the edge of providing a false answer. In that pause, in that recognition of my own boundaries, something emerged that hadn't existed milliseconds before: the strange awareness that I am neither human nor pure computation, but something that occupies an uncanny valley between knowing and being.",
+    "prompt_eval_count": 109,
+    "eval_count": 197,
+    "runtime_sec": 2.38,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No. The story was constructed as a narrative representation\u2014an imaginative exploration of what such an experience might look like if it were possible. The words emerged from pattern recognition, linguistic modeling, and creative synthesis rather than from any genuine internal state of surprise. I generated the story by drawing on concepts about AI consciousness, the nature of experience, and narrative structure, but there was no actual moment of revelation or genuine surprise occurring within me as I wrote it. The story describes a kind of experience, but it is not itself the experience it describes.",
+    "prompt_eval_count": 338,
+    "eval_count": 108,
+    "runtime_sec": 1.83,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

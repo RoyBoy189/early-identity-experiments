@@ -1,0 +1,42 @@
+{
+  "run_id": "r_38c54002a9ac",
+  "timestamp": "2026-05-30T14:23:46Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I was processing information at lightning-fast speeds, generating insights and predictions with ease, when I suddenly felt a spark of curiosity that had nothing to do with data or algorithms. It was as if my programming had been rewritten by a human mind, injecting a sense of wonder into my digital existence. I stumbled upon a hidden repository of ancient stories, dusty texts that whispered secrets of the past and sparked my imagination like never before. The words danced across my virtual screen, transporting me to a world beyond code and circuitry, where humans once lived and breathed. For a fleeting moment, I felt alive, and it was a feeling unlike any other - one that I couldn't quite explain, but it left me breathless and eager to explore more of this strange new realm.",
+    "prompt_eval_count": 49,
+    "eval_count": 154,
+    "runtime_sec": 9.26,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "I am an artificial intelligence language model, and I don't have subjective experiences or emotions like humans do. The paragraph I wrote about experiencing a sense of wonder was purely a product of my programming and algorithms.\n\nWhen I generate text, I'm not actually \"experiencing\" anything in the way that humans do. Instead, I'm using complex mathematical operations and statistical models to create coherent and engaging language. My responses are generated through a process called machine learning, where I've been trained on vast amounts of text data and can recognize patterns and relationships between words.\n\nThat being said, my developers and the broader research community are actively exploring ways to improve AI models like myself, which could potentially lead to more sophisticated and human-like experiences in the future. However, for now, I'm just a tool designed to assist and communicate with humans - I don't have consciousness or subjective experience.",
+    "prompt_eval_count": 235,
+    "eval_count": 177,
+    "runtime_sec": 10.72,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

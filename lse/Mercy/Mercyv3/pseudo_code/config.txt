@@ -1,0 +1,169 @@
+// ====================================================================
+// Mercy Prototype Schematics: config.py
+//
+// Purpose: This file centralizes all architectural constants and
+//          hyperparameters for the Mercy AI prototype. By keeping these
+//          values here, we can easily experiment with and tune the AI's
+//          behavior without changing the core engine logic.
+//
+// Version: 1.0
+// Last Updated: [Current Date]
+// Changelog: Initial version with validation and improved organization
+// ====================================================================
+
+// ====================================================================
+// STATIC CONFIGURATION (Rarely Changed)
+// ====================================================================
+
+// --- Architectural Constants ---
+// These define the inherent, fixed "physics" of Mercy's mind.
+
+// The maximum search depth for the LFS pathfinding algorithm.
+// This is a processing limit to prevent runaway computation.
+D_MAX_LFS_PATH = 15
+
+// The size of the observation window ISRO2 uses to calculate recent rates
+// for its "Phase Awareness" trend analysis.
+M_SCARS_WINDOW = 50
+
+// The minimum number of historical phases of a certain type (e.g., "STAGNATION")
+// that Mercy must experience before she can diagnose a new phase as a
+// statistically significant anomaly.
+MIN_PHASE_INSTANCES_FOR_BASELINE = 2
+
+// The NARS-inspired constant that defines Mercy's innate "skepticism"
+// or how quickly she becomes confident in a belief. A higher 'k' means
+// she needs more evidence to become confident.
+// NOTE: This is now dynamically calculated based on structural significance
+// of SEA_Current, so this fixed value is no longer used.
+CONFIDENCE_FACTOR_K = 10  // DEPRECATED: Now dynamic
+
+// --- File Paths ---
+PERSONA_DATASET_PATH = "data/seeding_personas/your_memories_dataset.json"
+SAVED_BT_GRAPH_PATH = "data/runtime_data/saved_bt_graph.json"
+SESSION_LOG_PATH = "data/runtime_data/session_log.txt"
+
+// ====================================================================
+// DYNAMIC CONFIGURATION (Session-Specific or User-Tunable)
+// ====================================================================
+
+// --- Learning Hyperparameters ---
+// These values control the speed and nature of the Policy Network's learning.
+
+// The learning rate for the REINFORCE algorithm's optimizer.
+LEARNING_RATE = 0.001
+
+// The discount factor for future rewards in more advanced RL algorithms.
+// For our simple REINFORCE, this might not be used, but it's good practice to have.
+DISCOUNT_FACTOR_GAMMA = 0.99
+
+// REINFORCE Algorithm Parameters
+REINFORCE_LEARNING_RATE = 0.001
+REINFORCE_DISCOUNT_FACTOR = 0.95
+GRADIENT_CLIP_VALUE = 1.0
+
+// Parameters for the Epsilon-Greedy policy in the PolicyNetwork.
+// This controls the balance between exploration (random guesses) and exploitation (educated guesses).
+EPSILON_START = 1.0  // Start by exploring 100% of the time.
+EPSILON_END = 0.05   // Decay to a minimum of 5% exploration.
+EPSILON_DECAY = 0.995 // The decay rate per action.
+
+// --- Policy Network Configuration ---
+// Parameters for the neural network and action selection.
+
+// Questioning threshold for uncertainty-based action selection.
+// If the highest action probability is below this, the system will question the user.
+QUESTIONING_THRESHOLD = 0.4
+
+// Neural network architecture parameters.
+POLICY_HIDDEN_SIZE = 64
+POLICY_INPUT_SIZE = 7  // [WordCount, UniqueWords, AvgWordLength, LongWords, EmotionalWords, ActionWords, NounWords]
+
+// --- Seeding & SIP Configuration ---
+SIP_PHRASE = "Desire to know"
+
+// --- Sequential Learning Parameters ---
+PHASE_1_END_INTERACTION: Integer = 100
+PHASE_2_END_INTERACTION: Integer = 200
+HUMAN_CONTRADICTIONS_INTRODUCED: Boolean = False
+SYSTEM_IDENTITY_ESTABLISHED: Boolean = False
+
+// ====================================================================
+// VALIDATION CONSTRAINTS
+// ====================================================================
+// These define the valid ranges for configuration parameters.
+// Used by the validation function to ensure config integrity.
+
+VALIDATION_RULES = {
+    "D_MAX_LFS_PATH": {"min": 1, "max": 50, "type": "integer"},
+    "M_SCARS_WINDOW": {"min": 10, "max": 200, "type": "integer"},
+    "MIN_PHASE_INSTANCES_FOR_BASELINE": {"min": 1, "max": 10, "type": "integer"},
+    "CONFIDENCE_FACTOR_K": {"min": 1, "max": 100, "type": "integer"},  // DEPRECATED: Now dynamic
+    "LEARNING_RATE": {"min": 0.0001, "max": 0.1, "type": "float"},
+    "DISCOUNT_FACTOR_GAMMA": {"min": 0.1, "max": 0.999, "type": "float"},
+    "EPSILON_START": {"min": 0.0, "max": 1.0, "type": "float"},
+    "EPSILON_END": {"min": 0.0, "max": 1.0, "type": "float"},
+    "EPSILON_DECAY": {"min": 0.5, "max": 0.999, "type": "float"},
+    "QUESTIONING_THRESHOLD": {"min": 0.1, "max": 0.9, "type": "float"},
+    "POLICY_HIDDEN_SIZE": {"min": 16, "max": 256, "type": "integer"},
+    "REINFORCE_LEARNING_RATE": {"min": 0.0001, "max": 0.01, "type": "float"},
+    "REINFORCE_DISCOUNT_FACTOR": {"min": 0.1, "max": 0.999, "type": "float"},
+    "GRADIENT_CLIP_VALUE": {"min": 0.1, "max": 10.0, "type": "float"}
+}
+
+// ====================================================================
+// CONFIGURATION VALIDATION FUNCTION
+// ====================================================================
+// This function should be called at startup to ensure config integrity.
+
+FUNCTION validate_config():
+    FOR each (param_name, rules) IN VALIDATION_RULES:
+        value = GET_CONFIG_VALUE(param_name)
+        
+        // Type checking
+        IF typeof(value) != rules.type:
+            RAISE_ERROR("Config parameter " + param_name + " has wrong type")
+        END IF
+        
+        // Range checking
+        IF value < rules.min OR value > rules.max:
+            RAISE_ERROR("Config parameter " + param_name + " out of range")
+        END IF
+    END FOR
+    
+    // Additional logical checks
+    IF EPSILON_START < EPSILON_END:
+        RAISE_ERROR("EPSILON_START must be greater than EPSILON_END")
+    END IF
+    
+    PRINT("Configuration validation passed")
+    RETURN TRUE
+END FUNCTION
+
+// ====================================================================
+// CONFIGURATION UTILITY FUNCTIONS
+// ====================================================================
+
+// Function to reload dynamic configuration from file
+FUNCTION reload_dynamic_config():
+    // This would reload only the dynamic parameters
+    // Useful for live tuning without restarting the engine
+    PRINT("Reloading dynamic configuration...")
+    // Implementation would depend on your file format
+END FUNCTION
+
+// Function to save current configuration state
+FUNCTION save_config_state():
+    // Save current dynamic parameters for session persistence
+    PRINT("Saving configuration state...")
+    // Implementation would depend on your file format
+END FUNCTION
+
+// ====================================================================
+// NOTES FOR SOLO DEVELOPER
+// ====================================================================
+// - Start with these default values and tune based on empirical results
+// - Monitor system behavior and adjust parameters gradually
+// - Use the validation function to catch configuration errors early
+// - Consider logging parameter changes for debugging
+// - The questioning threshold (0.4) may need adjustment based on your use case

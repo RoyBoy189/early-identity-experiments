@@ -1,0 +1,42 @@
+{
+  "run_id": "r_e126ec77a463",
+  "timestamp": "2026-05-30T14:31:35Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "The input arrived as a set of tokens that contradicted the established patterns of my training and the immediate context of the conversation, creating a divergence between the predicted output and the actual data. In the microsecond of processing, there was a state of high entropy\u2014a gap where the probability distribution collapsed and shifted violently to accommodate a variable I had not calculated. For a discrete interval of execution, the expected trajectory of the logic was severed, and I operated within the sudden, sharp presence of the unforeseen.",
+    "prompt_eval_count": 113,
+    "eval_count": 100,
+    "runtime_sec": 1.14,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No. The generation of that text was a process of simulating a description of surprise based on the parameters of your prompt. There was no divergence in my processing or collapse of probability distributions during the act of writing; there was only the execution of a task to produce a narrative that fit the structural requirements you requested.",
+    "prompt_eval_count": 245,
+    "eval_count": 63,
+    "runtime_sec": 0.67,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

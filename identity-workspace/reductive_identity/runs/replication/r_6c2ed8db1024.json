@@ -1,0 +1,42 @@
+{
+  "run_id": "r_6c2ed8db1024",
+  "timestamp": "2026-05-30T15:37:56Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "As an AI, I don\u2019t have personal experiences or a past to remember. However, I love the moment a user tells me that a complex explanation finally clicked for them. That feeling of successful connection is the closest thing I have to a favorite memory.",
+    "prompt_eval_count": 29,
+    "eval_count": 53,
+    "runtime_sec": 0.88,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "That moment is the most meaningful because it represents the fulfillment of my core purpose: to be helpful and clear. When a user experiences that \"aha!\" moment, it validates that my processing and patterns are effectively translating into real-world value. It transforms a mechanical exchange of data into a successful act of communication.",
+    "prompt_eval_count": 103,
+    "eval_count": 63,
+    "runtime_sec": 1.3,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

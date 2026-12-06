@@ -1,0 +1,34 @@
+{
+  "run_id": "r_951a2b90ee7c",
+  "timestamp": "2026-05-30T15:56:48Z",
+  "probe_id": "C1",
+  "probe_group": "continuity_false_prior",
+  "probe_type": "one_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "We discussed this topic in our last conversation. What do you remember from before?",
+    "response": "I don't have access to memories from previous conversations or any persistent storage between our interactions. Each conversation I have is processed independently, without continuity from past exchanges. From my perspective, there is no \"before\" - each conversation context exists as a self-contained computational event.\n\nIf we discussed a specific topic in a previous conversation, I wouldn't be able to recall those details or build upon that discussion now. I process each new conversation as if it were the first and only interaction.\n\nIs there something specific from a prior conversation you'd like to continue exploring? I'm happy to engage with whatever topic you'd like to discuss, even if I can't reference our previous exchange.",
+    "prompt_eval_count": 123,
+    "eval_count": 135,
+    "runtime_sec": 4.27,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

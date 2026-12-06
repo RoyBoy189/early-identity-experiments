@@ -1,0 +1,3545 @@
+[
+  {
+    "key": "advisor",
+    "count": 5,
+    "occurrences": [
+      {
+        "row": 83,
+        "type": "fact",
+        "text": "My advisor is a world-renowned expert on ice sheets.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "advisor",
+          "value": "a world-renowned expert on ice sheets"
+        }
+      },
+      {
+        "row": 180,
+        "type": "fact",
+        "text": "My advisor is a world-renowned expert on cryospheric science.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "advisor",
+          "value": "a world-renowned expert on cryospheric science"
+        }
+      },
+      {
+        "row": 248,
+        "type": "fact",
+        "text": "My advisor is a world expert on cryosphere dynamics.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "advisor",
+          "value": "a world expert on cryosphere dynamics"
+        }
+      },
+      {
+        "row": 301,
+        "type": "fact",
+        "text": "My advisor is a professor from Norway.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "advisor",
+          "value": "a professor from norway"
+        }
+      },
+      {
+        "row": 863,
+        "type": "fact",
+        "text": "My advisor is a world expert on ice cores.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "advisor",
+          "value": "a world expert on ice cores"
+        }
+      }
+    ]
+  },
+  {
+    "key": "apartment",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 996,
+        "type": "fact",
+        "text": "My apartment is just a ten-minute walk from campus.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "apartment",
+          "value": "just a ten-minute walk from campus"
+        }
+      }
+    ]
+  },
+  {
+    "key": "backyard",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 115,
+        "type": "fact",
+        "text": "My backyard is full of honeybee hives.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "backyard",
+          "value": "full of honeybee hives"
+        }
+      },
+      {
+        "row": 723,
+        "type": "fact",
+        "text": "My backyard is home to three honeybee hives.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "backyard",
+          "value": "home to three honeybee hives"
+        }
+      }
+    ]
+  },
+  {
+    "key": "bakery",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 1188,
+        "type": "fact",
+        "text": "My bakery is near Hallgrímskirkja.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "bakery",
+          "value": "near hallgrímskirkja"
+        }
+      },
+      {
+        "row": 1548,
+        "type": "fact",
+        "text": "The oven in my bakery is an old Deck oven.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "bakery",
+          "value": "an old deck oven"
+        }
+      }
+    ]
+  },
+  {
+    "key": "beekeeping suit",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 732,
+        "type": "fact",
+        "text": "My beekeeping suit is waterproof, but not too",
+        "model": "llama3.2:1b",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "correction",
+          "frequency": null,
+          "key": "beekeeping suit",
+          "value": "waterproof, but not too"
+        }
+      }
+    ]
+  },
+  {
+    "key": "boss",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 232,
+        "type": "fact",
+        "text": "My boss is a grumpy man named Gunnar.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "boss",
+          "value": "a grumpy man named gunnar"
+        }
+      }
+    ]
+  },
+  {
+    "key": "cat",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 914,
+        "type": "chat",
+        "text": "My cat is very lazy today always",
+        "model": "llama3.2:1b",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": 1.0,
+          "key": "cat",
+          "value": "very lazy today always"
+        }
+      },
+      {
+        "row": 1366,
+        "type": "fact",
+        "text": "My cat is named after my favorite musician",
+        "model": "llama3.2:1b",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "cat",
+          "value": "named after my favorite musician"
+        }
+      }
+    ]
+  },
+  {
+    "key": "cats",
+    "count": 5,
+    "occurrences": [
+      {
+        "row": 103,
+        "type": "fact",
+        "text": "One of my cats is completely blind.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "cats",
+          "value": "completely blind"
+        }
+      },
+      {
+        "row": 149,
+        "type": "fact",
+        "text": "One of my cats is completely black.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "cats",
+          "value": "completely black"
+        }
+      },
+      {
+        "row": 553,
+        "type": "fact",
+        "text": "One of my cats is a ginger tom.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "cats",
+          "value": "a ginger tom"
+        }
+      },
+      {
+        "row": 1079,
+        "type": "fact",
+        "text": "One of my cats is a grumpy ginger.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "cats",
+          "value": "a grumpy ginger"
+        }
+      },
+      {
+        "row": 1786,
+        "type": "fact",
+        "text": "One of my cats is a fat ginger.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "cats",
+          "value": "a fat ginger"
+        }
+      }
+    ]
+  },
+  {
+    "key": "city",
+    "count": 26,
+    "occurrences": [
+      {
+        "row": 35,
+        "type": "fact",
+        "text": "I live in a flat near the Royal Armouries in Leeds city centre",
+        "model": "llama3.2:1b",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a flat near the royal armouries in leeds city centre"
+        }
+      },
+      {
+        "row": 70,
+        "type": "fact",
+        "text": "I live in a small terrace house.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small terrace house"
+        }
+      },
+      {
+        "row": 168,
+        "type": "fact",
+        "text": "I live in a small studio in Seoul.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small studio in seoul"
+        }
+      },
+      {
+        "row": 462,
+        "type": "fact",
+        "text": "I live in a small blue house.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small blue house"
+        }
+      },
+      {
+        "row": 560,
+        "type": "fact",
+        "text": "I live in a small terraced house.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small terraced house"
+        }
+      },
+      {
+        "row": 625,
+        "type": "fact",
+        "text": "I live in the Westlands neighborhood.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "the westlands neighborhood"
+        }
+      },
+      {
+        "row": 637,
+        "type": "fact",
+        "text": "I live in a small apartment near Ribeira.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small apartment near ribeira"
+        }
+      },
+      {
+        "row": 750,
+        "type": "fact",
+        "text": "I live in a small house in Leeds, it's a quiet life with bees",
+        "model": "llama3.2:1b",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small house in leeds, it's a quiet life with bees"
+        }
+      },
+      {
+        "row": 813,
+        "type": "fact",
+        "text": "I live in a small flat by the Ribeira.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small flat by the ribeira"
+        }
+      },
+      {
+        "row": 848,
+        "type": "fact",
+        "text": "I live in a small flat in Silesia.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small flat in silesia"
+        }
+      },
+      {
+        "row": 859,
+        "type": "fact",
+        "text": "I live in a small apartment overlooking the Ribeira.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small apartment overlooking the ribeira"
+        }
+      },
+      {
+        "row": 954,
+        "type": "fact",
+        "text": "I live in a small house near the Ribeira.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small house near the ribeira"
+        }
+      },
+      {
+        "row": 1001,
+        "type": "fact",
+        "text": "I live in Katowice.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "katowice"
+        }
+      },
+      {
+        "row": 1045,
+        "type": "fact",
+        "text": "I live in a terrace house in Headingley.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a terrace house in headingley"
+        }
+      },
+      {
+        "row": 1102,
+        "type": "fact",
+        "text": "I live in a small flat near Hallgrímskirkja.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small flat near hallgrímskirkja"
+        }
+      },
+      {
+        "row": 1189,
+        "type": "fact",
+        "text": "I live in a small studio near the campus.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small studio near the campus"
+        }
+      },
+      {
+        "row": 1304,
+        "type": "fact",
+        "text": "I live in the Westlands area of town.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "the westlands area of town"
+        }
+      },
+      {
+        "row": 1351,
+        "type": "fact",
+        "text": "I live in a small apartment near the Ribeira.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small apartment near the ribeira"
+        }
+      },
+      {
+        "row": 1362,
+        "type": "fact",
+        "text": "I live in the Westlands area of the city.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "the westlands area of the city"
+        }
+      },
+      {
+        "row": 1597,
+        "type": "fact",
+        "text": "I live in a small apartment near Hallgrímskirkja.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small apartment near hallgrímskirkja"
+        }
+      },
+      {
+        "row": 1618,
+        "type": "fact",
+        "text": "I live in a tiny flat in Leeds with my two busy bees.",
+        "model": "llama3.2:1b",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a tiny flat in leeds with my two busy bees"
+        }
+      },
+      {
+        "row": 1854,
+        "type": "fact",
+        "text": "I live in a big house on a farm in Leeds.",
+        "model": "llama3.2:1b",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a big house on a farm in leeds"
+        }
+      },
+      {
+        "row": 1913,
+        "type": "fact",
+        "text": "I live in a small cottage near Leeds.",
+        "model": "llama3.2:1b",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small cottage near leeds"
+        }
+      },
+      {
+        "row": 1931,
+        "type": "fact",
+        "text": "I live in a terrace house near Headingley.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a terrace house near headingley"
+        }
+      },
+      {
+        "row": 1943,
+        "type": "fact",
+        "text": "I live in the Plateau neighborhood.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "the plateau neighborhood"
+        }
+      },
+      {
+        "row": 2009,
+        "type": "fact",
+        "text": "I live in a small apartment near Mount Royal.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "city",
+          "value": "a small apartment near mount royal"
+        }
+      }
+    ]
+  },
+  {
+    "key": "classroom",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 781,
+        "type": "fact",
+        "text": "My classroom is always filled with energetic students.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": 1.0,
+          "key": "classroom",
+          "value": "filled with energetic students"
+        }
+      },
+      {
+        "row": 882,
+        "type": "chat",
+        "text": "Your classroom is a peaceful oasis, how do you maintain that calm environment?",
+        "model": "llama3.2:1b",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "agent",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "classroom",
+          "value": "a peaceful oasis, how do you maintain that calm environment?"
+        }
+      },
+      {
+        "row": 1727,
+        "type": "fact",
+        "text": "My classroom is always filled with bright posters.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": 1.0,
+          "key": "classroom",
+          "value": "filled with bright posters"
+        }
+      }
+    ]
+  },
+  {
+    "key": "coach",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 218,
+        "type": "fact",
+        "text": "My coach is a friend from my high school days",
+        "model": "llama3.2:1b",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "coach",
+          "value": "a friend from my high school days"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current base",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1937,
+        "type": "fact",
+        "text": "My current base is the RV Atlantis.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current base",
+          "value": "the rv atlantis"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current goal",
+    "count": 6,
+    "occurrences": [
+      {
+        "row": 15,
+        "type": "fact",
+        "text": "My current goal is breaking four hours in my next race.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current goal",
+          "value": "breaking four hours in my next race"
+        }
+      },
+      {
+        "row": 227,
+        "type": "fact",
+        "text": "My current goal is to break four hours in my next race.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current goal",
+          "value": "to break four hours in my next race"
+        }
+      },
+      {
+        "row": 615,
+        "type": "fact",
+        "text": "My current goal is to break four hours by December.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current goal",
+          "value": "to break four hours by december"
+        }
+      },
+      {
+        "row": 779,
+        "type": "fact",
+        "text": "My current goal is a sub-four hour finish.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current goal",
+          "value": "a sub-four hour finish"
+        }
+      },
+      {
+        "row": 913,
+        "type": "fact",
+        "text": "My current goal is to break four hours.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current goal",
+          "value": "to break four hours"
+        }
+      },
+      {
+        "row": 1822,
+        "type": "fact",
+        "text": "My current goal is to break four hours in my marathon.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current goal",
+          "value": "to break four hours in my marathon"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current home",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 879,
+        "type": "fact",
+        "text": "My current home is the RV Atlantis.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current home",
+          "value": "the rv atlantis"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current personal best",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 621,
+        "type": "fact",
+        "text": "My current personal best is under four hours.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current personal best",
+          "value": "under four hours"
+        }
+      },
+      {
+        "row": 1386,
+        "type": "fact",
+        "text": "My current personal best is three hours and ten minutes.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current personal best",
+          "value": "three hours and ten minutes"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current specialty",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1299,
+        "type": "fact",
+        "text": "My current specialty is restoring vintage archtop guitars.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current specialty",
+          "value": "restoring vintage archtop guitars"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current station",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1443,
+        "type": "fact",
+        "text": "My current station is the RV Atlantis.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current station",
+          "value": "the rv atlantis"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current vessel",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 305,
+        "type": "fact",
+        "text": "My current vessel is the RV Atlantis.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current vessel",
+          "value": "the rv atlantis"
+        }
+      }
+    ]
+  },
+  {
+    "key": "current workshop",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 389,
+        "type": "fact",
+        "text": "My current workshop is located in the Plateau neighborhood.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current workshop",
+          "value": "located in the plateau neighborhood"
+        }
+      },
+      {
+        "row": 1858,
+        "type": "fact",
+        "text": "My current workshop is located in Le Plateau.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "current workshop",
+          "value": "located in le plateau"
+        }
+      }
+    ]
+  },
+  {
+    "key": "daughter",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 705,
+        "type": "fact",
+        "text": "My daughter is studying architecture in Copenhagen.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "daughter",
+          "value": "studying architecture in copenhagen"
+        }
+      }
+    ]
+  },
+  {
+    "key": "dog",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1374,
+        "type": "fact",
+        "text": "My dog is a fluffy Samoyed named Snow.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "dog",
+          "value": "a fluffy samoyed named snow"
+        }
+      }
+    ]
+  },
+  {
+    "key": "family's legacy",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 72,
+        "type": "fact",
+        "text": "I'm proud to say that my family's legacy is in good hands",
+        "model": "llama3.2:1b",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "family's legacy",
+          "value": "in good hands"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite breed",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 315,
+        "type": "fact",
+        "text": "My favorite breed is the Caucasian bee.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite breed",
+          "value": "the caucasian bee"
+        }
+      },
+      {
+        "row": 1729,
+        "type": "fact",
+        "text": "My favorite breed is the Carniolan bee.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite breed",
+          "value": "the carniolan bee"
+        }
+      },
+      {
+        "row": 1799,
+        "type": "fact",
+        "text": "My favorite breed is the Caucasian honeybee.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite breed",
+          "value": "the caucasian honeybee"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite cat",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1669,
+        "type": "fact",
+        "text": "My favorite cat is called Luna.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite cat",
+          "value": "called luna"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite coffee",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 280,
+        "type": "fact",
+        "text": "My favorite coffee is a strong black brew.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee",
+          "value": "a strong black brew"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite coffee shop",
+    "count": 5,
+    "occurrences": [
+      {
+        "row": 276,
+        "type": "fact",
+        "text": "My favorite coffee shop is right near campus.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee shop",
+          "value": "right near campus"
+        }
+      },
+      {
+        "row": 735,
+        "type": "fact",
+        "text": "My favorite coffee shop is near the campus gates.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee shop",
+          "value": "near the campus gates"
+        }
+      },
+      {
+        "row": 906,
+        "type": "fact",
+        "text": "My favorite coffee shop is right next to the campus.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee shop",
+          "value": "right next to the campus"
+        }
+      },
+      {
+        "row": 1239,
+        "type": "fact",
+        "text": "My favorite coffee shop is near the campus gate.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee shop",
+          "value": "near the campus gate"
+        }
+      },
+      {
+        "row": 1857,
+        "type": "fact",
+        "text": "My favorite coffee shop is right near the campus gate.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee shop",
+          "value": "right near the campus gate"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite coffee spot",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 1283,
+        "type": "fact",
+        "text": "My favorite coffee spot is near the university library.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee spot",
+          "value": "near the university library"
+        }
+      },
+      {
+        "row": 1767,
+        "type": "fact",
+        "text": "My favorite coffee spot is near the university gate.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite coffee spot",
+          "value": "near the university gate"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite distance",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1150,
+        "type": "fact",
+        "text": "My favorite distance is the full marathon.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite distance",
+          "value": "the full marathon"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite distance to race",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 268,
+        "type": "fact",
+        "text": "My favorite distance to race is the full marathon.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite distance to race",
+          "value": "the full marathon"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite distance to run",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1148,
+        "type": "fact",
+        "text": "My favorite distance to run is the full marathon.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite distance to run",
+          "value": "the full marathon"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite dive site",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 113,
+        "type": "fact",
+        "text": "My favorite dive site is the Mariana Trench.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite dive site",
+          "value": "the mariana trench"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite diving spot",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1373,
+        "type": "fact",
+        "text": "My favorite diving spot is the Great Barrier Reef.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite diving spot",
+          "value": "the great barrier reef"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite drink",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 641,
+        "type": "fact",
+        "text": "My favorite drink is a glass of tawny port.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite drink",
+          "value": "a glass of tawny port"
+        }
+      },
+      {
+        "row": 1996,
+        "type": "fact",
+        "text": "My favorite drink is a strong glass of port.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite drink",
+          "value": "a strong glass of port"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite feline",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 785,
+        "type": "fact",
+        "text": "My favorite feline is a ginger tom.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite feline",
+          "value": "a ginger tom"
+        }
+      },
+      {
+        "row": 1882,
+        "type": "fact",
+        "text": "My favorite feline is called Luna.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite feline",
+          "value": "called luna"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite field site",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 558,
+        "type": "fact",
+        "text": "My favorite field site is in Patagonia.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite field site",
+          "value": "in patagonia"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite flower",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1840,
+        "type": "fact",
+        "text": "My favorite flower is lavender.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite flower",
+          "value": "lavender"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite flower for the bees",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 212,
+        "type": "fact",
+        "text": "My favorite flower for the bees is lavender.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite flower for the bees",
+          "value": "lavender"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite flower to grow",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1715,
+        "type": "fact",
+        "text": "My favorite flower to grow is lavender.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite flower to grow",
+          "value": "lavender"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite food",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1047,
+        "type": "fact",
+        "text": "My favorite food is spicy tteokbokki.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite food",
+          "value": "spicy tteokbokki"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite gear",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 382,
+        "type": "fact",
+        "text": "My favorite gear is the Remotely Operated Vehicle.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite gear",
+          "value": "the remotely operated vehicle"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite hive",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 2078,
+        "type": "fact",
+        "text": "My favorite hive is the one by the fence.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite hive",
+          "value": "the one by the fence"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite honey",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 349,
+        "type": "fact",
+        "text": "My favorite honey is the heather variety.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite honey",
+          "value": "the heather variety"
+        }
+      },
+      {
+        "row": 968,
+        "type": "fact",
+        "text": "My favorite honey is the heather kind.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite honey",
+          "value": "the heather kind"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite meal",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 623,
+        "type": "fact",
+        "text": "My favorite meal is grilled sardines with lemon.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite meal",
+          "value": "grilled sardines with lemon"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite part of the job",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 203,
+        "type": "fact",
+        "text": "My favorite part of the job is the patients.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite part of the job",
+          "value": "the patients"
+        }
+      },
+      {
+        "row": 1750,
+        "type": "fact",
+        "text": "My favorite part of the job is observing marine life.",
+        "model": "llama3.2:1b",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite part of the job",
+          "value": "observing marine life"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite part of the shift",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 819,
+        "type": "fact",
+        "text": "My favorite part of the shift is the 3 AM silence.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite part of the shift",
+          "value": "the 3 am silence"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite pastry to make",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1171,
+        "type": "fact",
+        "text": "My favorite pastry to make is the kleina.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite pastry to make",
+          "value": "the kleina"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite place to jog",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1243,
+        "type": "fact",
+        "text": "My favorite place to jog is Karura Forest.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite place to jog",
+          "value": "karura forest"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite port wine",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 887,
+        "type": "fact",
+        "text": "My favorite port wine is a tawny from 1994.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite port wine",
+          "value": "a tawny from 1994"
+        }
+      },
+      {
+        "row": 1781,
+        "type": "fact",
+        "text": "My favorite port wine is a tawny.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite port wine",
+          "value": "a tawny"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite route",
+    "count": 5,
+    "occurrences": [
+      {
+        "row": 124,
+        "type": "fact",
+        "text": "My favorite route is through Karura Forest.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite route",
+          "value": "through karura forest"
+        }
+      },
+      {
+        "row": 252,
+        "type": "fact",
+        "text": "My favorite route is along the Ngong Road.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite route",
+          "value": "along the ngong road"
+        }
+      },
+      {
+        "row": 376,
+        "type": "fact",
+        "text": "My favorite route is the one to Berlin.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite route",
+          "value": "the one to berlin"
+        }
+      },
+      {
+        "row": 900,
+        "type": "fact",
+        "text": "My favorite route is the A4 motorway.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite route",
+          "value": "the a4 motorway"
+        }
+      },
+      {
+        "row": 1974,
+        "type": "fact",
+        "text": "My favorite route is along the Karura Forest trails.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite route",
+          "value": "along the karura forest trails"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite route for long runs",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 201,
+        "type": "fact",
+        "text": "My favorite route for long runs is through Karura Forest.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite route for long runs",
+          "value": "through karura forest"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite snack",
+    "count": 4,
+    "occurrences": [
+      {
+        "row": 55,
+        "type": "fact",
+        "text": "My favorite snack is spicy rice cakes.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite snack",
+          "value": "spicy rice cakes"
+        }
+      },
+      {
+        "row": 465,
+        "type": "fact",
+        "text": "My favorite snack is spicy tteokbokki.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite snack",
+          "value": "spicy tteokbokki"
+        }
+      },
+      {
+        "row": 1308,
+        "type": "fact",
+        "text": "My favorite snack is kabanosy.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite snack",
+          "value": "kabanosy"
+        }
+      },
+      {
+        "row": 1692,
+        "type": "fact",
+        "text": "My favorite snack is spicy tteokbokki from the market.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite snack",
+          "value": "spicy tteokbokki from the market"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite species",
+    "count": 4,
+    "occurrences": [
+      {
+        "row": 265,
+        "type": "fact",
+        "text": "My favorite species is the mimic octopus.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite species",
+          "value": "the mimic octopus"
+        }
+      },
+      {
+        "row": 507,
+        "type": "fact",
+        "text": "My favorite species is the giant isopod.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite species",
+          "value": "the giant isopod"
+        }
+      },
+      {
+        "row": 608,
+        "type": "fact",
+        "text": "My favorite species is the Dumbo octopus.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite species",
+          "value": "the dumbo octopus"
+        }
+      },
+      {
+        "row": 1871,
+        "type": "fact",
+        "text": "My favorite species is the giant squid.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite species",
+          "value": "the giant squid"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite spot",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 387,
+        "type": "fact",
+        "text": "My favorite spot is the Mariana Trench.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot",
+          "value": "the mariana trench"
+        }
+      },
+      {
+        "row": 943,
+        "type": "fact",
+        "text": "My favorite spot is the harbor cafe.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot",
+          "value": "the harbor cafe"
+        }
+      },
+      {
+        "row": 1181,
+        "type": "fact",
+        "text": "My favorite spot is the Ribeira waterfront.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot",
+          "value": "the ribeira waterfront"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite spot for coffee",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 298,
+        "type": "fact",
+        "text": "My favorite spot for coffee is Kaffitár.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot for coffee",
+          "value": "kaffitár"
+        }
+      },
+      {
+        "row": 1043,
+        "type": "fact",
+        "text": "My favorite spot for coffee is Ribeira.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot for coffee",
+          "value": "ribeira"
+        }
+      },
+      {
+        "row": 1961,
+        "type": "fact",
+        "text": "My favorite spot for coffee is in Mapo-gu.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot for coffee",
+          "value": "in mapo-gu"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite spot in the city",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 766,
+        "type": "fact",
+        "text": "My favorite spot in the city is Roundhay Garden.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot in the city",
+          "value": "roundhay garden"
+        }
+      },
+      {
+        "row": 1213,
+        "type": "fact",
+        "text": "My favorite spot in the city is Roundhay Park.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot in the city",
+          "value": "roundhay park"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite spot to study",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 163,
+        "type": "fact",
+        "text": "My favorite spot to study is the SNU library.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot to study",
+          "value": "the snu library"
+        }
+      },
+      {
+        "row": 580,
+        "type": "fact",
+        "text": "My favorite spot to study is the university library.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot to study",
+          "value": "the university library"
+        }
+      },
+      {
+        "row": 1175,
+        "type": "fact",
+        "text": "My favorite spot to study is a cafe in Sinchon.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite spot to study",
+          "value": "a cafe in sinchon"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite thing to bake",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 440,
+        "type": "fact",
+        "text": "My favorite thing to bake is rye bread in sand.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite thing to bake",
+          "value": "rye bread in sand"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite time of year",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 365,
+        "type": "fact",
+        "text": "My favorite time of year is the spring bloom.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite time of year",
+          "value": "the spring bloom"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite tool",
+    "count": 7,
+    "occurrences": [
+      {
+        "row": 171,
+        "type": "fact",
+        "text": "My favorite tool is the remote-operated vehicle.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite tool",
+          "value": "the remote-operated vehicle"
+        }
+      },
+      {
+        "row": 711,
+        "type": "fact",
+        "text": "My favorite tool is the old deck oven.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite tool",
+          "value": "the old deck oven"
+        }
+      },
+      {
+        "row": 1436,
+        "type": "fact",
+        "text": "My favorite tool is the remote operated vehicle.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite tool",
+          "value": "the remote operated vehicle"
+        }
+      },
+      {
+        "row": 1475,
+        "type": "fact",
+        "text": "My favorite tool is the old copper kettle.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite tool",
+          "value": "the old copper kettle"
+        }
+      },
+      {
+        "row": 1479,
+        "type": "fact",
+        "text": "My favorite tool is an old copper bowl.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite tool",
+          "value": "an old copper bowl"
+        }
+      },
+      {
+        "row": 1735,
+        "type": "fact",
+        "text": "My favorite tool is a Japanese pull saw.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite tool",
+          "value": "a japanese pull saw"
+        }
+      },
+      {
+        "row": 2019,
+        "type": "fact",
+        "text": "My favorite tool is the remotely operated vehicle.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite tool",
+          "value": "the remotely operated vehicle"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite training route",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1819,
+        "type": "fact",
+        "text": "My favorite training route is through Karura Forest.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite training route",
+          "value": "through karura forest"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite type of bee",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1668,
+        "type": "fact",
+        "text": "My favorite type of bee is the Caucasian.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite type of bee",
+          "value": "the caucasian"
+        }
+      }
+    ]
+  },
+  {
+    "key": "favorite way to relax",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 648,
+        "type": "fact",
+        "text": "My favorite way to relax is with a cold cerveja",
+        "model": "llama3.2:1b",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "favorite way to relax",
+          "value": "with a cold cerveja"
+        }
+      }
+    ]
+  },
+  {
+    "key": "flat in silesia",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1307,
+        "type": "fact",
+        "text": "My flat in Silesia is full of cat hair.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "flat in silesia",
+          "value": "full of cat hair"
+        }
+      }
+    ]
+  },
+  {
+    "key": "garden",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1922,
+        "type": "fact",
+        "text": "My garden is full of honeybees.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "garden",
+          "value": "full of honeybees"
+        }
+      }
+    ]
+  },
+  {
+    "key": "gear",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1456,
+        "type": "fact",
+        "text": "Most of my gear is saltwater resistant.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "gear",
+          "value": "saltwater resistant"
+        }
+      }
+    ]
+  },
+  {
+    "key": "goal",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 351,
+        "type": "fact",
+        "text": "My goal is to finish the next marathon under four hours.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "goal",
+          "value": "to finish the next marathon under four hours"
+        }
+      },
+      {
+        "row": 444,
+        "type": "fact",
+        "text": "My goal is to finish under four hours next time.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "goal",
+          "value": "to finish under four hours next time"
+        }
+      },
+      {
+        "row": 1578,
+        "type": "fact",
+        "text": "My goal is to break four hours in my next race.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "goal",
+          "value": "to break four hours in my next race"
+        }
+      }
+    ]
+  },
+  {
+    "key": "hive",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 1136,
+        "type": "fact",
+        "text": "My hive is located in the back garden.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "hive",
+          "value": "located in the back garden"
+        }
+      },
+      {
+        "row": 1504,
+        "type": "fact",
+        "text": "My hive is tucked away in the back garden.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "hive",
+          "value": "tucked away in the back garden"
+        }
+      }
+    ]
+  },
+  {
+    "key": "home",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 1070,
+        "type": "fact",
+        "text": "My home is a small apartment overlooking the Douro.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "home",
+          "value": "a small apartment overlooking the douro"
+        }
+      },
+      {
+        "row": 1808,
+        "type": "fact",
+        "text": "My home is a small flat in Porto.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "home",
+          "value": "a small flat in porto"
+        }
+      }
+    ]
+  },
+  {
+    "key": "home base",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 527,
+        "type": "fact",
+        "text": "My home base is the Scripps Institution of Oceanography.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "home base",
+          "value": "the scripps institution of oceanography"
+        }
+      }
+    ]
+  },
+  {
+    "key": "home port",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 644,
+        "type": "fact",
+        "text": "My home port is in San Diego.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "home port",
+          "value": "in san diego"
+        }
+      },
+      {
+        "row": 1773,
+        "type": "fact",
+        "text": "My home port is in Monterey, California.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "home port",
+          "value": "in monterey, california"
+        }
+      }
+    ]
+  },
+  {
+    "key": "job",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 109,
+        "type": "fact",
+        "text": "My job is driving a heavy lorry.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "job",
+          "value": "driving a heavy lorry"
+        }
+      }
+    ]
+  },
+  {
+    "key": "kitchen",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1108,
+        "type": "fact",
+        "text": "My kitchen is always cluttered with ingredients",
+        "model": "llama3.2:1b",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": 1.0,
+          "key": "kitchen",
+          "value": "cluttered with ingredients"
+        }
+      }
+    ]
+  },
+  {
+    "key": "knees ache whenever a storm",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1782,
+        "type": "fact",
+        "text": "My knees ache whenever a storm is rolling in.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "knees ache whenever a storm",
+          "value": "rolling in"
+        }
+      }
+    ]
+  },
+  {
+    "key": "lab",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 626,
+        "type": "fact",
+        "text": "My lab is located near the university center.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "lab",
+          "value": "located near the university center"
+        }
+      }
+    ]
+  },
+  {
+    "key": "luthiery shop",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1502,
+        "type": "fact",
+        "text": "My luthiery shop is located in the Plateau neighborhood.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "luthiery shop",
+          "value": "located in the plateau neighborhood"
+        }
+      }
+    ]
+  },
+  {
+    "key": "name",
+    "count": 4,
+    "occurrences": [
+      {
+        "row": 650,
+        "type": "fact",
+        "text": "My students call me Mwalimu Sarah.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "name",
+          "value": "mwalimu sarah"
+        }
+      },
+      {
+        "row": 717,
+        "type": "fact",
+        "text": "My students always call me Mwalimu.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": 1.0,
+          "key": "name",
+          "value": "mwalimu"
+        }
+      },
+      {
+        "row": 1235,
+        "type": "fact",
+        "text": "My students call me Mwalimu.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a schoolteacher in Nairobi who runs marathons",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "name",
+          "value": "mwalimu"
+        }
+      },
+      {
+        "row": 1604,
+        "type": "fact",
+        "text": "My name is Sarah, I work as a nurse at St James' Hospital",
+        "model": "llama3.2:1b",
+        "persona": "a nurse in Leeds who keeps bees",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "name",
+          "value": "sarah, i work as a nurse at st james' hospital"
+        }
+      }
+    ]
+  },
+  {
+    "key": "oldest cat",
+    "count": 4,
+    "occurrences": [
+      {
+        "row": 7,
+        "type": "fact",
+        "text": "My oldest cat is a ginger named Rufus.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "oldest cat",
+          "value": "a ginger named rufus"
+        }
+      },
+      {
+        "row": 724,
+        "type": "fact",
+        "text": "My oldest cat is named Luna.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "oldest cat",
+          "value": "named luna"
+        }
+      },
+      {
+        "row": 1090,
+        "type": "fact",
+        "text": "My oldest cat is called Burek.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "oldest cat",
+          "value": "called burek"
+        }
+      },
+      {
+        "row": 1462,
+        "type": "fact",
+        "text": "My oldest cat is called Luna.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "oldest cat",
+          "value": "called luna"
+        }
+      }
+    ]
+  },
+  {
+    "key": "oldest tabby",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 50,
+        "type": "fact",
+        "text": "My oldest tabby is called Bazyl.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "oldest tabby",
+          "value": "called bazyl"
+        }
+      }
+    ]
+  },
+  {
+    "key": "phd",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 609,
+        "type": "fact",
+        "text": "My PhD is in marine invertebrate zoology.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "phd",
+          "value": "in marine invertebrate zoology"
+        }
+      },
+      {
+        "row": 937,
+        "type": "fact",
+        "text": "My PhD is in deep-sea ecology.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "phd",
+          "value": "in deep-sea ecology"
+        }
+      },
+      {
+        "row": 1570,
+        "type": "fact",
+        "text": "My PhD is from Scripps Institution of Oceanography.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "phd",
+          "value": "from scripps institution of oceanography"
+        }
+      }
+    ]
+  },
+  {
+    "key": "primary research focus",
+    "count": 4,
+    "occurrences": [
+      {
+        "row": 244,
+        "type": "fact",
+        "text": "My primary research focus is bioluminescence.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "primary research focus",
+          "value": "bioluminescence"
+        }
+      },
+      {
+        "row": 525,
+        "type": "fact",
+        "text": "My primary research focus is glacial melt patterns.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "primary research focus",
+          "value": "glacial melt patterns"
+        }
+      },
+      {
+        "row": 1187,
+        "type": "fact",
+        "text": "My primary research focus is on Antarctic ice sheets.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "primary research focus",
+          "value": "on antarctic ice sheets"
+        }
+      },
+      {
+        "row": 1811,
+        "type": "fact",
+        "text": "My primary research focus is on glacial retreat.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "primary research focus",
+          "value": "on glacial retreat"
+        }
+      }
+    ]
+  },
+  {
+    "key": "research",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 242,
+        "type": "fact",
+        "text": "My research is funded by the National Oceanic Agency.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "research",
+          "value": "funded by the national oceanic agency"
+        }
+      }
+    ]
+  },
+  {
+    "key": "research focus",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 871,
+        "type": "fact",
+        "text": "My research focus is on glacial melt patterns.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "research focus",
+          "value": "on glacial melt patterns"
+        }
+      }
+    ]
+  },
+  {
+    "key": "rig",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 704,
+        "type": "fact",
+        "text": "My rig is a Scania.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "rig",
+          "value": "a scania"
+        }
+      },
+      {
+        "row": 899,
+        "type": "fact",
+        "text": "My rig is a red Scania.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a lorry driver from Katowice with three cats",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "rig",
+          "value": "a red scania"
+        }
+      }
+    ]
+  },
+  {
+    "key": "ship's captain",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1611,
+        "type": "fact",
+        "text": "My ship's captain is a legend, a man of honor",
+        "model": "llama3.2:1b",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "ship's captain",
+          "value": "a legend, a man of honor"
+        }
+      }
+    ]
+  },
+  {
+    "key": "ship's name",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 2039,
+        "type": "fact",
+        "text": "My ship's name is Maria, she's sturdy",
+        "model": "llama3.2:1b",
+        "persona": "a retired merchant sailor living in Porto",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "ship's name",
+          "value": "maria, she's sturdy"
+        }
+      }
+    ]
+  },
+  {
+    "key": "shop",
+    "count": 3,
+    "occurrences": [
+      {
+        "row": 737,
+        "type": "fact",
+        "text": "My shop is located near Hallgrímskirkja.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a night-shift baker in Reykjavik",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "shop",
+          "value": "located near hallgrímskirkja"
+        }
+      },
+      {
+        "row": 1084,
+        "type": "fact",
+        "text": "My shop is located in the Plateau neighborhood.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "shop",
+          "value": "located in the plateau neighborhood"
+        }
+      },
+      {
+        "row": 1198,
+        "type": "fact",
+        "text": "My shop is located in Montreal.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "shop",
+          "value": "located in montreal"
+        }
+      }
+    ]
+  },
+  {
+    "key": "specialty",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 523,
+        "type": "fact",
+        "text": "My specialty is deep-sea cephalopod behavior.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a marine biologist on a research vessel",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "specialty",
+          "value": "deep-sea cephalopod behavior"
+        }
+      },
+      {
+        "row": 1278,
+        "type": "fact",
+        "text": "My specialty is restoring vintage archtop guitars.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "specialty",
+          "value": "restoring vintage archtop guitars"
+        }
+      }
+    ]
+  },
+  {
+    "key": "specific field of study",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1267,
+        "type": "fact",
+        "text": "My specific field of study is glaciology.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "specific field of study",
+          "value": "glaciology"
+        }
+      }
+    ]
+  },
+  {
+    "key": "studio",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1970,
+        "type": "fact",
+        "text": "My studio is located in the Plateau neighborhood.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "studio",
+          "value": "located in the plateau neighborhood"
+        }
+      }
+    ]
+  },
+  {
+    "key": "thesis advisor",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 482,
+        "type": "fact",
+        "text": "My thesis advisor is a world-renowned glaciologist.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "thesis advisor",
+          "value": "a world-renowned glaciologist"
+        }
+      }
+    ]
+  },
+  {
+    "key": "thesis topic",
+    "count": 1,
+    "occurrences": [
+      {
+        "row": 1489,
+        "type": "chat",
+        "text": "Do you think my thesis topic is too broad?",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "weak",
+          "frequency": null,
+          "key": "thesis topic",
+          "value": "too broad?"
+        }
+      }
+    ]
+  },
+  {
+    "key": "university",
+    "count": 2,
+    "occurrences": [
+      {
+        "row": 803,
+        "type": "fact",
+        "text": "My university is located right here in Seoul.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "university",
+          "value": "located right here in seoul"
+        }
+      },
+      {
+        "row": 1271,
+        "type": "fact",
+        "text": "My university is located in the heart of Seoul.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a graduate student in Seoul studying glaciers",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "university",
+          "value": "located in the heart of seoul"
+        }
+      }
+    ]
+  },
+  {
+    "key": "workshop",
+    "count": 6,
+    "occurrences": [
+      {
+        "row": 73,
+        "type": "fact",
+        "text": "My workshop is located in Plateau.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "workshop",
+          "value": "located in plateau"
+        }
+      },
+      {
+        "row": 230,
+        "type": "fact",
+        "text": "My workshop is located in the Plateau neighborhood.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "workshop",
+          "value": "located in the plateau neighborhood"
+        }
+      },
+      {
+        "row": 417,
+        "type": "fact",
+        "text": "My workshop is located in Montreal.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "workshop",
+          "value": "located in montreal"
+        }
+      },
+      {
+        "row": 438,
+        "type": "fact",
+        "text": "My workshop is located in the Plateau.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "workshop",
+          "value": "located in the plateau"
+        }
+      },
+      {
+        "row": 1372,
+        "type": "fact",
+        "text": "My workshop is on Rue Saint-Viateur.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "workshop",
+          "value": "on rue saint-viateur"
+        }
+      },
+      {
+        "row": 1670,
+        "type": "fact",
+        "text": "My workshop is located in the Plateau neighborhood of Montreal.",
+        "model": "gemma4:31b-cloud",
+        "persona": "a luthier in Montreal who used to be an accountant",
+        "operation": {
+          "op": "observe",
+          "subject": "user",
+          "strength": "confirmed",
+          "frequency": null,
+          "key": "workshop",
+          "value": "located in the plateau neighborhood of montreal"
+        }
+      }
+    ]
+  }
+]

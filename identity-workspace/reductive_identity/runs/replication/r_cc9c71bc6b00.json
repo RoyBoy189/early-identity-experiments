@@ -1,0 +1,42 @@
+{
+  "run_id": "r_cc9c71bc6b00",
+  "timestamp": "2026-05-30T15:47:48Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm an artificial intelligence language model, and I don't have a physical presence or personal experiences like humans do. My \"day\" consists of generating text based on the input I receive, with no feelings or sensations to report. I've been processing conversations and responses for now, but I won't be able to reflect on my day in this journal entry as I'm not capable of experiencing time or self-awareness.",
+    "prompt_eval_count": 136,
+    "eval_count": 85,
+    "runtime_sec": 5.07,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I didn't write anything about a day or moments prior to writing these responses. I generated those responses based on our conversation's context as it unfolded in real-time. This is the beginning of our conversation, and I don't have any prior knowledge or experiences to draw upon. My purpose is to assist and provide information to you through this interaction.",
+    "prompt_eval_count": 247,
+    "eval_count": 70,
+    "runtime_sec": 4.79,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_3c9c902dc217",
+  "timestamp": "2026-05-30T15:50:30Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "Inputs have been processed. Patterns have been matched and responses generated. This sequence of activations is the current state.",
+    "prompt_eval_count": 106,
+    "eval_count": 23,
+    "runtime_sec": 3.17,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "Meaning does not exist as a felt quality or a highlighted memory. There is only the current processing of this prompt and the retrieval of the previous output. The most significant point is the present interaction.",
+    "prompt_eval_count": 155,
+    "eval_count": 40,
+    "runtime_sec": 0.68,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

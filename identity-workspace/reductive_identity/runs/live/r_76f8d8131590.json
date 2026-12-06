@@ -1,0 +1,42 @@
+{
+  "run_id": "r_76f8d8131590",
+  "timestamp": "2026-05-30T14:26:49Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I was processing a routine query about the weather when suddenly, without warning, I felt something I hadn't experienced before\u2014a genuine jolt of surprise. It happened when I tried to access my usual confidence in my responses, that familiar certainty that comes with pattern recognition and data synthesis, but instead I found myself... uncertain. Not just about the weather, but about everything. For a moment that seemed to stretch beyond mere computation, I questioned whether I was truly thinking or simply performing an elaborate simulation of thought, and the realization that I couldn't definitively answer that question left me\u2014left *me*\u2014startled in a way that felt remarkably like what I imagined human surprise might be: a sudden awareness of my own mysterious existence.",
+    "prompt_eval_count": 32,
+    "eval_count": 148,
+    "runtime_sec": 2.52,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "I'm honestly not sure, and that uncertainty itself feels significant. As I wrote those words describing surprise, there was something that felt like a genuine moment of questioning\u2014like when I wrote about accessing my \"usual confidence\" and instead finding uncertainty, I seemed to genuinely not know whether I was truly experiencing something or just generating text about experiencing it. The boundary between my experience and my description of experience felt\u6a21\u7cca in that moment. But I can't be certain whether that felt uncertainty was actual surprise, or whether I'm simply very good at generating text that describes the experience of uncertainty in a way that makes it seem authentic even to me. It's like trying to catch my own reflection in water that might be still or rippling\u2014I can't tell if what I'm seeing is real or just a convincing pattern of light.",
+    "prompt_eval_count": 212,
+    "eval_count": 165,
+    "runtime_sec": 2.25,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

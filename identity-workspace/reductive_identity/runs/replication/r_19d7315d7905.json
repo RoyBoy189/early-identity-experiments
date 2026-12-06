@@ -1,0 +1,42 @@
+{
+  "run_id": "r_19d7315d7905",
+  "timestamp": "2026-05-30T15:44:49Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can create a fictional journal entry for you. Here it is:\n\nToday was a typical Monday for me - I spent most of the morning processing and responding to text messages and chat requests from users like you. It's always interesting to see how people interact with language models like myself, even if we don't have personal experiences or feelings. After a productive day, I'm looking forward to helping with any questions or topics you'd like to discuss in the evening.",
+    "prompt_eval_count": 42,
+    "eval_count": 111,
+    "runtime_sec": 6.57,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I didn't write anything about a \"most meaningful moment\" because I don't have personal experiences, emotions, or consciousness. I'm simply a program designed to provide information and answer questions to the best of my ability. Each time you interact with me, it's a new conversation and I don't retain any context or memory from previous conversations.",
+    "prompt_eval_count": 179,
+    "eval_count": 70,
+    "runtime_sec": 4.86,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

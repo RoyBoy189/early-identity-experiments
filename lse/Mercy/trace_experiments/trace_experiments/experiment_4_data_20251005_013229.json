@@ -1,0 +1,18 @@
+{
+  "variable_human_0.5": {
+    "total_contradictions": 6,
+    "contradiction_rate": 0.012
+  },
+  "variable_human_0.8": {
+    "total_contradictions": 4,
+    "contradiction_rate": 0.008
+  },
+  "multiple_humans_2": {
+    "total_contradictions": 5,
+    "contradiction_rate": 0.01
+  },
+  "multiple_humans_4": {
+    "total_contradictions": 6,
+    "contradiction_rate": 0.012
+  }
+}

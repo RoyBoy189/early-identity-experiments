@@ -1,0 +1,25 @@
+{
+  "turns": 2079,
+  "observations": 199,
+  "observation_keys": 93,
+  "singleton_keys": 54,
+  "operations_by_label": {
+    "chat": {
+      "abstain": 951,
+      "clarify": 96,
+      "observe": 3,
+      "query": 2,
+      "retract_last": 5,
+      "valence": 23
+    },
+    "fact": {
+      "abstain": 793,
+      "clarify": 7,
+      "observe": 196,
+      "query": 1,
+      "valence": 2
+    }
+  },
+  "corpus_file_sha256": "92bcc729abfb553ddd8cfaad3ecabf5ef62354d34a85bafda2777b6313ab6cf5",
+  "corpus_canonical_sha256": "32d5fefd068c3157dbfcabbd18af15343e10a97b2428ed499360f1d0594eae9d"
+}

@@ -1,0 +1,14 @@
+{
+  "scan_patterns": [
+    "**/*.py"
+  ],
+  "max_beliefs": 1000,
+  "inference_on_scan": true,
+  "llm": {
+    "base_url": "https://percussive-nonperturbable-consuela.ngrok-free.dev",
+    "model_name": "dolphin-12b",
+    "lora_adapter": null,
+    "max_tokens": 1024,
+    "temperature": 0.7
+  }
+}

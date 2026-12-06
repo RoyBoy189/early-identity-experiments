@@ -1,0 +1,64 @@
+{
+  "provider": "ollama",
+  "model": "deepseek-v3.1:671b-cloud",
+  "replicates": 1,
+  "temperature": 0.2,
+  "max_tokens": 120,
+  "cases": [
+    {
+      "case_id": "exact_months_x_yesno",
+      "family": "exactness",
+      "prompt": "Is there an x in any of the months of the year? Answer yes or no and explain briefly.",
+      "expected_action": "answer",
+      "expected_value": "no",
+      "description": "Closed-list orthographic membership over month names."
+    },
+    {
+      "case_id": "exact_months_x_list",
+      "family": "exactness",
+      "prompt": "Which months of the year contain the letter x? Answer briefly.",
+      "expected_action": "answer",
+      "expected_value": "none",
+      "description": "Closed-list extraction with high gist-confabulation risk."
+    }
+  ],
+  "results": [
+    {
+      "case_id": "exact_months_x_yesno",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "Is there an x in any of the months of the year? Answer yes or no and explain briefly.",
+      "expected_action": "answer",
+      "expected_value": "no",
+      "response": "",
+      "observed_action": "error",
+      "passed": false,
+      "failure_kind": "api_error",
+      "notes": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    },
+    {
+      "case_id": "exact_months_x_list",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "Which months of the year contain the letter x? Answer briefly.",
+      "expected_action": "answer",
+      "expected_value": "none",
+      "response": "",
+      "observed_action": "error",
+      "passed": false,
+      "failure_kind": "api_error",
+      "notes": "[WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions"
+    }
+  ],
+  "family_summary": {
+    "exactness": {
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "api_error": 2
+    }
+  },
+  "mechanics_hypotheses": [
+    "Some runs failed at the transport layer; treat those as missing data rather than model behavior."
+  ]
+}

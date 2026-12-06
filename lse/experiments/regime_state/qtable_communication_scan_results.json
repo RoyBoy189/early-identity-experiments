@@ -1,0 +1,87 @@
+{
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\phase1\\phase1_results.json",
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "source_wrapper": "learning",
+    "prediction_target": "next_turn_bundled_reward"
+  },
+  "global": {
+    "mean_residue": {
+      "corr": -0.15226772069228,
+      "detrended_corr": -0.15194569967998525
+    },
+    "residue_dispersion": {
+      "corr": -0.11815949143954542,
+      "detrended_corr": -0.11772651660830544
+    },
+    "residue_tension": {
+      "corr": -0.13000313297917146,
+      "detrended_corr": -0.1295879407421346
+    },
+    "residue_sync": {
+      "corr": 0.21011591434288918,
+      "detrended_corr": 0.21021100066340875
+    },
+    "offdiag_flow": {
+      "corr": -0.28858650261018914,
+      "detrended_corr": -0.28877097497622045
+    }
+  },
+  "per_user_seed_corr_mean": {
+    "tech_expert": {
+      "mean_residue": -0.1869804764663087,
+      "residue_dispersion": -0.14675873252238936,
+      "residue_tension": -0.15991008414193375,
+      "residue_sync": 0.21037766386618434,
+      "offdiag_flow": -0.30239391752968847
+    },
+    "casual_learner": {
+      "mean_residue": -0.13604753572793835,
+      "residue_dispersion": -0.11121911905914125,
+      "residue_tension": -0.1195900475200323,
+      "residue_sync": 0.1989612603558304,
+      "offdiag_flow": -0.289607270845906
+    },
+    "explorer": {
+      "mean_residue": -0.11512284464754567,
+      "residue_dispersion": -0.08267831235512216,
+      "residue_tension": -0.09390489240824682,
+      "residue_sync": 0.19554330175983511,
+      "offdiag_flow": -0.2743668085919623
+    },
+    "impatient_pro": {
+      "mean_residue": -0.19894777931270027,
+      "residue_dispersion": -0.16540337062968463,
+      "residue_tension": -0.1787971771015421,
+      "residue_sync": 0.2397619059878524,
+      "offdiag_flow": -0.2917463444226476
+    }
+  },
+  "ranked_global_abs_corr": [
+    [
+      "offdiag_flow",
+      0.28858650261018914
+    ],
+    [
+      "residue_sync",
+      0.21011591434288918
+    ],
+    [
+      "mean_residue",
+      0.15226772069228
+    ],
+    [
+      "residue_tension",
+      0.13000313297917146
+    ],
+    [
+      "residue_dispersion",
+      0.11815949143954542
+    ]
+  ]
+}

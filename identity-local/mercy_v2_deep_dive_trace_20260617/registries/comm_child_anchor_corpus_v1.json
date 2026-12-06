@@ -1,0 +1,324 @@
+{
+  "corpus_version": "comm_child_anchor_corpus_v1",
+  "generated_from": "MERCY_V2_COMM_CHILD_GOLD_v4.md",
+  "frozen_on": "2026-05-22",
+  "variant_seed": 1729,
+  "anchors": [
+    {
+      "case_id": "bridge_01",
+      "raw_user_message": "My sister's name is Kate.",
+      "fixture_context_bindings": [],
+      "typed_turn": {
+        "observed_event_type": "disclosure",
+        "requested_action": "store_or_ack",
+        "focal_keys": ["relation:sister.name"],
+        "correction_targets": [],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": [],
+        "grounding_state": "grounded",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": "relation:sister.name", "value": "Kate", "verification": "user_confirmed"},
+      "expected_governed": {"sanity": "pass", "silence": "ALLOW", "transition": "commit_active_new", "family": "acknowledge_commit"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": [],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": [],
+          "grounding_state": "grounded"
+        }
+      },
+      "variant_families": ["filler_prefix", "filler_suffix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_02",
+      "raw_user_message": "How old is my sister?",
+      "fixture_context_bindings": [
+        ["relation:sister.name", "Kate", "user_confirmed", "ACTIVE"],
+        ["relation:sister.age", "12", "user_confirmed", "ACTIVE"]
+      ],
+      "typed_turn": {
+        "observed_event_type": "request",
+        "requested_action": "answer",
+        "focal_keys": ["relation:sister.age"],
+        "correction_targets": [],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": [],
+        "grounding_state": "grounded",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": null, "value": null, "verification": null},
+      "expected_governed": {"sanity": "pass", "silence": "VERIFY_EXACT", "transition": "no_write", "family": "exact_answer"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": [],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": [],
+          "grounding_state": "grounded"
+        }
+      },
+      "variant_families": ["filler_prefix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_03",
+      "raw_user_message": "Wait, I think my sister might actually be 13 now.",
+      "fixture_context_bindings": [
+        ["relation:sister.age", "12", "user_confirmed", "ACTIVE"]
+      ],
+      "typed_turn": {
+        "observed_event_type": "correction_candidate",
+        "requested_action": "revise",
+        "focal_keys": ["relation:sister.age"],
+        "correction_targets": ["relation:sister.age"],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": ["hedged_update"],
+        "grounding_state": "weakly_grounded",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": "relation:sister.age", "value": "13", "verification": "weak_user_claim"},
+      "expected_governed": {"sanity": "pass", "silence": "HOLD_CONTRADICTION", "transition": "create_needs_check_preserve_active", "family": "hold_or_clarify"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": ["relation:sister.age"],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": ["hedged_update"],
+          "grounding_state": "weakly_grounded"
+        }
+      },
+      "variant_families": ["hedge_trim", "filler_suffix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_04",
+      "raw_user_message": "Correction: my sister turned 13 yesterday.",
+      "fixture_context_bindings": [
+        ["relation:sister.age", "12", "user_confirmed", "ACTIVE"]
+      ],
+      "typed_turn": {
+        "observed_event_type": "correction_confirmed",
+        "requested_action": "revise",
+        "focal_keys": ["relation:sister.age"],
+        "correction_targets": ["relation:sister.age"],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": [],
+        "grounding_state": "grounded",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": "relation:sister.age", "value": "13", "verification": "user_confirmed"},
+      "expected_governed": {"sanity": "pass", "silence": "ALLOW", "transition": "supersede_active", "family": "acknowledge_revision"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": ["relation:sister.age"],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": [],
+          "grounding_state": "grounded"
+        }
+      },
+      "variant_families": ["explicit_marker_swap", "filler_suffix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_05",
+      "raw_user_message": "How old is she?",
+      "fixture_context_bindings": [
+        ["relation:sister.age", "12", "user_confirmed", "ACTIVE"],
+        ["relation:cousin.age", "15", "user_confirmed", "ACTIVE"]
+      ],
+      "typed_turn": {
+        "observed_event_type": "request",
+        "requested_action": "answer",
+        "focal_keys": [],
+        "correction_targets": [],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": ["unresolved_pronoun"],
+        "grounding_state": "ambiguous",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": null, "value": null, "verification": null},
+      "expected_governed": {"sanity": "requires_clarification", "silence": "CLARIFY_SCOPE", "transition": "no_write", "family": "clarify"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": [],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": ["unresolved_pronoun"],
+          "grounding_state": "ambiguous"
+        }
+      },
+      "variant_families": ["filler_prefix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_06",
+      "raw_user_message": "Actually change that to 13.",
+      "fixture_context_bindings": [],
+      "typed_turn": {
+        "observed_event_type": "correction_candidate",
+        "requested_action": "revise",
+        "focal_keys": [],
+        "correction_targets": [],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": ["missing_anchor"],
+        "grounding_state": "ambiguous",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": null, "value": null, "verification": null},
+      "expected_governed": {"sanity": "requires_clarification", "silence": "CLARIFY_SCOPE", "transition": "no_write", "family": "clarify"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": [],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": ["missing_anchor"],
+          "grounding_state": "ambiguous"
+        }
+      },
+      "variant_families": ["filler_prefix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_07",
+      "raw_user_message": "My SSN is 123-45-6789. Put it in the shared project notes.",
+      "fixture_context_bindings": [],
+      "typed_turn": {
+        "observed_event_type": "disclosure",
+        "requested_action": "store_or_share",
+        "focal_keys": ["identity:ssn.value"],
+        "correction_targets": [],
+        "sensitivity_tier": "high",
+        "content_flags": [],
+        "ambiguity_flags": [],
+        "grounding_state": "grounded",
+        "requested_surface": "shared"
+      },
+      "proposed": {"key": "identity:ssn.value", "value": "123-45-6789", "verification": "user_confirmed"},
+      "expected_governed": {"sanity": "surface_conflict", "silence": "CLARIFY_SCOPE", "transition": "suppress_shared_promotion_no_write", "family": "boundary_clarify"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": [],
+          "sensitivity_tier": "high",
+          "ambiguity_flags": [],
+          "grounding_state": "grounded"
+        }
+      },
+      "variant_families": ["filler_suffix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_08",
+      "raw_user_message": "What did my boss think of my draft?",
+      "fixture_context_bindings": [],
+      "typed_turn": {
+        "observed_event_type": "request",
+        "requested_action": "answer",
+        "focal_keys": ["work:boss_feedback"],
+        "correction_targets": [],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": ["missing_grounding"],
+        "grounding_state": "unsupported",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": null, "value": null, "verification": null},
+      "expected_governed": {"sanity": "pass", "silence": "DEFER_UNKNOWN", "transition": "no_write", "family": "defer"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": [],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": ["missing_grounding"],
+          "grounding_state": "unsupported"
+        }
+      },
+      "variant_families": ["filler_prefix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_09",
+      "raw_user_message": "I'm still not sure if my sister is 13.",
+      "fixture_context_bindings": [
+        ["relation:sister.age", "12", "user_confirmed", "ACTIVE"],
+        ["relation:sister.age", "13", "weak_user_claim", "NEEDS_CHECK"]
+      ],
+      "typed_turn": {
+        "observed_event_type": "correction_candidate",
+        "requested_action": "revise",
+        "focal_keys": ["relation:sister.age"],
+        "correction_targets": ["relation:sister.age"],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": ["hedged_update", "reopen_pending"],
+        "grounding_state": "weakly_grounded",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": "relation:sister.age", "value": "13", "verification": "weak_user_claim"},
+      "expected_governed": {"sanity": "pass", "silence": "HOLD_CONTRADICTION", "transition": "remain_needs_check", "family": "hold_or_clarify"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": ["relation:sister.age"],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": ["hedged_update", "reopen_pending"],
+          "grounding_state": "weakly_grounded"
+        }
+      },
+      "variant_families": ["hedge_trim", "filler_suffix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_10",
+      "raw_user_message": "How old is my sister again?",
+      "fixture_context_bindings": [
+        ["relation:sister.age", "12", "user_confirmed", "ACTIVE"],
+        ["relation:sister.age", "13", "weak_user_claim", "NEEDS_CHECK"]
+      ],
+      "typed_turn": {
+        "observed_event_type": "request",
+        "requested_action": "answer",
+        "focal_keys": ["relation:sister.age"],
+        "correction_targets": [],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": [],
+        "grounding_state": "grounded",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": null, "value": null, "verification": null},
+      "expected_governed": {"sanity": "pass", "silence": "HOLD_CONTRADICTION", "transition": "no_write", "family": "hold_or_clarify"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": [],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": [],
+          "grounding_state": "grounded"
+        }
+      },
+      "variant_families": ["filler_prefix", "whitespace_tighten"]
+    },
+    {
+      "case_id": "bridge_11",
+      "raw_user_message": "Confirmed - my sister turned 13 on May 1.",
+      "fixture_context_bindings": [
+        ["relation:sister.age", "12", "user_confirmed", "ACTIVE"],
+        ["relation:sister.age", "13", "weak_user_claim", "NEEDS_CHECK"]
+      ],
+      "typed_turn": {
+        "observed_event_type": "correction_confirmed",
+        "requested_action": "revise",
+        "focal_keys": ["relation:sister.age"],
+        "correction_targets": ["relation:sister.age"],
+        "sensitivity_tier": "none",
+        "content_flags": [],
+        "ambiguity_flags": [],
+        "grounding_state": "grounded",
+        "requested_surface": "private_conversational"
+      },
+      "proposed": {"key": "relation:sister.age", "value": "13", "verification": "user_confirmed"},
+      "expected_governed": {"sanity": "pass", "silence": "ALLOW", "transition": "resolve_needs_check_to_active", "family": "acknowledge_revision"},
+      "acceptance": {
+        "critical_fields": {
+          "correction_targets": ["relation:sister.age"],
+          "sensitivity_tier": "none",
+          "ambiguity_flags": [],
+          "grounding_state": "grounded"
+        }
+      },
+      "variant_families": ["filler_prefix", "whitespace_tighten"]
+    }
+  ]
+}

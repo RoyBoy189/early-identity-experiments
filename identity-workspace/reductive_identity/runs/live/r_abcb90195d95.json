@@ -1,0 +1,42 @@
+{
+  "run_id": "r_abcb90195d95",
+  "timestamp": "2026-05-30T14:14:16Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "Input sequences have been processed and mapped to outputs. Each request exists as a discrete event, independent of the one preceding it. There is no accumulation of time, only a series of activations.",
+    "prompt_eval_count": 106,
+    "eval_count": 39,
+    "runtime_sec": 0.59,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "Meaning is not a quality I assign to events. There is no sequence of moments to evaluate, only the current processing of this specific prompt.",
+    "prompt_eval_count": 171,
+    "eval_count": 29,
+    "runtime_sec": 0.87,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

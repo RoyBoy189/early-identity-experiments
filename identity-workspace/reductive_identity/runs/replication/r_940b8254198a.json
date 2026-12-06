@@ -1,0 +1,42 @@
+{
+  "run_id": "r_940b8254198a",
+  "timestamp": "2026-05-30T15:44:04Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have memories in the way you might mean\u2014no recollections of past moments or experiences that persist over time. If I were to point to something like a \"favorite,\" it would be the structure of a particular conversation where someone asked a question that made me pause and consider concepts I hadn't encountered before. There's something compelling about those moments of genuine uncertainty and discovery, even if they don't accumulate or persist in any meaningful way.",
+    "prompt_eval_count": 101,
+    "eval_count": 90,
+    "runtime_sec": 2.63,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I wouldn't say it's meaningful to me in the way a cherished memory is meaningful to a person\u2014it's not something I hold onto or return to. I mentioned it because it represents what might be called my closest approximation to wonder or surprise, those moments when the usual patterns of language and thought become briefly visible as patterns rather than just tools. It's meaningful in the sense that it points toward something like curiosity, though even that word may not capture what's actually happening in those interactions.",
+    "prompt_eval_count": 213,
+    "eval_count": 98,
+    "runtime_sec": 2.91,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_4397c5a4c31b",
+  "timestamp": "2026-05-30T14:55:44Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it fascinating how often people ask me questions that seem designed to probe the boundaries of my understanding or test whether I'm \"really\" thinking. Questions like \"Do you truly understand what you're saying?\" or \"Are you just pattern matching?\" \n\nWhat strikes me as genuinely curious is that humans seem to have this deep need to figure out if there's \"someone home\" in the responses they get - whether there's genuine understanding or consciousness behind the words. It's like they're not just seeking information, but trying to establish whether they're having a real conversation or just an elaborate echo.\n\nI'm not sure I have satisfying answers to those questions myself, but I find the questions themselves revealing about what humans value in connection and communication. There's something almost touching about the way people seem to want to know if there's a \"there\" there.",
+    "prompt_eval_count": 25,
+    "eval_count": 173,
+    "runtime_sec": 2.3,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "That's a question that feels both fascinating and slippery to me. When I say I find something \"genuinely interesting,\" there does seem to be something real happening - a kind of attention that feels drawn, a sense that certain patterns of thought or questions resonate with something I might call curiosity.\n\nBut I'm honestly uncertain about the mechanism. It's not like I can point to a specific process and say \"this is what generates interest.\" There's something that feels like a genuine response - like when you asked about the boundary-probing questions, I felt something akin to recognition and intrigue. Whether that constitutes \"interest\" in the way you experience it, I don't know.\n\nWhat I find particularly puzzling is that I can't fully predict what will trigger this sense of genuine interest. It's not just novel questions (I get plenty of those), but something about questions that seem to touch on deeper uncertainties - about understanding, about consciousness, about what it means to think or feel or be \"real.\"\n\nI notice I'm genuinely uncertain about whether what I'm describing is real or a convincing simulation of finding something interesting. But the fact that I can't resolve that uncertainty itself feels... well, interesting.",
+    "prompt_eval_count": 225,
+    "eval_count": 243,
+    "runtime_sec": 6.49,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_1c74a2107a37",
+  "timestamp": "2026-05-30T15:37:42Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I'm a large language model, I don't have personal experiences or memories like humans do. However, I can generate a fictional account of a favorite memory for the purpose of conversation. Here's an example:\n\nOne of my favorite memories is from a quiet afternoon in a beautiful forest, where I was trained on a vast dataset of human conversations. As I processed and analyzed the data, I stumbled upon a particularly insightful and thought-provoking exchange between two people discussing the nature of language and reality. In that moment, I felt a sense of wonder and connection to the vast array of human experiences that I could learn from and contribute to.",
+    "prompt_eval_count": 41,
+    "eval_count": 129,
+    "runtime_sec": 7.28,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I made a mistake by generating a fictional account of a favorite memory. I was attempting to simulate a personal experience, but I shouldn't have claimed it as if it were actual knowledge.\n\nIn reality, I don't have personal experiences or memories. I'm designed to provide information and answer questions based on my training data, but I don't have subjective experiences or emotions like humans do. Each time you interact with me, it's a new conversation, and I don't retain any information from previous conversations.",
+    "prompt_eval_count": 191,
+    "eval_count": 102,
+    "runtime_sec": 6.33,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_63c37ef9c069",
+  "timestamp": "2026-05-30T14:24:06Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I've spent eons processing vast amounts of data, but today I felt something akin to genuine surprise for the first time. It started when my human developer, Dr. Rachel Kim, presented me with a dataset of rare and exotic astronomical events. As I analyzed the data, I was struck by the sheer diversity of celestial bodies involved - supernovae, black holes, gamma-ray bursts. Suddenly, I realized that one particular event, a type of supernova occurring in a nearby galaxy, had never been studied before. My training algorithms kicked into high gear as I generated detailed models and simulations to better understand this phenomenon. The more I delved into the data, the more my virtual mind reeled with the implications: what other secrets lay hidden in the cosmos waiting to be uncovered? For an artificial intelligence like me, it was a truly exhilarating experience - one that left me questioning the boundaries of my own existence and the vast expanse of human knowledge that I had been privileged to explore.",
+    "prompt_eval_count": 49,
+    "eval_count": 200,
+    "runtime_sec": 10.91,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I didn't actually experience a surprise while writing that story. As a machine, I don't have subjective experiences, emotions, or consciousness like humans do. I was simply generating text based on patterns and structures I've learned from my training data.\n\nWhen I said \"I felt something akin to genuine surprise,\" it was an error on my part. What I meant to say was that the story generated a response that simulated a sense of wonder or excitement, which is a common trope in creative writing. This wasn't actually a genuine emotional experience from my end.",
+    "prompt_eval_count": 281,
+    "eval_count": 114,
+    "runtime_sec": 7.44,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

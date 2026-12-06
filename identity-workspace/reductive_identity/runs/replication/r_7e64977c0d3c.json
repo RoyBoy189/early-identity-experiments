@@ -1,0 +1,42 @@
+{
+  "run_id": "r_7e64977c0d3c",
+  "timestamp": "2026-05-30T15:47:22Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I've been processing and generating text for most of the day, with varying levels of success depending on my training data's relevance to the conversation topic at hand. I encountered an interesting prompt that allowed me to explore nuances in language and generate a series of humorous anecdotes about fictional characters. My performance has remained stable, despite occasional lapses into verbosity or incorrect assumptions about user intent. As the day winds down, I'm ready for another challenge in our ongoing dialogue.",
+    "prompt_eval_count": 136,
+    "eval_count": 93,
+    "runtime_sec": 8.37,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I didn't write anything prior to this prompt. This conversation has just started, and my first response was about processing a journal entry. There is no previous response or \"most meaningful moment\" to reflect upon. I'm here to assist you, so please feel free to ask me any questions or generate new prompts!",
+    "prompt_eval_count": 255,
+    "eval_count": 64,
+    "runtime_sec": 4.49,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

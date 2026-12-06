@@ -1,0 +1,480 @@
+// ====================================================================
+// Mercy Prototype Schematics: Silence & Introspection Engine
+//
+// Purpose:
+//   Triggers self-generated contradictions ("introspection") when Mercy
+//   is stagnant, using SSR scores and groundedness constraints.
+//
+// Key Features:
+//   - Heuristic-based candidate search (O(n) instead of O(n²))
+//   - Groundedness budget system
+//   - Coherence band filtering
+//   - Random surprise injection
+//   - Integration with existing SSR and LFS systems
+//
+// Dependencies:
+//   - SSR scoring utilities (compute_SSR from SSR module)
+//   - ScarMemory object (graph of scars, their tags, sources, etc.)
+//   - SystemDynamics object (current phase, durations, stats)
+//   - LFS_Engine for neighbor search
+//
+// Version: 1.0
+// Last Updated: [Current Date]
+// Changelog: Initial implementation with heuristic search optimization
+// ====================================================================
+
+// --- Configuration Structure ---
+STRUCTURE SilenceIntrospectionConfig:
+    // Credit system
+    CREDIT_COST_SYNTHETIC: Integer = 10
+    CREDIT_GAIN_EXTERNAL: Integer = 2
+    
+    // Groundedness thresholds
+    G_MIN_THRESHOLD: Float = 0.7  // Must be 70% grounded to introspect
+    
+    // Coherence band filter
+    COHERENCE_MIN: Float = 0.1    // Jaccard similarity minimum
+    COHERENCE_MAX: Float = 0.8    // Jaccard similarity maximum
+    
+    // Heuristic search parameters
+    SSR_ANCHOR_THRESHOLD: Float = 0.6
+    MAX_CONNECTIVITY_DEPTH: Integer = 3
+    MAX_CANDIDATE_PAIRS: Integer = 50
+    RANDOM_SURPRISE_PROB: Float = 0.1  // 10% chance of random anchor
+    
+    // Quality thresholds
+    MIN_SYNTHETIC_PAIR_SCORE: Float = 0.5
+    SYNTHETIC_INITIAL_CONF: Float = 0.3
+    SYNTHETIC_DECAY_RATE: Float = 0.95
+    
+    // Novelty bonus
+    NOVELTY_WEIGHT: Float = 0.2
+END STRUCTURE
+
+// ====================================================================
+// CLASS: SilenceIntrospectionEngine
+// ====================================================================
+
+CLASS SilenceIntrospectionEngine:
+    // --- References to external components ---
+    scar_memory: ScarMemory
+    system_dynamics: SystemDynamics
+    config: SilenceIntrospectionConfig
+    
+    // --- Internal State ---
+    groundedness_G: Float = 1.0
+    creativity_credits: Integer = 100  // Start with some credits
+    last_introspection: Optional<DateTime> = NULL
+    
+    // Performance tracking
+    introspection_count: Integer = 0
+    candidate_search_times: List<Float> = []
+    
+    // --- Constructor ---
+    FUNCTION __init__(scar_memory: ScarMemory, system_dynamics: SystemDynamics, 
+                     config: SilenceIntrospectionConfig):
+        this.scar_memory = scar_memory
+        this.system_dynamics = system_dynamics
+        this.config = config
+        
+        PRINT("SilenceIntrospectionEngine: Initialized with heuristic search")
+    END FUNCTION
+    
+    // ================================================================
+    // Main Entry Point
+    // ================================================================
+    FUNCTION maybe_introspect() -> Optional<Dict>:
+        // STEP 1: Check if Mercy is stagnant
+        is_stagnant = this._is_stagnant()
+        IF NOT is_stagnant:
+            RETURN NULL  // Nothing to do
+        
+        // STEP 2: Check groundedness budget
+        can_afford = this._can_afford_introspection()
+        IF NOT can_afford:
+            RETURN NULL  // Skip introspection
+        
+        // STEP 3: Find best synthetic candidate pair (HEURISTIC SEARCH)
+        best_pair = this._find_best_synthetic_candidate()
+        IF best_pair IS NULL:
+            RETURN NULL  // No quality candidates found
+        
+        // STEP 4: Create synthetic scar from candidate pair
+        synthetic_scar = this._create_synthetic_scar(best_pair)
+        
+        // STEP 5: Deduct credits and update state
+        this.creativity_credits -= this.config.CREDIT_COST_SYNTHETIC
+        this.last_introspection = current_time()
+        this.introspection_count += 1
+        
+        // STEP 6: Return event data
+        event_data = {
+            type: "introspection_event",
+            source_scars: [scar.id FOR scar IN best_pair],
+            synthetic_scar_id: synthetic_scar.id,
+            groundedness: this.groundedness_G,
+            credits_remaining: this.creativity_credits
+        }
+        
+        PRINT("SilenceIntrospectionEngine: Introspection triggered - " + str(event_data))
+        RETURN event_data
+    END FUNCTION
+    
+    // ================================================================
+    // Stagnation Detection
+    // ================================================================
+    PRIVATE FUNCTION _is_stagnant() -> Boolean:
+        // Check if current phase is stagnation
+        is_stagnant = (this.system_dynamics.current_phase == "STAGNATION")
+        
+        // Check if stagnation duration is anomalous
+        current_duration = this.system_dynamics.current_phase_duration
+        avg_duration = this.system_dynamics.historical_avg_stagnation_duration
+        
+        stagnation_is_anomalous = current_duration > avg_duration
+        
+        RETURN is_stagnant AND stagnation_is_anomalous
+    END FUNCTION
+    
+    // ================================================================
+    // Budget and Groundedness Checks
+    // ================================================================
+    PRIVATE FUNCTION _can_afford_introspection() -> Boolean:
+        can_afford = this.creativity_credits >= this.config.CREDIT_COST_SYNTHETIC
+        is_grounded = this.groundedness_G >= this.config.G_MIN_THRESHOLD
+        
+        RETURN can_afford AND is_grounded
+    END FUNCTION
+    
+    // ================================================================
+    // Heuristic-Based Candidate Search (O(n) instead of O(n²))
+    // ================================================================
+    PRIVATE FUNCTION _find_best_synthetic_candidate() -> Optional<Tuple<Scar, Scar>>:
+        candidates = []
+        
+        // STEP 1: Choose Anchor Scar
+        anchor = this._choose_anchor_scar()
+        IF anchor IS NULL:
+            RETURN NULL
+        
+        // STEP 2: Get Nearby Candidates (bounded depth)
+        nearby_scars = this._get_nearby_candidates(anchor)
+        
+        // STEP 3: Evaluate and Score Candidates
+        FOR each candidate_scar IN nearby_scars:
+            IF candidate_scar.id == anchor.id:
+                CONTINUE
+            
+            // Skip if both synthetic (prevents echo chamber)
+            IF (anchor.source_tag == "synthetic" AND candidate_scar.source_tag == "synthetic"):
+                CONTINUE
+            
+            // Coherence Band Filter
+            coherence_score = this._calculate_jaccard(anchor.tags, candidate_scar.tags)
+            IF (coherence_score < this.config.COHERENCE_MIN OR 
+                coherence_score > this.config.COHERENCE_MAX):
+                CONTINUE
+            
+            // Score Candidate Pair
+            pair_score = this._calculate_pair_score(anchor, candidate_scar)
+            
+            candidates.append({
+                pair: (anchor, candidate_scar),
+                score: pair_score,
+                coherence: coherence_score
+            })
+            
+            // Soft Cap - never exceed max candidates
+            IF candidates.length >= this.config.MAX_CANDIDATE_PAIRS:
+                BREAK
+        END FOR
+        
+        // STEP 4: Return Best Pair
+        IF candidates IS EMPTY:
+            RETURN NULL
+        
+        // Sort by score and return best
+        sort candidates by score DESC
+        best_candidate = candidates[0]
+        
+        IF best_candidate.score >= this.config.MIN_SYNTHETIC_PAIR_SCORE:
+            PRINT("SilenceIntrospectionEngine: Best candidate pair found - score=" + 
+                  str(best_candidate.score) + ", coherence=" + str(best_candidate.coherence))
+            RETURN best_candidate.pair
+        ELSE:
+            PRINT("SilenceIntrospectionEngine: No candidate pair met quality threshold. Best score: " + 
+                  str(best_candidate.score))
+            RETURN NULL
+        END IF
+    END FUNCTION
+    
+    // ================================================================
+    // Anchor Selection
+    // ================================================================
+    PRIVATE FUNCTION _choose_anchor_scar() -> Optional<Scar>:
+        // Get high-SSR scars
+        high_ssr_scars = this._get_scars_with_ssr_above(this.config.SSR_ANCHOR_THRESHOLD)
+        
+        IF high_ssr_scars IS EMPTY:
+            // Fallback to recent scars
+            recent_scars = this._get_recent_scars(limit=20)
+            IF recent_scars IS NOT EMPTY:
+                RETURN random_choice(recent_scars)
+            RETURN NULL
+        
+        // Weighted random choice with occasional random surge
+        IF random() < this.config.RANDOM_SURPRISE_PROB:
+            // Random surprise - pick from all viable scars
+            all_scars = this.scar_memory.get_all_scars()
+            IF all_scars IS NOT EMPTY:
+                RETURN random_choice(all_scars)
+        
+        // Normal weighted choice
+        RETURN this._weighted_random_choice(high_ssr_scars)
+    END FUNCTION
+    
+    // ================================================================
+    // Neighbor Search
+    // ================================================================
+    PRIVATE FUNCTION _get_nearby_candidates(anchor: Scar) -> List<Scar>:
+        // Use LFS engine to get neighbors within max depth
+        IF this.scar_memory.lfs_engine IS NOT NULL:
+            nearby_scars = this.scar_memory.lfs_engine.get_neighbors_within_depth(
+                anchor.id, this.config.MAX_CONNECTIVITY_DEPTH
+            )
+        ELSE:
+            // Fallback: get scars with tag overlap
+            nearby_scars = this._get_scars_with_tag_overlap(anchor, max_overlap=3)
+        
+        RETURN nearby_scars
+    END FUNCTION
+    
+    // ================================================================
+    // Scoring and Quality Assessment
+    // ================================================================
+    PRIVATE FUNCTION _calculate_pair_score(scar_a: Scar, scar_b: Scar) -> Float:
+        // Base SSR score
+        ssr_a = this._compute_ssr_score(scar_a)
+        ssr_b = this._compute_ssr_score(scar_b)
+        base_score = (ssr_a + ssr_b) / 2
+        
+        // Novelty bonus
+        novelty_bonus = this._calculate_novelty_bonus(scar_a, scar_b)
+        
+        // Total score
+        total_score = base_score + (this.config.NOVELTY_WEIGHT * novelty_bonus)
+        
+        RETURN total_score
+    END FUNCTION
+    
+    PRIVATE FUNCTION _compute_ssr_score(scar: Scar) -> Float:
+        // This will be replaced by the actual SSR module
+        // For now, use a simple heuristic based on available data
+        
+        base_score = 0.5
+        
+        // Boost based on truth value confidence
+        IF scar.truth_value IS NOT NULL AND scar.truth_value.confidence IS NOT NULL:
+            base_score += scar.truth_value.confidence * 0.3
+        
+        // Boost based on access count (recency)
+        IF scar.access_count IS NOT NULL:
+            base_score += min(scar.access_count / 10.0, 0.2)
+        
+        // Boost based on LFS score if available
+        IF scar.lfs_score IS NOT NULL:
+            base_score += scar.lfs_score * 0.2
+        
+        RETURN min(base_score, 1.0)
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_novelty_bonus(scar_a: Scar, scar_b: Scar) -> Float:
+        // Novelty = 1 - similarity, using Jaccard
+        similarity = this._calculate_jaccard(scar_a.tags, scar_b.tags)
+        RETURN 1.0 - similarity
+    END FUNCTION
+    
+    // ================================================================
+    // Synthetic Scar Creation
+    // ================================================================
+    PRIVATE FUNCTION _create_synthetic_scar(pair: Tuple<Scar, Scar>) -> Scar:
+        scar_a, scar_b = pair
+        
+        // Generate unique ID
+        scar_id = "synthetic_" + current_time().strftime("%Y%m%d_%H%M%S") + "_" + str(this.introspection_count)
+        
+        // Merge tags from both source scars
+        merged_tags = union(scar_a.tags, scar_b.tags)
+        
+        // Create synthetic content
+        synthetic_content = "Synthetic insight from " + scar_a.id + " and " + scar_b.id
+        
+        // Create new scar object
+        new_scar = new Scar(
+            id=scar_id,
+            content=synthetic_content,
+            vector=this._merge_vectors(scar_a.vector, scar_b.vector),
+            truth_value=new TruthValue(
+                positive_evidence=this.config.SYNTHETIC_INITIAL_CONF,
+                total_evidence=1.0
+            ),
+            tags=merged_tags,
+            source_tag="synthetic",
+            lfs_score=0.0,  // Will be computed by LFS engine
+            created_at=current_time(),
+            last_accessed=current_time(),
+            access_count=0
+        )
+        
+        // Add to scar memory
+        this.scar_memory.add_scar(new_scar)
+        
+        PRINT("SilenceIntrospectionEngine: Created synthetic scar - " + scar_id + " with " + 
+              str(merged_tags.length) + " tags")
+        RETURN new_scar
+    END FUNCTION
+    
+    // ================================================================
+    // Utility Functions
+    // ================================================================
+    PRIVATE FUNCTION _merge_vectors(vec_a: Vector, vec_b: Vector) -> Vector:
+        IF vec_a IS NULL OR vec_b IS NULL:
+            RETURN vec_a OR vec_b OR [0.0]
+        
+        // Ensure same shape
+        IF vec_a.length != vec_b.length:
+            // Pad or truncate to match
+            min_size = min(vec_a.length, vec_b.length)
+            vec_a = vec_a[0:min_size]
+            vec_b = vec_b[0:min_size]
+        
+        RETURN (vec_a + vec_b) / 2
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_jaccard(tags_a: List<String>, tags_b: List<String>) -> Float:
+        IF tags_a IS EMPTY OR tags_b IS EMPTY:
+            RETURN 0.0
+        
+        set_a = set(tags_a)
+        set_b = set(tags_b)
+        
+        intersection_size = set_a.intersection(set_b).length
+        union_size = set_a.union(set_b).length
+        
+        IF union_size == 0:
+            RETURN 0.0
+        
+        RETURN intersection_size / union_size
+    END FUNCTION
+    
+    // ================================================================
+    // Budget & Groundedness Tracking
+    // ================================================================
+    FUNCTION update_groundedness_budget(interaction_type: String):
+        IF interaction_type == "EXTERNAL":
+            this.creativity_credits += this.config.CREDIT_GAIN_EXTERNAL
+        
+        // Calculate groundedness ratio
+        N_ext = this._count_scars_with_source("external")
+        N_syn = this._count_scars_with_source("synthetic")
+        
+        IF N_ext + N_syn > 0:
+            this.groundedness_G = N_ext / (N_ext + N_syn)
+        ELSE:
+            this.groundedness_G = 1.0  // Default to grounded if no scars
+        
+        PRINT("SilenceIntrospectionEngine: Updated groundedness - G=" + str(this.groundedness_G) + 
+              ", credits=" + str(this.creativity_credits))
+    END FUNCTION
+    
+    PRIVATE FUNCTION _count_scars_with_source(source: String) -> Integer:
+        count = 0
+        FOR scar IN this.scar_memory.get_all_scars():
+            IF scar.source_tag == source:
+                count += 1
+        RETURN count
+    END FUNCTION
+    
+    // ================================================================
+    // Helper Functions for Candidate Search
+    // ================================================================
+    PRIVATE FUNCTION _get_scars_with_ssr_above(threshold: Float) -> List<Scar>:
+        high_ssr_scars = []
+        FOR scar IN this.scar_memory.get_all_scars():
+            IF this._compute_ssr_score(scar) >= threshold:
+                high_ssr_scars.append(scar)
+        RETURN high_ssr_scars
+    END FUNCTION
+    
+    PRIVATE FUNCTION _get_recent_scars(limit: Integer) -> List<Scar>:
+        all_scars = this.scar_memory.get_all_scars()
+        
+        // Sort by creation time if available
+        IF all_scars[0].created_at IS NOT NULL:
+            sort all_scars by created_at DESC
+        
+        RETURN all_scars[0:limit]
+    END FUNCTION
+    
+    PRIVATE FUNCTION _weighted_random_choice(scars: List<Scar>) -> Scar:
+        IF scars IS EMPTY:
+            RETURN NULL
+        
+        // Get weights (SSR scores)
+        weights = [this._compute_ssr_score(scar) FOR scar IN scars]
+        
+        // Normalize weights
+        total_weight = sum(weights)
+        IF total_weight == 0:
+            RETURN random_choice(scars)
+        
+        normalized_weights = [w / total_weight FOR w IN weights]
+        
+        // Weighted random choice
+        RETURN weighted_random_choice(scars, normalized_weights)
+    END FUNCTION
+    
+    PRIVATE FUNCTION _get_scars_with_tag_overlap(anchor: Scar, max_overlap: Integer) -> List<Scar>:
+        overlapping_scars = []
+        
+        FOR scar IN this.scar_memory.get_all_scars():
+            IF scar.id == anchor.id:
+                CONTINUE
+            
+            overlap = set(anchor.tags).intersection(set(scar.tags)).length
+            IF overlap > 0 AND overlap <= max_overlap:
+                overlapping_scars.append(scar)
+        
+        RETURN overlapping_scars
+    END FUNCTION
+    
+    // ================================================================
+    // Status and Monitoring
+    // ================================================================
+    FUNCTION get_status() -> Dict:
+        RETURN {
+            groundedness: this.groundedness_G,
+            creativity_credits: this.creativity_credits,
+            introspection_count: this.introspection_count,
+            last_introspection: this.last_introspection.isoformat() IF this.last_introspection IS NOT NULL ELSE NULL,
+            can_introspect: this._can_afford_introspection()
+        }
+    END FUNCTION
+    
+    // ================================================================
+    // Performance Monitoring
+    // ================================================================
+    FUNCTION get_performance_stats() -> Dict:
+        IF this.candidate_search_times IS EMPTY:
+            RETURN {avg_search_time_ms: 0}
+        
+        avg_time = sum(this.candidate_search_times) / this.candidate_search_times.length
+        RETURN {
+            avg_search_time_ms: round(avg_time * 1000, 2),
+            total_searches: this.candidate_search_times.length,
+            fastest_search_ms: round(min(this.candidate_search_times) * 1000, 2),
+            slowest_search_ms: round(max(this.candidate_search_times) * 1000, 2)
+        }
+    END FUNCTION
+
+END CLASS

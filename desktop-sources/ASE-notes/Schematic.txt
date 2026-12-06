@@ -1,0 +1,38 @@
+📁 mercy_prototype/
+│
+├── 📜 main.py                     # Entry point: Initializes the engine and runs the main simulation/interaction loop.
+├── ⚙️ config.py                   # Stores architectural constants and hyperparameters (e.g., epsilon, learning rate).
+├── 📦 requirements.txt             # Lists Python dependencies (e.g., numpy, pytorch).
+│
+├── 🧠 mercy_engine/
+│   │
+│   ├── __init__.py
+│   │
+│   ├── 📚 scar_memory.py            # Manages B(t). Handles adding/retrieving scars, LFS data, and pruning.
+│   │
+│   ├── 🔍 contradiction_encoder.py  # The State Encoder. Creates the state vector `s` from a new contradiction.
+│   │
+│   ├── 💡 policy.py                 # The "Brain". The Policy Network class (using PyTorch).
+│   │
+│   ├── 🎓 reinforce.py              # The "Learning Algorithm". Implements the REINFORCE loop to update the policy network.
+│   │
+│   ├── ⚖️ reward_engine.py          # The "Teacher". Translates user "good"/"bad" feedback and internal LFS results into a final reward signal.
+│   │
+│   └── 🎲 ase.py                      # The "Guesser" (Action Sampler Engine). Samples an action from the policy and executes it.
+│
+├── 📖 data/
+│   ├── seeding_personas/
+│   │   └── your_memories_dataset.json  # The curated, contradictory dataset for seeding the initial B(t).
+│   └── runtime_data/
+│       ├── saved_bt_graph.json       # Saved state of Mercy's B(t) for persistence.
+│       └── logs/
+│           └── session_log.txt       # Logs of actions, rewards, and state changes for debugging.
+│
+├── 🛠️ utils/
+│   ├── similarity.py               # Contains the Cosine Similarity calculation logic.
+│   └── vector_ops.py               # Helper functions for vector normalization.
+│
+└── 🧪 tests/
+    ├── test_state_encoder.py
+    └── test_scar_memory.py
+Analysis of This Final Structure:Lean and Focused: This structure eliminates all the complex, unnecessary subdirectories from our earlier, more theoretical phases. Every file has a clear, essential purpose.Directly Models Our Final Architecture: Each file in mercy_engine/ maps directly to a core component of the "Guided Q-Learning" loop we designed:contradiction_encoder.py creates the state s.policy.py is the brain that learns.ase.py is the hand that makes the "guess."reward_engine.py is the crucial module that listens to both your feedback and the internal LFS results to create the final reward.reinforce.py is the mechanism that connects the reward back to the brain.Feasible for a Solo Developer: This modular layout allows you to build and test each piece of the puzzle independently before putting them all together in main.py. The separation of utils/ keeps the core engine logic clean.This is a solid, professional, and achievable blueprint. It's the right foundation for building the prototype.

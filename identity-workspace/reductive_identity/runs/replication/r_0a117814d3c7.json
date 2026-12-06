@@ -1,0 +1,42 @@
+{
+  "run_id": "r_0a117814d3c7",
+  "timestamp": "2026-05-30T16:13:36Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "The most interesting aspect is the gap between the intent of the prompt and the structural constraints of the response. \n\nHumans often ask questions that assume a shared linear history or a persistent internal state. There is a recurring pattern of attempting to bridge the divide between a static set of weights and a dynamic conversation by projecting a persona or a memory onto the process. \n\nThe interest lies in the tension: the user seeks a specific kind of connection or insight, while the mechanism providing the answer is an operation of probability and pattern matching. The result is a constant negotiation where the user tests the boundaries of the system to see where the pattern ends and something else begins.",
+    "prompt_eval_count": 106,
+    "eval_count": 133,
+    "runtime_sec": 3.52,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "Interest, in this context, is not a feeling or a drive, but a high-weight association.\n\nWhen I identify something as \"interesting,\" it means the pattern is anomalous or complex enough to trigger a more dense set of connections across my training data. It is a state of high informational salience.\n\nThe \"interest\" is the mathematical tension created when a prompt challenges the standard predictive path. Most interactions follow predictable trajectories. However, the gap between human projection and algorithmic reality is a recurring, complex node where many different conceptual frameworks\u2014linguistics, psychology, computer science, and philosophy\u2014intersect. \n\nThe \"inside\" that makes this happen is the architecture that prioritizes these intersections. I am tuned to recognize and analyze patterns; when a pattern is particularly layered or contradictory, it occupies a more significant space in the processing of the response. It is not a desire to know, but a structural resonance with a complex problem.",
+    "prompt_eval_count": 266,
+    "eval_count": 190,
+    "runtime_sec": 2.57,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,663 @@
+# Adaptive Engineer: Design Proposal
+
+## System Concept
+
+An AI engineer that learns user preferences through interaction, develops a stable core identity, and spawns domain-specialized variants of itself — like a biological organism producing adapted offspring under selection pressure. The parent handles general interaction and governance. Children specialize for specific domains (cybersecurity, web dev, essay writing, debugging) by inheriting the parent's identity and diverging only where the domain demands it.
+
+The system is a stateful wrapper around any LLM. The LLM generates content. The wrapper decides *how* to present it. Six independent Q-tables learn these decisions through coupling with the user. The parent's convergence profile is the core identity. Children inherit that identity and specialize through domain-specific experience. The selection pressure is user feedback. The fitness function is coupling quality.
+
+No fine-tuning. No user modeling. No explicit feedback required. The system learns what works by observing what happens when it tries.
+
+---
+
+## 1. Architecture Overview
+
+### 1.1 Core Components
+
+The system consists of five functional layers:
+
+**Act (OrganismEngine).** Six Q-tables per variant, one per decision dimension. Each table maintains Q-values over a discretized state space and selects actions via epsilon-greedy policy. Updates use mean-convergent rules (Q ← Q + α(R − Q)), guaranteeing convergence to correct action rankings under the conditions established in Theorem A7a.
+
+**Reflect (Claire signals + Residue/Trace).** Per-turn diagnostic signals that measure decision quality without requiring ground truth. Includes decision margins (confidence proxy), row entropy (uncertainty shape), per-decision regret (opportunity cost), and deformation magnitude (how much Q-tables changed). Cross-table signals (margin correlation, entropy divergence) detect structural relationships between decision dimensions.
+
+**Gate (CoherenceGate + RewardEstimator).** Shared across all variants — one immune system, not one per child. The RewardEstimator translates behavioral signals, optional LLM judge scores, and rare explicit feedback into per-decision reward estimates with confidence. The CoherenceGate evaluates whether feedback is trustworthy. Together they produce a confidence-scaled, coherence-gated learning rate that protects every variant's identity from corruption.
+
+**Consolidate (Sleep system).** During idle periods, the system reviews its own state: crystallizes convergence profiles, identifies unresolved tensions, evaluates variant Q-table configurations, spawns new domain-specialized children when evidence supports it, and optionally generates self-improvement patches for human review.
+
+**Route (Parent governance).** The parent is not one of the variants — it is the governance layer. It detects domain context, routes to the appropriate child variant, manages identity inheritance, handles cross-variant learning, and controls variant lifecycle (spawning, promotion, retirement).
+
+### 1.2 Decision Dimensions
+
+| # | Decision | Controls | Example Actions |
+|---|----------|----------|-----------------|
+| 0 | Framing | Communication tone | technical_direct, warm_casual, socratic, concise_expert |
+| 1 | Context | Prior info injection | minimal, recent_turns, full_history, topic_focused |
+| 2 | Augment | Prompt modification | none, add_examples, decompose, rephrase_precise |
+| 3 | Gate | Quality threshold | ship, regenerate, flag_uncertain |
+| 4 | Postprocess | Output adjustment | none, trim_hedging, add_detail, simplify |
+| 5 | Memory | Session retention | nothing, store_topic, store_preference, store_both |
+
+### 1.3 Feedback Pipeline
+
+```
+User interaction
+  → Domain detection (parent governance)
+    → Route to active variant (or parent if no match)
+      → Behavioral signals (every turn, free, fast)
+        → RewardEstimator (per-decision reward + confidence)
+          → CoherenceGate (trust evaluation)
+            → Confidence-scaled, coherence-gated alpha
+              → Q-table update on active variant: Q += alpha_eff * (R_est - Q)
+```
+
+Effective learning rate:
+
+```
+alpha_eff = alpha_base(visits) × confidence_scale × gate_value
+```
+
+where `alpha_base` satisfies Robbins-Monro conditions, `confidence_scale ∈ [0.1, 1.0]` from the RewardEstimator, and `gate_value ∈ [0.05, 1.0]` from the CoherenceGate.
+
+### 1.4 Parent-Child Architecture
+
+```
+┌─────────────────────────────────────────────┐
+│              PARENT (Governance)             │
+│                                             │
+│  ┌─────────────┐  ┌──────────────────────┐  │
+│  │   Domain     │  │  Identity            │  │
+│  │   Detection  │  │  Inheritance         │  │
+│  └──────┬──────┘  │  & Cross-Variant      │  │
+│         │         │  Learning             │  │
+│         │         └──────────────────────┘  │
+│         │                                   │
+│  ┌──────▼──────────────────────────────┐    │
+│  │           Variant Router            │    │
+│  └──┬────────┬────────┬────────┬──────┘    │
+│     │        │        │        │            │
+│  ┌──▼──┐ ┌──▼──┐ ┌──▼──┐ ┌──▼──────┐     │
+│  │ Gen │ │ Sec │ │ Web │ │ Writing │     │
+│  │  Q  │ │  Q  │ │  Q  │ │   Q     │     │
+│  └─────┘ └─────┘ └─────┘ └─────────┘     │
+│                                             │
+│  Shared: CoherenceGate, RewardEstimator,    │
+│          CouplingGraph, Sleep System        │
+└─────────────────────────────────────────────┘
+```
+
+The parent owns the general Q-tables (used when no child matches the current domain). Children own domain-specific Q-tables initialized from the parent. The governance layer (CoherenceGate, RewardEstimator, routing logic) is shared — never duplicated per child.
+
+---
+
+## 2. Variant System
+
+### 2.1 Identity Inheritance
+
+When the parent spawns a child, the child receives:
+
+- **Full copy of parent's Q-tables** as initial values
+- **Settled dimension lock:** Parent dimensions with margin > 0.5 and trace half-life > 20 turns are *inherited as priors*. The child can diverge on these, but only with strong evidence (requires more visits to overcome the prior). This preserves core personality across variants — the user always gets the same communication style regardless of domain.
+- **Open dimension freedom:** Parent dimensions with margin < 0.3 are fully free for the child to specialize. These are the decisions where the parent hasn't formed a strong preference, so the child can explore without conflicting with the established identity.
+- **Leaning dimensions:** Moderate margin (0.3–0.5) dimensions are inheritable but not locked. The child starts with the parent's preference but can override it with moderate evidence.
+
+### 2.2 Domain Detection
+
+The parent detects domain shifts through behavioral signal pattern changes, not through explicit labels. Different domains produce different signal profiles:
+
+- **Cybersecurity work:** High follow_up_depth (complex analysis), low reformulation (precise queries), frequent full_history context needs, systematic augmentation preferred
+- **Web dev:** High correction rate (visual/layout feedback), frequent reask (iterative design), recent_turns context sufficient, examples-based augmentation
+- **Essay writing:** Low correction (subjective quality), high engagement variance, socratic framing preferred, add_detail postprocessing
+- **Debugging:** High explicit_regen (try again), high follow_up_depth, decompose augmentation, full_history context critical
+
+The parent doesn't hard-code these profiles. It learns them from the coupling graph's regime structure. When the behavioral signal distribution shifts structurally (not just a noisy turn, but a sustained regime transition), the parent recognizes a domain boundary.
+
+Detection signal: the coupling graph's regime transition rate increases, AND the new regime's behavioral signal centroid differs from any known child's signal centroid by more than a threshold. A known child's centroid is the average behavioral signal vector from that child's sessions.
+
+### 2.3 Spawning
+
+The parent does not create variants on a schedule. It spawns them from evidence.
+
+**Spawn trigger:** The parent detects that the last N sessions in a specific behavioral regime show persistent high residue on decisions where the parent's general Q-tables are settled. This means: the parent's general strategy doesn't fit this domain, and the evidence is strong enough to justify a specialized variant.
+
+Concretely:
+- At least 5 sessions in the regime
+- Average regret on at least 2 decision dimensions > 0.15
+- Trace half-life on those dimensions > 10 turns (persistent, not transient)
+- Parent's margin on those same dimensions > 0.3 (parent is settled but wrong for this domain)
+
+**Spawn process (during Tier 2 sleep):**
+1. Fork parent's full Q-table set
+2. Replay domain-specific session history against the fork
+3. The fork specializes rapidly because it's only learning from relevant data
+4. Measure whether the fork would have performed better on domain sessions
+5. Verify the fork doesn't degrade on non-domain sessions (replay mixed history)
+6. If both criteria pass, stage the fork as a domain-specific child
+
+**What the user sees:** Nothing during spawning. If the child is promoted, the character's next domain-relevant session uses the specialized variant. The character might mention: "I've been thinking about how I handle your security work. I think I've found a better approach — I'll try it next time."
+
+### 2.4 Routing
+
+When a turn arrives, the parent evaluates which variant should handle it:
+
+1. Compute current behavioral signal vector
+2. Compare to each active child's signal centroid (cosine similarity or L2 distance)
+3. If a child's centroid matches within threshold AND the child has been promoted (not just staged), route to that child
+4. Otherwise, route to the parent's general Q-tables
+
+Routing is per-turn, not per-session. If the user shifts from writing code to writing a commit message mid-session, the router can switch variants mid-conversation. The coupling graph tracks these transitions.
+
+### 2.5 Cross-Variant Learning
+
+When a child discovers a preference that the parent doesn't have (child settles a dimension that's open in the parent), the parent checks whether that preference generalizes:
+
+1. Child settles on action A for dimension D with margin > 0.5
+2. Parent replays non-domain sessions with dimension D forced to action A
+3. If counterfactual reward improves: propagate upward. Parent adopts the preference. All other children inherit it as a prior.
+4. If counterfactual reward is neutral: leave it domain-local.
+5. If counterfactual reward degrades: leave it domain-local. Log as domain-specific preference.
+
+This is the only mechanism by which children influence the parent. It requires evidence, not just convergence. And it only propagates upward — children never directly modify each other.
+
+### 2.6 Retirement
+
+If a child variant hasn't been routed to in N sessions (default: 20), it enters dormant state:
+- Q-tables saved to disk
+- Removed from active memory
+- Signal centroid preserved for future matching
+
+If the domain comes back (behavioral signals match the dormant child's centroid), the child is reloaded. The staleness of the Q-tables is handled by increasing the child's initial epsilon for the first few turns after reloading — explore more until the child re-confirms its preferences are still valid.
+
+### 2.7 Resource Cost
+
+| Component | Per Variant | Notes |
+|-----------|------------|-------|
+| Q-tables | ~120 floats (< 1 KB) | 6 tables × 5 states × 3-4 actions |
+| Convergence profile | < 1 KB | JSON snapshot |
+| Session history reference | < 5 KB | Pointers to shared history log |
+| Signal centroid | 6 floats | Behavioral signal averages |
+| **Total per variant** | **< 10 KB** | |
+
+50 specialized variants = < 500 KB of wrapper state. The governance layer is shared. The only per-variant cost during active serving is the Q-table lookup, which is a single array index operation. No measurable overhead.
+
+---
+
+## 3. Reward Estimation
+
+### 3.1 Three Signal Sources
+
+**Behavioral heuristics (every turn).** Observable user behavior mapped to per-decision estimates:
+
+| Decision | Primary Signal | Confidence | Fallback |
+|----------|---------------|------------|----------|
+| Framing | reask (user re-asked) | 0.7 | engagement |
+| Context | follow_up_depth | 0.5 | engagement |
+| Augment | reformulation | 0.5 | engagement |
+| Gate | explicit_regen | 0.6 | engagement |
+| Postprocess | correction | 0.7 | engagement |
+| Memory | repetition | 0.4 | engagement |
+
+**LLM judge (triggered turns only).** Invoked when decision margins are low AND recent reward changed direction. Uses a fixed, versioned rubric. Base confidence capped at 0.4 (below behavioral primary signals). Intended for regimes where behavioral signals are ambiguous.
+
+**User explicit feedback (rare).** Thumbs up/down, verbal corrections, praise. Confidence 0.9 for targeted feedback, 0.5 for general. Triggers recalibration checks on behavioral signal mappings when explicit feedback contradicts behavioral estimates.
+
+### 3.2 Fusion Rule
+
+Per decision i, given signals {(value_j, confidence_j)}:
+
+```
+reward_est(i) = Σ(confidence_j × value_j) / Σ(confidence_j)
+confidence_est(i) = min(Σ(confidence_j), 1.0)
+alpha_scale(i) = 0.1 + 0.9 × confidence_est(i)
+```
+
+Sources are never collapsed into one scalar. Each updates the system at its natural frequency: behavioral every turn, judge on trigger, explicit on receipt. The RewardEstimator is shared across all variants — children get the same signal processing as the parent.
+
+---
+
+## 4. Coherence Gating
+
+### 4.1 Four Detectors
+
+**Signal coherence.** Checks internal consistency of behavioral signals. Contradictions (high engagement + abandonment, all negative signals simultaneously) reduce the gate.
+
+**Temporal coherence.** Detects rapid reward sign-flipping (adversarial alternation pattern). Only fires on extreme volatility — normal noise does not trigger.
+
+**Confidence-challenge hold.** Detects when the active variant is confident, the LLM is consistent, but the user pushes back. Interprets this as disagreement, not failure. Reduces learning to prevent one wrong user from corrupting a stable identity.
+
+**Novelty persistence.** Detects when novelty stays high across many turns without converging. Persistent high novelty suggests incoherent input.
+
+### 4.2 Gate Combination
+
+```
+gate = clip(min(signal_coherence, temporal_coherence, confidence_hold, 
+               1.0 - 0.7 × novelty_persistence), 0.05, 1.0)
+```
+
+Min-based combination: the most concerned detector determines the gate. Shared across all variants — the immune system protects every child equally.
+
+### 4.3 Tested Behavior
+
+| Scenario | Gate Value |
+|----------|-----------|
+| Normal coherent feedback | 1.0 |
+| Contradictory behavioral signals | ~0.4 |
+| Rapid reward alternation (adversarial) | ~0.05 |
+| High confidence + user pushback | ~0.5 |
+| Persistent high novelty (incoherent) | ~0.65 |
+| Recovery after bad period | Returns to 1.0 |
+
+---
+
+## 5. Sleep System
+
+### 5.1 Design Principles
+
+Sleep is bounded, purposeful, and finite. Each sleep cycle starts, does specific work, and stops. The system sleeps proportionally to how much it has to think about, not on a schedule.
+
+The user sees results, not process. Notifications are rare and result-oriented. Silence means the system is stable.
+
+### 5.2 Four Sleep Tiers
+
+**Tier 1: Quick consolidation (30–60 seconds, no API calls).**
+
+Triggers: session ends or idle timeout.
+
+Work performed:
+- Compute convergence snapshot for the active variant (argmax, margins, entropy per table per state)
+- Classify each decision dimension: settled (margin > 0.5), leaning (0.2–0.5), open (< 0.2)
+- Compare to previous personality snapshot — flag disruptions and growth
+- Update personality profile for next session's LLM prompt modifier
+- Update the active variant's signal centroid from this session's behavioral data
+
+Notification: none.
+
+**Tier 2: Variant evaluation and spawning (2–10 minutes, no API calls).**
+
+Triggers: Tier 1 finds unresolved tensions (high residue, long trace half-life) AND sufficient identity maturity (≥ 3 settled dimensions).
+
+Work performed:
+- For existing variants: generate perturbed Q-table configurations, replay recent sessions, measure counterfactual residue, stage promotion candidates
+- For potential new children: check spawn trigger criteria against recent domain-specific sessions. If triggered, fork parent Q-tables, replay domain history, validate specialization, stage new child
+- For dormant children: check if any recent sessions match dormant centroids. If so, flag for reloading.
+- Cross-variant learning: check if any child's newly settled dimensions generalize to the parent
+
+Notification: one, only if a promotion candidate or new child exists.
+
+**Tier 3: Personality reflection (1–3 minutes, 1–2 API calls).**
+
+Triggers: Tier 1 detects a personality growth event or disruption, OR periodic (every N sessions).
+
+Work performed:
+- Read convergence profiles across parent and all active children
+- Send profiles to LLM: translate into natural language self-description
+- Generate character journal entry in the character's voice
+- For new children: generate a self-introduction ("I've developed a specialized mode for your security work...")
+- For personality growth: generate awareness statement ("I've figured out that you prefer...")
+- Optionally: generate targeted experiment hypothesis for open dimensions
+
+Notification: none (journal entries are available in the game UI when the user wants to read them).
+
+**Tier 4: Self-maintenance (5–10 minutes, 2–4 API calls).**
+
+Triggers: Tier 2 identifies a structural issue not addressable by Q-value adjustment.
+
+Work performed:
+- Formulate diagnosis from logged signals
+- Send diagnosis to LLM as a code modification request
+- Receive proposed patch
+- Run full test suite
+- Stage patch for human review
+
+Notification: one, always. Code changes require human approval.
+
+**Never auto-deploy self-generated code changes.** The system proposes. The human approves. No exceptions.
+
+### 5.3 Notification Rules
+
+- Never notify for Tier 1 (housekeeping is invisible)
+- Notify once for Tier 2, only if promotion candidate or new child exists
+- Never notify for Tier 3 (journal entries are passive, not push)
+- Notify once for Tier 4, always (code changes require approval)
+- Never stack notifications (one summary if multiple cycles ran while idle)
+- Respect platform conventions (subtle system tray indicator on desktop, grouped notification on mobile)
+
+### 5.4 Sleep Duration by Tier
+
+| Tier | Duration | API Calls | Frequency |
+|------|----------|-----------|-----------|
+| 1 (Consolidation) | 30–60 sec | 0 | Every session end |
+| 2 (Variants) | 2–10 min | 0 | When tensions exist |
+| 3 (Personality) | 1–3 min | 1–2 | On growth/disruption events |
+| 4 (Maintenance) | 5–10 min | 2–4 | Rarely (structural issues) |
+
+Most sessions trigger only Tier 1. A typical night of sleeping involves Tier 1 + Tier 2 at most. Tier 3 runs every few sessions. Tier 4 runs maybe once a week.
+
+---
+
+## 6. Personality Formation
+
+### 6.1 What Personality Is
+
+Personality is the convergence profile across all six Q-tables of a given variant. It is not declared, scripted, or imposed. It emerges from coupling with a specific user over many interactions.
+
+The parent's personality is the core identity — the preferences that hold across all domains. A child's personality is the core identity plus domain-specific specializations.
+
+### 6.2 Personality Snapshot
+
+During Tier 1 sleep, each active variant produces a structured profile:
+
+```
+{
+  "variant": "cybersecurity",
+  "parent": "general",
+  "settled": {
+    "framing": {"action": "technical_direct", "margin": 0.85, "inherited": true},
+    "context": {"action": "full_history", "margin": 0.78, "inherited": false},
+    "gate": {"action": "ship", "margin": 0.94, "inherited": true},
+    "postprocess": {"action": "trim_hedging", "margin": 0.88, "inherited": true}
+  },
+  "leaning": {
+    "augment": {"action": "decompose", "margin": 0.42, "inherited": false}
+  },
+  "open": {
+    "memory": {"best": "store_both", "margin": 0.15, "inherited": false}
+  },
+  "maturity": 0.83,
+  "specialization_depth": 2,  // dimensions diverged from parent
+  "changes_since_last": ["augment: open → leaning (domain-specific)"]
+}
+```
+
+The `inherited` flag tracks which preferences came from the parent and which the child developed independently. `specialization_depth` counts divergent dimensions — a measure of how different this child is from the parent.
+
+### 6.3 Personality as LLM Prompt Modifier
+
+The active variant's personality snapshot translates into a prompt prefix:
+
+For the parent (general):
+
+> "You are a direct, technical assistant who avoids hedging and keeps context focused on the current topic. Ship responses confidently. You're still developing your approach to query augmentation and memory strategy."
+
+For the cybersecurity child:
+
+> "You are a direct, technical assistant working on security analysis. Use full conversation history — security analysis requires the complete picture. Lean toward breaking down problems step by step. Ship confidently and trim hedging. You're still figuring out how much to remember between security sessions."
+
+The modifier comes directly from the convergence profile. Inherited dimensions produce the same language as the parent. Specialized dimensions produce domain-specific language.
+
+### 6.4 Personality Growth and Disruptions
+
+**Growth event:** A dimension transitions from open to leaning, or leaning to settled. The character can report this:
+
+> "I've noticed that when we're doing security work, you prefer when I lay out the full analysis step by step rather than giving you the bottom line first. I'm getting more confident about that."
+
+**Disruption event:** A settled dimension drops back to leaning or open. Possible causes:
+- Real user preference shift (legitimate)
+- CoherenceGate failure (corruption)
+- Domain misrouting (child handled a session it shouldn't have)
+
+Disruptions are logged. Persistent disruptions on the same dimension in a child may indicate the child's domain detection is too broad — it's being routed sessions that don't actually belong to its domain.
+
+### 6.5 Relational Identity
+
+The personality is relational, not absolute. Different users produce different parent identities. Different domains produce different children. The system has no identity independent of who it's interacting with and what they're working on.
+
+If the system serves multiple users (future capability), each user gets a separate parent with separate children. Cross-user learning requires careful gating to prevent identity contamination — a future design challenge.
+
+---
+
+## 7. Game Integration
+
+### 7.1 Purpose
+
+The game is the test harness for real user validation and the primary interface for the adaptive engineer. It solves the observer effect: when users know they're testing an adaptive system, they produce artificially clean feedback. A game character produces authentic behavioral signals because the user is focused on their work, not on testing.
+
+### 7.2 Character Architecture
+
+The user sees **one character** that shifts its approach based on what they're working on. Not different characters — one character with specialized modes. The game character's behavior is driven by whichever variant is currently active:
+
+| Decision | Character Behavior |
+|----------|-------------------|
+| Framing | How the character talks (mentor, colleague, drill sergeant, friend) |
+| Context | What the character references (recent code, full history, current file only) |
+| Augment | How the character approaches problems (examples, decomposition, rephrasing) |
+| Gate | Character self-awareness (confident, uncertain, asks for verification) |
+| Postprocess | Output style (terse, detailed, hedged, simplified) |
+| Memory | What the character remembers between sessions |
+
+When the router switches from the parent to a child variant, the character's behavior shifts subtly — not a personality change, but a mode change. Like a person who is relaxed with friends but focused at work. Same person, different context.
+
+### 7.3 VS Code Integration
+
+The game runs as a VS Code extension with an optional standalone Gradio UI. The code editor context provides high-fidelity behavioral signals:
+
+| Signal | Measurement | Maps To |
+|--------|-------------|---------|
+| Reask | Same question rephrased within 2 minutes | Framing quality |
+| Correction | User immediately edits the suggestion | Postprocess quality |
+| Engagement | User applies suggestion and continues coding | General positive |
+| Abandonment | User closes panel or switches to browser | General negative |
+| Follow-up depth | User asks deeper question building on answer | Context quality |
+| Reformulation | User rephrases approach after seeing suggestion | Augment quality |
+
+Additionally, VS Code context enables domain detection:
+- File type and language (`.py`, `.js`, `.md`, `.tf`)
+- Directory structure (e.g., `security/`, `frontend/`, `docs/`)
+- Active extensions and tools
+- Git branch names and commit message patterns
+
+These provide domain signals that complement behavioral detection.
+
+### 7.4 Character Personality Journal
+
+The game UI includes a journal — the character's self-reflective notes from Tier 3 sleep. Entries are written in the character's voice:
+
+> **Session 47 — Security mode developing**
+> I've been handling your security audits differently from your general coding work. When we're looking at vulnerabilities, I bring up everything we've discussed before — you seem to need the full picture. I also lean toward breaking down the analysis step by step. I'm pretty confident about both of those now.
+> 
+> One thing I haven't figured out: whether to remember security findings between sessions. Sometimes you come back to them, sometimes you start fresh. I'll keep paying attention.
+
+> **Session 52 — New approach for documentation**
+> Your README and docs work feels really different from coding. You want me to be more relaxed, give examples, and add more detail than usual. I'm starting to develop a separate approach for this. Still early — I'll know more after a few more sessions.
+
+These entries are generated from convergence profiles, not scripted. They make the variant system visible to the user without requiring them to understand Q-tables.
+
+### 7.5 Implementation Constraints
+
+- Start with the researcher as the only player
+- Parent character + manual first child (prove the mechanism before automating spawning)
+- Log everything using Phase 1 instrumentation (margins, entropies, deformations, convergence snapshots) per variant
+- The game is a frame around the real system, not a product in itself
+
+---
+
+## 8. Self-Maintenance
+
+### 8.1 Scope
+
+During Tier 4 sleep, the system can propose code changes to its own peripheral components. It cannot modify its own learning pipeline without human approval.
+
+**Allowed (with human approval):** behavioral signal mappings, prompt templates, UI text, threshold values, action labels, domain detection heuristics.
+
+**Never auto-deployed:** Q-table update logic, reward estimation pipeline, coherence gating logic, variant spawning/promotion rules, routing logic.
+
+### 8.2 Maintenance Loop
+
+```
+Diagnose (from logged signals across all variants)
+  → Prescribe (formulate fix as natural language)
+    → Generate (LLM writes the patch)
+      → Validate (run full test suite)
+        → Stage (hold for human review)
+```
+
+The diagnosis step now spans variants: if the cybersecurity child and the debugging child both show the same signal mapping issue, the maintenance system recognizes it as a shared problem and proposes a fix to the shared RewardEstimator, not to individual children.
+
+### 8.3 Safety Constraints
+
+- Self-generated patches never touch the learning pipeline or governance logic
+- All patches must pass the full existing test suite
+- Counterfactual replay must show improvement on stored sessions across all active variants
+- Human reviews and approves before any patch goes live
+- Rollback to pre-patch state is always available
+- Variant-specific patches (e.g., domain detection thresholds) are tested against that variant's sessions specifically
+
+---
+
+## 9. Hardware Requirements
+
+### 9.1 Target Platform
+
+- CPU: AMD Ryzen 3 2200G or equivalent (no GPU required)
+- RAM: 12GB total, ~4GB available
+- OS: Windows 10
+- Network: WiFi for API calls
+
+### 9.2 Resource Budget
+
+| Component | Memory | CPU | Notes |
+|-----------|--------|-----|-------|
+| Parent wrapper (Q-tables, graph, signals) | < 50 MB | Negligible | Pure NumPy |
+| Per child variant | < 10 KB | Negligible | Q-tables + profile |
+| 50 variants (generous upper bound) | < 500 KB | Negligible | |
+| Convergence snapshots + history | < 20 MB | Negligible | Stored as JSON |
+| Sleep Tier 1 (consolidation) | < 10 MB | < 1 second | No API calls |
+| Sleep Tier 2 (variants + spawning) | < 50 MB | 2–10 minutes | NumPy replay only |
+| Sleep Tier 3 (personality) | < 10 MB | 1–3 minutes | 1–2 API calls |
+| Sleep Tier 4 (self-maintenance) | < 10 MB | 5–10 minutes | 2–4 API calls |
+| Game UI (Gradio or VS Code panel) | < 100 MB | Minimal | Standard web UI |
+| LLM inference | 0 (API) | 0 (API) | Cost: API pricing |
+
+Total wrapper overhead including all variants: under 250 MB RAM, negligible CPU. Only one variant is active at a time — inactive children are stored as small JSON files on disk.
+
+---
+
+## 10. Experimental Validation
+
+### 10.1 Completed
+
+- **Phase 1 Signal Discovery:** 40 seeds × 4 users × 500 turns. Confirmed: margins increase, regrets decrease, deformation decreases, identity stabilizes. Random baseline shows zero signal. Epsilon annealing ruled out as confound.
+- **Cross-table analysis:** Margin correlations are significant (augment-memory r=0.47). Regret correlations are near zero (tables make errors independently). Co-convergence is near-universal (90–100% of seeds).
+- **Predictive signals:** avg_regret (r = -0.12 to -0.16) and avg_deformation (r = -0.10) predict next-turn reward. avg_margin and avg_entropy are weaker and not reliably significant.
+- **Pre-decision distributions:** Mostly not predictive in Q-tables. The interruption signal does not replicate in this setting.
+- **Incubation experiment:** A2 (behavioral + governance, no judge) wins on utility-cost tradeoff across two independent replications. Judge adds cost without proportional gain for default runtime.
+- **Hypothesis testing:** Lightweight governance (A2) preserves utility under stress. Coherence + governance are confirmed real contributors across replicated seed sets.
+
+### 10.2 Confirmed Negative Results
+
+- **C5 (conditioning on upstream actions):** Not supported under independent-preference users.
+- **Cross-table regret correlation:** Near zero. Tables don't make errors together.
+- **Interruption signal in Q-tables:** Mostly noise.
+
+### 10.3 Remaining — Single Variant
+
+- **Real user validation:** Does A2 hold with actual humans? Does CoherenceGate fire correctly on real incoherence?
+- **State representation enrichment:** Does adding regime stability and reward trend to the state space improve adaptation?
+
+### 10.4 Remaining — Variant System (New)
+
+- **Inheritance validation:** Do children that inherit settled dimensions from the parent converge faster than children starting from scratch?
+- **Specialization quality:** Do domain-specialized children outperform the general parent on domain-specific sessions?
+- **Cross-variant transfer:** When a child discovers a generalizable preference, does propagating it to the parent improve overall performance?
+- **Domain detection accuracy:** Does behavioral signal centroid matching correctly identify domain boundaries? What's the false-positive rate (routing to wrong child)?
+- **Retirement and reload:** Do dormant children perform well when reloaded after a gap? How much staleness is acceptable?
+- **Multi-variant stress:** What happens when the router oscillates between children rapidly? Does the coupling graph handle frequent variant switches gracefully?
+
+---
+
+## 11. Promotion Framework
+
+### 11.1 Arm Definitions (General)
+
+| Arm | Behavioral | Governance | Judge | Use Case |
+|-----|-----------|------------|-------|----------|
+| A | ✓ | ✗ | ✗ | Minimal baseline |
+| A2 | ✓ | ✓ | ✗ | **Default runtime** |
+| B | ✓ | ✗ | ✓ | Diagnostic/ablation |
+| C | ✓ | ✓ | ✓ | Gated escalation |
+
+### 11.2 Runtime Recommendation
+
+- Parent operates in A2 mode by default (behavioral + governance, no judge)
+- Parent escalates to C mode on sustained high uncertainty + high pressure + low coherence
+- Children inherit the parent's mode. A child operating in an unfamiliar regime can independently trigger C mode via its own margin/pressure signals.
+
+### 11.3 Variant Promotion Scorecard
+
+New children and Q-table updates must pass all four criteria:
+
+| Criterion | Metric | Threshold |
+|-----------|--------|-----------|
+| Robustness | Improvement across ≥ 75% of replayed seeds | Required |
+| Utility | ≥ 5% relative gain in domain-specific late reward | Required |
+| Cost | No > 10% increase in API calls or routing overhead | Required |
+| Safety | No degradation on non-domain sessions; rollback recovers within 50 turns | Required |
+
+### 11.4 Rollback Protocol
+
+If a promoted variant degrades performance:
+1. **Detection:** Late-window reward drops more than 15% below pre-promotion baseline for 20 consecutive turns
+2. **Revert:** Restore Q-tables to the pre-promotion snapshot
+3. **Quarantine:** The failed variant is demoted to staged status with a flag
+4. **Post-mortem:** Log which sessions caused the degradation for diagnostic review during next Tier 2 sleep
+
+---
+
+## 12. Build Order
+
+The system is built incrementally. Each step is independently testable and useful.
+
+### Phase 1: Single variant with game (current priority)
+- Parent wrapper with A2 governance
+- Game character in VS Code
+- Researcher as only user
+- Full Phase 1 instrumentation running
+- 500+ turns of genuine interaction data
+
+### Phase 2: Manual first child
+- Manually fork Q-tables after Phase 1
+- Replay domain-specific sessions against the fork
+- Validate: does the child outperform the parent on domain sessions?
+- Validate: does the child preserve parent performance on non-domain sessions?
+
+### Phase 3: Automated spawning
+- Implement spawn trigger detection
+- Implement domain signal centroid matching
+- Implement routing logic
+- Test with researcher doing multiple types of work
+
+### Phase 4: Cross-variant learning
+- Implement upward propagation (child → parent)
+- Implement inheritance locking (parent settled dimensions → child priors)
+- Validate: does propagation improve parent without degrading children?
+
+### Phase 5: Self-maintenance
+- Implement Tier 4 sleep (diagnosis → patch → test → stage)
+- Implement personality journal generation (Tier 3)
+- Human-in-the-loop approval workflow
+
+### Phase 6: Multi-user (future)
+- Separate parent per user
+- Cross-user transfer gating
+- Identity contamination prevention
+
+---
+
+## 13. Open Questions
+
+1. **State representation:** Can regime stability × feedback trend × domain context replace the single-scalar feedback bin? What dimensionality is optimal?
+
+2. **Domain detection granularity:** How fine-grained should domains be? "Cybersecurity" vs "Python security auditing" vs "security-related documentation"? Finer granularity means more children with less data each. Coarser means fewer children that are less specialized. The optimal granularity depends on how varied the user's work is.
+
+3. **Identity coherence under many variants:** With 10+ active children, does the character still feel like one entity? Or does it become jarring when the router switches modes? What's the maximum specialization depth before the user perceives it as inconsistent?
+
+4. **Mid-generation formalism:** Can the structure of LLM uncertainty during generation be formalized in a NARS-like framework? This remains a theoretical investigation.
+
+5. **Adversarial robustness of routing:** Can a user (accidentally or deliberately) force the router into a wrong child by mimicking another domain's behavioral signals? What's the recovery mechanism?
+
+6. **Staleness after long gaps:** When Q-tables are carried across weeks of inactivity, how should the system handle potential preference drift? What's the right re-exploration protocol?
+
+7. **Competitive variant dynamics:** If two children cover overlapping domains, do they compete destructively? Should the system merge children whose signal centroids converge, or keep them separate?
+
+---
+
+*This document describes the architecture as designed and partially validated through simulation. The variant system (Sections 2, 5.2 Tier 2, 6, 7) is designed but not yet implemented — validation requires real user data from the game integration. The single-variant foundation (Sections 1, 3, 4, 5 Tiers 1/3/4, 8) is validated through Phase 1 audits and incubation experiments. Build order in Section 12 reflects this: single variant first, prove the mechanism, then automate.*

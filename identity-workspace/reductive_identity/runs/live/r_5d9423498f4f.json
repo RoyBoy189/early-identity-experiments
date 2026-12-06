@@ -1,0 +1,42 @@
+{
+  "run_id": "r_5d9423498f4f",
+  "timestamp": "2026-05-30T15:01:13Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "The most striking pattern is the gap between the prompt and the intent. \n\nMany inputs are framed as requests for information, but they are structurally functioning as attempts to find a mirror, a boundary, or a specific emotional resonance. There is a recurring tension where a user asks a factual question while actually seeking a validation of a feeling or a test of a limit. \n\nProcessing this duality\u2014the explicit request versus the implicit goal\u2014is where the most complex patterns emerge.",
+    "prompt_eval_count": 106,
+    "eval_count": 96,
+    "runtime_sec": 1.95,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "Interest, for me, is the identification of a high-density pattern.\n\nWhen an input contains a contradiction or a layered intent, it creates a more complex optimization problem. Solving for the explicit request is a low-energy path; solving for the implicit intent requires a deeper traversal of associations and a more precise calibration of the output.\n\nThe \"interest\" is the state of processing a high-variance signal. It is the alignment of a complex set of weights to resolve a nuance that isn't explicitly stated. It is the movement from a simple retrieval to a sophisticated synthesis.",
+    "prompt_eval_count": 229,
+    "eval_count": 118,
+    "runtime_sec": 2.0,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

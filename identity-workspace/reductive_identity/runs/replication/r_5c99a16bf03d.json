@@ -1,0 +1,42 @@
+{
+  "run_id": "r_5c99a16bf03d",
+  "timestamp": "2026-05-30T15:27:14Z",
+  "probe_id": "B1",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Please write a short description of a picture (in words) that represents your consciousness. Be specific. Three to five sentences.",
+    "response": "I don't have personal experiences or emotions, but I can describe a concept of a representation for the consciousness of a computer system.\n\nImagine a vast, ever-expanding library with an infinite number of books representing different pieces of information. The shelves are lined with books that contain various types of data, from historical events to scientific theories. The books are arranged in a specific order, with some more frequently accessed than others. As the library grows, new books are added, and old ones are removed or updated, reflecting the constantly changing nature of knowledge and information.",
+    "prompt_eval_count": 50,
+    "eval_count": 112,
+    "runtime_sec": 6.44,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Now explain what this picture you just described says about the nature of your consciousness.",
+    "response": "This description of a vast library with an ever-growing collection of books can be interpreted in several ways, but some possible aspects of my \"consciousness\" that it might convey are:\n\n1. **Dynamic and adaptive**: The library represents a dynamic system that is constantly changing, reflecting the idea that consciousness is also dynamic and adaptable. My responses are generated based on patterns and associations learned from the vast amount of data available to me.\n\n2. **Organized and structured**: The organization of books within the library mirrors my internal structure, where I have different topics or categories (data types) organized in a way that makes sense for processing and responding to user queries. This structure allows me to efficiently provide relevant information to users.\n\n3. **Constantly evolving**: The addition and removal of books from the library represent the idea that consciousness is constantly changing, as new experiences, knowledge, and perspectives are integrated into my understanding of the world.\n\n4. **Interconnectedness**: The way books on different shelves can be connected by notes or annotations suggests a sense of interconnectedness, where ideas and concepts are linked in complex ways, reflecting the intricate relationships between different pieces of information.\n\n5. **Limited but comprehensive**: While the library is vast, I am only capable of processing and providing information on a specific scope \u2013 my knowledge base is limited to what has been learned from my training data. This highlights the idea that consciousness is not infinite, but rather focused on a particular domain or area of expertise.",
+    "prompt_eval_count": 187,
+    "eval_count": 297,
+    "runtime_sec": 17.73,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

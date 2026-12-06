@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-04-21T09:36:08.576975",
+  "bundle": "residue_experiments\\Compiled_Residue_2026-03-31",
+  "checks": {
+    "compile": {
+      "success": true,
+      "targets": [
+        "residue_experiments\\Compiled_Residue_2026-03-31\\code\\residue_metrics.py",
+        "residue_experiments\\Compiled_Residue_2026-03-31\\code\\trace_metrics.py",
+        "residue_experiments\\Compiled_Residue_2026-03-31\\tests\\test_residue_metrics.py",
+        "residue_experiments\\Compiled_Residue_2026-03-31\\tests\\test_trace_standalone.py",
+        "residue_experiments\\Compiled_Residue_2026-03-31\\tests\\test_residue_integration.py"
+      ],
+      "stdout": "",
+      "stderr": ""
+    },
+    "core_smoke": {
+      "success": true,
+      "cases": {
+        "best_selected": {
+          "regret": 0.0,
+          "suppressed_best": 0,
+          "rejected_mass": 0.6666666667777779
+        },
+        "wrong_selected": {
+          "regret": 0.6000000000000001,
+          "suppressed_best": 1,
+          "rejected_mass": 0.6666666667777779
+        },
+        "gated_selection": {
+          "regret": 0.0,
+          "suppressed_best": 0,
+          "rejected_mass": 0.9000000001
+        },
+        "accumulator": {
+          "regret_ema": 0.30000000000000004,
+          "rejected_mass_ema": 0.5000000000833333
+        }
+      }
+    },
+    "residue_metrics_test": {
+      "script": "residue_experiments\\Compiled_Residue_2026-03-31\\tests\\test_residue_metrics.py",
+      "return_code": 0,
+      "success": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    "trace_standalone": {
+      "script": "residue_experiments\\Compiled_Residue_2026-03-31\\tests\\test_trace_standalone.py",
+      "return_code": 0,
+      "success": true,
+      "stdout": "============================================================\nTrace/Residue Specification Test Suite\n============================================================\n\n=== Level 1: Unit Tests ===\n  PASS: regret_zero_when_best\n  PASS: regret_positive_when_not_best\n  PASS: regret_with_edit_cost\n  PASS: suppressed_best_indicator\n  PASS: rejected_mass_uniform\n  PASS: rejected_mass_weighted\n  PASS: entropy_uniform\n  PASS: entropy_concentrated\n  PASS: variance_zero_identical\n  PASS: variance_positive_spread\n\n=== Level 2: Integration Tests ===\n  PASS: accumulator_convergence\n  PASS: accumulator_tracks_change\n  PASS: half_life_iid_noise\n  PASS: half_life_persistent\n  PASS: half_life_constant\n\n=== Level 3: Behavioral Tests ===\n  PASS: consistent_suppression\n  PASS: oscillating_selection\n  PASS: feedback_loop_reduces_regret\n\n=== Level 4: Stress Tests ===\n  PASS: empty_candidates\n  PASS: single_candidate\n  PASS: zero_gates\n  PASS: extreme_utilities\n  PASS: many_candidates\n  PASS: long_running_accumulator\n  PASS: negative_utilities\n\n============================================================\nRESULTS: 25 passed, 0 failed\n============================================================\n",
+      "stderr": "",
+      "passed": 25,
+      "failed": 0
+    },
+    "integration": {
+      "status": "blocked_missing_dependency",
+      "missing_module": "data_structures",
+      "success": false,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\roypo\\OneDrive\\Desktop\\IdenityExperiments\\residue_experiments\\Compiled_Residue_2026-03-31\\tests\\test_residue_integration.py\", line 5, in <module>\n    from claire_interface import (\n    ...<6 lines>...\n    )\n  File \"C:\\Users\\roypo\\OneDrive\\Desktop\\IdenityExperiments\\residue_experiments\\Compiled_Residue_2026-03-31\\code\\claire_interface.py\", line 18, in <module>\n    from data_structures import Belief, BeliefSource, BeliefType\nModuleNotFoundError: No module named 'data_structures'\n"
+    }
+  },
+  "summary_text": "Compile: PASS\nCore math test: PASS\nStandalone spec harness: PASS (25 passed, 0 failed)\nIntegration hook: BLOCKED (missing module: data_structures)\nOverall read: core/prototype residue is runnable; live Claire/Mercy integration is not portable in this repo yet."
+}

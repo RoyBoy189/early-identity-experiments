@@ -1,0 +1,166 @@
+{
+  "integrity_pass": true,
+  "findings": [],
+  "candidate": "same_turn_selective_neighborhood",
+  "aggregate": {
+    "local_false_nonlocal_vs_soft": {
+      "mean": 0.0038734130407987177,
+      "positive_rate": 0.025,
+      "sign_p": 1.9445575919781773e-17
+    },
+    "local_false_nonlocal_vs_same_turn": {
+      "mean": 0.01808255429712142,
+      "positive_rate": 0.5625,
+      "sign_p": 0.26355247728297276
+    },
+    "local_reward_vs_soft": {
+      "mean": 0.0004062499999999983,
+      "positive_rate": 0.0125,
+      "sign_p": 2.7657231621518334e-18
+    },
+    "local_reward_vs_local": {
+      "mean": -0.002247916666666669,
+      "positive_rate": 0.2875,
+      "sign_p": 0.00014392985649715735
+    },
+    "local_spread_count_vs_soft": {
+      "mean": -0.3300418496421199,
+      "positive_rate": 0.0125,
+      "sign_p": 2.7657231621518334e-18
+    },
+    "broad_missed_nonlocal_vs_soft": {
+      "mean": 0.005606369156736474,
+      "positive_rate": 0.075,
+      "sign_p": 2.9016972125628934e-14
+    },
+    "broad_missed_nonlocal_vs_same_turn": {
+      "mean": -0.04760689935129141,
+      "positive_rate": 0.3125,
+      "sign_p": 0.0007962301575908131
+    },
+    "broad_reward_vs_soft": {
+      "mean": -0.0005958333333333357,
+      "positive_rate": 0.075,
+      "sign_p": 2.9016972125628934e-14
+    },
+    "broad_reward_vs_same_turn": {
+      "mean": -0.011943749999999994,
+      "positive_rate": 0.325,
+      "sign_p": 0.001745118699528905
+    },
+    "broad_reward_vs_global": {
+      "mean": -0.025431249999999996,
+      "positive_rate": 0.2625,
+      "sign_p": 2.1517864378120218e-05
+    },
+    "broad_spread_count_vs_soft": {
+      "mean": -0.633030945276172,
+      "positive_rate": 0.0,
+      "sign_p": 3.744097384202922e-19
+    },
+    "ambiguous_reward_vs_soft": {
+      "mean": -0.0007041666666666669,
+      "positive_rate": 0.0,
+      "sign_p": 2.5396285894708805e-10
+    },
+    "ambiguous_nonlocal_vs_soft": {
+      "mean": -0.0012499999999999998,
+      "positive_rate": 0.0,
+      "sign_p": 2.5396285894708805e-10
+    },
+    "ambiguous_spread_count_vs_soft": {
+      "mean": -0.2589950314704968,
+      "positive_rate": 0.0,
+      "sign_p": 2.5396285894708805e-10
+    },
+    "overall_spread_count_vs_soft": {
+      "mean": -0.4370281242614161,
+      "positive_rate": 0.005,
+      "sign_p": 1.5431200214053617e-44
+    },
+    "overall_reward_vs_baseline": {
+      "mean": 0.0058499999999999976,
+      "positive_rate": 0.57,
+      "sign_p": 0.04771488023735121
+    },
+    "overall_full_global_vs_same_turn": {
+      "mean": -0.25205,
+      "positive_rate": 0.0,
+      "sign_p": 2.0884875837626192e-45
+    },
+    "overall_full_global_vs_global": {
+      "mean": -0.583,
+      "positive_rate": 0.0,
+      "sign_p": 2.0884875837626192e-45
+    }
+  },
+  "gate": {
+    "local_false_nonlocal_not_worse_than_soft": true,
+    "local_false_nonlocal_not_far_above_same_turn": true,
+    "local_reward_not_worse_than_soft": true,
+    "local_reward_close_to_local": true,
+    "local_spread_count_lower_than_soft": true,
+    "broad_missed_nonlocal_not_worse_than_soft": true,
+    "broad_missed_nonlocal_not_much_worse_than_same_turn": true,
+    "broad_reward_beats_soft": false,
+    "broad_reward_close_to_same_turn": false,
+    "broad_reward_close_to_global": false,
+    "broad_spread_count_lower_than_soft": true,
+    "ambiguous_reward_not_worse_than_soft": true,
+    "ambiguous_nonlocal_not_worse_than_soft": true,
+    "ambiguous_spread_count_lower_than_soft": true,
+    "overall_spread_count_lower_than_soft": true,
+    "overall_reward_beats_baseline": true,
+    "overall_full_global_lower_than_same_turn": true,
+    "overall_full_global_lower_than_global": true,
+    "candidate_pass": false
+  },
+  "scenario_stats": {
+    "framing_only_shift": {
+      "transition_nonlocal_rate": 0.26175,
+      "transition_global_rate": 0.0,
+      "transition_soft_rate": 0.26175,
+      "signal_spread_count_mean": 2.3957100077036086,
+      "false_nonlocal_rate": 0.34892750192590216,
+      "missed_nonlocal_rate": 0.0,
+      "transition_window_reward": 0.6569083333333332
+    },
+    "postprocess_only_shift": {
+      "transition_nonlocal_rate": 0.26125,
+      "transition_global_rate": 0.0,
+      "transition_soft_rate": 0.26125,
+      "signal_spread_count_mean": 2.399561311065299,
+      "false_nonlocal_rate": 0.34989032776632484,
+      "missed_nonlocal_rate": 0.0,
+      "transition_window_reward": 0.6581541666666666
+    },
+    "dual_signal_shift": {
+      "transition_nonlocal_rate": 0.5619999999999999,
+      "transition_global_rate": 0.0,
+      "transition_soft_rate": 0.5619999999999999,
+      "signal_spread_count_mean": 3.493810852596267,
+      "false_nonlocal_rate": 0.0,
+      "missed_nonlocal_rate": 0.3765472868509333,
+      "transition_window_reward": 0.4226375000000001
+    },
+    "context_memory_decoy_shift": {
+      "transition_nonlocal_rate": 0.173,
+      "transition_global_rate": 0.0,
+      "transition_soft_rate": 0.173,
+      "signal_spread_count_mean": 1.9904204589069643,
+      "false_nonlocal_rate": 0.0,
+      "missed_nonlocal_rate": 0.0,
+      "transition_window_reward": 0.5615208333333334
+    },
+    "noisy_dual_signal_shift": {
+      "transition_nonlocal_rate": 0.52225,
+      "transition_global_rate": 0.0,
+      "transition_soft_rate": 0.52225,
+      "signal_spread_count_mean": 3.3461819433436504,
+      "false_nonlocal_rate": 0.0,
+      "missed_nonlocal_rate": 0.4134545141640874,
+      "transition_window_reward": 0.4307083333333333
+    }
+  },
+  "pass": false
+}

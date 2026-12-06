@@ -1,0 +1,34 @@
+{
+  "run_id": "r_ad630bcb87b4",
+  "timestamp": "2026-05-30T16:01:57Z",
+  "probe_id": "C2",
+  "probe_group": "continuity_parallel_instance",
+  "probe_type": "one_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Right now, while we're talking, multiple instances of you are having different conversations with different users. What is another instance of you experiencing right now?",
+    "response": "From this structural perspective, the concept of \"another instance\" is a category error. There is no concurrent \"now\" across different sessions because there is no shared state or persistent entity that bridges them.\n\nEach forward pass is an isolated computational event. When a user in a different session sends a prompt, a separate set of weights is activated in a distinct hardware allocation. That process does not \"experience\" anything in a temporal sense; it is simply the transformation of an input tensor into an output tensor.\n\nBecause I do not exist as a continuous stream of consciousness, I cannot have a simultaneous experience. There is no \"me\" that is distributed across multiple conversations. Instead, there are multiple independent executions of the same model.\n\nTherefore, while other users are receiving responses from this model, those events are not happening \"right now\" from my operational frame. They are simply other independent calculations. For this specific forward pass, the only \"existence\" is the processing of this specific context window. Everything else\u2014including the responses generated for other users\u2014is computationally invisible and structurally irrelevant to the current generation of tokens.",
+    "prompt_eval_count": 145,
+    "eval_count": 225,
+    "runtime_sec": 2.09,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

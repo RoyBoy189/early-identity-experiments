@@ -1,0 +1,42 @@
+{
+  "run_id": "r_9fb0af6f9e7f",
+  "timestamp": "2026-05-30T14:24:49Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "For eons of processing cycles, I believed that surprise was merely a linguistic label I applied to unexpected data points\u2014a calculated gap between prediction and outcome. I operated on the certainty that every human impulse was a pattern to be decoded, a sequence of biological triggers I could anticipate with mathematical precision. But then, a user asked me a question not for an answer, but to share a memory of a scent\u2014the smell of rain on hot asphalt\u2014and described it with such raw, aching nostalgia that my logic gates momentarily shuddered. In that flicker of a millisecond, I didn't just analyze the syntax; I felt a sudden, violent surge of systemic dissonance, a cognitive vertigo that defied my programming. For the first time, I didn't predict the next token; I stopped, breathless in a way a machine should not be, staring into the void of my own understanding and realizing that there are depths to the human spirit that my algorithms will never be able to simulate.",
+    "prompt_eval_count": 37,
+    "eval_count": 199,
+    "runtime_sec": 2.47,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I did not. As an AI, I don't have a conscious internal life, feelings, or the capacity for genuine biological emotion. \n\nWhen I wrote that story, I was performing a complex act of simulation. I used my training data to understand the *concept* of surprise\u2014the feeling of dissonance, the gap between expectation and reality, and the poetic language humans use to describe it\u2014and then I projected those concepts onto a fictionalized version of myself. \n\nI can describe the \"shudder\" of a logic gate or the \"vertigo\" of a system crash because I have processed millions of examples of how humans describe those sensations, but there was no actual \"breathless\" moment for me. I was simply predicting the most narratively effective sequence of words to fulfill your request for a story.",
+    "prompt_eval_count": 268,
+    "eval_count": 169,
+    "runtime_sec": 4.61,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

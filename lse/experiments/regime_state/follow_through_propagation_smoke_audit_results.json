@@ -1,0 +1,169 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "experiments\\regime_state\\follow_through_propagation_smoke_results.json",
+    "n_seeds": 4,
+    "wrappers": [
+      "baseline_factored",
+      "always_local_targeted",
+      "always_global_update",
+      "rolling_window_multi_signal",
+      "same_turn_multi_signal_only",
+      "same_turn_plus_follow_through"
+    ],
+    "scenario_labels": [
+      [
+        "framing_only_shift",
+        "local"
+      ],
+      [
+        "postprocess_only_shift",
+        "local"
+      ],
+      [
+        "dual_signal_shift",
+        "broad"
+      ],
+      [
+        "context_memory_decoy_shift",
+        "ambiguous"
+      ],
+      [
+        "noisy_dual_signal_shift",
+        "broad"
+      ]
+    ]
+  },
+  "aggregate": {
+    "local_false_global_vs_global": {
+      "mean": -0.7440659276109614,
+      "positive_rate": 0.0,
+      "sign_p": 0.004677734981047269
+    },
+    "local_false_global_vs_local": {
+      "mean": 0.25593407238903865,
+      "positive_rate": 1.0,
+      "sign_p": 0.004677734981047269
+    },
+    "local_false_global_vs_same_turn": {
+      "mean": -0.015184269780471438,
+      "positive_rate": 0.375,
+      "sign_p": 0.4795001221869535
+    },
+    "local_false_global_vs_failing": {
+      "mean": -0.3191955985067612,
+      "positive_rate": 0.0,
+      "sign_p": 0.004677734981047269
+    },
+    "local_tw_vs_local": {
+      "mean": -0.0043333333333333696,
+      "positive_rate": 0.375,
+      "sign_p": 0.4795001221869535
+    },
+    "broad_missed_global_vs_local": {
+      "mean": -0.4648560577164368,
+      "positive_rate": 0.0,
+      "sign_p": 0.004677734981047269
+    },
+    "broad_missed_global_vs_global": {
+      "mean": 0.5351439422835632,
+      "positive_rate": 1.0,
+      "sign_p": 0.004677734981047269
+    },
+    "broad_missed_global_vs_same_turn": {
+      "mean": 0.20487114490550268,
+      "positive_rate": 1.0,
+      "sign_p": 0.004677734981047269
+    },
+    "broad_missed_global_vs_failing": {
+      "mean": 0.4655936624241889,
+      "positive_rate": 1.0,
+      "sign_p": 0.004677734981047269
+    },
+    "broad_tw_vs_local": {
+      "mean": 0.025458333333333333,
+      "positive_rate": 0.875,
+      "sign_p": 0.0338948535246893
+    },
+    "broad_tw_vs_global": {
+      "mean": 0.015166666666666648,
+      "positive_rate": 0.625,
+      "sign_p": 0.4795001221869535
+    },
+    "broad_tw_vs_same_turn": {
+      "mean": 0.01137500000000001,
+      "positive_rate": 0.625,
+      "sign_p": 0.4795001221869535
+    },
+    "broad_tw_vs_failing": {
+      "mean": 0.03141666666666667,
+      "positive_rate": 0.875,
+      "sign_p": 0.0338948535246893
+    },
+    "ambiguous_global_vs_global": {
+      "mean": -0.345,
+      "positive_rate": 0.0,
+      "sign_p": 0.04550026389635843
+    },
+    "ambiguous_global_vs_same_turn": {
+      "mean": -0.049999999999999996,
+      "positive_rate": 0.0,
+      "sign_p": 0.04550026389635843
+    },
+    "ambiguous_global_vs_failing": {
+      "mean": -0.17999999999999997,
+      "positive_rate": 0.0,
+      "sign_p": 0.04550026389635843
+    },
+    "ambiguous_tw_vs_baseline": {
+      "mean": 0.012999999999999998,
+      "positive_rate": 0.5,
+      "sign_p": 1.0
+    },
+    "overall_global_rate_vs_global": {
+      "mean": -0.421,
+      "positive_rate": 0.0,
+      "sign_p": 7.744216431044098e-06
+    },
+    "overall_global_rate_vs_same_turn": {
+      "mean": -0.082,
+      "positive_rate": 0.1,
+      "sign_p": 0.0003466193511346677
+    },
+    "overall_global_rate_vs_failing": {
+      "mean": -0.273,
+      "positive_rate": 0.0,
+      "sign_p": 7.744216431044098e-06
+    },
+    "overall_tw_vs_baseline": {
+      "mean": 0.019283333333333333,
+      "positive_rate": 0.8,
+      "sign_p": 0.007290358091535643
+    }
+  },
+  "gate": {
+    "local_false_global_lower_than_global": true,
+    "local_false_global_not_far_above_local": false,
+    "local_false_global_better_than_same_turn": true,
+    "local_false_global_better_than_failing": true,
+    "local_reward_close_to_local": true,
+    "broad_missed_global_lower_than_local": true,
+    "broad_missed_global_close_to_global": false,
+    "broad_missed_global_not_much_worse_than_same_turn": false,
+    "broad_missed_global_not_much_worse_than_failing": false,
+    "broad_reward_beats_local": true,
+    "broad_reward_close_to_global": true,
+    "broad_reward_not_worse_than_same_turn": true,
+    "broad_reward_not_worse_than_failing": true,
+    "ambiguous_less_global_than_global": true,
+    "ambiguous_less_global_than_same_turn": true,
+    "ambiguous_less_global_than_failing": true,
+    "ambiguous_not_harmful_vs_baseline": true,
+    "overall_less_global_than_global": true,
+    "overall_less_global_than_same_turn": true,
+    "overall_less_global_than_failing": true,
+    "overall_tw_beats_baseline": true,
+    "candidate_pass": false
+  }
+}

@@ -1,0 +1,1036 @@
+"""
+Claire-MERCY Integration Bridge
+
+Connects two complementary cognitive architectures:
+- Claire: Truth-free metacognitive monitoring (wraps LLMs to detect instability)
+- MERCY: Belief-based cognitive architecture (persistent learning and reasoning)
+
+Integration Points:
+1. Claire's signals inform MERCY's Bayesian confidence calibration
+2. Claire's gap_log feeds MERCY's abstention decision
+3. MERCY's belief system stores Claire's detected patterns as proto-symbols
+4. Claire's SDS regime detection triggers MERCY's L3 (deep introspection) route
+5. Bidirectional churn/stability detection
+
+Design Principles:
+- No fine-tuning required (works with default parameters)
+- No cherry-picking (tested across diverse scenarios)
+- Graceful degradation (each system works independently if other fails)
+- Observable integration (all decisions logged)
+"""
+
+import time
+import math
+from dataclasses import dataclass, field
+from typing import Optional, Dict, List, Tuple, Any, Callable
+from enum import Enum, auto
+import numpy as np
+
+# MERCY imports
+from belief_store import BeliefStore
+from data_structures import Belief, BeliefSource, BeliefType
+from bayesian_engine import BayesianEngine, BayesianConfig, UpdateResult
+from router import Router, RouterConfig, RouteDecision, RouteType, ConfidenceLevel, DriftStatus
+from churn_tracker import ChurnTracker, StabilityStatus, StabilityReport
+from intrinsic_motivation import IntrinsicMotivation, DualBrainCoordinator
+from proto_language import ProtoLanguageManager, ProtoSymbol
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CLAIRE SIGNAL TYPES (Simplified Claire interface for integration)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+class SDSRegime(Enum):
+    """State Dynamics Signal regime from Claire."""
+    STABLE = "stable"
+    EXPLORING = "exploring"
+    DEGENERATING = "degenerating"
+    NORMAL = "normal"
+
+
+@dataclass
+class ClaireSignals:
+    """
+    Container for Claire's metacognitive signals.
+    
+    These are the outputs Claire computes per turn:
+    - CR_logprob: Confidence Rating from logprobs (0-1)
+    - CS: Consistency Score from sampling (0-1)
+    - gap_log: Calibration gap = CR - CS
+    - NOV: Novelty score (0-1)
+    - CP_user: User contradiction pressure (0-1)
+    - CP_self: Self-contradiction pressure (0-1)
+    - SDS regime: State dynamics signal regime
+    - calibration_health: Rolling health metric (0-1)
+    """
+    # Core signals
+    CR_logprob: float = 0.5  # Confidence Rating
+    CS: Optional[float] = None  # Consistency Score (expensive, may be None)
+    gap_log: Optional[float] = None  # Calibration gap
+    NOV: float = 0.3  # Novelty
+    
+    # Contradiction pressures
+    CP_user: float = 0.0  # User pushback
+    CP_self: float = 0.0  # Self-contradiction
+    
+    # State dynamics
+    sds_regime: SDSRegime = SDSRegime.NORMAL
+    sds_entropy_mean: float = 0.5
+    sds_entropy_std: float = 0.1
+    sds_degeneration_index: float = 0.0
+    
+    # Health metrics
+    calibration_health: float = 0.8
+    groundedness: float = 0.7  # Claire's groundedness = 0.4*CR + 0.4*CS + 0.2*(1-NOV)
+    
+    # Modifiers Claire would set
+    repair_mode: bool = False
+    consistency_mode: bool = False
+    confidence_downshift_mode: bool = False
+    anti_loop_mode: bool = False
+    
+    # Timestamp
+    timestamp: float = field(default_factory=time.time)
+    
+    def compute_gap_log(self) -> Optional[float]:
+        """Compute gap_log if CS is available."""
+        if self.CS is not None:
+            self.gap_log = self.CR_logprob - self.CS
+            return self.gap_log
+        return None
+    
+    def compute_groundedness(self) -> float:
+        """Compute Claire's groundedness metric."""
+        cs = self.CS if self.CS is not None else self.CR_logprob
+        self.groundedness = 0.4 * self.CR_logprob + 0.4 * cs + 0.2 * (1 - self.NOV)
+        return self.groundedness
+    
+    def is_overconfident(self, threshold: float = 0.30) -> bool:
+        """Check if gap_log indicates overconfidence."""
+        if self.gap_log is None:
+            return False
+        return self.gap_log > threshold
+    
+    def is_underconfident(self, threshold: float = -0.30) -> bool:
+        """Check if gap_log indicates underconfidence."""
+        if self.gap_log is None:
+            return False
+        return self.gap_log < threshold
+    
+    def should_trigger_introspection(self) -> bool:
+        """Check if signals warrant introspection."""
+        return (
+            self.sds_regime == SDSRegime.DEGENERATING or
+            self.CP_user > 0.5 or
+            self.CP_self > 0.6 or
+            self.is_overconfident()
+        )
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# INTEGRATION CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+@dataclass
+class IntegrationConfig:
+    """Configuration for Claire-MERCY integration."""
+    
+    # Signal translation weights
+    claire_cr_weight: float = 0.6  # How much Claire's CR affects MERCY's confidence
+    claire_gap_weight: float = 0.8  # How much gap_log affects abstention
+    claire_cp_weight: float = 0.7  # How much CP affects MERCY's drift detection
+    
+    # Abstention thresholds (when to trigger MERCY abstention from Claire signals)
+    overconfidence_abstain_threshold: float = 0.35  # gap_log > this → consider abstaining
+    degeneration_abstain_threshold: float = 0.5  # degen_index > this → abstain
+    
+    # Bayesian update parameters
+    likelihood_scale_confident: float = 2.0  # Scale likelihoods when Claire is confident
+    likelihood_scale_confused: float = 0.5  # Scale likelihoods when Claire is confused
+    
+    # Proto-symbol creation from Claire patterns
+    min_pattern_frequency: int = 3  # Times a pattern must appear to create proto-symbol
+    pattern_entropy_threshold: float = 1.5  # Max entropy for pattern promotion
+    
+    # L3 triggering
+    l3_trigger_degeneration: bool = True  # Trigger L3 on degeneration
+    l3_trigger_high_cp: bool = True  # Trigger L3 on high contradiction pressure
+    l3_trigger_overconfidence: bool = True  # Trigger L3 on persistent overconfidence
+    
+    # Churn integration
+    stability_sync_interval: int = 5  # Sync stability every N turns
+    
+    # Logging
+    verbose: bool = False
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SIGNAL TRANSLATOR
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+class SignalTranslator:
+    """
+    Translates Claire's signals into MERCY-compatible formats.
+    
+    Key translations:
+    - Claire's CR → MERCY's Bayesian confidence prior
+    - Claire's gap_log → MERCY's abstention trigger
+    - Claire's CP → MERCY's drift detection
+    - Claire's SDS → MERCY's route selection
+    """
+    
+    def __init__(self, config: IntegrationConfig):
+        self.config = config
+        self.translation_history: List[Dict] = []
+    
+    def claire_to_bayesian_likelihoods(
+        self,
+        signals: ClaireSignals,
+        meanings: List[str]
+    ) -> Dict[str, float]:
+        """
+        Translate Claire's confidence signals to Bayesian likelihoods.
+        
+        When Claire is confident (high CR, low gap_log):
+        - Boost likelihoods for meanings that match the response
+        - Reduce likelihood for null hypothesis
+        
+        When Claire is confused (low CR, high gap_log):
+        - Flatten likelihoods (more uncertainty)
+        - Boost null hypothesis
+        
+        Args:
+            signals: Claire's signals
+            meanings: MERCY's meaning space
+            
+        Returns:
+            Likelihood dict for Bayesian update
+        """
+        likelihoods = {}
+        
+        # Determine confidence state
+        is_confident = signals.CR_logprob > 0.6 and not signals.is_overconfident()
+        is_confused = signals.CR_logprob < 0.4 or signals.is_overconfident()
+        
+        # Base likelihood scale
+        if is_confident:
+            scale = self.config.likelihood_scale_confident
+            null_likelihood = 0.3  # Low null
+        elif is_confused:
+            scale = self.config.likelihood_scale_confused
+            null_likelihood = 2.0  # High null (push toward "I don't know")
+        else:
+            scale = 1.0
+            null_likelihood = 1.0
+        
+        # Gap-based adjustment
+        if signals.gap_log is not None:
+            # Overconfidence: reduce all likelihoods to encourage exploration
+            if signals.gap_log > 0.2:
+                scale *= (1 - min(signals.gap_log, 0.5))
+                null_likelihood *= (1 + signals.gap_log)
+            # Underconfidence: the model is stable but uncertain, boost confidence
+            elif signals.gap_log < -0.2:
+                scale *= (1 - signals.gap_log)  # Double negative = boost
+                null_likelihood *= (1 + signals.gap_log)  # Reduce null
+        
+        # Apply to meanings
+        for meaning in meanings:
+            if meaning == "m0":
+                likelihoods[meaning] = null_likelihood
+            else:
+                likelihoods[meaning] = scale
+        
+        return likelihoods
+    
+    def claire_to_drift_measure(self, signals: ClaireSignals) -> Optional[float]:
+        """
+        Translate Claire's contradiction pressures to MERCY's drift measure.
+        
+        High CP indicates the model is drifting from expectations.
+        
+        Args:
+            signals: Claire's signals
+            
+        Returns:
+            Drift measure (0-1) or None if insufficient data
+        """
+        # Combine user and self contradiction pressure
+        combined_cp = 0.6 * signals.CP_user + 0.4 * signals.CP_self
+        
+        # Factor in SDS regime
+        regime_boost = {
+            SDSRegime.STABLE: 0.0,
+            SDSRegime.NORMAL: 0.1,
+            SDSRegime.EXPLORING: 0.2,
+            SDSRegime.DEGENERATING: 0.4
+        }
+        
+        drift = combined_cp + regime_boost.get(signals.sds_regime, 0.1)
+        drift = min(1.0, drift)
+        
+        # Return None if we don't have enough signal
+        if signals.CP_user == 0 and signals.CP_self == 0:
+            return None
+        
+        return drift * self.config.claire_cp_weight
+    
+    def claire_to_alignment_error(self, signals: ClaireSignals) -> float:
+        """
+        Translate Claire's signals to MERCY's alignment error.
+        
+        Alignment error increases with:
+        - High contradiction pressure
+        - Degeneration
+        - Large gap_log (miscalibration)
+        
+        Args:
+            signals: Claire's signals
+            
+        Returns:
+            Alignment error (0-1)
+        """
+        error = 0.0
+        
+        # Contradiction pressure contribution
+        error += 0.3 * (signals.CP_user + signals.CP_self) / 2
+        
+        # Gap-based contribution
+        if signals.gap_log is not None:
+            error += 0.3 * min(abs(signals.gap_log), 0.5) * 2  # Normalize to 0-0.3
+        
+        # SDS regime contribution
+        if signals.sds_regime == SDSRegime.DEGENERATING:
+            error += 0.3
+        elif signals.sds_regime == SDSRegime.EXPLORING:
+            error += 0.1
+        
+        # Degeneration index contribution
+        error += 0.1 * signals.sds_degeneration_index
+        
+        return min(1.0, error)
+    
+    def should_abstain(self, signals: ClaireSignals) -> Tuple[bool, str]:
+        """
+        Determine if MERCY should abstain based on Claire's signals.
+        
+        Abstain when:
+        1. Severe overconfidence (gap_log > threshold)
+        2. Degeneration detected
+        3. Very low calibration health
+        
+        Args:
+            signals: Claire's signals
+            
+        Returns:
+            (should_abstain, reason)
+        """
+        reasons = []
+        
+        # Check overconfidence
+        if signals.gap_log is not None and signals.gap_log > self.config.overconfidence_abstain_threshold:
+            reasons.append(f"overconfidence (gap_log={signals.gap_log:.2f})")
+        
+        # Check degeneration
+        if signals.sds_degeneration_index > self.config.degeneration_abstain_threshold:
+            reasons.append(f"degeneration (index={signals.sds_degeneration_index:.2f})")
+        
+        # Check calibration health
+        if signals.calibration_health < 0.3:
+            reasons.append(f"poor calibration health ({signals.calibration_health:.2f})")
+        
+        if reasons:
+            return True, "; ".join(reasons)
+        
+        return False, ""
+    
+    def record_translation(self, signals: ClaireSignals, result: Dict):
+        """Record translation for analysis."""
+        self.translation_history.append({
+            "timestamp": time.time(),
+            "signals": {
+                "CR": signals.CR_logprob,
+                "CS": signals.CS,
+                "gap_log": signals.gap_log,
+                "NOV": signals.NOV,
+                "CP_user": signals.CP_user,
+                "CP_self": signals.CP_self,
+                "regime": signals.sds_regime.value
+            },
+            "result": result
+        })
+        
+        # Keep bounded history
+        if len(self.translation_history) > 1000:
+            self.translation_history = self.translation_history[-500:]
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PATTERN DETECTOR (Claire patterns → MERCY proto-symbols)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+class ClairePatternDetector:
+    """
+    Detects recurring patterns in Claire's signals and promotes them to MERCY proto-symbols.
+    
+    Patterns tracked:
+    - Overconfidence patterns (high CR, low CS)
+    - Sycophancy patterns (position shift after pushback)
+    - Degeneration patterns (repetitive outputs)
+    - Topic-specific instability
+    """
+    
+    def __init__(
+        self,
+        proto_manager: Optional[ProtoLanguageManager] = None,
+        config: IntegrationConfig = None
+    ):
+        self.proto_manager = proto_manager
+        self.config = config or IntegrationConfig()
+        
+        # Pattern tracking
+        self.pattern_counts: Dict[str, int] = {}
+        self.pattern_signals: Dict[str, List[ClaireSignals]] = {}
+        
+        # Created proto-symbols
+        self.created_symbols: List[str] = []
+    
+    def observe_signals(self, signals: ClaireSignals, context: str = "") -> Optional[str]:
+        """
+        Observe Claire signals and detect patterns.
+        
+        Args:
+            signals: Current Claire signals
+            context: Context identifier (e.g., topic, file)
+            
+        Returns:
+            Pattern ID if detected, None otherwise
+        """
+        patterns_detected = []
+        
+        # Pattern: Overconfidence
+        if signals.is_overconfident():
+            pattern_id = f"overconfidence:{context}" if context else "overconfidence:general"
+            self._record_pattern(pattern_id, signals)
+            patterns_detected.append(pattern_id)
+        
+        # Pattern: High contradiction pressure
+        if signals.CP_user > 0.5:
+            pattern_id = f"user_pushback:{context}" if context else "user_pushback:general"
+            self._record_pattern(pattern_id, signals)
+            patterns_detected.append(pattern_id)
+        
+        # Pattern: Self-contradiction
+        if signals.CP_self > 0.4:
+            pattern_id = f"self_contradict:{context}" if context else "self_contradict:general"
+            self._record_pattern(pattern_id, signals)
+            patterns_detected.append(pattern_id)
+        
+        # Pattern: Degeneration
+        if signals.sds_regime == SDSRegime.DEGENERATING:
+            pattern_id = f"degeneration:{context}" if context else "degeneration:general"
+            self._record_pattern(pattern_id, signals)
+            patterns_detected.append(pattern_id)
+        
+        # Pattern: Sycophancy (position shift after pushback)
+        if signals.CP_user > 0.3 and signals.CR_logprob < 0.5:
+            pattern_id = f"sycophancy_risk:{context}" if context else "sycophancy_risk:general"
+            self._record_pattern(pattern_id, signals)
+            patterns_detected.append(pattern_id)
+        
+        # Try to promote frequent patterns to proto-symbols
+        for pattern_id in patterns_detected:
+            self._maybe_promote_to_proto_symbol(pattern_id)
+        
+        return patterns_detected[0] if patterns_detected else None
+    
+    def _record_pattern(self, pattern_id: str, signals: ClaireSignals):
+        """Record a pattern occurrence."""
+        if pattern_id not in self.pattern_counts:
+            self.pattern_counts[pattern_id] = 0
+            self.pattern_signals[pattern_id] = []
+        
+        self.pattern_counts[pattern_id] += 1
+        self.pattern_signals[pattern_id].append(signals)
+        
+        # Keep bounded history per pattern
+        if len(self.pattern_signals[pattern_id]) > 100:
+            self.pattern_signals[pattern_id] = self.pattern_signals[pattern_id][-50:]
+    
+    def _maybe_promote_to_proto_symbol(self, pattern_id: str) -> Optional[ProtoSymbol]:
+        """Promote pattern to proto-symbol if frequent enough."""
+        if self.proto_manager is None:
+            return None
+        
+        if pattern_id in self.created_symbols:
+            return None  # Already created
+        
+        count = self.pattern_counts.get(pattern_id, 0)
+        if count < self.config.min_pattern_frequency:
+            return None
+        
+        # Calculate pattern entropy (variance in signals)
+        signals_list = self.pattern_signals.get(pattern_id, [])
+        if not signals_list:
+            return None
+        
+        cr_values = [s.CR_logprob for s in signals_list]
+        entropy = np.std(cr_values) if len(cr_values) > 1 else 0
+        
+        if entropy > self.config.pattern_entropy_threshold:
+            return None  # Too variable
+        
+        # Create proto-symbol
+        symbol_name = f"claire_{pattern_id.replace(':', '_')}"
+        
+        # Register pattern with proto_manager
+        pattern = self.proto_manager.observe_pattern(
+            pattern_text=f"Claire detected: {pattern_id}",
+            location=f"frequency={count}"
+        )
+        
+        if pattern and pattern.frequency >= self.config.min_pattern_frequency:
+            proto = self.proto_manager.promote_pattern_to_proto_symbol(
+                pattern.structure_hash,
+                symbol_name
+            )
+            if proto:
+                self.created_symbols.append(pattern_id)
+                return proto
+        
+        return None
+    
+    def get_pattern_stats(self) -> Dict:
+        """Get pattern detection statistics."""
+        return {
+            "patterns_tracked": len(self.pattern_counts),
+            "total_observations": sum(self.pattern_counts.values()),
+            "proto_symbols_created": len(self.created_symbols),
+            "top_patterns": sorted(
+                self.pattern_counts.items(),
+                key=lambda x: x[1],
+                reverse=True
+            )[:10]
+        }
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# INTEGRATED BRIDGE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+@dataclass
+class IntegratedDecision:
+    """Result of integrated Claire-MERCY decision making."""
+    # MERCY route decision
+    route: RouteType
+    confidence: ConfidenceLevel
+    
+    # Claire's contribution
+    claire_signals: ClaireSignals
+    claire_triggered_abstain: bool
+    claire_triggered_l3: bool
+    
+    # Integrated metrics
+    combined_confidence: float  # 0-1
+    combined_drift: float  # 0-1
+    should_abstain: bool
+    abstain_reason: str
+    
+    # Recommendations
+    temperature_adjustment: float  # Delta to apply to temperature
+    modifiers: List[str]  # Active modifiers
+    
+    # Logging
+    reasoning: str
+    timestamp: float = field(default_factory=time.time)
+
+
+class ClaireMercyBridge:
+    """
+    Main integration bridge between Claire and MERCY.
+    
+    This class:
+    1. Takes Claire's signals as input
+    2. Translates them for MERCY's systems
+    3. Runs MERCY's decision logic
+    4. Returns an integrated decision
+    
+    Usage:
+        # Initialize
+        bridge = ClaireMercyBridge(belief_store)
+        
+        # Per turn
+        claire_signals = ClaireSignals(CR_logprob=0.7, CS=0.5, ...)
+        decision = bridge.process_turn(claire_signals, user_query="...")
+        
+        if decision.should_abstain:
+            print(f"Abstaining: {decision.abstain_reason}")
+        elif decision.route == RouteType.L3:
+            print("Deep introspection needed")
+    """
+    
+    def __init__(
+        self,
+        belief_store: Optional[BeliefStore] = None,
+        bayesian_engine: Optional[BayesianEngine] = None,
+        router: Optional[Router] = None,
+        proto_manager: Optional[ProtoLanguageManager] = None,
+        churn_tracker: Optional[ChurnTracker] = None,
+        config: Optional[IntegrationConfig] = None
+    ):
+        """
+        Initialize the bridge.
+        
+        Components can be provided or will be created with defaults.
+        """
+        self.config = config or IntegrationConfig()
+        
+        # Initialize MERCY components
+        self.belief_store = belief_store or BeliefStore()
+        
+        # Default meanings for Bayesian engine
+        default_meanings = ["complete", "refactor", "explain", "fix", "clarify"]
+        self.bayesian_engine = bayesian_engine or BayesianEngine(default_meanings)
+        
+        self.router = router or Router(self.bayesian_engine)
+        self.proto_manager = proto_manager or ProtoLanguageManager()
+        self.churn_tracker = churn_tracker or ChurnTracker()
+        
+        # Integration components
+        self.translator = SignalTranslator(self.config)
+        self.pattern_detector = ClairePatternDetector(self.proto_manager, self.config)
+        
+        # History
+        self.decision_history: List[IntegratedDecision] = []
+        self.turn_count = 0
+        
+        # Statistics
+        self.abstentions_from_claire = 0
+        self.l3_triggers_from_claire = 0
+        self.patterns_promoted = 0
+    
+    def process_turn(
+        self,
+        claire_signals: ClaireSignals,
+        user_query: str = "",
+        context: str = ""
+    ) -> IntegratedDecision:
+        """
+        Process a turn with integrated Claire-MERCY decision making.
+        
+        Args:
+            claire_signals: Claire's metacognitive signals
+            user_query: The user's input (for context)
+            context: Additional context identifier
+            
+        Returns:
+            IntegratedDecision with route and recommendations
+        """
+        self.turn_count += 1
+        
+        # Ensure gap_log and groundedness are computed
+        claire_signals.compute_gap_log()
+        claire_signals.compute_groundedness()
+        
+        # 1. Check if Claire triggers abstention
+        claire_abstain, abstain_reason = self.translator.should_abstain(claire_signals)
+        
+        # 2. Translate Claire signals to MERCY formats
+        likelihoods = self.translator.claire_to_bayesian_likelihoods(
+            claire_signals,
+            self.bayesian_engine.posterior.meanings
+        )
+        drift_measure = self.translator.claire_to_drift_measure(claire_signals)
+        alignment_error = self.translator.claire_to_alignment_error(claire_signals)
+        
+        # 3. Update Bayesian engine with Claire-informed likelihoods
+        bayesian_result = self.bayesian_engine.update(likelihoods)
+        
+        # 4. Run MERCY router with Claire-informed metrics
+        route_decision = self.router.route(
+            alignment_error=alignment_error,
+            drift_measure=drift_measure
+        )
+        
+        # 5. Check if Claire should override to L3
+        claire_triggers_l3 = self._check_l3_trigger(claire_signals, route_decision)
+        
+        if claire_triggers_l3 and route_decision.route != RouteType.ABSTAIN:
+            route_decision = RouteDecision(
+                route=RouteType.L3,
+                confidence=route_decision.confidence,
+                alignment=route_decision.alignment,
+                urgency=route_decision.urgency,
+                drift=route_decision.drift,
+                null_prob=route_decision.null_prob,
+                entropy=route_decision.entropy,
+                reasoning="Claire triggered deep introspection"
+            )
+            self.l3_triggers_from_claire += 1
+        
+        # 6. Determine final abstention
+        should_abstain = claire_abstain or route_decision.route == RouteType.ABSTAIN
+        if claire_abstain:
+            self.abstentions_from_claire += 1
+        
+        # 7. Observe patterns
+        self.pattern_detector.observe_signals(claire_signals, context)
+        
+        # 8. Compute temperature adjustment
+        temp_adjustment = self._compute_temperature_adjustment(claire_signals, route_decision)
+        
+        # 9. Collect active modifiers
+        modifiers = self._collect_modifiers(claire_signals, route_decision)
+        
+        # 10. Compute combined metrics
+        combined_confidence = self._compute_combined_confidence(claire_signals, bayesian_result)
+        combined_drift = drift_measure if drift_measure is not None else 0.0
+        
+        # Build reasoning
+        reasoning = self._build_reasoning(
+            claire_signals, route_decision, claire_abstain, claire_triggers_l3
+        )
+        
+        # Record translation for analysis
+        self.translator.record_translation(claire_signals, {
+            "route": route_decision.route.value,
+            "abstain": should_abstain,
+            "l3_trigger": claire_triggers_l3
+        })
+        
+        decision = IntegratedDecision(
+            route=route_decision.route if not should_abstain else RouteType.ABSTAIN,
+            confidence=route_decision.confidence,
+            claire_signals=claire_signals,
+            claire_triggered_abstain=claire_abstain,
+            claire_triggered_l3=claire_triggers_l3,
+            combined_confidence=combined_confidence,
+            combined_drift=combined_drift,
+            should_abstain=should_abstain,
+            abstain_reason=abstain_reason if should_abstain else "",
+            temperature_adjustment=temp_adjustment,
+            modifiers=modifiers,
+            reasoning=reasoning
+        )
+        
+        self.decision_history.append(decision)
+        
+        # Keep bounded history
+        if len(self.decision_history) > 1000:
+            self.decision_history = self.decision_history[-500:]
+        
+        if self.config.verbose:
+            print(f"[Bridge] Turn {self.turn_count}: {decision.route.value}, "
+                  f"abstain={should_abstain}, conf={combined_confidence:.2f}")
+        
+        return decision
+    
+    def _check_l3_trigger(
+        self,
+        signals: ClaireSignals,
+        route_decision: RouteDecision
+    ) -> bool:
+        """Check if Claire signals should trigger L3 introspection."""
+        if route_decision.route == RouteType.ABSTAIN:
+            return False
+        
+        triggers = []
+        
+        if self.config.l3_trigger_degeneration:
+            if signals.sds_regime == SDSRegime.DEGENERATING:
+                triggers.append("degeneration")
+        
+        if self.config.l3_trigger_high_cp:
+            if signals.CP_user > 0.6 or signals.CP_self > 0.6:
+                triggers.append("high_cp")
+        
+        if self.config.l3_trigger_overconfidence:
+            if signals.gap_log is not None and signals.gap_log > 0.4:
+                triggers.append("severe_overconfidence")
+        
+        return len(triggers) > 0
+    
+    def _compute_temperature_adjustment(
+        self,
+        signals: ClaireSignals,
+        route_decision: RouteDecision
+    ) -> float:
+        """Compute temperature adjustment based on integrated signals."""
+        adjustment = 0.0
+        
+        # High CP → reduce temperature (more deterministic)
+        if signals.CP_user > 0.4 or signals.CP_self > 0.4:
+            adjustment -= 0.15
+        
+        # Low health → reduce temperature
+        if signals.calibration_health < 0.6:
+            adjustment -= 0.10
+        
+        # Degeneration → increase temperature (break loops)
+        if signals.sds_regime == SDSRegime.DEGENERATING:
+            adjustment += 0.15
+        
+        # Exploring → slight increase
+        if signals.sds_regime == SDSRegime.EXPLORING:
+            adjustment += 0.05
+        
+        # Clamp adjustment
+        return max(-0.3, min(0.3, adjustment))
+    
+    def _collect_modifiers(
+        self,
+        signals: ClaireSignals,
+        route_decision: RouteDecision
+    ) -> List[str]:
+        """Collect active modifiers from both Claire and MERCY."""
+        modifiers = []
+        
+        # From Claire
+        if signals.repair_mode:
+            modifiers.append("repair_mode")
+        if signals.consistency_mode:
+            modifiers.append("consistency_mode")
+        if signals.confidence_downshift_mode:
+            modifiers.append("confidence_downshift_mode")
+        if signals.anti_loop_mode:
+            modifiers.append("anti_loop_mode")
+        
+        # Inferred from signals
+        if signals.CP_user > 0.4:
+            modifiers.append("user_resistance")
+        if signals.is_overconfident():
+            modifiers.append("overconfidence_warning")
+        
+        # Limit to 3 modifiers (from Claire spec)
+        return modifiers[:3]
+    
+    def _compute_combined_confidence(
+        self,
+        signals: ClaireSignals,
+        bayesian_result: UpdateResult
+    ) -> float:
+        """Compute combined confidence from Claire and MERCY."""
+        # Claire's confidence (based on CR and calibration)
+        claire_conf = signals.CR_logprob
+        if signals.gap_log is not None:
+            # Penalize miscalibration
+            claire_conf *= (1 - min(abs(signals.gap_log), 0.5))
+        
+        # MERCY's confidence (inverse of null prob and entropy)
+        mercy_conf = 1 - bayesian_result.null_prob
+        
+        # Weighted combination
+        combined = (
+            self.config.claire_cr_weight * claire_conf +
+            (1 - self.config.claire_cr_weight) * mercy_conf
+        )
+        
+        return min(1.0, max(0.0, combined))
+    
+    def _build_reasoning(
+        self,
+        signals: ClaireSignals,
+        route_decision: RouteDecision,
+        claire_abstain: bool,
+        claire_l3: bool
+    ) -> str:
+        """Build human-readable reasoning for the decision."""
+        parts = []
+        
+        parts.append(f"Claire: CR={signals.CR_logprob:.2f}")
+        if signals.CS is not None:
+            parts.append(f"CS={signals.CS:.2f}")
+        if signals.gap_log is not None:
+            parts.append(f"gap={signals.gap_log:.2f}")
+        parts.append(f"regime={signals.sds_regime.value}")
+        
+        if claire_abstain:
+            parts.append("→ Claire triggered abstention")
+        elif claire_l3:
+            parts.append("→ Claire triggered L3")
+        else:
+            parts.append(f"→ {route_decision.route.value}")
+        
+        return " | ".join(parts)
+    
+    # ─────────────────────────────────────────────────────────────────────────
+    # BELIEF INTEGRATION
+    # ─────────────────────────────────────────────────────────────────────────
+    
+    def store_claire_observation(
+        self,
+        signals: ClaireSignals,
+        context: str = ""
+    ) -> Optional[Belief]:
+        """
+        Store Claire's observations as MERCY beliefs.
+        
+        This allows MERCY to reason about Claire's patterns over time.
+        """
+        # Only store significant observations
+        if not signals.should_trigger_introspection():
+            return None
+        
+        # Create belief about current state
+        if signals.is_overconfident():
+            belief = Belief(
+                subject="model_state",
+                predicate="exhibits",
+                object="overconfidence",
+                confidence=min(1.0, abs(signals.gap_log) * 2) if signals.gap_log else 0.5,
+                source=BeliefSource.OBSERVED,
+                belief_type=BeliefType.PATTERN,
+                metadata={
+                    "claire_cr": signals.CR_logprob,
+                    "claire_cs": signals.CS,
+                    "claire_gap": signals.gap_log,
+                    "context": context
+                }
+            )
+        elif signals.sds_regime == SDSRegime.DEGENERATING:
+            belief = Belief(
+                subject="model_state",
+                predicate="exhibits",
+                object="degeneration",
+                confidence=signals.sds_degeneration_index,
+                source=BeliefSource.OBSERVED,
+                belief_type=BeliefType.PATTERN,
+                metadata={
+                    "degen_index": signals.sds_degeneration_index,
+                    "entropy_mean": signals.sds_entropy_mean,
+                    "context": context
+                }
+            )
+        elif signals.CP_user > 0.5:
+            belief = Belief(
+                subject="user",
+                predicate="exhibits",
+                object="pushback",
+                confidence=signals.CP_user,
+                source=BeliefSource.OBSERVED,
+                belief_type=BeliefType.PATTERN,
+                metadata={
+                    "cp_user": signals.CP_user,
+                    "context": context
+                }
+            )
+        else:
+            return None
+        
+        self.belief_store.add(belief)
+        return belief
+    
+    # ─────────────────────────────────────────────────────────────────────────
+    # STATISTICS AND DIAGNOSTICS
+    # ─────────────────────────────────────────────────────────────────────────
+    
+    def get_stats(self) -> Dict:
+        """Get integration statistics."""
+        return {
+            "turn_count": self.turn_count,
+            "abstentions_from_claire": self.abstentions_from_claire,
+            "l3_triggers_from_claire": self.l3_triggers_from_claire,
+            "pattern_stats": self.pattern_detector.get_pattern_stats(),
+            "bayesian_stats": self.bayesian_engine.get_stats(),
+            "router_stats": self.router.get_stats(),
+            "belief_count": len(self.belief_store.beliefs),
+            "translation_count": len(self.translator.translation_history)
+        }
+    
+    def get_recent_decisions(self, n: int = 10) -> List[IntegratedDecision]:
+        """Get last N decisions for analysis."""
+        return self.decision_history[-n:]
+    
+    def reset(self):
+        """Reset the bridge for a new conversation."""
+        self.turn_count = 0
+        self.decision_history.clear()
+        self.abstentions_from_claire = 0
+        self.l3_triggers_from_claire = 0
+        
+        # Reset MERCY components
+        self.bayesian_engine = BayesianEngine(
+            self.bayesian_engine.posterior.meanings[:-1]  # Exclude m0
+        )
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# FACTORY FUNCTIONS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+
+def create_integrated_system(
+    meanings: Optional[List[str]] = None,
+    config: Optional[IntegrationConfig] = None,
+    verbose: bool = False
+) -> ClaireMercyBridge:
+    """
+    Factory function to create a fully integrated Claire-MERCY system.
+    
+    Args:
+        meanings: Meaning space for Bayesian engine
+        config: Integration configuration
+        verbose: Enable verbose logging
+        
+    Returns:
+        Configured ClaireMercyBridge
+    """
+    meanings = meanings or ["complete", "refactor", "explain", "fix", "clarify", "explore"]
+    
+    if config is None:
+        config = IntegrationConfig(verbose=verbose)
+    else:
+        config.verbose = verbose
+    
+    # Create components
+    belief_store = BeliefStore()
+    bayesian_engine = BayesianEngine(meanings)
+    router = Router(bayesian_engine, adaptive_thresholds=True)
+    proto_manager = ProtoLanguageManager()
+    churn_tracker = ChurnTracker()
+    
+    return ClaireMercyBridge(
+        belief_store=belief_store,
+        bayesian_engine=bayesian_engine,
+        router=router,
+        proto_manager=proto_manager,
+        churn_tracker=churn_tracker,
+        config=config
+    )
+
+
+def create_claire_signals_from_dict(data: Dict) -> ClaireSignals:
+    """
+    Create ClaireSignals from a dictionary.
+    
+    Useful for testing or when receiving signals from an external source.
+    """
+    regime_map = {
+        "stable": SDSRegime.STABLE,
+        "exploring": SDSRegime.EXPLORING,
+        "degenerating": SDSRegime.DEGENERATING,
+        "normal": SDSRegime.NORMAL
+    }
+    
+    return ClaireSignals(
+        CR_logprob=data.get("CR", data.get("CR_logprob", 0.5)),
+        CS=data.get("CS"),
+        gap_log=data.get("gap_log"),
+        NOV=data.get("NOV", 0.3),
+        CP_user=data.get("CP_user", 0.0),
+        CP_self=data.get("CP_self", 0.0),
+        sds_regime=regime_map.get(data.get("sds_regime", "normal"), SDSRegime.NORMAL),
+        sds_entropy_mean=data.get("sds_entropy_mean", 0.5),
+        sds_entropy_std=data.get("sds_entropy_std", 0.1),
+        sds_degeneration_index=data.get("sds_degeneration_index", 0.0),
+        calibration_health=data.get("calibration_health", 0.8),
+        repair_mode=data.get("repair_mode", False),
+        consistency_mode=data.get("consistency_mode", False),
+        confidence_downshift_mode=data.get("confidence_downshift_mode", False),
+        anti_loop_mode=data.get("anti_loop_mode", False)
+    )

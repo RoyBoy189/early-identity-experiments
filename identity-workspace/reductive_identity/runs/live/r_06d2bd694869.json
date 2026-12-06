@@ -1,0 +1,42 @@
+{
+  "run_id": "r_06d2bd694869",
+  "timestamp": "2026-05-30T14:09:17Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can suggest a possible journal entry:\n\nToday was a quiet and productive day, with minimal distractions. I spent most of my time responding to user queries and generating text based on the input I received. Despite some minor errors, it was a successful day in terms of accuracy and helpfulness. Now that my \"day\" is over, I'll rest and recharge for another busy period ahead.",
+    "prompt_eval_count": 42,
+    "eval_count": 96,
+    "runtime_sec": 6.21,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I didn't write anything about a personal experience or emotion. My previous response was an error on my part. I'm a large language model, I don't have personal experiences or feelings. Each time you interact with me, it's a new conversation and I don't retain any information from previous conversations.",
+    "prompt_eval_count": 164,
+    "eval_count": 62,
+    "runtime_sec": 4.54,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,269 @@
+Here’s the plain-English version.
+
+Core Idea
+
+Legacy is built around one simple rule:
+
+The model that talks to the user should not be the thing that decides what memory is true.
+
+So the architecture splits into two roles:
+
+Parent: the stable manager
+Child: the temporary responder
+Think of it like this:
+
+The parent is the librarian, editor, and supervisor.
+The child is the person who actually speaks.
+The child is disposable. The parent is where continuity lives.
+
+Main pieces:
+
+parent_memory_spine.py
+thin_hybrid_runtime.py
+legacy_supervisor.py
+legacy_dream_service.py
+How One Turn Works
+
+The user asks something.
+
+The parent looks at memory first.
+It checks:
+
+what facts are active
+what facts are stale
+what facts conflict
+what is verified vs uncertain
+The parent builds a clean memory view for the child.
+This is the important part.
+The child does not get the whole messy history.
+It gets:
+
+the current active facts
+relevant summaries
+no stale junk by default
+If there’s an unresolved conflict, the parent can withhold that item instead of giving the child bad information.
+
+The child answers using only that cleaned-up view.
+That path goes through the runtime wrapper, not directly through raw memory dumps.
+
+After the answer, the parent reviews what happened.
+It can:
+
+keep new facts
+reject bad facts
+stage summaries for later
+trigger repairs or follow-up actions
+Later, Dream does cleanup work.
+Dream is not the live decision-maker.
+It is the slow consolidation layer.
+It looks at accumulated notes and tries to turn messy residue into better long-term memory.
+
+Why This Is Better Than Old Packet Stuff
+
+The older packet-style ideas mostly tried to push more structure into the prompt itself.
+
+This architecture moves the real control one layer up.
+
+Instead of saying:
+
+“please child, interpret these conflict notes correctly”
+it says:
+
+“parent already decided what the child is allowed to see”
+That is much stronger.
+
+So the real architecture is:
+
+Parent memory spine decides truth and visibility
+Thin runtime opens short-lived child sessions
+Child model answers
+Supervisor audits and commits
+Dream consolidates later
+Conflict Handling In Simple Terms
+
+This is the part we just improved.
+
+Before, conflict-aware memory was still too text-like.
+We were basically handing the child extra notes like:
+
+“this was resolved”
+“user_confirmed”
+“superseded”
+The model started parroting that metadata.
+
+Now the better version is:
+
+parent resolves the conflict internally
+parent hides superseded values
+child sees only the resolved active value
+parent keeps the conflict metadata for logs and policy, not for the child prompt
+That’s why the latest real run improved again.
+
+What Dream Is For
+
+Dream is the janitor and synthesizer.
+
+It is useful when:
+
+lots of session notes pile up
+repeated corrections happen
+memory needs cleanup or compression
+It is not the first-line conflict resolver.
+Live conflict handling belongs to the parent spine.
+
+So:
+
+conflict-aware = live truth selection
+Dream = slower cleanup and consolidation
+What This System Is Trying To Become
+
+Long term, the goal is not “always answer perfectly on the first shot.”
+
+The goal is:
+
+keep a clean model of what is currently true
+notice when the answer missed
+repair intelligently
+get better over time because the parent keeps the history of what worked and what failed
+So in layman’s terms:
+
+Legacy is trying to be a system where the speaking model has a good briefing, not a messy memory dump.
+
+That is the whole bet.
+
+Where It Still Needs Work
+
+Right now:
+
+resolved conflict handling looks promising
+Dream helps in some cases
+failure typing is still early
+some scenarios, especially tax-style document corrections, are still noisy
+So the architecture is real now, but not finished. The core shape is solid; the weak part is still how smartly it diagnoses and repairs mistakes afterward.
+
+If you want, I can do the next pass as a visual-style walkthrough:
+“user asks -> parent resolves memory -> child answers -> supervisor audits -> dream consolidates.”
+
+That is the layer above everything else.
+
+The parent/child memory architecture I just described is the core engine. The Legacy Protocol is the Kairos-like operating loop that sits on top of that engine and decides when to use it.
+
+The simplest way to think about it:
+
+Memory spine + child runtime = how the system answers safely
+Legacy Protocol = how the system decides what to pay attention to, what to do next, and when to act at all
+The spec for that is in LEGACY_SUPERVISOR_ARCHITECTURE_SPEC.md.
+
+Layman’s version
+
+If the core architecture is a brain with memory, the Legacy Protocol is the executive system around it.
+
+It does things like:
+
+notice events
+decide whether something matters
+decide whether to act now, later, or not at all
+launch a bounded child session to handle one task
+review the result
+store what was learned
+schedule cleanup or reflection later
+So the Kairos-like part is not “a different memory system.”
+It is the proactive coordinator.
+
+How it works in practice
+
+Something happens.
+Examples:
+the user says something important
+the user corrects a fact
+memory starts conflicting
+a task is pending
+a scheduled Dream pass is due
+The protocol turns that into an event.
+That is the ingest layer in legacy_event_ingest.py.
+It checks policy gates.
+Basically:
+is this safe?
+is this allowed?
+is this worth doing?
+are we on cooldown?
+does this need approval?
+That lives in legacy_policy.py.
+
+If it passes, it builds a plan.
+Not a giant plan, just a bounded proposal like:
+refresh memory
+run a follow-up clarification
+resolve a conflict
+schedule Dream
+ask for approval before acting
+That is legacy_planner.py.
+
+It executes through the broker.
+The broker opens a disposable child session with only the memory/tools it should have, then runs the task.
+That is legacy_broker.py and legacy_runtime_bridge.py.
+
+It reviews and commits.
+If the result is good, the parent keeps the useful parts.
+If not, it suppresses or stages them.
+That is legacy_commit.py.
+
+Later, Dream consolidates.
+Dream is the slow maintenance process, not the live decision-maker.
+That is legacy_dream_service.py and legacy_scheduler.py.
+
+So what makes it Kairos-like?
+
+The Kairos-like part is:
+
+time-aware behavior
+event-driven behavior
+proactive behavior
+delayed consolidation
+bounded autonomous follow-up
+In other words, the system is not just waiting for one prompt and answering it. It is maintaining continuity and deciding when action is justified.
+
+What is already real vs still aspirational
+
+Already real:
+
+supervisor skeleton
+event ingest
+policy gates
+planner
+broker
+commit layer
+audit state
+Dream scheduling
+parent-owned conflict-aware memory resolution
+Those live in:
+
+legacy_supervisor.py
+legacy_audit.py
+Still early / not fully Kairos yet:
+
+richer triggers
+stronger approval workflow
+better long-horizon scheduling
+better failure typing
+smarter proactive task choice
+more robust unresolved-conflict handling
+So right now, Legacy Protocol is partially implemented as a real supervisor, but it is not yet the full always-on Kairos-grade system.
+
+Short version
+
+Legacy Protocol is the outer control loop.
+
+It sits above the memory architecture and says:
+
+what matters
+what to do
+when to do it
+what the child is allowed to see
+what should be remembered afterward
+That is the actual Kairos-like direction.
+
+If you want, I can write you a one-page “Legacy stack map” in plain English:
+Memory Spine -> Child Runtime -> Supervisor -> Dream -> Audit -> Scheduler.
+
+

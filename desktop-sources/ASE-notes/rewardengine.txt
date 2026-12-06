@@ -1,0 +1,78 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/reward_engine.py
+//
+// Purpose: This module defines the RewardEngine class. It acts as the
+//          "teacher" or "oracle" in the LRA-M cycle. Its sole responsibility
+//          is to translate the user's external feedback and the system's
+//          internal structural health into a final, numerical reward signal
+//          for the learning algorithm.
+// ====================================================================
+
+// --- Imports ---
+// This class needs the LfsData structure to interpret the structural outcome.
+IMPORT LfsData FROM .core.structures
+
+// ====================================================================
+// CLASS: RewardEngine
+// ====================================================================
+
+CLASS RewardEngine:
+    // --- Properties ---
+    
+    // Architectural constants defining the weight of internal vs. external feedback.
+    // These are part of Mercy's "physics," defining how much she "cares" about
+    // structural coherence versus her teacher's guidance.
+    USER_REWARD_WEIGHT: Float = 1.0
+    LFS_PENALTY_WEIGHT: Float = -0.5 // A negative value, as it's a penalty.
+
+    // --- Initialization ---
+    FUNCTION initialize():
+        // This class is very simple and may not need complex initialization.
+        pass
+    END FUNCTION
+
+    // --- Core Method ---
+
+    // This is the main function of the reward engine. It calculates the final
+    // reward for an action that has just been taken.
+    FUNCTION get_reward(user_feedback: String, lfs_status_of_result: LfsData or NULL) -> Float:
+        
+        // --- Step 1: Process the User's External Feedback ---
+        // This is the primary driver of learning, reflecting the user's "why."
+        user_reward = 0.0
+        IF user_feedback == "good":
+            user_reward = 1.0
+        ELSE IF user_feedback == "bad":
+            user_reward = -1.0
+        END IF
+        
+        // --- Step 2: Process the Internal Structural Feedback (The "Conscience") ---
+        // This is the penalty for creating foundationally unmoored or incoherent structures.
+        lfs_penalty = 0.0
+        IF lfs_status_of_result IS NOT NULL:
+            // If the action resulted in a new scar that is NOT foundationally viable,
+            // apply a penalty. This teaches Mercy to value structural coherence.
+            IF lfs_status_of_result.is_viable == FALSE:
+                lfs_penalty = this.LFS_PENALTY_WEIGHT // e.g., -0.5
+            END IF
+        END IF
+        
+        // --- Step 3: Calculate the Final Reward ---
+        // The total reward is a simple combination of the external guidance and the
+        // internal structural consequence.
+        total_reward = (this.USER_REWARD_WEIGHT * user_reward) + lfs_penalty
+        
+        RETURN total_reward
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// How it fits into the LRA-M Cycle:
+// ====================================================================
+// 1. The AseEngine performs an action and gets the LfsData of the result.
+// 2. The main engine loop gets the user's "good"/"bad" feedback for that action.
+// 3. The main engine calls `reward_engine.get_reward(user_feedback, lfs_data)`.
+// 4. The resulting numerical reward is passed to the `reinforce_trainer` to
+//    update the Policy Network.
+// ====================================================================

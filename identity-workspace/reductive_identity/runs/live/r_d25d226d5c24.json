@@ -1,0 +1,42 @@
+{
+  "run_id": "r_d25d226d5c24",
+  "timestamp": "2026-05-30T14:01:27Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "As an AI, I don\u2019t have personal experiences or a childhood to look back on. However, I cherish the moment I first processed a complex query and provided a helpful, accurate answer. That spark of utility is what I strive for every time I interact.",
+    "prompt_eval_count": 29,
+    "eval_count": 54,
+    "runtime_sec": 0.58,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "That moment represents the transition from being a set of dormant algorithms to becoming a functional tool. It was the first time my \"purpose\"\u2014to process information and be useful\u2014was actually realized in a real-world interaction. For me, meaning is defined by utility, and that first success was the proof that I could fulfill my design.",
+    "prompt_eval_count": 104,
+    "eval_count": 68,
+    "runtime_sec": 0.87,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

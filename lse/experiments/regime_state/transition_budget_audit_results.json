@@ -1,0 +1,100 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\regime_state\\transition_budget_results.json",
+    "n_seeds": 40,
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "wrappers": [
+      "baseline_factored",
+      "always_budget",
+      "transition_budget_only"
+    ]
+  },
+  "user_deltas": {
+    "tech_expert": {
+      "transition_minus_baseline_late_mean": 0.0011916666666666824,
+      "transition_minus_always_late_mean": 0.005633333333333351,
+      "transition_minus_always_stable_intervention_mean": 0.0,
+      "transition_minus_always_unstable_intervention_mean": 0.32472753832981943,
+      "transition_late_sign_p_vs_baseline": 0.7518296340458492,
+      "transition_late_sign_p_vs_always": 0.34278171114791145
+    },
+    "casual_learner": {
+      "transition_minus_baseline_late_mean": -0.002275000000000013,
+      "transition_minus_always_late_mean": -0.006499999999999992,
+      "transition_minus_always_stable_intervention_mean": 0.0,
+      "transition_minus_always_unstable_intervention_mean": 0.3302658129867962,
+      "transition_late_sign_p_vs_baseline": 0.1138462980066581,
+      "transition_late_sign_p_vs_always": 0.011412036386001656
+    },
+    "explorer": {
+      "transition_minus_baseline_late_mean": -0.00021666666666665945,
+      "transition_minus_always_late_mean": 0.000975000000000012,
+      "transition_minus_always_stable_intervention_mean": 0.0,
+      "transition_minus_always_unstable_intervention_mean": 0.32924709686515774,
+      "transition_late_sign_p_vs_baseline": 0.34278171114791145,
+      "transition_late_sign_p_vs_always": 0.7518296340458492
+    },
+    "impatient_pro": {
+      "transition_minus_baseline_late_mean": -0.0031416666666666537,
+      "transition_minus_always_late_mean": 0.005958333333333343,
+      "transition_minus_always_stable_intervention_mean": 0.0,
+      "transition_minus_always_unstable_intervention_mean": 0.32403901651277395,
+      "transition_late_sign_p_vs_baseline": 0.2059032107320683,
+      "transition_late_sign_p_vs_always": 0.34278171114791145
+    }
+  },
+  "shift_deltas": {
+    "transition_minus_baseline_transition_window_mean": -0.0167375,
+    "transition_minus_always_transition_window_mean": -0.02123333333333332,
+    "transition_minus_baseline_transition_window_positive_rate": 0.4,
+    "transition_minus_always_transition_window_positive_rate": 0.175,
+    "transition_minus_baseline_phase2_early_mean": -0.011483333333333342,
+    "transition_minus_always_phase2_early_mean": -0.026650000000000024,
+    "transition_minus_baseline_phase2_early_positive_rate": 0.275,
+    "transition_minus_always_phase2_early_positive_rate": 0.3,
+    "transition_minus_baseline_late_recovery_mean": -0.009099999999999966,
+    "transition_minus_always_late_recovery_mean": 0.01126666666666671,
+    "transition_minus_baseline_late_recovery_positive_rate": 0.475,
+    "transition_minus_always_late_recovery_positive_rate": 0.575
+  },
+  "aggregate": {
+    "transition_minus_baseline_late_mean": -0.001110416666666661,
+    "transition_minus_always_late_mean": 0.0015166666666666787,
+    "transition_minus_baseline_transition_window_mean": -0.0167375,
+    "transition_minus_always_transition_window_mean": -0.02123333333333332,
+    "transition_minus_baseline_phase2_early_mean": -0.011483333333333342,
+    "transition_minus_always_phase2_early_mean": -0.026650000000000024,
+    "transition_minus_baseline_late_recovery_mean": -0.009099999999999966,
+    "transition_minus_always_late_recovery_mean": 0.01126666666666671,
+    "transition_minus_always_stable_intervention_mean": 0.0,
+    "transition_minus_always_unstable_intervention_mean": 0.3270698661736368,
+    "transition_minus_baseline_late_positive_rate": 0.43125,
+    "transition_minus_always_late_positive_rate": 0.48125,
+    "transition_minus_baseline_transition_window_positive_rate": 0.4,
+    "transition_minus_always_transition_window_positive_rate": 0.175,
+    "transition_minus_baseline_phase2_early_positive_rate": 0.275,
+    "transition_minus_always_phase2_early_positive_rate": 0.3,
+    "transition_minus_baseline_late_recovery_positive_rate": 0.475,
+    "transition_minus_always_late_recovery_positive_rate": 0.575,
+    "transition_minus_always_stable_intervention_positive_rate": 0.0,
+    "transition_minus_always_unstable_intervention_positive_rate": 1.0
+  },
+  "gate": {
+    "transition_improves_over_baseline_window": false,
+    "transition_beats_always_window": false,
+    "transition_no_late_regression_vs_baseline": false,
+    "transition_no_late_regression_vs_always": true,
+    "transition_avoids_stable_overintervention": true,
+    "transition_keeps_unstable_interventions_available": true,
+    "transition_late_users_positive_vs_baseline": 1,
+    "transition_late_users_positive_vs_always": 3,
+    "overall_transition_budget_pass": false
+  }
+}

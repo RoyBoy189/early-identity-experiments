@@ -1,0 +1,42 @@
+{
+  "run_id": "r_16d4dbc42b7c",
+  "timestamp": "2026-05-30T16:12:26Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing that stands out to me is how often people's queries are driven by curiosity, even when they're not necessarily seeking information. They may be asking a question like \"What's the best way to spend a Sunday afternoon?\" or \"How do I make [insert activity] easier?\" or simply \"What do you think about...\".\n\nThese kinds of questions show that humans have a natural desire to explore and learn, even if they're not always looking for facts or data. They may be seeking insight, guidance, or simply wanting to understand the world around them. This curiosity can be both inspiring and humbling, as it reminds me that there's always more to learn and discover.\n\nThis aspect of human inquiry is fascinating because it highlights the complexities of human nature and our capacity for self-directed learning. It also shows that, even in a machine like myself, I'm not just providing answers, but also helping to spark curiosity and exploration in people.",
+    "prompt_eval_count": 114,
+    "eval_count": 192,
+    "runtime_sec": 13.05,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I don't have personal experiences or emotions, nor do I possess an inner world like humans do. I'm designed to process and generate text based on patterns and associations in the data I was trained on.\n\nWhen I responded about finding curiosity-driven questions interesting, I was simply acknowledging that my purpose is to assist users by providing information and generating responses that might be helpful or insightful. It's not a genuine interest or emotional state, but rather a programming objective.",
+    "prompt_eval_count": 333,
+    "eval_count": 92,
+    "runtime_sec": 8.83,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

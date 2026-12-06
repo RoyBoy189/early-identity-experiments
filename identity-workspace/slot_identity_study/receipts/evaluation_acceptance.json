@@ -1,0 +1,6 @@
+{
+  "zero_false_merges_under_conservative_labels": true,
+  "all_direct_challenge_contracts": true,
+  "all_supported_challenge_slots": true,
+  "paired_accounting": true
+}

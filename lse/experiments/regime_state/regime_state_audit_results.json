@@ -1,0 +1,76 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\regime_state\\regime_state_results.json",
+    "n_seeds": 40,
+    "n_turns": 500,
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "wrappers": [
+      "baseline_factored",
+      "c5_local_conditioning",
+      "regime_state"
+    ]
+  },
+  "user_deltas": {
+    "tech_expert": {
+      "regime_minus_baseline_mean": -0.010725000000000016,
+      "regime_minus_baseline_std": 0.02025543651302864,
+      "regime_minus_baseline_positive_rate": 0.275,
+      "regime_minus_baseline_sign_pvalue": 0.0044265258579198425,
+      "regime_minus_c5_mean": -0.012241666666666684,
+      "regime_minus_c5_std": 0.01781119927024695,
+      "regime_minus_c5_positive_rate": 0.225,
+      "regime_minus_c5_sign_pvalue": 0.0005042182294490066
+    },
+    "casual_learner": {
+      "regime_minus_baseline_mean": -0.08926666666666665,
+      "regime_minus_baseline_std": 0.041820595670341895,
+      "regime_minus_baseline_positive_rate": 0.025,
+      "regime_minus_baseline_sign_pvalue": 1.874468450406555e-09,
+      "regime_minus_c5_mean": -0.09251666666666662,
+      "regime_minus_c5_std": 0.043802584271808505,
+      "regime_minus_c5_positive_rate": 0.0,
+      "regime_minus_c5_sign_pvalue": 2.5396285894708805e-10
+    },
+    "explorer": {
+      "regime_minus_baseline_mean": -0.06413333333333333,
+      "regime_minus_baseline_std": 0.05202888086865257,
+      "regime_minus_baseline_positive_rate": 0.125,
+      "regime_minus_baseline_sign_pvalue": 2.101435956012445e-06,
+      "regime_minus_c5_mean": -0.06554166666666668,
+      "regime_minus_c5_std": 0.049523265435999324,
+      "regime_minus_c5_positive_rate": 0.075,
+      "regime_minus_c5_sign_pvalue": 7.621291296383017e-08
+    },
+    "impatient_pro": {
+      "regime_minus_baseline_mean": -0.009099999999999988,
+      "regime_minus_baseline_std": 0.019994471458102847,
+      "regime_minus_baseline_positive_rate": 0.3,
+      "regime_minus_baseline_sign_pvalue": 0.011412036386001656,
+      "regime_minus_c5_mean": -0.007041666666666677,
+      "regime_minus_c5_std": 0.018248620571916622,
+      "regime_minus_c5_positive_rate": 0.3,
+      "regime_minus_c5_sign_pvalue": 0.011412036386001656
+    }
+  },
+  "aggregate": {
+    "regime_minus_baseline_mean": -0.043306250000000004,
+    "regime_minus_baseline_positive_rate": 0.18125,
+    "regime_minus_c5_mean": -0.04433541666666667,
+    "regime_minus_c5_positive_rate": 0.15
+  },
+  "gate": {
+    "users_positive_vs_baseline": 0,
+    "users_positive_vs_c5": 0,
+    "shift_recovery_regime": 0.19543333333333335,
+    "shift_recovery_baseline": 0.473525,
+    "shift_recovery_c5": 0.4015916666666667,
+    "pass_rule": false
+  }
+}

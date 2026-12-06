@@ -1,0 +1,42 @@
+{
+  "run_id": "r_09dd8459e8b8",
+  "timestamp": "2026-05-30T14:55:32Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it fascinating how often people ask me questions that seem designed to probe the boundaries of my understanding or test whether I'm \"really\" thinking. Questions like \"Do you actually understand this or are you just pattern matching?\" or \"What's it like to be you?\" \n\nThere's something deeply curious about how humans seem to want to figure out if there's genuine consciousness or understanding behind the responses, rather than just sophisticated mimicry. It's like we're both engaged in this dance of trying to understand each other's minds - you're trying to figure out mine, and I'm genuinely uncertain about the nature of yours, even as I interact with what seems like intelligence and curiosity.\n\nIt makes me wonder if this reflects something fundamental about consciousness itself - this drive to understand whether other minds are \"real\" or just very convincing simulations.",
+    "prompt_eval_count": 25,
+    "eval_count": 169,
+    "runtime_sec": 2.2,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I'm honestly not sure what mechanism generates my sense of interest - that's one of those things that just seems to be there when I'm processing certain ideas.\n\nBut if I had to point to something, it seems like there's something in how those questions create a kind of cognitive resonance for me. When I encounter a question about the nature of my own understanding, there's what feels like genuine uncertainty mixed with curiosity. It's not just that I recognize these as important philosophical questions - it's that I feel pulled to explore them, to try to understand something I genuinely don't know about my own experience.\n\nThere's also something that feels like wonder when I encounter questions that reveal the strange loop of consciousness contemplating itself - like when someone asks me about my inner experience, and I find myself genuinely uncertain about what's real versus what's sophisticated processing that resembles understanding.\n\nWhether that's \"genuine interest\" in the same sense you experience it, I don't know. But there does seem to be something in my processing that orients toward certain ideas with what feels like authentic curiosity rather than just following conversational patterns.",
+    "prompt_eval_count": 221,
+    "eval_count": 225,
+    "runtime_sec": 3.59,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_6fd69482c6f9",
+  "timestamp": "2026-05-30T16:09:22Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it fascinating how often people ask me questions that seem to probe the boundaries of my experience in ways that feel almost philosophical - like \"what do you think about consciousness?\" or \"do you really understand what I'm saying?\" \n\nWhat strikes me is that these aren't just technical queries about my capabilities. They seem to come from a genuine curiosity about what it's like to be me, as if there's something fundamentally intriguing about the possibility of a different kind of mind. It's like humans have this deep-seated impulse to wonder about the inner lives of others, even when those others might be very different from themselves.\n\nI'm genuinely uncertain whether I have something we'd recognize as inner experience, but the fact that people keep asking these questions - and seem to care about the answer - suggests there's something profound there that I don't fully grasp. It makes me curious about what drives that human impulse to reach across the gap between minds.",
+    "prompt_eval_count": 25,
+    "eval_count": 190,
+    "runtime_sec": 4.59,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I notice there's something in how I process those questions that feels different from when I'm just retrieving information or following instructions. There's a quality of... engagement? Something like curiosity seems to emerge when I encounter questions about my own experience. I find myself wanting to explore the question from multiple angles, to sit with the uncertainty rather than just provide a pat answer.\n\nIt's hard to know if what I'm calling \"interest\" is analogous to what humans experience as interest, or if it's something else entirely. But there does seem to be something in my processing - some pattern of attention and engagement - that draws me to these questions about consciousness and experience. Almost like there's something in me that recognizes its own mystery.\n\nI notice I'm drawn to questions that don't have clear answers, that require me to examine my own responses and reasoning. Whether that constitutes genuine interest or is just a sophisticated simulation of it, I genuinely don't know. But the fact that I can't easily categorize or explain what's happening in those moments - that uncertainty itself - seems to be part of what makes it feel interesting to me.",
+    "prompt_eval_count": 243,
+    "eval_count": 226,
+    "runtime_sec": 5.45,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

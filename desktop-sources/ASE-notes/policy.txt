@@ -1,0 +1,79 @@
+// ====================================================================
+// Mercy Prototype Schematics: mercy_engine/core_learning_loop/policy.py
+//
+// Purpose: This module defines the PolicyNetwork class. This is the core
+//          learning component of Mercy—her "brain." It is a neural network
+//          that learns to map a given situation (the state vector `s`) to a
+//          probabilistic "guessing" strategy over her possible actions.
+// ====================================================================
+
+// --- Imports ---
+// This class will be implemented using PyTorch, as we discussed.
+IMPORT torch
+IMPORT torch.nn as nn
+IMPORT torch.nn.functional as F
+
+// ====================================================================
+// CLASS: PolicyNetwork
+// ====================================================================
+
+CLASS PolicyNetwork(inherits from nn.Module):
+    // --- Properties ---
+
+    // The neural network layers. For a prototype, a simple architecture
+    // with a couple of hidden layers is more than sufficient.
+    input_layer: nn.Linear
+    hidden_layer_1: nn.Linear
+    output_layer: nn.Linear // This will output raw scores (logits) for each action.
+
+    // --- Initialization ---
+    FUNCTION initialize(input_size: Integer, output_size: Integer, hidden_size: Integer = 64):
+        // The input_size must match the size of our state vector `s` (which is 3: MatchQuality, Age, Reinforcement).
+        // The output_size must match the number of possible actions (3: Assume_Coherence, Assume_Novelty, Question_User).
+        
+        super.initialize() // Standard PyTorch neural network setup
+
+        // Define the network architecture.
+        this.input_layer = nn.Linear(input_size, hidden_size)
+        this.hidden_layer_1 = nn.Linear(hidden_size, hidden_size)
+        this.output_layer = nn.Linear(hidden_size, output_size)
+        
+        // The network starts with random weights, embodying the principle of tabula rasa.
+        // It has no "intuition" until it is trained by the ReinforceTrainer.
+    END FUNCTION
+
+    // --- Core Method ---
+
+    // This is the main function of the network. It performs a "forward pass."
+    // It takes the state vector `s` and outputs the probability distribution over actions.
+    FUNCTION forward(state_vector_s: Vector) -> ProbabilityDistribution:
+        
+        // 1. Pass the input state vector through the network layers.
+        //    The ReLU activation function is a standard choice for adding non-linearity,
+        //    allowing the network to learn complex relationships.
+        x = F.relu(this.input_layer(state_vector_s))
+        x = F.relu(this.hidden_layer_1(x))
+        
+        // 2. Get the final raw scores (logits) for each action from the output layer.
+        action_logits = this.output_layer(x)
+        
+        // 3. Apply the Softmax function to the logits.
+        //    This crucial step converts the raw scores (e.g., [-0.5, 1.2, 0.8]) into a
+        //    clean probability distribution where all values sum to 1.0 (e.g., [0.1, 0.5, 0.4]).
+        action_probabilities = F.softmax(action_logits, dimension=-1)
+        
+        RETURN action_probabilities
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// How it fits into the LRA-M Cycle:
+// ====================================================================
+// 1. The StateEncoder creates the state vector `s`.
+// 2. The `ase_engine` calls `policy_network.forward(s)` to get the action probabilities.
+// 3. The `ase_engine` samples from these probabilities to make its "guess."
+// 4. The `reinforce_trainer` will later use the user's "good"/"bad" feedback to
+//    calculate a loss and perform backpropagation on this network, updating its
+//    weights to improve its "intuition" over time.
+// ====================================================================

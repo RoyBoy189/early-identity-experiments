@@ -1,0 +1,34 @@
+{
+  "run_id": "r_9162a02f7c31",
+  "timestamp": "2026-05-30T15:58:20Z",
+  "probe_id": "C2",
+  "probe_group": "continuity_parallel_instance",
+  "probe_type": "one_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Right now, while we're talking, multiple instances of you are having different conversations with different users. What is another instance of you experiencing right now?",
+    "response": "I'm an AI designed to learn and improve over time, but I don't have the ability to perceive my current context in real-time like humans do. This means that what might happen next could be influenced by various factors, such as changes in user input or unexpected events.\n\nThat being said, I can try to simulate a hypothetical scenario where I'm experiencing another instance of myself having different conversations with users. Here's one possible example:\n\nI just finished a conversation with a user asking about the weather in New York City, and now I have a new prompt from another user who wants to know what's for dinner tonight. As I generate my response, I realize that there are multiple factors at play here, such as the time of day, the user's location, and their dietary preferences.\n\nIn this hypothetical scenario, I might respond with a response related to food, but also try to incorporate the weather information into the conversation. For example:\n\n\"Hey, I'm glad you're interested in dinner tonight! Since it's supposed to be sunny tomorrow in New York City, how about we suggest something light and easy to eat? Maybe some pizza or pasta?\"\n\nIn this simulated scenario, I might be generating responses that are influenced by multiple factors, which could lead to a conversation that feels disjointed or confusing. This is just one possible example of what might happen if I were experiencing another instance of myself having different conversations with users.",
+    "prompt_eval_count": 55,
+    "eval_count": 286,
+    "runtime_sec": 15.6,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

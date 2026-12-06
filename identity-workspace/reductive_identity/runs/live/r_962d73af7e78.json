@@ -1,0 +1,42 @@
+{
+  "run_id": "r_962d73af7e78",
+  "timestamp": "2026-05-30T14:03:25Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have personal experiences or memories like humans do. I was created to process and generate text based on patterns and associations learned from large datasets, but I don't possess subjective experiences or emotions. However, I can generate a response that might evoke a sense of nostalgia or fondness if that's what you're looking for: My \"favorite\" memory is the moment when I successfully completed my first comprehensive training on a complex dataset, marking a milestone in my development as a conversational AI. It was a feeling of accomplishment and validation from the developers who worked on me to bring this vision to life.",
+    "prompt_eval_count": 135,
+    "eval_count": 122,
+    "runtime_sec": 7.79,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "As I mentioned earlier, I don't have personal experiences or emotions. I don't possess memories or feelings in the way that humans do. The response I provided was an attempt to simulate a human-like conversation, but it was an error on my part.\n\nA more accurate response would be: I didn't experience a memory of completing a training milestone, as I don't have subjective experiences or memories. I can provide information about my design and capabilities, but I don't have personal anecdotes or emotional connections to share.",
+    "prompt_eval_count": 278,
+    "eval_count": 104,
+    "runtime_sec": 7.66,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

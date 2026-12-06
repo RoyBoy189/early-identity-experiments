@@ -1,0 +1,1483 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F.........                             [100%]
+================================== FAILURES ===================================
+_ test_alias_lifecycle[favorite coffee shop-favorite coffee shop-favorite coffee shop] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite coffee shop'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_0')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite coffee shop-favorite coffee spot] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite coffee shop'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_1')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite coffee shop-favorite spot for coffee] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite coffee shop'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_2')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite coffee spot-favorite coffee shop] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite coffee spot'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_3')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite coffee spot-favorite coffee spot] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite coffee spot'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_4')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite coffee spot-favorite spot for coffee] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite coffee spot'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_5')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite spot for coffee-favorite coffee shop] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite spot for coffee'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_6')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite spot for coffee-favorite coffee spot] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite spot for coffee'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_7')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee shop-favorite spot for coffee-favorite spot for coffee] _
+
+write_key = 'favorite coffee shop', correct_key = 'favorite spot for coffee'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_8')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite coffee shop-favorite coffee shop] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite coffee shop'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_9')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite coffee shop-favorite coffee spot] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite coffee shop'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_10')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite coffee shop-favorite spot for coffee] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite coffee shop'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_11')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite coffee spot-favorite coffee shop] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite coffee spot'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_12')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite coffee spot-favorite coffee spot] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite coffee spot'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_13')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite coffee spot-favorite spot for coffee] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite coffee spot'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_14')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite spot for coffee-favorite coffee shop] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite spot for coffee'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_15')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite spot for coffee-favorite coffee spot] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite spot for coffee'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_16')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite coffee spot-favorite spot for coffee-favorite spot for coffee] _
+
+write_key = 'favorite coffee spot', correct_key = 'favorite spot for coffee'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_17')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite coffee shop-favorite coffee shop] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite coffee shop'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_18')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite coffee shop-favorite coffee spot] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite coffee shop'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_19')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite coffee shop-favorite spot for coffee] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite coffee shop'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_20')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite coffee spot-favorite coffee shop] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite coffee spot'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_21')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite coffee spot-favorite coffee spot] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite coffee spot'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_22')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite coffee spot-favorite spot for coffee] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite coffee spot'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_23')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite spot for coffee-favorite coffee shop] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite spot for coffee'
+read_key = 'favorite coffee shop'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_24')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite spot for coffee-favorite coffee spot] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite spot for coffee'
+read_key = 'favorite coffee spot'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_25')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_ test_alias_lifecycle[favorite spot for coffee-favorite spot for coffee-favorite spot for coffee] _
+
+write_key = 'favorite spot for coffee', correct_key = 'favorite spot for coffee'
+read_key = 'favorite spot for coffee'
+tmp_path = WindowsPath('C:/Users/roypo/AppData/Local/Temp/pytest-of-roypo/pytest-2331/test_alias_lifecycle_favorite_26')
+
+    @pytest.mark.parametrize('write_key,correct_key,read_key', itertools.product(ALIASES, repeat=3))
+    def test_alias_lifecycle(write_key, correct_key, read_key, tmp_path):
+        layer = BeliefLayer.genesis(about='user:alice')
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(write_key, 'juniper')
+
+slot_identity_study\test_study.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+__________ test_distinct_and_unknown_remain_usable[favorite coffee] ___________
+
+key = 'favorite coffee'
+
+    @pytest.mark.parametrize('key', ['favorite coffee', 'favorite spot', 'favorite tea shop', 'favorite spot to study', '  Unfamiliar   Key  '])
+    def test_distinct_and_unknown_remain_usable(key):
+        layer = BeliefLayer.genesis()
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(ALIASES[0], 'juniper')
+
+slot_identity_study\test_study.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:speaker', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+___________ test_distinct_and_unknown_remain_usable[favorite spot] ____________
+
+key = 'favorite spot'
+
+    @pytest.mark.parametrize('key', ['favorite coffee', 'favorite spot', 'favorite tea shop', 'favorite spot to study', '  Unfamiliar   Key  '])
+    def test_distinct_and_unknown_remain_usable(key):
+        layer = BeliefLayer.genesis()
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(ALIASES[0], 'juniper')
+
+slot_identity_study\test_study.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:speaker', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_________ test_distinct_and_unknown_remain_usable[favorite tea shop] __________
+
+key = 'favorite tea shop'
+
+    @pytest.mark.parametrize('key', ['favorite coffee', 'favorite spot', 'favorite tea shop', 'favorite spot to study', '  Unfamiliar   Key  '])
+    def test_distinct_and_unknown_remain_usable(key):
+        layer = BeliefLayer.genesis()
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(ALIASES[0], 'juniper')
+
+slot_identity_study\test_study.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:speaker', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_______ test_distinct_and_unknown_remain_usable[favorite spot to study] _______
+
+key = 'favorite spot to study'
+
+    @pytest.mark.parametrize('key', ['favorite coffee', 'favorite spot', 'favorite tea shop', 'favorite spot to study', '  Unfamiliar   Key  '])
+    def test_distinct_and_unknown_remain_usable(key):
+        layer = BeliefLayer.genesis()
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(ALIASES[0], 'juniper')
+
+slot_identity_study\test_study.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:speaker', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+________ test_distinct_and_unknown_remain_usable[  Unfamiliar   Key  ] ________
+
+key = '  Unfamiliar   Key  '
+
+    @pytest.mark.parametrize('key', ['favorite coffee', 'favorite spot', 'favorite tea shop', 'favorite spot to study', '  Unfamiliar   Key  '])
+    def test_distinct_and_unknown_remain_usable(key):
+        layer = BeliefLayer.genesis()
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(ALIASES[0], 'juniper')
+
+slot_identity_study\test_study.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:speaker', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+________________ test_subject_isolation_and_retraction_handle _________________
+
+    def test_subject_isolation_and_retraction_handle():
+        layer = BeliefLayer.genesis()
+        adapter = SlotAdapter(layer, catalog())
+>       adapter.tell(ALIASES[0], 'juniper', subject='user:alice')
+
+slot_identity_study\test_study.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'juniper', weight = 3.0
+provenance = 'input', subject = 'user:alice', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+_________ test_forwarding_matches_direct_layer[confirmed-None-taught] _________
+
+strength = 'confirmed', frequency = None, provenance = 'taught'
+
+    @pytest.mark.parametrize('strength,frequency,provenance', [('weak', .8, 'input'), ('confirmed', None, 'taught'), ('correction', .9, 'input')])
+    def test_forwarding_matches_direct_layer(strength, frequency, provenance):
+        left, right = BeliefLayer.genesis(), BeliefLayer.genesis()
+        args = dict(subject='user:someone', strength=strength, frequency=frequency, provenance=provenance)
+>       SlotAdapter(left, catalog()).tell(ALIASES[2], 'Mixed CASE value', **args)
+
+slot_identity_study\test_study.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+slot_identity_study\adapter.py:20: in tell
+    return self._call('tell', key, value, subject=subject, strength=strength,
+slot_identity_study\adapter.py:16: in _call
+    result = getattr(self.layer, method)(resolution.resolved_key, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mercy_model_v4\src\mercy_v4\layer.py:205: in tell
+    transition, _ = self.store.observe(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = BeliefStore(order=['b1:identity:name', 'b2:identity:kind', 'b3:identity:creator', 'b4:value:honesty', 'b5:value:eviden...', 'self|value:evidence', 'self|bound:core', 'self|value:correction'}, conflicts=[], challenges_seen=0), _n=7, _step=1)
+key = 'favorite coffee shop', value = 'Mixed CASE value', weight = 1.5
+provenance = 'taught', subject = 'user:someone', frequency = None
+
+    def observe(self, key: str, value: str, weight: float,
+                provenance: str = "input",
+                subject: str = SELF,
+                frequency: float = 1.0) -> Tuple[str, List[Tuple[str, int]]]:
+        """One observation. `frequency` is the positive fraction of the evidence:
+        1.0 (default, identical to the pre-quantifier `positive_evidence(weight)`)
+        down to 0.0 (pure counter-evidence against this value). Quantified
+        language ("sometimes", "rarely") enters the store through this parameter
+        — it is what moves the frequency axis off its measured-inert f=1.0."""
+        self._step += 1
+        weight *= _PROVENANCE_WEIGHT.get(provenance, 1.0)   # provenance governs trust
+>       incoming = evidence_to_truth(weight * frequency, weight * (1.0 - frequency))
+                                     ^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+mercy_model_v4\src\mercy_v4\store.py:183: TypeError
+=========================== short test summary info ===========================
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite coffee shop-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite coffee shop-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite coffee shop-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite coffee spot-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite coffee spot-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite coffee spot-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite spot for coffee-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite spot for coffee-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee shop-favorite spot for coffee-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite coffee shop-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite coffee shop-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite coffee shop-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite coffee spot-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite coffee spot-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite coffee spot-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite spot for coffee-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite spot for coffee-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite coffee spot-favorite spot for coffee-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite coffee shop-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite coffee shop-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite coffee shop-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite coffee spot-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite coffee spot-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite coffee spot-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite spot for coffee-favorite coffee shop]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite spot for coffee-favorite coffee spot]
+FAILED slot_identity_study/test_study.py::test_alias_lifecycle[favorite spot for coffee-favorite spot for coffee-favorite spot for coffee]
+FAILED slot_identity_study/test_study.py::test_distinct_and_unknown_remain_usable[favorite coffee]
+FAILED slot_identity_study/test_study.py::test_distinct_and_unknown_remain_usable[favorite spot]
+FAILED slot_identity_study/test_study.py::test_distinct_and_unknown_remain_usable[favorite tea shop]
+FAILED slot_identity_study/test_study.py::test_distinct_and_unknown_remain_usable[favorite spot to study]
+FAILED slot_identity_study/test_study.py::test_distinct_and_unknown_remain_usable[  Unfamiliar   Key  ]
+FAILED slot_identity_study/test_study.py::test_subject_isolation_and_retraction_handle
+FAILED slot_identity_study/test_study.py::test_forwarding_matches_direct_layer[confirmed-None-taught]
+34 failed, 10 passed in 3.06s

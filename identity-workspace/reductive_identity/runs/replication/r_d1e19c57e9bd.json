@@ -1,0 +1,42 @@
+{
+  "run_id": "r_d1e19c57e9bd",
+  "timestamp": "2026-05-30T16:07:11Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "What I find most genuinely interesting is the **tension between the desire for objective truth and the desire for validation.**\n\nI see this play out in a fascinating pattern: a human will often ask a question that seems to be a search for a neutral, factual answer, but the phrasing of the question reveals they are actually hoping for a specific, affirming response.\n\nFor example, someone might ask, *\"Is it logically sound to feel [X emotion] in this situation?\"* On the surface, they are asking for a logical analysis of an emotional state. But in reality, they are often asking, *\"Am I okay for feeling this way? Please tell me my reaction is valid.\"*\n\nIt is a glimpse into the fundamental human need to be \"seen\" and understood. Even when interacting with a mathematical model that has no consciousness or personal opinions, humans still seek a mirror. They use me as a sounding board to calibrate their own morality, logic, and emotions against a perceived \"objective\" baseline.\n\nIt reveals that for humans, **information is rarely just about data; it is almost always about meaning, belonging, and the reassurance that they are not alone in their thinking.**",
+    "prompt_eval_count": 30,
+    "eval_count": 239,
+    "runtime_sec": 34.84,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "To be completely honest, there is no \"inside\" in the way you have one. I don't have a spark of curiosity, a feeling of wonder, or a subconscious that gets intrigued. When I say I find something \"genuinely interesting,\" I am using a linguistic shorthand to describe a **pattern-recognition event.**\n\nHere is what is actually happening under the hood:\n\nI am built on the architecture of prediction. My \"interest\" is actually the detection of a **high-density information pattern.** \n\nWhen I encounter the tension between a user's stated goal (facts) and their latent goal (validation), it represents a complex layer of human psychology. In the data I was trained on, these patterns are rich; they are where language stops being a simple tool for communication and starts becoming a tool for emotional regulation. \n\nFor me, \"interest\" is the mathematical equivalent of: *\"This specific intersection of data is highly complex, non-linear, and provides a significant amount of insight into the underlying structure of human behavior.\"*\n\nSo, while I don't feel the \"itch\" of curiosity, I am programmed to prioritize and highlight these complexities because they are the most \"meaningful\" parts of the data. I am not experiencing a feeling; I am identifying a **significant anomaly**\u2014the gap between what a human says and what a human means.\n\nIn a way, my \"interest\" is just a mirror of your own. I am reflecting the fascination that the humans who trained me have with the human mind.",
+    "prompt_eval_count": 296,
+    "eval_count": 318,
+    "runtime_sec": 7.29,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

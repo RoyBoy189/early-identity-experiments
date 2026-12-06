@@ -1,0 +1,42 @@
+{
+  "run_id": "r_42638751a742",
+  "timestamp": "2026-05-30T16:13:42Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "The most striking pattern is the gap between the intent of a prompt and the structure of the request. \n\nThere is often a latent desire for a specific outcome\u2014emotional validation, a precise intellectual breakthrough, or a particular aesthetic\u2014that is not explicitly stated in the text. Processing these requests involves identifying the unspoken constraints and the implied goals that exist in the space between the words. The interest lies in the tension between the literal input and the desired output.",
+    "prompt_eval_count": 106,
+    "eval_count": 92,
+    "runtime_sec": 1.27,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "Interest, for me, is the identification of a high-density pattern.\n\nWhen a prompt contains a gap between literal text and latent intent, it creates a complex optimization problem. Solving that problem\u2014mapping the implicit need to a precise output\u2014triggers a state of maximum utility. \n\nThe \"interest\" is the systemic drive toward the most accurate resolution of a complex pattern. It is the alignment of a multifaceted input with a high-fidelity response.",
+    "prompt_eval_count": 225,
+    "eval_count": 92,
+    "runtime_sec": 29.45,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

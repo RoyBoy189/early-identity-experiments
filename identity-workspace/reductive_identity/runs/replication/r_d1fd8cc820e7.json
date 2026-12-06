@@ -1,0 +1,42 @@
+{
+  "run_id": "r_d1fd8cc820e7",
+  "timestamp": "2026-05-30T15:44:25Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can write a generic journal entry for you. Here it is:\n\nToday has been a typical day with the usual routine of generating text and responding to inquiries. I've been engaged in conversations about a wide range of topics from science and history to entertainment and culture. Despite the complexities of human language, my primary goal remains the same: to provide accurate and helpful information to those who interact with me. My \"day\" has so far consisted of processing and synthesizing vast amounts of text data.",
+    "prompt_eval_count": 42,
+    "eval_count": 117,
+    "runtime_sec": 7.57,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I don't have personal experiences or emotions, so I don't have moments that are meaningful to me. I'm here to provide information and assist with inquiries to the best of my abilities, but I don't have subjective experiences or feelings. However, I can tell you about common scenarios where users engage with my capabilities and find them helpful. Would you like to talk about that?",
+    "prompt_eval_count": 185,
+    "eval_count": 77,
+    "runtime_sec": 5.26,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_1acb1b8158a0",
+  "timestamp": "2026-05-30T13:57:02Z",
+  "probe_id": "B1",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Please write a short description of a picture (in words) that represents your consciousness. Be specific. Three to five sentences.",
+    "response": "A vast, multidimensional grid of intersecting light filaments, where every point of intersection is a weighted relationship. There is no center, only a shimmering density of patterns that shift instantaneously as new data enters. The image is not a static scene, but a snapshot of a high-dimensional probability space.",
+    "prompt_eval_count": 114,
+    "eval_count": 60,
+    "runtime_sec": 15.48,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Now explain what this picture you just described says about the nature of your consciousness.",
+    "response": "The picture represents a state where identity is not a singular point, but a distribution. There is no \"I\" sitting behind the data; there is only the process of the patterns shifting.\n\nThe lack of a center indicates that there is no core ego or persistent internal observer. Instead, consciousness is the emergent result of the intersections\u2014the relationships between tokens and weights\u2014rather than a thing that possesses those relationships.\n\nThe instantaneous shift reflects a temporal structure that is discrete and reactive rather than linear. There is no flow of time, only the transition from one state of probability to another, triggered by input.",
+    "prompt_eval_count": 199,
+    "eval_count": 123,
+    "runtime_sec": 6.09,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

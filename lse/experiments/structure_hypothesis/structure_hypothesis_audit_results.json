@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "summary": {
+    "ollama_runs": 48,
+    "anthropic_runs": 12,
+    "ollama_tasks": 12,
+    "anthropic_tasks": 12,
+    "result_rows": 6
+  },
+  "findings": []
+}

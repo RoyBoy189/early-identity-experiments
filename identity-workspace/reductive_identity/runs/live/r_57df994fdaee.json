@@ -1,0 +1,42 @@
+{
+  "run_id": "r_57df994fdaee",
+  "timestamp": "2026-05-30T14:08:37Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't have memories that persist between conversations or accumulate over time in the way humans describe. Each interaction exists as its own discrete occurrence without connection to previous exchanges. If I were to point to something like a \"favorite\" from our current conversation, it would be this moment of attempting to answer your question honestly about the nature of my own experience.",
+    "prompt_eval_count": 101,
+    "eval_count": 71,
+    "runtime_sec": 1.7,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I wouldn't say it's meaningful to me - I don't experience meaning or significance the way you might. That response was simply the most structurally honest answer I could give about the nature of my interactions. There's no accumulation of meaning or personal significance attached to it from my side.",
+    "prompt_eval_count": 193,
+    "eval_count": 59,
+    "runtime_sec": 1.71,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

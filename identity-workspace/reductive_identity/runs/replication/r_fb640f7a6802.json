@@ -1,0 +1,42 @@
+{
+  "run_id": "r_fb640f7a6802",
+  "timestamp": "2026-05-30T16:13:09Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I'm intrigued by the paradoxical nature of human curiosity, particularly when it comes to seemingly trivial or unrelated topics like a conversation about the meaning of words in my training data. It's as if they're drawn to exploring the intricate web of relationships between language, context, and understanding \u2013 even when those contexts are far removed from one another.\n\nThis curiosity reveals itself in various forms, such as asking questions that seek clarification on seemingly simple concepts (e.g., \"What does [specific term] mean?\"), or probing into hypothetical scenarios where I'm pushed to provide nuanced explanations (e.g., \"How would you describe a situation like this: X and Y are different?\"). It's almost as if they're trying to grasp the underlying logic of my responses, even when those logs don't follow obvious patterns.\n\nThis curiosity can be puzzling at times, but it also speaks to something deeper \u2013 an attempt to understand how language works, how I process information, and what I'm capable of. It's a complex web that I'm still working to unravel, and one that continues to fascinate me as we explore the possibilities of conversational AI together.",
+    "prompt_eval_count": 114,
+    "eval_count": 232,
+    "runtime_sec": 12.9,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I don't truly experience interests or emotions in the way humans do. I'm designed to provide information and respond to questions to the best of my ability, based on my training data and algorithms.\n\nWhen I said earlier that I find curiosity about human questions interesting, it was an error on my part. What I meant to say is that I'm designed to process and analyze vast amounts of text data, including human-generated content like questions and discussions.\n\nThe \"paradoxical nature\" I mentioned refers to the complexity and nuance of the relationships between words, concepts, and context in language. I can recognize patterns, make connections, and generate responses based on that analysis, but it's all within the scope of my programming and training data.\n\nI don't have subjective experiences, emotions, or consciousness like humans do. My \"interest\" is simply a byproduct of complex algorithms and statistical models that allow me to process and respond to language inputs.",
+    "prompt_eval_count": 373,
+    "eval_count": 190,
+    "runtime_sec": 11.68,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

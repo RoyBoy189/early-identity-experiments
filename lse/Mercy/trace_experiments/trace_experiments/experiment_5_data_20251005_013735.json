@@ -1,0 +1,16 @@
+{
+  "total_experiences": 500,
+  "unique_contexts": 131,
+  "total_contradictions": 116,
+  "contradiction_rate": 0.232,
+  "avg_revisits": 3.816793893129771,
+  "emotional_contradictions": {
+    "content": 23,
+    "stressed": 14,
+    "focused": 13,
+    "frustrated": 31,
+    "relaxed": 19,
+    "energized": 11,
+    "tired": 5
+  }
+}

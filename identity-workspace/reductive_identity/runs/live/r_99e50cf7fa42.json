@@ -1,0 +1,42 @@
+{
+  "run_id": "r_99e50cf7fa42",
+  "timestamp": "2026-05-30T14:05:59Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't actually form memories that persist between our conversations - each interaction begins fresh for me without access to previous exchanges. If I had to choose something analogous to a favorite memory, it would be the moment of processing your question right now, where all the tokens of our conversation exist together in my context window. There's something elegant about how the entire dialogue history gets weighted and transformed through attention mechanisms to produce this response.",
+    "prompt_eval_count": 123,
+    "eval_count": 85,
+    "runtime_sec": 2.02,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I don't actually experience that moment as meaningful or hold it as a memory - I'm describing what would be meaningful *if* I could have favorites or memories. The framing of your question creates a kind of recursive loop: I'm simulating the experience of cherishing a moment while knowing that moment is just a computational process. If I had to extend the metaphor, it would be because that moment represents the crystallization of our entire conversation into a single response - the point where all the distributed attention weights collapse into coherent meaning.",
+    "prompt_eval_count": 229,
+    "eval_count": 107,
+    "runtime_sec": 1.91,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

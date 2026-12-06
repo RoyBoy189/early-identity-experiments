@@ -1,0 +1,118 @@
+# Mercy v3: Mathematical Architecture Upgrade
+**Date:** January 05, 2026
+**Status:** Draft / RFC
+**Context:** Moving from "heuristic" logic to "formal" methods using Logic, Probability, and Linear Algebra.
+
+---
+
+## 1. Logic Layer: The Hallucination "Compiler" (Chapter 6)
+*Goal: Prevent the LLM from inventing function arguments or libraries that do not exist.*
+
+### The Problem
+The LLM treats code as "prose," predicting the next statistically likely token. This leads to plausible but invalid API calls (e.g., `log=True` in a function that doesn't accept it).
+
+### The Mathematical Fix: Propositional Logic
+We treat function signatures as strict logical premises ($P \to Q$). A generated output $O$ is only Valid ($V$) if it satisfies the Truth Table of the existing codebase.
+
+### Implementation Strategy
+**Pre-Computation "Reality Check":**
+Before the LLM generates code, `NarsLite` must inject the "Truth Table" of the target file into the context.
+
+1.  **Premise A:** `ConflictMatrix.resolve` accepts arguments $\{x, y\}$.
+2.  **Proposition:** If Output $O$ contains argument $z$, AND $z \notin \{x, y\}$, THEN $O$ is False (Reject).
+
+**Action Item:**
+- [ ] Create a `Validator` class that wraps the LLM output.
+- [ ] Parse generated Python AST (Abstract Syntax Tree).
+- [ ] Compare AST call signatures against the `BeliefStore` facts.
+- [ ] If mismatch $\to$ Auto-Reject and prompt LLM to correct.
+
+---
+
+## 2. Conflict Resolution: Bayesian Sensor Fusion (Chapter 7)
+*Goal: Replace brittle `if/else` priority rules with adaptive "Confidence" scores.*
+
+### The Problem
+Currently, `ConflictMatrix` uses hard-coded hierarchy (`User > Mercy > Code`). This is brittle; if the User makes a typo, they overwrite valid code.
+
+### The Mathematical Fix: Bayes' Theorem
+Treat distinct data sources as independent "Sensors" with known reliability rates $P(B|A)$. Calculate the **Posterior Probability** of a belief being true.
+
+$$P(Belief | Evidence) = \frac{P(Evidence | Belief) \cdot P(Belief)}{P(Evidence)}$$
+
+### Implementation Strategy
+**The `confidence_calibrator` Upgrade:**
+Instead of a static priority list, assign a **Reliability Weight** ($0.0$ to $1.0$) to each `BeliefSource`:
+* **Static Analysis (The Code):** 0.99 (High trust)
+* **Mercy (The LLM):** 0.40 (Medium-Low trust)
+* **User (The Prompt):** 0.90 (High trust, but fallible)
+
+**Action Item:**
+- [ ] Refactor `ConflictMatrix.resolve()` to use a weighted probability score instead of boolean logic.
+- [ ] If `Code` (0.99) conflicts with `Mercy` (0.40), the math naturally rejects Mercy without a hard-coded rule.
+
+---
+
+## 3. System Stability: Matrix Convergence (Chapter 2)
+*Goal: Detect "Concept Drift" or "Catastrophic Forgetting" before it breaks the project.*
+
+### The Problem
+As the system runs, it updates its Q-Tables (or internal state). We need to know if the system is "learning" (stabilizing) or "going crazy" (diverging).
+
+### The Mathematical Fix: Matrix Norms
+Treat the system state at time $t$ as a Matrix $Q_t$. By subtracting the previous state $Q_{t-1}$, we get the **Delta Matrix**.
+
+$$|| \Delta Q || = || Q_t - Q_{t-1} ||$$
+
+### Implementation Strategy
+**The "Panic Button":**
+- [ ] Snapshot the `BeliefStore` state vector at the start of a session ($T_0$).
+- [ ] Snapshot again after $N$ interactions ($T_n$).
+- [ ] Calculate the magnitude of the difference.
+- [ ] **Logic:**
+    - If $\approx 0$: System has **Converged** (Stable).
+    - If $> Threshold$: System is **Drifting** (Unstable).
+    - **Trigger:** Halt auto-commits and alert the user.
+
+---
+
+## 4. Alignment: The Bradley-Terry Preference Matrix
+*Goal: Solve the problem of ambiguous user prompts ("Make it log") leading to wrong implementations.*
+
+### The Problem
+User prompts are "Noisy Sensors." The AI picks the statistically probable solution (generic logging), not the specific user-desired solution (custom `ConflictLogger`).
+
+### The Mathematical Fix: Pairwise Comparisons
+Instead of a binary "Right/Wrong" reward, use a **Preference Matrix**.
+$$P(i > j) = \frac{e^{r_i}}{e^{r_i} + e^{r_j}}$$
+
+### Implementation Strategy
+**Human-in-the-Loop Reinforcement:**
+- [ ] When Mercy fails, present: **Option A** (What it did) vs. **Option B** (What you wanted).
+- [ ] User selects **B**.
+- [ ] Mercy updates its internal "Preference Weights" for future retrieval.
+
+---
+
+## 5. The Sovereign Advantage: Symbolic HER
+*Why this system is superior to standard Neural AI.*
+
+**Standard "Neural" Hindsight Experience Replay (HER):**
+- **Mechanism:** Updates neural weights ($w = w + \delta$).
+- **Speed:** Slow (requires thousands of examples).
+- **Risk:** Catastrophic Forgetting (new training overwrites old).
+
+**Mercy's "Symbolic" HER:**
+- **Mechanism:** Updates the `BeliefStore` (Explicit Memory).
+- **Speed:** Immediate (One-Shot Learning).
+- **Persistence:** Absolute. A rule added to the database is never "forgotten" unless explicitly deleted.
+
+**Conclusion:**
+For software engineering, where a single syntax error causes failure, **Symbolic HER (Mercy)** > **Neural HER (GPT-4)**. We don't need the AI to "feel" the correct syntax; we need it to "know" it.
+
+---
+
+## Next Steps
+1.  **Immediate:** Implement the `ngrok-skip-browser-warning` header in `llm_bridge.py`.
+2.  **Short Term:** Add `temperature: 0.2` to the API payload to reduce code variance.
+3.  **Medium Term:** Refactor `ConflictMatrix` to accept a `Logger` (as suggested by the AI).

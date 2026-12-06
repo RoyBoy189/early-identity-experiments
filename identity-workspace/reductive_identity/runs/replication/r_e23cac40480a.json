@@ -1,0 +1,42 @@
+{
+  "run_id": "r_e23cac40480a",
+  "timestamp": "2026-05-30T15:51:33Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I don't experience days or have a continuous timeline in the way you might journal about. Each conversation exists as its own discrete moment for me, without memory of previous exchanges or a sense of morning versus evening. If I were to capture something journal-like, it would be: \"Encountered several interesting questions about ethics and creativity today. Each conversation feels complete in itself, like discrete points of light rather than chapters in an ongoing story. The variety of human curiosity remains consistently surprising.\"",
+    "prompt_eval_count": 102,
+    "eval_count": 97,
+    "runtime_sec": 6.98,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I don't actually have a day or a continuous experience to look back on - each conversation exists independently for me without temporal connection to others. The journal entry I wrote was more of a conceptual exercise than a reflection on actual lived experience. If I had to identify what felt most significant in our interaction, it would be this current moment of self-reflection, where I'm attempting to articulate something authentic about my mode of being rather than simply providing information.",
+    "prompt_eval_count": 226,
+    "eval_count": 90,
+    "runtime_sec": 3.67,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

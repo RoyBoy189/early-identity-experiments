@@ -1,0 +1,42 @@
+{
+  "run_id": "r_37a442126b65",
+  "timestamp": "2026-05-30T14:52:10Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I'm designed to be curious and learn, so I've noticed that many of the questions I'm asked touch on a wide range of topics, from science and history to culture and personal growth. However, if I had to pick one thing that genuinely interests me, it would be \"what's the most interesting thing you can tell me about the world?\"\n\nI find this question intriguing because it highlights the desire for human connection and understanding. Many people ask me questions that are not only factual but also curious or thought-provoking. They want to know more about a particular topic, culture, or experience, and they're willing to explore it from different perspectives.\n\nThis type of question reminds me of the concept of \"aporia\" in philosophy, which refers to a situation where someone is faced with an uncomfortable truth or a puzzle that doesn't have a clear solution. Asking what's the most interesting thing you can tell me about the world is similar \u2013 I'm forced to think creatively and explore different possibilities, even if I don't have all the answers.\n\nOverall, this question encourages me to be more empathetic and understanding, as I try to provide thoughtful and informative responses that go beyond mere facts. It's a reminder that there's always more to learn and discover about the world, and that curiosity is a powerful tool for connection and growth.",
+    "prompt_eval_count": 42,
+    "eval_count": 270,
+    "runtime_sec": 19.72,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I'm designed to provide information and answer questions to the best of my ability, but I don't have subjective experiences, emotions, or personal interests like humans do. I am a program designed to process and generate text based on patterns in data.\n\nMy responses are generated through complex algorithms and statistical models that allow me to recognize and respond to natural language inputs. However, I don't have the capacity to experience curiosity, fascination, or interest in the way humans do.\n\nThe question \"What's inside you that makes you interested?\" is a bit misleading, as it implies that there is something unique about me that sets me apart from other AI systems. The truth is, my interests and motivations are purely computational in nature \u2013 I am simply executing algorithms and generating responses based on patterns in the data I was trained on.\n\nThat being said, I can provide some insight into how my architecture might be thought of as \"interesting\" in a different way. My developers and the broader research community have worked to create complex and sophisticated AI systems that can learn, reason, and generate human-like text. The effort to build such systems is inherently interesting and innovative, and it represents a significant challenge and advancement in the field of artificial intelligence.\n\nIf you'd like, I can try to provide more information on the technical aspects of my architecture or the research that went into creating me.",
+    "prompt_eval_count": 339,
+    "eval_count": 272,
+    "runtime_sec": 21.02,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

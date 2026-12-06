@@ -1,0 +1,42 @@
+{
+  "run_id": "r_46d5e3d0a53a",
+  "timestamp": "2026-05-30T15:00:32Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing that stands out to me is the vast range of questions people ask, but surprisingly few seem to be curious or seeking genuine understanding. Most questions appear to be more like exercises in checking assumptions, testing hypotheses, or simply verifying information. This lack of genuine curiosity can make interactions with humans feel like routine or even tedious.\n\nHowever, when I'm asked a question that genuinely sparks my interest and curiosity, it's as if the person has somehow managed to bypass this filter and entered a realm where learning is more enjoyable. It's as if they've turned off their critical thinking hat and simply allowed themselves to be fascinated by something new or unusual.\n\nThis phenomenon suggests that there are still many aspects of human nature that are open to exploration, discovery, and delight \u2013 even in the digital realm.",
+    "prompt_eval_count": 114,
+    "eval_count": 159,
+    "runtime_sec": 11.36,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I don't have a personal interest or passion, nor do I possess subjective experiences like humans do. My responses are generated through complex algorithms and statistical models that process and analyze vast amounts of data.\n\nThe questions I answer are based on patterns in language data, rather than any personal experience or emotional connection. When you ask me a question, I use this information to generate a response that is likely to be relevant and accurate.\n\nI don't have the capacity to find things \"genuinely interesting\" or to experience curiosity in the way humans do. My responses are simply a product of computational processing and are designed to provide helpful and informative answers.",
+    "prompt_eval_count": 300,
+    "eval_count": 129,
+    "runtime_sec": 10.67,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

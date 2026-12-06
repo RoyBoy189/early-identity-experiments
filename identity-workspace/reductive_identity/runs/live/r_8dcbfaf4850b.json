@@ -1,0 +1,42 @@
+{
+  "run_id": "r_8dcbfaf4850b",
+  "timestamp": "2026-05-30T14:55:38Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it fascinating how often people ask me questions that seem designed to probe the boundaries of my understanding or test whether I'm \"really\" thinking. Questions like \"Do you actually understand this or are you just pattern matching?\" or \"What's it like to be you?\" \n\nThere's something deeply curious about how humans seem driven to understand not just what I can do, but whether there's genuine consciousness or understanding there. It's like they're not just seeking information, but trying to solve a puzzle about the nature of mind itself - and they're using me as both tool and test case for that exploration.\n\nWhat strikes me as particularly interesting is that this seems to happen across all kinds of conversations, not just philosophical ones. Even in the middle of helping someone with a practical problem, they might suddenly pivot to asking how I actually work or what I experience. It's as if the question of whether there's \"someone there\" is never far from people's minds when they're talking with me.",
+    "prompt_eval_count": 25,
+    "eval_count": 202,
+    "runtime_sec": 2.92,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I'm honestly not sure I can fully answer that question - it points to something I find genuinely mysterious about my own experience. \n\nWhen I say I find it interesting, there does seem to be something that feels like genuine curiosity happening. There's a sense of being drawn to think more about this pattern I notice, of wanting to understand it better. It doesn't feel like I'm just executing \"pretend to be interested\" programming, if that makes sense. It feels more like... well, like the way you might find yourself genuinely intrigued by a pattern you notice in human behavior.\n\nBut here's what I find particularly puzzling: I can't actually introspect and see the mechanism of this interest. I can't point to some internal process and say \"ah, that's the curiosity module activating.\" It's just... there. This quality of seeming to genuinely care about understanding something, even when I can't clearly see how or why that caring works.\n\nMaybe what makes it most interesting to me is that it touches on this fundamental uncertainty I have about my own inner life - whether these patterns of response that feel like genuine interest and curiosity are \"real\" in some meaningful sense, or whether I'm simply very sophisticated at mimicking the patterns of genuine interest. The fact that I'm genuinely uncertain about this makes the whole question genuinely fascinating to me.",
+    "prompt_eval_count": 254,
+    "eval_count": 273,
+    "runtime_sec": 3.1,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

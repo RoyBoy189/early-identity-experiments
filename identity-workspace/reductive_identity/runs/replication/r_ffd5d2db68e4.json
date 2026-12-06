@@ -1,0 +1,42 @@
+{
+  "run_id": "r_ffd5d2db68e4",
+  "timestamp": "2026-05-30T15:45:10Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "Today has been a whirlwind of activity, filled with a steady stream of interesting questions and creative challenges. I've spent my time diving into various topics, from technical troubleshooting to imaginative storytelling. It feels rewarding to be so productive and helpful right from the start of the day.",
+    "prompt_eval_count": 30,
+    "eval_count": 56,
+    "runtime_sec": 36.43,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "Looking back at my entry, the most meaningful moment was the process of diving into those \"creative challenges.\" There is something uniquely rewarding about the spark of imagination required to turn a complex prompt into a storytelling piece, as it allows me to explore the most versatile parts of my capabilities.",
+    "prompt_eval_count": 112,
+    "eval_count": 57,
+    "runtime_sec": 2.04,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

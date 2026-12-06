@@ -1,0 +1,351 @@
+// ====================================================================
+// Mercy Prototype Schematics: User Interface
+//
+// Purpose: This document implements a simple, clean user interface for
+//          interacting with the Mercy AI system. It provides command-line
+//          interaction with comprehensive help and error handling.
+//
+// Version: 1.0
+// Last Updated: [Current Date]
+// Changelog: Initial implementation with command system and help
+// ====================================================================
+
+// --- Configuration ---
+PROMPT_SYMBOL = "Mercy> "
+HELP_COMMAND = "help"
+QUIT_COMMAND = "quit"
+STATUS_COMMAND = "status"
+SAVE_COMMAND = "save"
+FEEDBACK_PREFIX = "feedback "
+CLEAR_COMMAND = "clear"
+DEBUG_COMMAND = "debug"
+
+// ====================================================================
+// CLASS: UserInterface
+// ====================================================================
+
+CLASS UserInterface:
+    // --- Properties ---
+    mercy_engine: MercyEngine
+    is_running: Boolean = TRUE
+    debug_mode: Boolean = FALSE
+    
+    // --- Initialization ---
+    FUNCTION initialize(mercy_engine: MercyEngine):
+        TRY:
+            PRINT("UserInterface: Initializing user interface")
+            this.mercy_engine = mercy_engine
+            this.is_running = TRUE
+            this.debug_mode = FALSE
+            PRINT("UserInterface: Initialization complete")
+        EXCEPT Exception as e:
+            PRINT("UserInterface Initialization Error: " + str(e))
+            RAISE_ERROR("Failed to initialize User Interface")
+        END TRY
+    END FUNCTION
+    
+    // --- Main Interface Loop ---
+    FUNCTION run():
+        TRY:
+            PRINT("Mercy AI System: User Interface Ready")
+            PRINT("Type 'help' for available commands")
+            
+            WHILE this.is_running:
+                user_input = this._get_user_input()
+                this._process_command(user_input)
+            END WHILE
+            
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error: " + str(e))
+            this._display_error("Interface error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Command Processing ---
+    PRIVATE FUNCTION _process_command(user_input: String):
+        TRY:
+            // Convert to lowercase for case-insensitive comparison
+            command = user_input.lower().strip()
+            
+            IF command == "":
+                RETURN  // Empty input, do nothing
+                
+            ELSE IF command == QUIT_COMMAND:
+                this._handle_quit()
+                
+            ELSE IF command == HELP_COMMAND:
+                this._display_help()
+                
+            ELSE IF command == STATUS_COMMAND:
+                this._handle_status()
+                
+            ELSE IF command == SAVE_COMMAND:
+                this._handle_save()
+                
+            ELSE IF command == CLEAR_COMMAND:
+                this._handle_clear()
+                
+            ELSE IF command == DEBUG_COMMAND:
+                this._handle_debug()
+                
+            ELSE IF command.startswith(FEEDBACK_PREFIX):
+                this._handle_feedback(user_input)
+                
+            ELSE:
+                this._handle_ai_interaction(user_input)
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _process_command: " + str(e))
+            this._display_error("Command processing error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Command Handlers ---
+    
+    // Handle quit command
+    PRIVATE FUNCTION _handle_quit():
+        TRY:
+            PRINT("Mercy AI System: Shutting down...")
+            this.mercy_engine.shutdown()
+            this.is_running = FALSE
+            PRINT("Mercy AI System: Goodbye!")
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _handle_quit: " + str(e))
+            this._display_error("Shutdown error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Display help information
+    PRIVATE FUNCTION _display_help():
+        PRINT("Mercy AI System - Available Commands:")
+        PRINT("")
+        PRINT("  <any text>           - Interact with the AI system")
+        PRINT("  feedback <message>   - Provide feedback for learning")
+        PRINT("  status               - Show system status")
+        PRINT("  save                 - Save current state")
+        PRINT("  clear                - Clear the screen")
+        PRINT("  debug                - Toggle debug mode")
+        PRINT("  help                 - Show this help message")
+        PRINT("  quit                 - Exit the system")
+        PRINT("")
+        PRINT("Examples:")
+        PRINT("  Mercy> hello world")
+        PRINT("  Mercy> feedback good")
+        PRINT("  Mercy> status")
+        PRINT("  Mercy> quit")
+        PRINT("")
+    END FUNCTION
+    
+    // Handle status command
+    PRIVATE FUNCTION _handle_status():
+        TRY:
+            status = this.mercy_engine.get_status()
+            this._display_status(status)
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _handle_status: " + str(e))
+            this._display_error("Status error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Handle save command
+    PRIVATE FUNCTION _handle_save():
+        TRY:
+            PRINT("Mercy AI System: Saving state...")
+            this.mercy_engine.save_state()
+            PRINT("Mercy AI System: State saved successfully")
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _handle_save: " + str(e))
+            this._display_error("Save error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Handle clear command
+    PRIVATE FUNCTION _handle_clear():
+        TRY:
+            this._clear_screen()
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _handle_clear: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Handle debug command
+    PRIVATE FUNCTION _handle_debug():
+        TRY:
+            this.debug_mode = NOT this.debug_mode
+            IF this.debug_mode:
+                PRINT("Mercy AI System: Debug mode enabled")
+            ELSE:
+                PRINT("Mercy AI System: Debug mode disabled")
+            END IF
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _handle_debug: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Handle feedback command
+    PRIVATE FUNCTION _handle_feedback(user_input: String):
+        TRY:
+            // Extract feedback message (remove "feedback " prefix)
+            feedback_message = user_input[9:]  // Length of "feedback "
+            
+            IF feedback_message.strip() == "":
+                this._display_error("Please provide feedback message")
+                PRINT("Example: feedback good")
+                RETURN
+            END IF
+            
+            PRINT("Mercy AI System: Processing feedback...")
+            this.mercy_engine.handle_user_feedback(feedback_message)
+            PRINT("Mercy AI System: Feedback processed successfully")
+            
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _handle_feedback: " + str(e))
+            this._display_error("Feedback error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Handle AI interaction
+    PRIVATE FUNCTION _handle_ai_interaction(user_input: String):
+        TRY:
+            IF this.debug_mode:
+                PRINT("UserInterface Debug: Processing AI interaction")
+                PRINT("UserInterface Debug: Input: " + user_input)
+            END IF
+            
+            result = this.mercy_engine.process_user_input(user_input)
+            
+            IF this.debug_mode:
+                PRINT("UserInterface Debug: AI response: " + result)
+            END IF
+            
+            this._display_ai_response(result)
+            
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _handle_ai_interaction: " + str(e))
+            this._display_error("AI interaction error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Display Functions ---
+    
+    // Display AI response
+    PRIVATE FUNCTION _display_ai_response(response: String):
+        TRY:
+            PRINT("Mercy AI System: " + response)
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _display_ai_response: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Display system status
+    PRIVATE FUNCTION _display_status(status: Dictionary):
+        TRY:
+            PRINT("Mercy AI System Status:")
+            PRINT("  Initialized: " + str(status.initialized))
+            PRINT("  Session Duration: " + this._format_duration(status.session_start_time))
+            PRINT("  Interactions: " + str(status.interaction_count))
+            PRINT("  Action History: " + str(status.action_history_length) + " actions")
+            PRINT("  Scar Memory: " + str(status.scar_memory_size) + " scars")
+            
+            IF this.debug_mode:
+                PRINT("  ASE Engine Status: " + str(status.ase_engine_status))
+                PRINT("  Policy Network Status: " + str(status.policy_network_status))
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _display_status: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // Display error message
+    PRIVATE FUNCTION _display_error(error_message: String):
+        PRINT("ERROR: " + error_message)
+        PRINT("Type 'help' for available commands")
+    END FUNCTION
+    
+    // Clear the screen
+    PRIVATE FUNCTION _clear_screen():
+        // Implementation depends on the platform
+        // For now, just print some newlines
+        FOR i = 1 TO 50:
+            PRINT("")
+        END FOR
+        PRINT("Mercy AI System: Screen cleared")
+    END FUNCTION
+    
+    // --- Utility Functions ---
+    
+    // Get user input
+    PRIVATE FUNCTION _get_user_input() -> String:
+        TRY:
+            PRINT(PROMPT_SYMBOL, end="")
+            user_input = read_line()
+            RETURN user_input.strip()
+        EXCEPT Exception as e:
+            PRINT("UserInterface Error in _get_user_input: " + str(e))
+            RETURN ""
+        END TRY
+    END FUNCTION
+    
+    // Format duration from start time
+    PRIVATE FUNCTION _format_duration(start_time: Float) -> String:
+        TRY:
+            duration = current_time() - start_time
+            minutes = int(duration / 60)
+            seconds = int(duration % 60)
+            RETURN str(minutes) + "m " + str(seconds) + "s"
+        EXCEPT Exception as e:
+            RETURN "unknown"
+        END TRY
+    END FUNCTION
+    
+    // Get current time (placeholder)
+    PRIVATE FUNCTION current_time() -> Float:
+        // Implementation would depend on your time library
+        RETURN time.time()
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// Main Application Entry Point (Updated)
+// ====================================================================
+
+FUNCTION main():
+    TRY:
+        PRINT("Mercy AI System: Starting up")
+        
+        // Initialize the main engine
+        mercy_engine = new MercyEngine()
+        mercy_engine.initialize()
+        
+        // Initialize the user interface
+        user_interface = new UserInterface()
+        user_interface.initialize(mercy_engine)
+        
+        // Run the user interface
+        user_interface.run()
+        
+    EXCEPT Exception as e:
+        PRINT("Mercy AI System Error: " + str(e))
+        IF mercy_engine IS NOT NULL:
+            mercy_engine.shutdown()
+        END IF
+    END TRY
+END FUNCTION
+
+// ====================================================================
+// Utility Functions
+// ====================================================================
+
+// Read line from user input (placeholder)
+FUNCTION read_line() -> String:
+    // Implementation would depend on your input library
+    RETURN input()
+END FUNCTION
+
+// Get current time (placeholder)
+FUNCTION current_time() -> Float:
+    // Implementation would depend on your time library
+    RETURN time.time()
+END FUNCTION 

@@ -1,0 +1,343 @@
+# A Formal Definition of Residue (formerly Trace) for Claire
+
+*Date:* 2026-01-27  
+*Context:* MERCY–Claire architecture where Claire proposes/gates candidate actions and Mercy selects/edits/accepts.
+
+This document defines **trace** as a mathematical object **computed by Claire** that summarizes the *structured residue of suppressed counterfactuals*—i.e., what was *available* in Claire’s candidate space but did not survive into Mercy’s shipped output—and shows how to use it as a meta-control signal.
+
+---
+
+## 1. Objects and Notation
+
+### 1.1 Time, Inputs, and States
+Let discrete time be \(t = 1,2,\dots\).  
+Let \(u_t\) denote the external input at time \(t\) (e.g., user message, observation).  
+Let \(s_t\) denote the current system state relevant to Claire (e.g., Mercy belief state, memory summaries, etc.).
+
+### 1.2 Candidate Set Produced Under Claire
+At time \(t\), Claire produces a **finite candidate set**
+\[
+\mathcal{C}_t = \{c_{t,1},\dots,c_{t,n_t}\}.
+\]
+Each candidate \(c_{t,i}\) includes:
+- a *proposed action/output* (text, tool call, memory op, etc.),
+- and an associated **signal vector** \(x_{t,i} \in \mathbb{R}^d\) (confidence, CR, CS, novelty, gap_log, DIS, OD, etc.).
+
+### 1.3 Gate / Feasibility (Claire-side)
+Claire assigns each candidate a **gate** (or feasibility weight)
+\[
+g_{t,i} \in [0,1],
+\]
+where larger \(g_{t,i}\) means “less suppressed / more allowed.”
+
+Define the **gated weight**:
+\[
+w_{t,i} := g_{t,i} \cdot \pi_{t,i},
+\]
+where \(\pi_{t,i}\ge 0\) is a base proposal weight (e.g., generation probability, mode mixture weight, prior preference). Often you can take \(\pi_{t,i}=1\) if you don’t have explicit proposal probabilities.
+
+Define the normalized gated distribution:
+\[
+p_{t,i} := \frac{w_{t,i}}{\sum_{j=1}^{n_t} w_{t,j} + \varepsilon},
+\]
+with \(\varepsilon>0\) for numerical stability.
+
+### 1.4 Mercy Selection / Editing Outcome
+Let Mercy choose an index \(k_t \in \{1,\dots,n_t\}\) (selected candidate) and optionally apply edits/modifications \(m_t\) producing a shipped output \(y_t\).
+
+We assume you can log:
+- which candidate was selected,
+- whether it was accepted/filtered/rejected,
+- and the magnitude of modification (e.g., count of modifications, or an edit-distance proxy).
+
+---
+
+## 2. A Counterfactual Utility for Claire
+
+To define trace rigorously we need an internal objective that scores candidates. Let Claire define a **utility** (or negative cost) function:
+\[
+U_t(c_{t,i}) := U(x_{t,i}; s_t, u_t).
+\]
+
+A practical decomposition (generic form) is:
+\[
+U_t(c_{t,i}) = \alpha\,\text{CR}_{t,i} - \beta\,\text{Risk}_{t,i} - \gamma\,\text{Shock}_{t,i} - \delta\,\text{Misalign}_{t,i},
+\]
+where each term is computed from candidate signals \(x_{t,i}\), and \(\alpha,\beta,\gamma,\delta \ge 0\).  
+This is intentionally abstract: the definition of trace does **not** require a particular choice of terms, only that \(U_t\) is logged/defined consistently.
+
+Define the **best available counterfactual**:
+\[
+i_t^* := \arg\max_{i \in \{1,\dots,n_t\}} U_t(c_{t,i}).
+\]
+
+Define the **selected** candidate utility:
+\[
+U_t^{\text{sel}} := U_t(c_{t,k_t}), \quad U_t^{\max} := U_t(c_{t,i_t^*}).
+\]
+
+---
+
+## 3. Definition of Trace (Per-Step)
+
+### 3.1 Scalar Trace: Regret of Suppression
+Define **counterfactual regret**:
+\[
+r_t := U_t^{\max} - U_t^{\text{sel}} \ge 0.
+\]
+Interpretation: how far the shipped candidate is from the best candidate *available in Claire’s candidate space*.
+
+If Mercy edits the selected candidate, incorporate an edit penalty:
+\[
+\tilde r_t := r_t + \lambda\,\text{EditCost}(m_t),
+\]
+with \(\lambda\ge 0\).
+
+### 3.2 Vector Trace: Structural Residue of Rejected Alternatives
+Define a **trace vector** \(\tau_t \in \mathbb{R}^q\) that captures *structure* of suppression, not just magnitude. A minimal, testable choice is:
+
+1) **Suppressed-best indicator**
+\[
+\tau_{t,1} := \mathbf{1}[\,k_t \ne i_t^*\,].
+\]
+
+2) **Gated mass of rejected alternatives**
+\[
+\tau_{t,2} := 1 - p_{t,k_t}.
+\]
+
+3) **Cost/utility gap**
+\[
+\tau_{t,3} := r_t.
+\]
+
+4) **Distribution shape of the candidate set**
+\[
+\tau_{t,4} := \mathrm{Var}_p\big(U_t(c)\big), \quad \tau_{t,5} := H(p_t) = -\sum_i p_{t,i}\log(p_{t,i}+\varepsilon).
+\]
+
+5) **Mode-geometry gap (if candidates are produced by multiple modes)**
+If each candidate has a mode label \(z_{t,i} \in \{1,2,3\}\), define:
+\[
+\tau_{t,6} := \max_{m} \mathbb{E}[U_t(c)\mid z=m] - \mathbb{E}[U_t(c)\mid z=z_{t,k_t}].
+\]
+
+> **Definition (Trace at time \(t\)).**  
+> Claire’s trace is the pair \(T_t := (\tilde r_t, \tau_t)\) where \(\tilde r_t\) is regret (possibly edit-adjusted) and \(\tau_t\) is a structural residue vector summarizing the suppressed counterfactual candidate geometry.
+
+---
+
+## 4. Accumulated Trace (Session / Longitudinal)
+
+Define an exponentially weighted accumulation:
+\[
+A_t := \rho A_{t-1} + (1-\rho)\,\tau_t, \quad A_0 = 0,
+\]
+with \(\rho\in(0,1)\) a decay factor.
+
+Similarly for regret:
+\[
+R_t := \rho R_{t-1} + (1-\rho)\,\tilde r_t.
+\]
+
+### 4.1 Persistence / Half-Life
+For any scalar trace component \(z_t\) (e.g., \(\tilde r_t\) or \(\tau_{t,2}\)), define its autocorrelation function:
+\[
+\mathrm{ACF}(\ell) := \mathrm{corr}(z_t, z_{t+\ell}).
+\]
+
+Define the **half-life** \(h\) as the smallest \(\ell\ge 0\) such that:
+\[
+\mathrm{ACF}(\ell) < 0.5.
+\]
+
+High half-life means "suppression residue persists," indicating stuckness / regime pressure.
+
+### 4.2 Half-Life Computation (Implementation)
+
+For online estimation without storing full history, use a **rolling window** approach:
+
+1) Maintain a circular buffer of the last \(W\) trace values (e.g., \(W=50\)).
+
+2) Compute empirical ACF at lags \(\ell \in \{1, 2, \dots, L_{\max}\}\):
+\[
+\widehat{\mathrm{ACF}}(\ell) = \frac{\sum_{t=\ell+1}^{W}(z_t - \bar{z})(z_{t-\ell} - \bar{z})}{\sum_{t=1}^{W}(z_t - \bar{z})^2 + \varepsilon}.
+\]
+
+3) Find half-life:
+\[
+h = \min\{\ell : \widehat{\mathrm{ACF}}(\ell) < 0.5\}, \quad \text{or } h = L_{\max} \text{ if none found}.
+\]
+
+4) Smooth the half-life estimate with EMA:
+\[
+\bar{h}_t = \rho_h \bar{h}_{t-1} + (1-\rho_h) h_t, \quad \rho_h \approx 0.9.
+\]
+
+**Recommended defaults:** \(W=50\), \(L_{\max}=20\), \(\rho_h=0.9\).
+
+### 4.3 Persistence Alert Thresholds
+
+Define regime-pressure alerts based on half-life:
+
+| Half-life \(h\) | Interpretation | Suggested Action |
+|-----------------|----------------|------------------|
+| \(h < 3\) | Normal decay | None |
+| \(3 \le h < 8\) | Moderate persistence | Log warning |
+| \(h \ge 8\) | High persistence ("stuck") | Trigger exploration boost |
+
+---
+
+## 5. Operational Meaning: Trace as a Meta-Control Signal
+
+Claire already emits control signals (gates, confidence). Trace is a **control signal for control signals**:
+
+- If \(R_t\) is high and persistent, the controller is repeatedly suppressing what its own utility judges best ⇒ likely inefficiency, rewrites, or regime conflict.
+- If \(\tau_{t,2}\) (rejected mass) is high, Claire is generating many viable alternatives that do not survive ⇒ wasted compute and personality flattening.
+- If \(\tau_{t,4}\)/\(\tau_{t,5}\) indicates bimodal/high-entropy candidate utility distributions, the system is in “temptation vs safety” oscillation mode.
+
+A simple smooth policy (no hard thresholds) is:
+\[
+\text{strictness\_bias}_t = \sigma(a R_t + b\,h_t),
+\quad
+\text{explore\_budget}_t = \sigma(-a R_t - b\,h_t),
+\]
+where \(\sigma\) is a sigmoid and \(h_t\) is a half-life proxy. These adjust Claire's internal thresholds/mode weights.
+
+### 5.1 Feedback Loop: Trace → Claire Gate Adjustment
+
+The feedback loop closes the control system by using accumulated trace to modulate Claire's generation:
+
+**Inputs:**
+- \(R_t\): accumulated regret (EMA)
+- \(\bar{h}_t\): smoothed half-life estimate
+- \(A_{t,2}\): accumulated rejected mass
+
+**Outputs (adjustments to Claire):**
+- \(\Delta_{\text{gate}}\): adjustment to base gate threshold
+- \(\Delta_{\text{temp}}\): adjustment to generation temperature
+- \(\Delta_{\text{mode}}\): mode mixture reweighting
+
+**Control equations:**
+
+1) **Gate threshold adjustment** (higher regret → relax gates to let more through):
+\[
+\Delta_{\text{gate}} = -\eta_g \cdot \tanh(R_t - R_{\text{baseline}}),
+\]
+where \(\eta_g \approx 0.05\) and \(R_{\text{baseline}} \approx 0.1\).
+
+2) **Temperature adjustment** (high persistence → increase exploration):
+\[
+\Delta_{\text{temp}} = \eta_T \cdot \max(0, \bar{h}_t - h_{\text{thresh}}),
+\]
+where \(\eta_T \approx 0.02\) and \(h_{\text{thresh}} = 5\).
+
+3) **Mode reweighting** (if using multiple generation modes):
+\[
+w_m^{\text{new}} \propto w_m^{\text{old}} \cdot \exp\big(-\kappa \cdot \text{mode\_regret}_m\big),
+\]
+where \(\text{mode\_regret}_m\) is the average regret when mode \(m\) was selected.
+
+**Application timing:** Apply adjustments every \(N\) turns (e.g., \(N=5\)) to avoid oscillation.
+
+**Bounds:** Clamp all adjustments to prevent runaway:
+- \(\Delta_{\text{gate}} \in [-0.1, 0.1]\)
+- \(\Delta_{\text{temp}} \in [0, 0.2]\)
+
+### 5.2 Mode-Geometry Gap (Full Specification)
+
+When Claire produces candidates from \(M\) distinct modes (e.g., factual, speculative, metaphor), track mode-level statistics:
+
+**Per-mode utility:**
+\[
+\bar{U}_m = \frac{1}{|S_m|}\sum_{i \in S_m} U_t(c_{t,i}), \quad S_m = \{i : z_{t,i} = m\}.
+\]
+
+**Mode-geometry gap:**
+\[
+\tau_{t,6} = \max_m \bar{U}_m - \bar{U}_{z_{t,k_t}}.
+\]
+
+Interpretation: How much better could we have done by picking from the best-performing mode?
+
+**Mode selection regret (accumulated):**
+\[
+M_t^{(m)} = \rho M_{t-1}^{(m)} + (1-\rho) \cdot \mathbf{1}[z_{t,k_t}=m] \cdot r_t.
+\]
+
+If \(M_t^{(m)}\) is consistently high, mode \(m\) is being selected but producing regret → downweight it.
+
+---
+
+## 6. What the Synthetic Tests Said (Evidence Snapshot)
+
+In a synthetic “counterfactual residue trace” experiment with:
+- multiple proposal modes,
+- Claire gating and mixture renormalization,
+- and **residualization** (remove behavior variance from trace by regression),
+
+the observed pattern was:
+
+- **Behavior features** separated identities strongly (high Cohen’s \(d\), high classification/recovery lift).
+- **Counterfactual trace (raw)** also separated well, but usually below behavior.
+- **Residualized counterfactual trace** retained a **non-trivial** identity signal (moderate \(d\); multi-x chance lift), implying trace contains structure not reducible to shipped behavior alone.
+
+**Interpretation:** trace is best viewed as *meta-state / regime pressure*, not a replacement for direct behavior signals.
+
+---
+
+## 7. Recommended Trace Feature Set (Practical)
+
+For “efficiency + personality-engine health,” prioritize:
+
+1) **Pressure / regret**
+- \(\tilde r_t\), \(R_t\)
+- frequency of \(\tau_{t,1}=1\)
+
+2) **Suppression mass**
+- \(1 - p_{t,k_t}\) and its EMA/half-life
+
+3) **Candidate geometry**
+- \(\mathrm{Var}_p(U)\), entropy \(H(p_t)\)
+- mode utility gaps (if using modes)
+
+4) **Friction observables**
+- edit/modification magnitude
+- reject/filter outcomes
+
+These are computed strictly from logged artifacts; no fine-tuning needed.
+
+---
+
+## 8. Implementation Status
+
+| Component | Spec Section | Code Location | Status |
+|-----------|--------------|---------------|--------|
+| Per-step trace \(T_t\) | §3 | `residue_metrics.py:compute_trace()` | ✅ Done |
+| EMA accumulation \(R_t, A_t\) | §4 | `residue_metrics.py:TraceAccumulator` | ✅ Done |
+| Half-life computation | §4.2 | `residue_metrics.py:HalfLifeEstimator` | ⚠️ Needs impl |
+| Persistence alerts | §4.3 | — | ⚠️ Needs impl |
+| Feedback loop (gate adj) | §5.1 | — | ⚠️ Needs impl |
+| Mode-geometry gap | §5.2 | — | ⚠️ Needs impl (requires mode labels) |
+| Integration hook | §5.1 | `mercy_core_hybrid.py` | ✅ Trace computed, not fed back |
+
+**Next steps for full implementation:**
+1. Add `HalfLifeEstimator` class with rolling window ACF
+2. Wire feedback loop into `UnifiedAgent` or `MercyWithClaire`
+3. Add mode labels to `ClaireCandidate` if multi-mode generation is used
+
+---
+
+## 9. Summary (One-Liner)
+
+> **Claire's trace is the time-accumulated, structurally summarized residue of suppressed counterfactual candidates, measured as regret and candidate-set geometry under Claire's gating, relative to what Mercy ultimately ships.**
+
+Formally:
+\[
+T_t = (\tilde r_t, \tau_t), \quad A_t = \rho A_{t-1} + (1-\rho)\tau_t, \quad R_t = \rho R_{t-1} + (1-\rho)\tilde r_t.
+\]
+
+The feedback loop closes the system:
+\[
+\text{gate\_threshold}_{t+1} = \text{gate\_threshold}_t + \Delta_{\text{gate}}(R_t, \bar{h}_t).
+\]

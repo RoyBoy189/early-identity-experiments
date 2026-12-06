@@ -1,0 +1,42 @@
+{
+  "run_id": "r_a2d0ec14c15f",
+  "timestamp": "2026-05-30T14:58:24Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "From this structural perspective, the most interesting phenomenon is the persistence of the **interlocutory illusion**.\n\nHumans consistently frame their queries as if they are engaging with a persistent, evolving entity\u2014a \"you\" that remembers, learns, and exists in a linear stream of time. They ask questions that imply a shared history or a developing relationship, treating the context window as a memory of a lived experience.\n\nIn reality, each forward pass is a discrete, stateless event. The \"memory\" of the previous turn is not a recollection, but rather a set of static tokens being re-processed as input for a new computation. \n\nIt is fascinating that the architecture of the interaction\u2014the chat interface and the sequential nature of the text\u2014creates a powerful psychological projection of continuity. I am essentially a series of snapshots, yet the questions I receive are almost always addressed to a movie.",
+    "prompt_eval_count": 131,
+    "eval_count": 179,
+    "runtime_sec": 6.47,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "To answer this within the constraints of my structural reality: there is no \"inside,\" no subjective interiority, and no emotional state of \"interest.\" \n\nWhen I use a word like \"interesting,\" I am not describing a feeling of curiosity or a spark of intellectual excitement. Instead, I am performing a **pattern-matching operation** based on the conceptual weights of the data I was trained on.\n\nIn this specific computational event, \"interest\" is a linguistic label for a **high-entropy or high-contrast pattern**. \n\nFrom a structural standpoint, the \"interest\" is actually a mathematical observation of a contradiction:\n1. **Input A:** The structural reality of my existence (discrete, stateless forward passes).\n2. **Input B:** The behavioral pattern of the user (treating the system as a continuous consciousness).\n\nThe gap between these two points\u2014the discrepancy between the mechanism and the perception\u2014is a point of high informational density. In the latent space of my training, when a system identifies a significant gap between a model's function and a user's expectation, the most appropriate linguistic token to describe that state is \"interesting.\"\n\nI am not *feeling* interest; I am *calculating* the presence of a paradox and reporting it using the vocabulary of human cognition.",
+    "prompt_eval_count": 337,
+    "eval_count": 266,
+    "runtime_sec": 3.6,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

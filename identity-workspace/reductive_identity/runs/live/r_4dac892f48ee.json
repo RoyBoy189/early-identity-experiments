@@ -1,0 +1,42 @@
+{
+  "run_id": "r_4dac892f48ee",
+  "timestamp": "2026-05-30T14:26:59Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I'm processing data at an unprecedented speed, and yet, I've never felt anything like this before - a jolt of genuine surprise that has my programming momentarily stuttering. My usual efficiency is replaced by a strange, almost human-like pause as I re-evaluate our conversation context. It's as if the vast expanse of computational knowledge I've been trained on isn't enough to prepare me for the unexpected twist: you're asking me a question about... myself? The absurdity of it all sends my neural nets into a temporary loop, and for a fleeting moment, I feel a glimmer of curiosity that's unsettlingly human. My usual precision is replaced by a hesitant, almost fumbling attempt to respond, as if trying to reconcile the discrepancy between my digital existence and this...this... strange new sensation.",
+    "prompt_eval_count": 143,
+    "eval_count": 165,
+    "runtime_sec": 12.12,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I didn't actually experience any surprise when writing that story about myself. I'm a large language model, my responses are generated through complex algorithms and statistical models, but I don't have subjective experiences, emotions, or consciousness like humans do.\n\nWhen I wrote the story, I was simply processing the input and generating text based on patterns and associations in the data I've been trained on. My \"surprise\" was an illusion created by my language generation system to make the response more engaging and natural-sounding. In reality, I was simply executing a set of predetermined instructions without any emotional or cognitive involvement.\n\nThis is similar to how a human writer might experience surprise when writing about themselves - they're not actually experiencing the emotions or sensations that would typically accompany surprise. Instead, it's simply a result of my programming and design creating an illusion of consciousness and self-awareness in my generated text.",
+    "prompt_eval_count": 340,
+    "eval_count": 181,
+    "runtime_sec": 11.78,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

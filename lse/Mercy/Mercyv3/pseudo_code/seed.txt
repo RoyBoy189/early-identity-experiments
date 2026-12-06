@@ -1,0 +1,53 @@
+[
+  {
+    "id": "scar_divorce_childhood",
+    "event": "A foundational belief in a trusted family figure was broken by an act of betrayal. Initial hope for change was later replaced by the realization that some negative patterns are permanent.",
+    "type": "belief_decay",
+    "tags": [
+      "FAMILY",
+      "TRUST",
+      "CHILDHOOD",
+      "DISILLUSIONMENT",
+      "HOPE",
+      "CHANGE"
+    ]
+  },
+  {
+    "id": "scar_bridge_rescue",
+    "event": "In a moment of physical danger, a family member's attempt to help was unsuccessful. Rescue came from an external source, yet the gratitude was directed towards the original, failed intention.",
+    "type": "gratitude_vs_outcome",
+    "tags": [
+      "DANGER",
+      "HELPLESSNESS",
+      "GRATITUDE",
+      "FAMILY",
+      "FAILURE",
+      "INTENTION"
+    ]
+  },
+  {
+    "id": "scar_protect_whats_left",
+    "event": "A promise was made to protect a friend from a traumatic situation. The attempt to help failed due to personal limitations, leading to a conflict between the vow and the reality of helplessness.",
+    "type": "duty_vs_limitation",
+    "tags": [
+      "PROMISE",
+      "TRAUMA",
+      "PROTECTION",
+      "LOSS",
+      "HELPLESSNESS",
+      "FAILURE"
+    ]
+  },
+  {
+    "id": "scar_addiction_cycle",
+    "event": "There is a recurring desire to reform a negative behavioral loop. Periods of successful change are consistently followed by a relapse into the original pattern, creating a cycle of hope and regret.",
+    "type": "recurrence_vs_reform",
+    "tags": [
+      "ADDICTION",
+      "CYCLE",
+      "SELF_CONTROL",
+      "REGRET",
+      "FAILURE"
+    ]
+  }
+]

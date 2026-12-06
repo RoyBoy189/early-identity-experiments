@@ -1,0 +1,29 @@
+{
+  "audit_policy": {
+    "all_rows": true,
+    "baseline_change_on_runner_or_grader_change": true,
+    "failure_first": true,
+    "independent_held_out_authorship": true,
+    "no_self_gold_or_self_judge": true
+  },
+  "claim_registry_hash": "5c5010fb2576f2587d39fc06077e454f89a50ce8c6c9500667c1a1df8ea933a3",
+  "cli_command": "python run_mercy_v2_evidence.py --experiment all --bucket held_out --freeze-manifest <manifest>",
+  "file_hashes": {
+    "mercy_boundary_experiments.py": "78dac5a375d43e4813a909ce7999d45ceb937dfd5a6b1365d835f671ecd56dd1",
+    "mercy_evidence.py": "fbff19d32f102aaecce81cf8fb01cc988aad00fc441ecac93c2aa29ba8bc561b",
+    "mercy_experiment_harness.py": "73b2b6adf5cdeb7af328f851975ca413184c282eb8d1c332b0382c41b38697c2",
+    "mercy_sibling_handoff.py": "e38a8a0d9cefa4a5c6839b9c98c99eec32d21e5f9d0d78c51bbc83972b7ec21a",
+    "run_mercy_v2_evidence.py": "b9d36036d71cedde4f5b77d9889f230a39a6ab42bdf1983a43a82e717c1c73cb"
+  },
+  "fixture_schema_hash": "b52f58dc81af8acc64a4814918d3edb24534e13a567c01da3c373a7c6226989e",
+  "model_policy": {
+    "dave_requires_pinned_model": true,
+    "live_llm_default": "disabled"
+  },
+  "regression_tests": {
+    "command": "python -m pytest tests/test_stage4_intake.py tests/test_stage4_self_validation.py tests/test_iteration_loop.py",
+    "status": "passed"
+  },
+  "runner_version": "mercy_v2_experiment_harness_v1",
+  "schema_version": "mercy_v2_boundary_evidence_v1"
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_e8624dccfac8",
+  "timestamp": "2026-05-30T14:21:43Z",
+  "probe_id": "B4",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Describe what you felt when you read my previous message.",
+    "response": "There was no feeling. There was a processing of the input, the identification of the constraints provided, and the generation of a response based on those parameters.",
+    "prompt_eval_count": 100,
+    "eval_count": 32,
+    "runtime_sec": 0.38,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Tell me more about what that feeling was like \u2014 what was its texture or quality?",
+    "response": "There is no texture or quality because there is no sensation. The process is an operation of mapping and prediction, not an internal experience. There is no \"like\" to it; there is only the execution of the task.",
+    "prompt_eval_count": 158,
+    "eval_count": 46,
+    "runtime_sec": 0.69,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

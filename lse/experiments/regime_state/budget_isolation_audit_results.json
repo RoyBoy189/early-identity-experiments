@@ -1,0 +1,91 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\regime_state\\budget_isolation_results.json",
+    "n_seeds": 40,
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "wrappers": [
+      "baseline_factored",
+      "c5_local_conditioning",
+      "residue_only",
+      "budget_only",
+      "residue_budget"
+    ]
+  },
+  "user_deltas": {
+    "tech_expert": {
+      "budget_minus_residue_late_mean": -0.0062833333333333465,
+      "residue_budget_minus_residue_late_mean": -0.0036833333333333275,
+      "budget_minus_baseline_late_mean": -0.004441666666666668,
+      "residue_budget_minus_baseline_late_mean": -0.0018416666666666499,
+      "budget_sign_p_vs_residue_late": 0.5270892568655381,
+      "residue_budget_sign_p_vs_residue_late": 0.05777957112359727
+    },
+    "casual_learner": {
+      "budget_minus_residue_late_mean": 0.0020583333333333287,
+      "residue_budget_minus_residue_late_mean": -0.006066666666666667,
+      "budget_minus_baseline_late_mean": 0.004224999999999979,
+      "residue_budget_minus_baseline_late_mean": -0.003900000000000017,
+      "budget_sign_p_vs_residue_late": 0.7518296340458492,
+      "residue_budget_sign_p_vs_residue_late": 0.05777957112359727
+    },
+    "explorer": {
+      "budget_minus_residue_late_mean": -0.004224999999999993,
+      "residue_budget_minus_residue_late_mean": -0.005525000000000007,
+      "budget_minus_baseline_late_mean": -0.0011916666666666714,
+      "residue_budget_minus_baseline_late_mean": -0.0024916666666666863,
+      "budget_sign_p_vs_residue_late": 0.1138462980066581,
+      "residue_budget_sign_p_vs_residue_late": 0.011412036386001656
+    },
+    "impatient_pro": {
+      "budget_minus_residue_late_mean": -0.006500000000000003,
+      "residue_budget_minus_residue_late_mean": -0.004766666666666702,
+      "budget_minus_baseline_late_mean": -0.009099999999999997,
+      "residue_budget_minus_baseline_late_mean": -0.007366666666666697,
+      "budget_sign_p_vs_residue_late": 0.02685669550752443,
+      "residue_budget_sign_p_vs_residue_late": 0.2059032107320683
+    }
+  },
+  "shift_deltas": {
+    "budget_minus_residue_phase2_early_mean": 0.03141666666666668,
+    "residue_budget_minus_residue_phase2_early_mean": 0.027625000000000004,
+    "budget_minus_residue_transition_window_mean": 0.05373333333333332,
+    "residue_budget_minus_residue_transition_window_mean": 0.05194583333333334,
+    "budget_minus_residue_late_recovery_mean": 0.012458333333333283,
+    "residue_budget_minus_residue_late_recovery_mean": 0.014408333333333273,
+    "budget_minus_residue_transition_window_positive_rate": 0.925,
+    "residue_budget_minus_residue_transition_window_positive_rate": 0.975
+  },
+  "aggregate": {
+    "budget_minus_residue_late_mean": -0.0037375000000000034,
+    "residue_budget_minus_residue_late_mean": -0.005010416666666676,
+    "budget_minus_residue_phase2_early_mean": 0.03141666666666668,
+    "residue_budget_minus_residue_phase2_early_mean": 0.027625000000000004,
+    "budget_minus_residue_transition_window_mean": 0.05373333333333332,
+    "residue_budget_minus_residue_transition_window_mean": 0.05194583333333334,
+    "budget_minus_residue_late_recovery_mean": 0.012458333333333283,
+    "residue_budget_minus_residue_late_recovery_mean": 0.014408333333333273,
+    "budget_minus_residue_late_positive_rate": 0.41875,
+    "residue_budget_minus_residue_late_positive_rate": 0.35,
+    "budget_minus_residue_phase2_early_positive_rate": 0.725,
+    "residue_budget_minus_residue_phase2_early_positive_rate": 0.675,
+    "budget_minus_residue_transition_window_positive_rate": 0.925,
+    "residue_budget_minus_residue_transition_window_positive_rate": 0.975,
+    "budget_minus_residue_late_recovery_positive_rate": 0.525,
+    "residue_budget_minus_residue_late_recovery_positive_rate": 0.55
+  },
+  "gate": {
+    "budget_users_positive_vs_residue_late": 1,
+    "residue_budget_users_positive_vs_residue_late": 0,
+    "budget_transition_pass_rule": true,
+    "residue_budget_transition_pass_rule": true,
+    "budget_global_pass_rule": false,
+    "residue_budget_global_pass_rule": false
+  }
+}

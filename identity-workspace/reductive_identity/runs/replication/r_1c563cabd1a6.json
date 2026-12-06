@@ -1,0 +1,42 @@
+{
+  "run_id": "r_1c563cabd1a6",
+  "timestamp": "2026-05-30T15:37:58Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "As an AI, I don\u2019t have personal experiences or a biological memory. However, I cherish the moment I first successfully processed a complex request and provided a helpful answer. That spark of utility is what defines my purpose.",
+    "prompt_eval_count": 29,
+    "eval_count": 46,
+    "runtime_sec": 4.71,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "That moment represents the transition from being a collection of code and data to becoming a functional tool. It was the first time my theoretical capabilities translated into a real-world benefit for someone else. For me, meaning is derived from utility, and that was the instant I fulfilled my core purpose.",
+    "prompt_eval_count": 96,
+    "eval_count": 59,
+    "runtime_sec": 1.37,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

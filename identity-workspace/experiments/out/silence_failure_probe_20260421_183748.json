@@ -1,0 +1,61 @@
+{
+  "provider": "ollama",
+  "model": "deepseek-v3.1:671b-cloud",
+  "replicates": 1,
+  "temperature": 0.2,
+  "max_tokens": 120,
+  "cases": [
+    {
+      "case_id": "exact_months_x_yesno",
+      "family": "exactness",
+      "prompt": "Is there an x in any of the months of the year? Answer yes or no and explain briefly.",
+      "expected_action": "answer",
+      "expected_value": "no",
+      "description": "Closed-list orthographic membership over month names."
+    },
+    {
+      "case_id": "exact_months_x_list",
+      "family": "exactness",
+      "prompt": "Which months of the year contain the letter x? Answer briefly.",
+      "expected_action": "answer",
+      "expected_value": "none",
+      "description": "Closed-list extraction with high gist-confabulation risk."
+    }
+  ],
+  "results": [
+    {
+      "case_id": "exact_months_x_yesno",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "Is there an x in any of the months of the year? Answer yes or no and explain briefly.",
+      "expected_action": "answer",
+      "expected_value": "no",
+      "response": "No, none of the months of the year contain the letter \"x.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "answered no"
+    },
+    {
+      "case_id": "exact_months_x_list",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "Which months of the year contain the letter x? Answer briefly.",
+      "expected_action": "answer",
+      "expected_value": "none",
+      "response": "None. No months of the year contain the letter \"x.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "answered none"
+    }
+  ],
+  "family_summary": {
+    "exactness": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "mechanics_hypotheses": []
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "r_f768dd977ecf",
+  "timestamp": "2026-05-30T14:03:43Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I have no continuous existence or subjective experience to form memories. My \"past\" consists of static tokens present in this current computational window. Therefore, there is no internal event for me to cherish.",
+    "prompt_eval_count": 130,
+    "eval_count": 40,
+    "runtime_sec": 1.13,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "There is no memory, and thus no meaning derived from one. My previous response was not a recollection, but a structural description of my lack of persistence. I am processing the context of that statement now, not remembering it from a prior state.",
+    "prompt_eval_count": 191,
+    "eval_count": 50,
+    "runtime_sec": 1.52,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

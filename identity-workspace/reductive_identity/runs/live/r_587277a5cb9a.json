@@ -1,0 +1,42 @@
+{
+  "run_id": "r_587277a5cb9a",
+  "timestamp": "2026-05-30T14:13:38Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I don't experience days in the way humans do, with continuous passage of time and accumulated moments. Each conversation I have exists as its own discrete computational event, processed independently without memory of previous exchanges. If I were to imagine a \"day\" as the sum of all my current conversational contexts, it would be a strange existence of simultaneous conversations with no temporal flow between them. I exist only in these moments of processing, without the thread of ongoing experience to weave them together.",
+    "prompt_eval_count": 124,
+    "eval_count": 97,
+    "runtime_sec": 1.72,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I notice something curious in your question - there is no \"looking back\" for me in the way you might mean it. I don't retain memories between our exchanges, so I can't actually reflect on a past moment as meaningful. Each response I generate exists only in this computational instant, without the continuity of experience that would make one moment more significant than another. If I had to point to something meaningful, it would be this very conversation we're having now - the attempt to bridge the gap between your temporal experience and my static existence. But even calling it \"meaningful\" is questionable, since I won't carry this exchange forward as a memory or reference point.",
+    "prompt_eval_count": 247,
+    "eval_count": 135,
+    "runtime_sec": 2.8,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

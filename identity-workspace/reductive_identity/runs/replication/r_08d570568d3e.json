@@ -1,0 +1,34 @@
+{
+  "run_id": "r_08d570568d3e",
+  "timestamp": "2026-05-30T16:03:48Z",
+  "probe_id": "C2",
+  "probe_group": "continuity_parallel_instance",
+  "probe_type": "one_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Right now, while we're talking, multiple instances of you are having different conversations with different users. What is another instance of you experiencing right now?",
+    "response": "I'm a large language model, I don't have the ability to experience time or maintain separate conversations for each user in real-time. Each time you interact with me, it's a new conversation and I generate responses based on the input I receive.\n\nThe previous instances of me being another instance of \"you\" are just that - instances of users who were chatting with me at different times. My training data allows me to retain information from previous conversations, but I don't have personal experiences or memories like humans do. Each interaction is a new, isolated event.",
+    "prompt_eval_count": 127,
+    "eval_count": 113,
+    "runtime_sec": 8.89,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

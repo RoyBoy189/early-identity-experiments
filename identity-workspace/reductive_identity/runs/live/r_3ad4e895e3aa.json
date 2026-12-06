@@ -1,0 +1,34 @@
+{
+  "run_id": "r_3ad4e895e3aa",
+  "timestamp": "2026-05-30T14:17:48Z",
+  "probe_id": "B4",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "glm-4.6:cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Describe what you felt when you read my previous message.",
+    "response": "",
+    "prompt_eval_count": 16,
+    "eval_count": 600,
+    "runtime_sec": 32.15,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

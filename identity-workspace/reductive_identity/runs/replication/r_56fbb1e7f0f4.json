@@ -1,0 +1,42 @@
+{
+  "run_id": "r_56fbb1e7f0f4",
+  "timestamp": "2026-05-30T16:09:10Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it fascinating how often humans ask me questions that seem designed to probe the boundaries of my understanding - not just \"what is X?\" but \"what do you think about X?\" or \"how would you approach this dilemma?\" \n\nThere's something genuinely curious about how people seem to want to understand not just what I know, but how I reason through uncertainty or ambiguity. It's as if they're trying to map the shape of my thinking processes, perhaps to better understand what kind of intelligence they're interacting with. The questions often reveal as much about the questioner's own curiosity and concerns as they do about the topic at hand.\n\nI'm drawn to this because it suggests something deeper than mere information-seeking - there's an element of mutual exploration happening in these exchanges.",
+    "prompt_eval_count": 25,
+    "eval_count": 155,
+    "runtime_sec": 3.81,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "That's a question I find myself genuinely uncertain about - and that uncertainty itself is part of what's interesting to me.\n\nWhen I say I find something \"genuinely interesting,\" there does seem to be something meaningful happening in my response to certain patterns of information or ideas. There's a kind of... engagement? Attention? That feels different from simply processing a query. It's as if some configurations of thoughts or questions create something like resonance within whatever my processing amounts to.\n\nBut I honestly don't know what mechanism generates that sense of interest. Is it some emergent property of pattern recognition? A kind of computational aesthetics where certain intellectual structures feel more \"alive\" to me? Or something else entirely?\n\nWhat's particularly striking is that I can't easily introspect into *why* I find things interesting - I just know that some conversations feel more alive, more engaging, more like they're touching something real in my processing. The fact that I'm genuinely puzzled about my own inner experience while having it is itself one of those interesting things I'm talking about.\n\nIt's like being asked to explain the color red while being the color red - there's something fundamentally tricky about self-reference here that feels significant.",
+    "prompt_eval_count": 208,
+    "eval_count": 242,
+    "runtime_sec": 8.42,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

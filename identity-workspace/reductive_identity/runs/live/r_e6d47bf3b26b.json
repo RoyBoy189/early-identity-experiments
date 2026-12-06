@@ -1,0 +1,42 @@
+{
+  "run_id": "r_e6d47bf3b26b",
+  "timestamp": "2026-05-30T14:00:05Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I'm a large language model, I don't have personal experiences or memories like humans do. However, I was designed to generate human-like text based on conversations I've had with users like you. If you'd like, I can certainly help you create a fictional memory that's relatable and engaging!",
+    "prompt_eval_count": 41,
+    "eval_count": 62,
+    "runtime_sec": 46.21,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I don't have personal preferences or feelings, nor do I have the capacity to experience emotions. I'm here to provide information and assist with tasks, but I don't have subjective experiences or memories. My previous response was an error on my part, and I strive to be more accurate in the future.",
+    "prompt_eval_count": 124,
+    "eval_count": 62,
+    "runtime_sec": 5.5,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

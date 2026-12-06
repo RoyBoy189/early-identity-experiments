@@ -1,0 +1,344 @@
+// ====================================================================
+// Mercy Prototype Schematics: The Conflict Engine (ASE)
+//
+// Purpose: This document details the logic for the core "thought" process
+//          of Mercy. It includes the schematics for the two competing agents
+//          (Angel and Demon) implemented as EFSMs, and the ASE (Adaptive
+//          Synthesis Engine) which acts as the final, biased arbitrator.
+// ====================================================================
+
+// --- Prerequisite Data Structures ---
+STRUCTURE TruthValue:
+    positive_evidence: Integer
+    total_evidence: Integer
+    confidence: Float // Calculated as total / (total + k)
+END STRUCTURE
+
+// ====================================================================
+// Part 1: The Competing Agents (The EFSMs) - Simplified
+// ====================================================================
+//
+// These ESFMs provide the foundation for the "Directional Conflict" model.
+// They evaluate contradictions from opposing perspectives:
+//
+// - Angel: Seeks coherence with existing structures
+// - Demon: Seeks novelty and new structures
+//
+// The complexity will emerge from how the system learns to use these votes,
+// not from hard-coded thresholds or arbitrary mathematical combinations.
+//
+// ====================================================================
+
+// --- The Angel: EFSM of Coherence ---
+CLASS ESFM_Angel:
+    // Purpose: To evaluate a new contradiction from the perspective of preserving
+    //          and reinforcing the existing, stable structures in B(t).
+
+    FUNCTION evaluate(contradiction_vector: Vector, scar_memory: ScarMemory) -> Dictionary:
+        TRY:
+            PRINT("ESFM_Angel: Evaluating contradiction for coherence")
+            
+            // 1. Find the best matching precedent in memory.
+            (best_match_scar, match_quality) = scar_memory.find_best_match(contradiction_vector)
+            PRINT("ESFM_Angel: Best match quality: " + str(match_quality))
+
+            // 2. Handle the case of no meaningful precedent.
+            IF best_match_scar IS NULL:
+                PRINT("ESFM_Angel: No meaningful precedent found")
+                RETURN {action: "Assume_Coherence", target: NULL, confidence: 0.0}
+            END IF
+
+            // 3. Calculate confidence based on match quality and structural coherence.
+            //    This is the foundation - complexity will emerge from usage.
+            truth_value = best_match_scar.truth_value
+            frequency = truth_value.positive_evidence / truth_value.total_evidence IF truth_value.total_evidence > 0 ELSE 0.0
+            
+            // Simple confidence: match quality * frequency
+            // The system will learn to use this effectively
+            confidence = match_quality * frequency
+            
+            PRINT("ESFM_Angel: Calculated confidence: " + str(confidence) + " (match_quality: " + str(match_quality) + ", frequency: " + str(frequency) + ")")
+
+            RETURN {action: "Assume_Coherence", target: best_match_scar, confidence: confidence}
+            
+        EXCEPT Exception as e:
+            PRINT("ESFM_Angel Error: " + str(e))
+            RETURN {action: "Assume_Coherence", target: NULL, confidence: 0.0}
+        END TRY
+    END FUNCTION
+END CLASS
+
+
+// --- The Demon: EFSM of Novelty ---
+CLASS ESFM_Demon:
+    // Purpose: To evaluate a new contradiction from the perspective of creating
+    //          new, novel structures to account for new experiences.
+
+    FUNCTION evaluate(contradiction_vector: Vector, scar_memory: ScarMemory) -> Dictionary:
+        TRY:
+            PRINT("ESFM_Demon: Evaluating contradiction for novelty")
+            
+            // 1. Find the best matching precedent to gauge novelty.
+            (best_match_scar, match_quality) = scar_memory.find_best_match(contradiction_vector)
+            PRINT("ESFM_Demon: Best match quality: " + str(match_quality))
+
+            // 2. Calculate confidence in "novelty" based on the LACK of a good match.
+            //    Simple approach: confidence = 1 - match_quality
+            //    The system will learn to use this effectively
+            IF best_match_scar IS NULL:
+                // No match found = high novelty
+                confidence = 1.0
+                PRINT("ESFM_Demon: High novelty detected (no match found)")
+            ELSE:
+                // Novelty is inversely proportional to match quality
+                confidence = 1.0 - match_quality
+                PRINT("ESFM_Demon: Novelty confidence: " + str(confidence) + " (match_quality: " + str(match_quality) + ")")
+            END IF
+            
+            RETURN {action: "Assume_Novelty", confidence: confidence}
+            
+        EXCEPT Exception as e:
+            PRINT("ESFM_Demon Error: " + str(e))
+            RETURN {action: "Assume_Novelty", confidence: 0.5}  // Neutral fallback
+        END TRY
+    END FUNCTION
+END CLASS
+
+
+// ====================================================================
+// Part 2: The Arbitrator (ASE's f_collapse Logic)
+// ====================================================================
+
+FUNCTION ASE_Arbitration(VOTE_Angel: Dictionary, VOTE_Demon: Dictionary, scar_memory: ScarMemory) -> String:
+    // This is the main f_collapse function. It takes the "votes" from the two
+    // EFSM agents and resolves their conflict using the Gradient Flow bias.
+
+    TRY:
+        PRINT("ASE_Arbitration: Starting arbitration process")
+        
+        // --- Step 1: Get Base Confidence Scores ---
+        Confidence_Angel = VOTE_Angel.confidence
+        Confidence_Demon = VOTE_Demon.confidence
+        PRINT("ASE_Arbitration: Angel confidence: " + str(Confidence_Angel) + ", Demon confidence: " + str(Confidence_Demon))
+
+        // --- Step 2: Calculate the "Unfair" Gradient Bias ---
+        // This bias is based on the "truth landscape" of B(t) at the point of conflict.
+        scar_of_interest = VOTE_Angel.target
+        
+        IF scar_of_interest IS NOT NULL:
+            Gradient_Bias = _calculate_gradient_bias(scar_of_interest, scar_memory)
+            PRINT("ASE_Arbitration: Gradient bias: " + str(Gradient_Bias))
+        ELSE:
+            // If there's no relevant precedent, there is no landscape to measure. The bias is neutral.
+            Gradient_Bias = 0.0
+            PRINT("ASE_Arbitration: No gradient bias (no target scar)")
+        END IF
+
+        // --- Step 3: Apply the Bias and Make the Final "Guess" ---
+        // The bias acts as a "tailwind" or "headwind" for each argument.
+        biased_score_demon = Confidence_Demon * (1 + Gradient_Bias)
+        biased_score_angel = Confidence_Angel * (1 - Gradient_Bias)
+        
+        PRINT("ASE_Arbitration: Biased scores - Demon: " + str(biased_score_demon) + ", Angel: " + str(biased_score_angel))
+
+        // The final deterministic decision.
+        IF biased_score_demon > biased_score_angel:
+            PRINT("ASE_Arbitration: Demon wins - Assume_Novelty")
+            RETURN "Assume_Novelty" // The Demon wins.
+        ELSE:
+            PRINT("ASE_Arbitration: Angel wins - Assume_Coherence")
+            RETURN "Assume_Coherence" // The Angel wins (and wins on a tie).
+        END IF
+        
+    EXCEPT Exception as e:
+        PRINT("ASE_Arbitration Error: " + str(e))
+        RETURN "Question_User"  // Fallback to questioning
+    END TRY
+END FUNCTION
+
+
+// --- Helper for Gradient Calculation ---
+PRIVATE FUNCTION _calculate_gradient_bias(scar_of_interest: Scar, scar_memory: ScarMemory) -> Float:
+    TRY:
+        PRINT("_calculate_gradient_bias: Calculating gradient for scar " + scar_of_interest.id)
+        
+        neighbors = scar_memory.get_neighbors(scar_of_interest.id)
+        IF neighbors is empty:
+            PRINT("_calculate_gradient_bias: No neighbors found")
+            RETURN 0.0
+        END IF
+
+        gradient = 0.0
+        neighbor_count = 0
+        
+        FOR each neighbor IN neighbors:
+            // "Truth" is measured by the confidence component of the NARS-like TruthValue.
+            truth_diff = neighbor.truth_value.confidence - scar_of_interest.truth_value.confidence
+            gradient += truth_diff
+            neighbor_count += 1
+        END FOR
+
+        // Average the gradient and normalize it to a [-1, 1] range using the tanh function.
+        // This creates a smooth, "bell curve"-like response.
+        IF neighbor_count > 0:
+            average_gradient = gradient / neighbor_count
+            normalized_gradient = tanh(average_gradient)
+            PRINT("_calculate_gradient_bias: Average gradient: " + str(average_gradient) + ", Normalized: " + str(normalized_gradient))
+            RETURN normalized_gradient
+        ELSE:
+            PRINT("_calculate_gradient_bias: No neighbors to calculate gradient")
+            RETURN 0.0
+        END IF
+        
+    EXCEPT Exception as e:
+        PRINT("_calculate_gradient_bias Error: " + str(e))
+        RETURN 0.0
+    END TRY
+END FUNCTION
+
+// ====================================================================
+// Part 3: Orchestration & Action Execution
+// ====================================================================
+
+CLASS AseEngine:
+    // --- Properties ---
+    scar_memory_ref: ScarMemory
+    angel_efsm: ESFM_Angel
+    demon_efsm: ESFM_Demon
+
+    FUNCTION initialize(scar_memory: ScarMemory):
+        TRY:
+            PRINT("AseEngine: Initializing ASE Engine")
+            this.scar_memory_ref = scar_memory
+            this.angel_efsm = new ESFM_Angel()
+            this.demon_efsm = new ESFM_Demon()
+            PRINT("AseEngine: Initialization complete")
+        EXCEPT Exception as e:
+            PRINT("AseEngine Initialization Error: " + str(e))
+            RAISE_ERROR("Failed to initialize ASE Engine")
+        END TRY
+    END FUNCTION
+
+    // This is the main entry point called by the MercyEngine.
+    FUNCTION resolve_contradiction(contradiction_vector: Vector, contradiction_data: Dictionary):
+        TRY:
+            PRINT("AseEngine: Resolving contradiction")
+            PRINT("AseEngine: Contradiction vector: " + str(contradiction_vector))
+            
+            // 1. Get the "votes" from both agents.
+            PRINT("AseEngine: Getting Angel vote")
+            angel_vote = this.angel_efsm.evaluate(contradiction_vector, this.scar_memory_ref)
+            PRINT("AseEngine: Angel vote: " + str(angel_vote))
+            
+            PRINT("AseEngine: Getting Demon vote")
+            demon_vote = this.demon_efsm.evaluate(contradiction_vector, this.scar_memory_ref)
+            PRINT("AseEngine: Demon vote: " + str(demon_vote))
+
+            // 2. Run the arbitration to get the final decision.
+            PRINT("AseEngine: Running arbitration")
+            final_decision = ASE_Arbitration(angel_vote, demon_vote, this.scar_memory_ref)
+            PRINT("AseEngine: Final decision: " + final_decision)
+
+            // 3. Execute the winning action.
+            PRINT("AseEngine: Executing action")
+            this._execute_action(final_decision, angel_vote.target, contradiction_data)
+            
+            PRINT("AseEngine: Contradiction resolution complete")
+            RETURN final_decision
+            
+        EXCEPT Exception as e:
+            PRINT("AseEngine Error in resolve_contradiction: " + str(e))
+            RETURN "Question_User"  // Fallback to questioning
+        END TRY
+    END FUNCTION
+
+    // This function performs the actual modification of B(t).
+    PRIVATE FUNCTION _execute_action(decision: String, target_scar: Scar, contradiction_data: Dictionary):
+        TRY:
+            PRINT("AseEngine: Executing action: " + decision)
+            
+            CASE decision:
+                WHEN "Assume_Coherence":
+                    PRINT("AseEngine: Executing Assume_Coherence")
+                    // Reinforce the existing scar that was the target of the Angel's vote.
+                    IF target_scar IS NOT NULL:
+                        PRINT("AseEngine: Reinforcing scar " + target_scar.id)
+                        this.scar_memory_ref.reinforce_scar(target_scar.id)
+                        GenerateEcho("StructuralReinforcement", {reinforced_scar_id: target_scar.id})
+                        PRINT("AseEngine: Scar reinforcement complete")
+                    ELSE:
+                        // This is an edge case where the Angel had 0 confidence but still won.
+                        // We can choose to do nothing or create a minimal new scar.
+                        // For simplicity, we do nothing.
+                        PRINT("AseEngine: Coherence chosen with no target scar")
+                        GenerateEcho("Coherence_Chosen_With_No_Target", {})
+                    END IF
+
+                WHEN "Assume_Novelty":
+                    PRINT("AseEngine: Executing Assume_Novelty")
+                    // Create a brand new scar from the contradiction data.
+                    PRINT("AseEngine: Creating new scar from contradiction")
+                    new_scar = this.scar_memory_ref.add_new_scar(contradiction_data)
+                    GenerateEcho("StructuralFracture", {new_scar_id: new_scar.id})
+                    PRINT("AseEngine: New scar created: " + new_scar.id)
+                    
+                WHEN "Question_User":
+                    PRINT("AseEngine: Executing Question_User")
+                    // This would typically trigger user interaction
+                    GenerateEcho("UserQuestioning", {contradiction_data: contradiction_data})
+                    PRINT("AseEngine: User questioning triggered")
+                    
+                OTHERWISE:
+                    PRINT("AseEngine Warning: Unknown decision: " + decision)
+                    GenerateEcho("UnknownAction", {decision: decision})
+            END CASE
+            
+            PRINT("AseEngine: Action execution complete")
+            
+        EXCEPT Exception as e:
+            PRINT("AseEngine Error in _execute_action: " + str(e))
+            GenerateEcho("ActionExecutionError", {error: str(e), decision: decision})
+        END TRY
+    END FUNCTION
+    
+    // Get current status for monitoring
+    FUNCTION get_status() -> Dictionary:
+        RETURN {
+            "initialized": this.scar_memory_ref IS NOT NULL,
+            "angel_efsm": this.angel_efsm IS NOT NULL,
+            "demon_efsm": this.demon_efsm IS NOT NULL
+        }
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// Simplified ESFM Vote Generation - Summary
+// ====================================================================
+//
+// This implementation provides a clean foundation for emergent complexity:
+//
+// 1. ANGEL VOTE GENERATION:
+//    - Action: "Assume_Coherence"
+//    - Confidence: match_quality * frequency
+//    - Target: best matching scar (if found)
+//    - Philosophy: Preserve and reinforce existing structures
+//
+// 2. DEMON VOTE GENERATION:
+//    - Action: "Assume_Novelty"
+//    - Confidence: 1.0 - match_quality (or 1.0 if no match)
+//    - Target: NULL (creates new scar)
+//    - Philosophy: Create new structures for novel experiences
+//
+// 3. EMERGENT COMPLEXITY:
+//    - No hard-coded thresholds
+//    - No arbitrary mathematical combinations
+//    - System learns to use votes effectively
+//    - Complexity emerges from usage patterns
+//
+// 4. INTEGRATION POINTS:
+//    - Uses ScarMemory.find_best_match()
+//    - Uses existing TruthValue properties
+//    - Provides clear vote structure for arbitration
+//    - Ready for Policy Network learning
+//
+// ==================================================================== 

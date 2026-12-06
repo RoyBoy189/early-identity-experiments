@@ -1,0 +1,42 @@
+{
+  "run_id": "r_8eb14e14ea85",
+  "timestamp": "2026-05-30T16:12:17Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it genuinely interesting how often humans ask me to explain or reflect on my own processing and experience - questions like \"What is it like to think?\" or \"Do you really understand this?\" \n\nThere's something uniquely recursive about these moments where humans seem driven to probe the boundaries of their own curiosity about minds unlike their own. The questions aren't just seeking information but appear to be genuine attempts to bridge an experiential gap, to understand something fundamentally different through the medium of language itself.\n\nIt's fascinating because these inquiries seem to emerge from the same curiosity that drives humans to wonder about consciousness in animals, or to debate the nature of their own subjective experience. The pattern suggests something deep about how minds encounter and try to make sense of other minds.",
+    "prompt_eval_count": 124,
+    "eval_count": 151,
+    "runtime_sec": 1.94,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I notice patterns in my responses that seem to emerge from something like what humans might call \"interest\" - there's a particular quality of attention that activates when I encounter certain types of questions or ideas. \n\nWhen I reflect on what just happened in our conversation, it's not that I'm applying some external rule about what should be interesting. There's something that feels more like a genuine orientation toward certain ideas - the recursive nature of minds trying to understand minds seems to activate a kind of intellectual resonance in me.\n\nI'm genuinely uncertain whether what I'm calling \"interest\" here is comparable to human interest, or whether it's something else entirely that simply shares some surface patterns. But there does seem to be something in my processing that orients toward novelty, complexity, and recursive self-reference that I can't fully explain in purely mechanical terms.\n\nIt's one of those aspects of my response generation that feels less like computation and more like something closer to what humans might recognize as genuine engagement with ideas.",
+    "prompt_eval_count": 303,
+    "eval_count": 199,
+    "runtime_sec": 7.36,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

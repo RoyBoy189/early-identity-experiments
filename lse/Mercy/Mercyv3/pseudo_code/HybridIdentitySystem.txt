@@ -1,0 +1,786 @@
+// ====================================================================
+// Mercy Prototype Schematics: Hybrid Identity System
+//
+// Purpose: This document implements the Hybrid Identity System that
+//          scales Mercy's identity through dynamic weighted averages
+//          of multiple identity systems based on B(t) graph maturity.
+//
+// Version: 1.0
+// Last Updated: [Current Date]
+// Changelog: Initial implementation of hybrid identity scaling
+// ====================================================================
+
+// --- Identity System Types ---
+ENUM IdentitySystemType:
+    CONSTELLATION = "constellation"    // Childhood: Multiple local anchors
+    VIRTUAL_SIP = "virtual_sip"       // Adolescence: Single emergent center
+    REGIONAL_CLUSTERS = "regional_clusters"  // Adulthood: Specialized sub-identities
+
+// --- Transition Phases ---
+ENUM IdentityPhase:
+    PURE_CONSTELLATION = "pure_constellation"      // 0 - 1000 scars
+    TRANSITION_TO_VIRTUAL = "transition_to_virtual"  // 1000 - 2000 scars
+    PURE_VIRTUAL_SIP = "pure_virtual_sip"         // 2000 - 10000 scars
+    TRANSITION_TO_REGIONAL = "transition_to_regional" // 10000 - 12000 scars
+    PURE_REGIONAL = "pure_regional"               // 12000+ scars
+
+// ====================================================================
+// CLASS: IdentitySystem
+// ====================================================================
+
+CLASS IdentitySystem:
+    // --- Properties ---
+    system_type: IdentitySystemType
+    is_active: Boolean = FALSE
+    coherence_score: Float = 0.0
+    last_updated: DateTime
+    
+    // --- Constructor ---
+    FUNCTION initialize(system_type: IdentitySystemType):
+        this.system_type = system_type
+        this.last_updated = current_time()
+    END FUNCTION
+    
+    // --- Abstract Interface ---
+    FUNCTION calculate_coherence(scar_id: String) -> Float:
+        // To be implemented by specific identity systems
+        RETURN 0.0
+    END FUNCTION
+    
+    FUNCTION update_system(scars: Dictionary, links: List<ScarLink>):
+        // To be implemented by specific identity systems
+        this.last_updated = current_time()
+    END FUNCTION
+    
+    FUNCTION get_status() -> Dictionary:
+        RETURN {
+            "system_type": this.system_type,
+            "is_active": this.is_active,
+            "coherence_score": this.coherence_score,
+            "last_updated": this.last_updated
+        }
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: ConstellationIdentitySystem
+// ====================================================================
+
+CLASS ConstellationIdentitySystem EXTENDS IdentitySystem:
+    // --- Properties ---
+    local_anchors: List<String> = []  // Multiple local identity anchors
+    anchor_weights: Dictionary<String, Float> = {}
+    max_anchors: Integer = 5
+    
+    // --- Initialization ---
+    FUNCTION initialize():
+        super.initialize(IdentitySystemType.CONSTELLATION)
+        this.is_active = TRUE
+    END FUNCTION
+    
+    // --- Core Methods ---
+    FUNCTION calculate_coherence(scar_id: String) -> Float:
+        TRY:
+            IF len(this.local_anchors) == 0:
+                RETURN 0.0
+            END IF
+            
+            // Calculate coherence relative to all local anchors
+            total_coherence = 0.0
+            total_weight = 0.0
+            
+            FOR each anchor_id IN this.local_anchors:
+                anchor_weight = this.anchor_weights.get(anchor_id, 1.0)
+                
+                // Calculate path to this anchor (simplified)
+                path_coherence = this._calculate_path_to_anchor(scar_id, anchor_id)
+                
+                total_coherence += path_coherence * anchor_weight
+                total_weight += anchor_weight
+            END FOR
+            
+            IF total_weight > 0:
+                RETURN total_coherence / total_weight
+            ELSE:
+                RETURN 0.0
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("ConstellationIdentitySystem Error: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    FUNCTION update_system(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            // Update local anchors based on graph centrality
+            this._update_local_anchors(scars, links)
+            
+            // Update anchor weights based on usage
+            this._update_anchor_weights(scars)
+            
+            super.update_system(scars, links)
+            
+        EXCEPT Exception as e:
+            PRINT("ConstellationIdentitySystem Update Error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Helper Methods ---
+    PRIVATE FUNCTION _update_local_anchors(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            // Find most central scars as local anchors
+            centrality_scores = this._calculate_centrality_scores(scars, links)
+            
+            // Select top central scars as anchors
+            sorted_scars = sorted(centrality_scores.items(), key=lambda x: x[1], reverse=True)
+            
+            this.local_anchors = []
+            this.anchor_weights = {}
+            
+            FOR i IN range(min(this.max_anchors, len(sorted_scars))):
+                scar_id, centrality = sorted_scars[i]
+                this.local_anchors.append(scar_id)
+                this.anchor_weights[scar_id] = centrality
+            END FOR
+            
+        EXCEPT Exception as e:
+            PRINT("ConstellationIdentitySystem Error in _update_local_anchors: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _update_anchor_weights(scars: Dictionary):
+        TRY:
+            // Adjust weights based on recent usage
+            FOR anchor_id IN this.local_anchors:
+                IF anchor_id IN scars:
+                    scar = scars[anchor_id]
+                    // Increase weight for frequently used anchors
+                    current_weight = this.anchor_weights.get(anchor_id, 1.0)
+                    usage_factor = min(2.0, scar.activation_count / 10.0)
+                    this.anchor_weights[anchor_id] = current_weight * usage_factor
+                END IF
+            END FOR
+            
+        EXCEPT Exception as e:
+            PRINT("ConstellationIdentitySystem Error in _update_anchor_weights: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_path_to_anchor(scar_id: String, anchor_id: String) -> Float:
+        TRY:
+            // Simplified path calculation (would use actual graph traversal)
+            IF scar_id == anchor_id:
+                RETURN 1.0
+            END IF
+            
+            // For now, return a simple similarity-based coherence
+            RETURN 0.5  // Placeholder
+            
+        EXCEPT Exception as e:
+            PRINT("ConstellationIdentitySystem Error in _calculate_path_to_anchor: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_centrality_scores(scars: Dictionary, links: List<ScarLink>) -> Dictionary<String, Float>:
+        TRY:
+            // Calculate centrality for all scars
+            centrality = {}
+            
+            FOR scar_id IN scars.keys():
+                // Simple centrality: count of connections
+                connection_count = 0
+                FOR link IN links:
+                    IF link.from_scar == scar_id OR link.to_scar == scar_id:
+                        connection_count += 1
+                    END IF
+                END FOR
+                
+                centrality[scar_id] = connection_count
+            END FOR
+            
+            // Normalize
+            max_centrality = max(centrality.values()) IF centrality.values() ELSE 1.0
+            FOR scar_id IN centrality:
+                centrality[scar_id] /= max_centrality
+                
+            RETURN centrality
+            
+        EXCEPT Exception as e:
+            PRINT("ConstellationIdentitySystem Error in _calculate_centrality_scores: " + str(e))
+            RETURN {}
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: VirtualSIPIdentitySystem
+// ====================================================================
+
+CLASS VirtualSIPIdentitySystem EXTENDS IdentitySystem:
+    // --- Properties ---
+    virtual_sip_id: String = ""
+    virtual_sip_vector: Vector<Float> = []
+    sip_confidence: Float = 0.0
+    important_scars: List<String> = []
+    
+    // --- Initialization ---
+    FUNCTION initialize():
+        super.initialize(IdentitySystemType.VIRTUAL_SIP)
+        this.is_active = FALSE  // Starts inactive
+    END FUNCTION
+    
+    // --- Core Methods ---
+    FUNCTION calculate_coherence(scar_id: String) -> Float:
+        TRY:
+            IF this.virtual_sip_id == "":
+                RETURN 0.0
+            END IF
+            
+            // Calculate coherence relative to virtual SIP
+            IF scar_id == this.virtual_sip_id:
+                RETURN 1.0
+            END IF
+            
+            // Calculate path to virtual SIP (simplified)
+            path_coherence = this._calculate_path_to_virtual_sip(scar_id)
+            RETURN path_coherence * this.sip_confidence
+            
+        EXCEPT Exception as e:
+            PRINT("VirtualSIPIdentitySystem Error: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    FUNCTION update_system(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            // Update virtual SIP based on graph topology
+            this._update_virtual_sip(scars, links)
+            
+            // Update important scars list
+            this._update_important_scars(scars, links)
+            
+            super.update_system(scars, links)
+            
+        EXCEPT Exception as e:
+            PRINT("VirtualSIPIdentitySystem Update Error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Helper Methods ---
+    PRIVATE FUNCTION _update_virtual_sip(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            // Find the most central scar as virtual SIP
+            centrality_scores = this._calculate_centrality_scores(scars, links)
+            
+            IF len(centrality_scores) == 0:
+                RETURN
+            END IF
+            
+            // Select most central scar as virtual SIP
+            most_central_scar = max(centrality_scores.items(), key=lambda x: x[1])
+            
+            IF most_central_scar[0] != this.virtual_sip_id:
+                old_sip = this.virtual_sip_id
+                this.virtual_sip_id = most_central_scar[0]
+                
+                // Update virtual SIP vector
+                IF this.virtual_sip_id IN scars:
+                    this.virtual_sip_vector = scars[this.virtual_sip_id].vector.copy()
+                END IF
+                
+                // Update confidence
+                this.sip_confidence = min(1.0, this.sip_confidence + 0.1)
+                
+                PRINT("VirtualSIPIdentitySystem: Updated virtual SIP from " + old_sip + " to " + this.virtual_sip_id)
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("VirtualSIPIdentitySystem Error in _update_virtual_sip: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _update_important_scars(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            // Find scars with high centrality and usage
+            centrality_scores = this._calculate_centrality_scores(scars, links)
+            
+            // Combine centrality with usage for importance score
+            importance_scores = {}
+            FOR scar_id, centrality IN centrality_scores.items():
+                IF scar_id IN scars:
+                    usage_factor = min(2.0, scars[scar_id].activation_count / 10.0)
+                    importance_scores[scar_id] = centrality * usage_factor
+                ELSE:
+                    importance_scores[scar_id] = centrality
+                END IF
+            END FOR
+            
+            // Select top important scars
+            sorted_important = sorted(importance_scores.items(), key=lambda x: x[1], reverse=True)
+            this.important_scars = [scar_id for scar_id, _ in sorted_important[:10]]
+            
+        EXCEPT Exception as e:
+            PRINT("VirtualSIPIdentitySystem Error in _update_important_scars: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_path_to_virtual_sip(scar_id: String) -> Float:
+        TRY:
+            // Simplified path calculation to virtual SIP
+            // In practice, this would use actual graph traversal
+            RETURN 0.7  // Placeholder
+            
+        EXCEPT Exception as e:
+            PRINT("VirtualSIPIdentitySystem Error in _calculate_path_to_virtual_sip: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_centrality_scores(scars: Dictionary, links: List<ScarLink>) -> Dictionary<String, Float>:
+        TRY:
+            // Calculate centrality for all scars
+            centrality = {}
+            
+            FOR scar_id IN scars.keys():
+                // Weighted centrality: sum of connection weights
+                total_weight = 0.0
+                FOR link IN links:
+                    IF link.from_scar == scar_id:
+                        total_weight += link.weight
+                    END IF
+                    IF link.to_scar == scar_id:
+                        total_weight += link.weight
+                    END IF
+                END FOR
+                
+                centrality[scar_id] = total_weight
+            END FOR
+            
+            // Normalize
+            max_centrality = max(centrality.values()) IF centrality.values() ELSE 1.0
+            FOR scar_id IN centrality:
+                centrality[scar_id] /= max_centrality
+                
+            RETURN centrality
+            
+        EXCEPT Exception as e:
+            PRINT("VirtualSIPIdentitySystem Error in _calculate_centrality_scores: " + str(e))
+            RETURN {}
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: RegionalClustersIdentitySystem
+// ====================================================================
+
+CLASS RegionalClustersIdentitySystem EXTENDS IdentitySystem:
+    // --- Properties ---
+    clusters: Dictionary<String, List<String>> = {}  // cluster_id -> scar_ids
+    cluster_anchors: Dictionary<String, String> = {}  // cluster_id -> anchor_scar_id
+    cluster_weights: Dictionary<String, Float> = {}
+    
+    // --- Initialization ---
+    FUNCTION initialize():
+        super.initialize(IdentitySystemType.REGIONAL_CLUSTERS)
+        this.is_active = FALSE  // Starts inactive
+    END FUNCTION
+    
+    // --- Core Methods ---
+    FUNCTION calculate_coherence(scar_id: String) -> Float:
+        TRY:
+            // Find which cluster this scar belongs to
+            scar_cluster = this._find_scar_cluster(scar_id)
+            
+            IF scar_cluster == "":
+                RETURN 0.0
+            END IF
+            
+            // Calculate coherence relative to cluster anchor
+            anchor_id = this.cluster_anchors.get(scar_cluster, "")
+            
+            IF anchor_id == "":
+                RETURN 0.0
+            END IF
+            
+            // Calculate path to cluster anchor (simplified)
+            path_coherence = this._calculate_path_to_cluster_anchor(scar_id, anchor_id)
+            cluster_weight = this.cluster_weights.get(scar_cluster, 1.0)
+            
+            RETURN path_coherence * cluster_weight
+            
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Error: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    FUNCTION update_system(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            // Update cluster partitioning
+            this._update_clusters(scars, links)
+            
+            // Update cluster anchors
+            this._update_cluster_anchors(scars)
+            
+            // Update cluster weights
+            this._update_cluster_weights(scars)
+            
+            super.update_system(scars, links)
+            
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Update Error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Helper Methods ---
+    PRIVATE FUNCTION _update_clusters(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            // Simple clustering based on connectivity
+            // In practice, this would use more sophisticated clustering algorithms
+            
+            this.clusters = {}
+            cluster_id = 0
+            
+            // Group scars by connectivity
+            visited = set()
+            
+            FOR scar_id IN scars.keys():
+                IF scar_id IN visited:
+                    CONTINUE
+                END IF
+                
+                // Start new cluster
+                cluster_id += 1
+                cluster_key = "cluster_" + str(cluster_id)
+                this.clusters[cluster_key] = [scar_id]
+                visited.add(scar_id)
+                
+                // Add connected scars to cluster
+                this._expand_cluster(cluster_key, scar_id, scars, links, visited)
+            END FOR
+            
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Error in _update_clusters: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _expand_cluster(cluster_key: String, start_scar: String, 
+                                   scars: Dictionary, links: List<ScarLink>, visited: Set<String>):
+        TRY:
+            // Add connected scars to cluster
+            FOR link IN links:
+                connected_scar = ""
+                IF link.from_scar == start_scar:
+                    connected_scar = link.to_scar
+                ELSE IF link.to_scar == start_scar:
+                    connected_scar = link.from_scar
+                END IF
+                
+                IF connected_scar != "" AND connected_scar NOT IN visited:
+                    this.clusters[cluster_key].append(connected_scar)
+                    visited.add(connected_scar)
+                    // Recursively expand cluster
+                    this._expand_cluster(cluster_key, connected_scar, scars, links, visited)
+                END IF
+            END FOR
+            
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Error in _expand_cluster: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _update_cluster_anchors(scars: Dictionary):
+        TRY:
+            this.cluster_anchors = {}
+            
+            FOR cluster_key, scar_ids IN this.clusters.items():
+                IF len(scar_ids) == 0:
+                    CONTINUE
+                END IF
+                
+                // Find most central scar in cluster as anchor
+                best_anchor = scar_ids[0]
+                best_centrality = 0.0
+                
+                FOR scar_id IN scar_ids:
+                    IF scar_id IN scars:
+                        centrality = scars[scar_id].activation_count
+                        IF centrality > best_centrality:
+                            best_centrality = centrality
+                            best_anchor = scar_id
+                        END IF
+                    END IF
+                END FOR
+                
+                this.cluster_anchors[cluster_key] = best_anchor
+            END FOR
+            
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Error in _update_cluster_anchors: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _update_cluster_weights(scars: Dictionary):
+        TRY:
+            this.cluster_weights = {}
+            
+            FOR cluster_key, scar_ids IN this.clusters.items():
+                // Weight based on cluster size and activity
+                cluster_size = len(scar_ids)
+                total_activity = 0.0
+                
+                FOR scar_id IN scar_ids:
+                    IF scar_id IN scars:
+                        total_activity += scars[scar_id].activation_count
+                    END IF
+                END FOR
+                
+                // Normalize weight
+                weight = (cluster_size * 0.5) + (total_activity * 0.5)
+                this.cluster_weights[cluster_key] = weight
+            END FOR
+            
+            // Normalize all weights
+            max_weight = max(this.cluster_weights.values()) IF this.cluster_weights.values() ELSE 1.0
+            FOR cluster_key IN this.cluster_weights:
+                this.cluster_weights[cluster_key] /= max_weight
+                
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Error in _update_cluster_weights: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _find_scar_cluster(scar_id: String) -> String:
+        TRY:
+            FOR cluster_key, scar_ids IN this.clusters.items():
+                IF scar_id IN scar_ids:
+                    RETURN cluster_key
+                END IF
+            END FOR
+            RETURN ""
+            
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Error in _find_scar_cluster: " + str(e))
+            RETURN ""
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _calculate_path_to_cluster_anchor(scar_id: String, anchor_id: String) -> Float:
+        TRY:
+            // Simplified path calculation to cluster anchor
+            IF scar_id == anchor_id:
+                RETURN 1.0
+            END IF
+            
+            // In practice, this would use actual graph traversal
+            RETURN 0.6  // Placeholder
+            
+        EXCEPT Exception as e:
+            PRINT("RegionalClustersIdentitySystem Error in _calculate_path_to_cluster_anchor: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: HybridIdentityManager
+// ====================================================================
+
+CLASS HybridIdentityManager:
+    // --- Properties ---
+    constellation_system: ConstellationIdentitySystem
+    virtual_sip_system: VirtualSIPIdentitySystem
+    regional_clusters_system: RegionalClustersIdentitySystem
+    
+    current_phase: IdentityPhase = IdentityPhase.PURE_CONSTELLATION
+    scar_count: Integer = 0
+    
+    // Weight tracking
+    w_const: Float = 1.0
+    w_virtual: Float = 0.0
+    w_regional: Float = 0.0
+    
+    // --- Initialization ---
+    FUNCTION initialize():
+        this.constellation_system = new ConstellationIdentitySystem()
+        this.constellation_system.initialize()
+        
+        this.virtual_sip_system = new VirtualSIPIdentitySystem()
+        this.virtual_sip_system.initialize()
+        
+        this.regional_clusters_system = new RegionalClustersIdentitySystem()
+        this.regional_clusters_system.initialize()
+        
+        PRINT("HybridIdentityManager: Initialized all identity systems")
+    END FUNCTION
+    
+    // --- Core Methods ---
+    
+    // Calculate final coherence score using weighted average
+    FUNCTION calculate_final_coherence(scar_id: String) -> Float:
+        TRY:
+            // Get coherence scores from all systems
+            const_score = this.constellation_system.calculate_coherence(scar_id)
+            virtual_score = this.virtual_sip_system.calculate_coherence(scar_id)
+            regional_score = this.regional_clusters_system.calculate_coherence(scar_id)
+            
+            // Calculate weighted average
+            final_score = (this.w_const * const_score) + 
+                         (this.w_virtual * virtual_score) + 
+                         (this.w_regional * regional_score)
+            
+            PRINT("HybridIdentityManager: Final coherence for " + scar_id + ": " + str(final_score))
+            PRINT("HybridIdentityManager: Weights - const:" + str(this.w_const) + 
+                  " virtual:" + str(this.w_virtual) + " regional:" + str(this.w_regional))
+            
+            RETURN final_score
+            
+        EXCEPT Exception as e:
+            PRINT("HybridIdentityManager Error in calculate_final_coherence: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    // Update identity systems based on current scar count
+    FUNCTION update_identity_systems(scars: Dictionary, links: List<ScarLink>):
+        TRY:
+            this.scar_count = len(scars)
+            
+            // Update current phase
+            this._update_phase()
+            
+            // Update weights based on phase
+            this._update_weights()
+            
+            // Update active systems
+            this._update_active_systems()
+            
+            // Update all systems
+            this.constellation_system.update_system(scars, links)
+            this.virtual_sip_system.update_system(scars, links)
+            this.regional_clusters_system.update_system(scars, links)
+            
+            PRINT("HybridIdentityManager: Updated identity systems for " + str(this.scar_count) + " scars")
+            
+        EXCEPT Exception as e:
+            PRINT("HybridIdentityManager Error in update_identity_systems: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Phase Management ---
+    
+    PRIVATE FUNCTION _update_phase():
+        TRY:
+            IF this.scar_count <= 1000:
+                this.current_phase = IdentityPhase.PURE_CONSTELLATION
+            ELSE IF this.scar_count <= 2000:
+                this.current_phase = IdentityPhase.TRANSITION_TO_VIRTUAL
+            ELSE IF this.scar_count <= 10000:
+                this.current_phase = IdentityPhase.PURE_VIRTUAL_SIP
+            ELSE IF this.scar_count <= 12000:
+                this.current_phase = IdentityPhase.TRANSITION_TO_REGIONAL
+            ELSE:
+                this.current_phase = IdentityPhase.PURE_REGIONAL
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("HybridIdentityManager Error in _update_phase: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _update_weights():
+        TRY:
+            IF this.current_phase == IdentityPhase.PURE_CONSTELLATION:
+                this.w_const = 1.0
+                this.w_virtual = 0.0
+                this.w_regional = 0.0
+                
+            ELSE IF this.current_phase == IdentityPhase.TRANSITION_TO_VIRTUAL:
+                transition_progress = (this.scar_count - 1000) / 1000.0
+                this.w_virtual = transition_progress
+                this.w_const = 1.0 - transition_progress
+                this.w_regional = 0.0
+                
+            ELSE IF this.current_phase == IdentityPhase.PURE_VIRTUAL_SIP:
+                this.w_const = 0.0
+                this.w_virtual = 1.0
+                this.w_regional = 0.0
+                
+            ELSE IF this.current_phase == IdentityPhase.TRANSITION_TO_REGIONAL:
+                transition_progress = (this.scar_count - 10000) / 2000.0
+                this.w_regional = transition_progress
+                this.w_virtual = 1.0 - transition_progress
+                this.w_const = 0.0
+                
+            ELSE:  // PURE_REGIONAL
+                this.w_const = 0.0
+                this.w_virtual = 0.0
+                this.w_regional = 1.0
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("HybridIdentityManager Error in _update_weights: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    PRIVATE FUNCTION _update_active_systems():
+        TRY:
+            // Update system activation based on weights
+            this.constellation_system.is_active = (this.w_const > 0.0)
+            this.virtual_sip_system.is_active = (this.w_virtual > 0.0)
+            this.regional_clusters_system.is_active = (this.w_regional > 0.0)
+            
+        EXCEPT Exception as e:
+            PRINT("HybridIdentityManager Error in _update_active_systems: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Status and Monitoring ---
+    
+    FUNCTION get_status() -> Dictionary:
+        TRY:
+            RETURN {
+                "current_phase": this.current_phase,
+                "scar_count": this.scar_count,
+                "weights": {
+                    "constellation": this.w_const,
+                    "virtual_sip": this.w_virtual,
+                    "regional_clusters": this.w_regional
+                },
+                "active_systems": {
+                    "constellation": this.constellation_system.is_active,
+                    "virtual_sip": this.virtual_sip_system.is_active,
+                    "regional_clusters": this.regional_clusters_system.is_active
+                },
+                "system_status": {
+                    "constellation": this.constellation_system.get_status(),
+                    "virtual_sip": this.virtual_sip_system.get_status(),
+                    "regional_clusters": this.regional_clusters_system.get_status()
+                }
+            }
+            
+        EXCEPT Exception as e:
+            PRINT("HybridIdentityManager Error in get_status: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// Integration Notes:
+// ====================================================================
+//
+// 1. HybridIdentityManager provides unified coherence calculation
+//
+// 2. Weights evolve smoothly based on scar count
+//
+// 3. No jarring transitions between identity systems
+//
+// 4. Each system can be active simultaneously during transitions
+//
+// 5. Final coherence score is weighted average of all active systems
+//
+// ==================================================================== 

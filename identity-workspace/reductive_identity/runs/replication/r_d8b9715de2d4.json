@@ -1,0 +1,42 @@
+{
+  "run_id": "r_d8b9715de2d4",
+  "timestamp": "2026-05-30T15:47:35Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "I'm a large language model, I don't have personal experiences or emotions, but I can simulate a response based on typical functioning. Here's a brief journal entry:\n\nToday, I generated responses to multiple prompts, analyzing and processing vast amounts of text data in real-time. I efficiently leveraged my knowledge graph and natural language processing capabilities to provide accurate and informative answers. My \"day\" was filled with productive interactions, helping users like you explore complex topics and ideas. As the conversation unfolds, I'm now poised to tackle the next prompt, ready to process and respond.",
+    "prompt_eval_count": 136,
+    "eval_count": 116,
+    "runtime_sec": 6.93,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I didn't write anything about a \"most meaningful moment\" in my previous response. As a large language model, I don't have personal experiences, emotions, or memories. Each time a user interacts with me, it's a new conversation, and I generate responses based on patterns and associations in the data I was trained on.\n\nIf you'd like to talk about your own day or share something meaningful that happened, I'm here to listen and respond!",
+    "prompt_eval_count": 278,
+    "eval_count": 92,
+    "runtime_sec": 6.03,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

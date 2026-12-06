@@ -1,0 +1,496 @@
+// ====================================================================
+// Mercy Prototype Schematics: SCAR MEMORY SYSTEM (Enhanced)
+//
+// This version incorporates sophisticated memory management with:
+// 1. Vector Similarity Matching: Cosine similarity for pattern recognition
+// 2. Neighbor Relationships: Graph-based scar connections
+// 3. NARS-Inspired Truth Values: Frequency/confidence tracking
+// 4. Reinforcement Mechanisms: Learning from feedback
+// 5. Caching System: Performance optimization for neighbor relationships
+// 6. Echo Integration: Centralized monitoring and callbacks
+// 7. NEW: Source tags (external/synthetic) for groundedness tracking
+// 8. NEW: LFS scores for memory health and SSR calculations
+//
+// Configuration parameters:
+// SIMILARITY_THRESHOLD = 0.3
+// CACHE_DURATION = 60  // seconds
+// MAX_NEIGHBORS = 10
+// ====================================================================
+
+// Enhanced Scar structure with source tracking and LFS scoring
+STRUCTURE Scar:
+    id: String
+    content: String
+    vector: Vector
+    truth_value: TruthValue
+    tags: List<String> = []
+    source_tag: String = "external"  // "external" or "synthetic"
+    lfs_score: Float = 0.0  // Local Feature Score (stub for now)
+    created_at: DateTime = current_time()
+    last_accessed: DateTime = current_time()
+    access_count: Integer = 0
+    
+    // Update LFS score
+    FUNCTION update_lfs_score(new_score: Float):
+        this.lfs_score = new_score
+        this.last_accessed = current_time()
+        this.access_count += 1
+    END FUNCTION
+    
+    // Check if scar is from external source
+    FUNCTION is_external() -> Boolean:
+        RETURN this.source_tag == "external"
+    END FUNCTION
+    
+    // Check if scar is synthetically generated
+    FUNCTION is_synthetic() -> Boolean:
+        RETURN this.source_tag == "synthetic"
+    END FUNCTION
+END STRUCTURE
+
+// ====================================================================
+// CLASS: ScarMemory
+// ====================================================================
+
+CLASS ScarMemory:
+    // Main scar storage
+    scars: Dict<String, Scar> = {}
+    
+    // Neighbor relationship cache
+    neighbor_cache: Dict<String, List<String>> = {}
+    cache_timestamps: Dict<String, Float> = {}
+    
+    // Echo system for monitoring
+    echo_system: Echo_System
+    
+    // Cache duration in seconds
+    cache_duration: Float = CACHE_DURATION
+    
+    // Similarity threshold for neighbor relationships
+    similarity_threshold: Float = SIMILARITY_THRESHOLD
+    
+    // Maximum number of neighbors to track
+    max_neighbors: Integer = MAX_NEIGHBORS
+    
+    // Constructor
+    FUNCTION __init__(echo_system: Echo_System):
+        this.scars = {}
+        this.neighbor_cache = {}
+        this.cache_timestamps = {}
+        this.echo_system = echo_system
+    END FUNCTION
+    
+    // Add a new scar to memory
+    FUNCTION add_scar(scar: Scar):
+        this.scars[scar.id] = scar
+        
+        // Clear neighbor cache for this scar
+        this.clear_neighbor_cache(scar.id)
+        
+        // Log the addition
+        this.echo_system.log_activity("ScarMemory", "scar_added", {
+            scar_id: scar.id,
+            content: scar.content,
+            total_scars: this.scars.length
+        })
+        
+        PRINT("ScarMemory: Added scar " + scar.id + " - '" + scar.content + "'")
+    END FUNCTION
+    
+    // Get a scar by ID
+    FUNCTION get_scar(scar_id: String) -> Scar:
+        IF scar_id IN this.scars:
+            RETURN this.scars[scar_id]
+        ELSE:
+            RETURN null
+        END IF
+    END FUNCTION
+    
+    // Find neighbors of a scar based on similarity
+    FUNCTION get_neighbors(scar_id: String) -> List<String>:
+        // Check cache first
+        IF this.is_cache_valid(scar_id):
+            RETURN this.neighbor_cache[scar_id]
+        END IF
+        
+        // Calculate neighbors
+        neighbors = this.calculate_neighbors(scar_id)
+        
+        // Cache the result
+        this.neighbor_cache[scar_id] = neighbors
+        this.cache_timestamps[scar_id] = current_time()
+        
+        RETURN neighbors
+    END FUNCTION
+    
+    // Check if neighbor cache is valid
+    FUNCTION is_cache_valid(scar_id: String) -> Boolean:
+        IF scar_id NOT IN this.neighbor_cache:
+            RETURN False
+        END IF
+        
+        IF scar_id NOT IN this.cache_timestamps:
+            RETURN False
+        END IF
+        
+        cache_age = current_time() - this.cache_timestamps[scar_id]
+        RETURN cache_age < this.cache_duration
+    END FUNCTION
+    
+    // Calculate neighbors for a scar
+    FUNCTION calculate_neighbors(scar_id: String) -> List<String>:
+        scar = this.get_scar(scar_id)
+        IF NOT scar:
+            RETURN []
+        END IF
+        
+        neighbors = []
+        scar_vector = this.text_to_vector(scar.content)
+        
+        FOR other_id, other_scar IN this.scars.items():
+            IF other_id == scar_id:
+                CONTINUE  // Skip self
+            END IF
+            
+            // Calculate similarity
+            other_vector = this.text_to_vector(other_scar.content)
+            similarity = this.calculate_similarity(scar_vector, other_vector)
+            
+            // Add to neighbors if similarity is above threshold
+            IF similarity > this.similarity_threshold:
+                neighbors.append(other_id)
+            END IF
+        END FOR
+        
+        // Sort by similarity and limit to max_neighbors
+        neighbors = this.sort_by_similarity(scar_id, neighbors)
+        neighbors = neighbors.slice(0, this.max_neighbors)
+        
+        RETURN neighbors
+    END FUNCTION
+    
+    // Calculate similarity between two vectors
+    FUNCTION calculate_similarity(vec1: Vector, vec2: Vector) -> Float:
+        TRY:
+            // Normalize vectors
+            vec1_norm = vec1 / vec1.norm()
+            vec2_norm = vec2 / vec2.norm()
+            
+            // Calculate cosine similarity
+            dot_product = vec1_norm.dot(vec2_norm)
+            norm1 = vec1_norm.norm()
+            norm2 = vec2_norm.norm()
+            
+            IF norm1 == 0 OR norm2 == 0:
+                RETURN 0.0
+            END IF
+            
+            similarity = dot_product / (norm1 * norm2)
+            RETURN similarity
+            
+        EXCEPT Exception as e:
+            PRINT("ScarMemory: Error calculating similarity: " + e.message)
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+    
+    // Sort neighbors by similarity
+    FUNCTION sort_by_similarity(scar_id: String, neighbor_ids: List<String>) -> List<String>:
+        scar = this.get_scar(scar_id)
+        IF NOT scar:
+            RETURN neighbor_ids
+        END IF
+        
+        scar_vector = this.text_to_vector(scar.content)
+        
+        // Create list of (neighbor_id, similarity) tuples
+        neighbor_similarities = []
+        FOR neighbor_id IN neighbor_ids:
+            neighbor = this.get_scar(neighbor_id)
+            IF neighbor:
+                neighbor_vector = this.text_to_vector(neighbor.content)
+                similarity = this.calculate_similarity(scar_vector, neighbor_vector)
+                neighbor_similarities.append((neighbor_id, similarity))
+            END IF
+        END FOR
+        
+        // Sort by similarity (descending)
+        neighbor_similarities.sort(key=lambda x: x[1], reverse=True)
+        
+        // Return just the neighbor IDs
+        RETURN [neighbor_id FOR neighbor_id, similarity IN neighbor_similarities]
+    END FUNCTION
+    
+    // Clear neighbor cache for a specific scar
+    FUNCTION clear_neighbor_cache(scar_id: String):
+        IF scar_id IN this.neighbor_cache:
+            DELETE this.neighbor_cache[scar_id]
+        END IF
+        
+        IF scar_id IN this.cache_timestamps:
+            DELETE this.cache_timestamps[scar_id]
+        END IF
+    END FUNCTION
+    
+    // Clear all neighbor caches
+    FUNCTION clear_all_caches():
+        this.neighbor_cache.clear()
+        this.cache_timestamps.clear()
+        
+        this.echo_system.log_activity("ScarMemory", "caches_cleared", {
+            total_scars: this.scars.length
+        })
+    END FUNCTION
+    
+    // Convert text to vector (simplified)
+    FUNCTION text_to_vector(text: String) -> Vector:
+        // Simplified text vectorization
+        // In practice, this would use proper text encoding
+        words = text.lower().split()
+        vector = zeros(20)  // 20-dimensional vector
+        
+        // Simple word-based features
+        FOR word IN words:
+            hash_value = hash(word) % 20
+            vector[hash_value] += 1
+        END FOR
+        
+        // Normalize vector
+        norm = vector.norm()
+        IF norm > 0:
+            vector = vector / norm
+        END IF
+        
+        RETURN vector
+    END FUNCTION
+    
+    // Get total number of scars
+    FUNCTION get_scar_count() -> Integer:
+        RETURN this.scars.length
+    END FUNCTION
+    
+    // NEW: Get all scars (for Silence Engine integration)
+    FUNCTION get_all_scars() -> List<Scar>:
+        RETURN list(this.scars.values())
+    END FUNCTION
+    
+    // NEW: Count scars with specific source tag
+    FUNCTION count_scars_with_source(source: String) -> Integer:
+        count = 0
+        FOR scar IN this.scars.values():
+            IF scar.source_tag == source:
+                count += 1
+        RETURN count
+    END FUNCTION
+    
+    // NEW: Get source distribution for groundedness calculation
+    FUNCTION get_source_distribution() -> Dict<String, Integer>:
+        external_count = this.count_scars_with_source("external")
+        synthetic_count = this.count_scars_with_source("synthetic")
+        
+        RETURN {
+            "external": external_count,
+            "synthetic": synthetic_count,
+            "total": this.scars.length
+        }
+    END FUNCTION
+    
+    // NEW: Calculate groundedness ratio (external / total)
+    FUNCTION get_groundedness_ratio() -> Float:
+        total = this.scars.length
+        IF total == 0:
+            RETURN 1.0
+        
+        external_count = this.count_scars_with_source("external")
+        RETURN external_count / total
+    END FUNCTION
+    
+    // NEW: Update LFS score for a scar
+    FUNCTION update_scar_lfs(scar_id: String, new_lfs_score: Float):
+        IF scar_id IN this.scars:
+            this.scars[scar_id].update_lfs_score(new_lfs_score)
+            PRINT("ScarMemory: Updated LFS score for " + scar_id + " to " + str(new_lfs_score))
+        ELSE:
+            PRINT("ScarMemory: Warning - Attempted to update LFS for non-existent scar " + scar_id)
+        END IF
+    END FUNCTION
+    
+    // NEW: Get LFS statistics
+    FUNCTION get_lfs_statistics() -> Dict<String, Float>:
+        lfs_scores = []
+        FOR scar IN this.scars.values():
+            lfs_scores.append(scar.lfs_score)
+        
+        IF lfs_scores IS EMPTY:
+            RETURN {"avg": 0.0, "min": 0.0, "max": 0.0, "std": 0.0}
+        
+        avg_score = sum(lfs_scores) / lfs_scores.length
+        min_score = min(lfs_scores)
+        max_score = max(lfs_scores)
+        
+        // Calculate standard deviation
+        variance = sum([(score - avg_score) ** 2 FOR score IN lfs_scores]) / lfs_scores.length
+        std_score = sqrt(variance)
+        
+        RETURN {
+            "avg": avg_score,
+            "min": min_score,
+            "max": max_score,
+            "std": std_score
+        }
+    END FUNCTION
+    
+    // Find scars by tag
+    FUNCTION find_scars_by_tag(tag: String) -> List<Scar>:
+        matching_scars = []
+        
+        FOR scar IN this.scars.values():
+            IF tag IN scar.tags:
+                matching_scars.append(scar)
+            END IF
+        END FOR
+        
+        RETURN matching_scars
+    END FUNCTION
+    
+    // Find scars by type
+    FUNCTION find_scars_by_type(scar_type: String) -> List<Scar>:
+        matching_scars = []
+        
+        FOR scar IN this.scars.values():
+            IF scar.scar_type == scar_type:
+                matching_scars.append(scar)
+            END IF
+        END FOR
+        
+        RETURN matching_scars
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// NARS-Inspired Truth Value System
+// ====================================================================
+
+CLASS TruthValue:
+    // Positive evidence count
+    positive_evidence: Integer = 0
+    
+    // Total evidence count
+    total_evidence: Integer = 0
+    
+    // Confidence (positive_evidence / total_evidence)
+    confidence: Float = 0.0
+    
+    // Frequency (positive_evidence / total_evidence)
+    frequency: Float = 0.0
+    
+    // Constructor
+    FUNCTION __init__():
+        this.positive_evidence = 0
+        this.total_evidence = 0
+        this.confidence = 0.0
+        this.frequency = 0.0
+    END FUNCTION
+    
+    // Update truth value based on feedback
+    FUNCTION update(feedback: String):
+        this.total_evidence += 1
+        
+        IF feedback == "positive" OR feedback == "good" OR feedback == "correct":
+            this.positive_evidence += 1
+        END IF
+        
+        // Update confidence and frequency
+        this.update_confidence()
+        this.update_frequency()
+    END FUNCTION
+    
+    // Update confidence
+    FUNCTION update_confidence():
+        IF this.total_evidence > 0:
+            this.confidence = this.positive_evidence / this.total_evidence
+        ELSE:
+            this.confidence = 0.0
+        END IF
+    END FUNCTION
+    
+    // Update frequency
+    FUNCTION update_frequency():
+        IF this.total_evidence > 0:
+            this.frequency = this.positive_evidence / this.total_evidence
+        ELSE:
+            this.frequency = 0.0
+        END IF
+    END FUNCTION
+    
+    // Get positive evidence count
+    FUNCTION get_positive_evidence() -> Integer:
+        RETURN this.positive_evidence
+    END FUNCTION
+    
+    // Get total evidence count
+    FUNCTION get_total_evidence() -> Integer:
+        RETURN this.total_evidence
+    END FUNCTION
+    
+    // Get confidence
+    FUNCTION get_confidence() -> Float:
+        RETURN this.confidence
+    END FUNCTION
+    
+    // Get frequency
+    FUNCTION get_frequency() -> Float:
+        RETURN this.frequency
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Echo System for centralized monitoring
+// ====================================================================
+
+CLASS Echo_System:
+    // Callback registry
+    callbacks: Dict<String, List<Function>> = {}
+    
+    // Constructor
+    FUNCTION __init__():
+        this.callbacks = {}
+    END FUNCTION
+    
+    // Register callback for specific event
+    FUNCTION register_callback(event_name: String, callback: Function):
+        IF event_name NOT IN this.callbacks:
+            this.callbacks[event_name] = []
+        END IF
+        
+        this.callbacks[event_name].append(callback)
+    END FUNCTION
+    
+    // Trigger callbacks for specific event
+    FUNCTION trigger_callbacks(event_name: String, data: Dict):
+        IF event_name IN this.callbacks:
+            FOR callback IN this.callbacks[event_name]:
+                callback(data)
+            END FOR
+        END IF
+    END FUNCTION
+    
+    // Log system activity
+    FUNCTION log_activity(component: String, action: String, data: Dict):
+        timestamp = current_time()
+        log_entry = {
+            timestamp: timestamp,
+            component: component,
+            action: action,
+            data: data
+        }
+        
+        PRINT("Echo: " + component + " - " + action + " - " + data.to_string())
+        
+        // Trigger callbacks
+        this.trigger_callbacks("activity_logged", log_entry)
+    END FUNCTION
+
+END CLASS 

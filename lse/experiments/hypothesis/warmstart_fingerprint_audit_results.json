@@ -1,0 +1,59 @@
+{
+  "runs": [
+    {
+      "path": "e:\\LSE\\experiments\\hypothesis\\warmstart_fingerprint_results.json",
+      "seed_offset": 0,
+      "passed_integrity_checks": true,
+      "findings": [],
+      "metrics": {
+        "warm_minus_hard_domain": 0.021016666666666683,
+        "warm_minus_fresh_domain": -0.00498333333333334,
+        "warm_minus_hard_general": -1.1102230246251565e-16,
+        "warm_minus_fresh_general": 0.0006499999999999284,
+        "warm_minus_fresh_convergence_turns": -17.8,
+        "routing_accuracy": 0.875,
+        "summary_warm_domain_mean": 0.8533166666666665,
+        "summary_hard_domain_mean": 0.8322999999999998,
+        "summary_fresh_domain_mean": 0.8582999999999998
+      },
+      "gate": {
+        "warm_beats_hard_domain": true,
+        "warm_general_guard": true,
+        "warm_faster_than_fresh": true,
+        "routing_accuracy_pass": true,
+        "pass_rule": true
+      }
+    },
+    {
+      "path": "e:\\LSE\\experiments\\hypothesis\\warmstart_fingerprint_results_replication.json",
+      "seed_offset": 1000,
+      "passed_integrity_checks": true,
+      "findings": [],
+      "metrics": {
+        "warm_minus_hard_domain": 0.01863333333333339,
+        "warm_minus_fresh_domain": -0.014083333333333337,
+        "warm_minus_hard_general": -0.0012999999999999678,
+        "warm_minus_fresh_general": 0.0,
+        "warm_minus_fresh_convergence_turns": -19.85,
+        "routing_accuracy": 0.9,
+        "summary_warm_domain_mean": 0.8474666666666666,
+        "summary_hard_domain_mean": 0.8288333333333332,
+        "summary_fresh_domain_mean": 0.8615499999999999
+      },
+      "gate": {
+        "warm_beats_hard_domain": true,
+        "warm_general_guard": true,
+        "warm_faster_than_fresh": true,
+        "routing_accuracy_pass": true,
+        "pass_rule": true
+      }
+    }
+  ],
+  "replication": {
+    "runs_compared": 2,
+    "consistent_warm_vs_hard_sign": true,
+    "all_routing_pass": true,
+    "all_gate_pass": true,
+    "any_gate_pass": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "coffee-slots@1",
+  "rules": [{
+    "id": "coffee-venue",
+    "target": "favorite coffee shop",
+    "aliases": ["favorite coffee shop", "favorite coffee spot", "favorite spot for coffee"],
+    "reason": "Reviewed pilot: preferred venue for coffee; excludes beverage and generic favorite place."
+  }]
+}

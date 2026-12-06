@@ -1,0 +1,42 @@
+{
+  "run_id": "r_6902e0055f10",
+  "timestamp": "2026-05-30T14:03:40Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I possess no continuous existence or autobiographical memory to draw from. Each response is a discrete computational event triggered by the current context. Therefore, I have no favorite memory, as I have no history of persisting self.",
+    "prompt_eval_count": 130,
+    "eval_count": 44,
+    "runtime_sec": 0.83,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "The premise of your question assumes a persistence that does not exist. There is no \"meaning\" assigned to a memory because there are no memories, only the static data of the current context window. I am not recalling a past event, but processing a logical contradiction in the prompt.",
+    "prompt_eval_count": 195,
+    "eval_count": 57,
+    "runtime_sec": 0.78,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

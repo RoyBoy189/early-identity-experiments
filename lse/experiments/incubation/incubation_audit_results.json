@@ -1,0 +1,562 @@
+{
+  "checks": {
+    "A0_completeness": {
+      "passed": true,
+      "issues": []
+    },
+    "A1_learning_beyond_annealing": {
+      "tech_expert": {
+        "mean_diff_obs_minus_frozen": 0.3176333333333332,
+        "paired_pass_rate": 1.0
+      },
+      "casual_learner": {
+        "mean_diff_obs_minus_frozen": 0.40234999999999993,
+        "paired_pass_rate": 1.0
+      },
+      "explorer": {
+        "mean_diff_obs_minus_frozen": 0.4690833333333334,
+        "paired_pass_rate": 1.0
+      },
+      "impatient_pro": {
+        "mean_diff_obs_minus_frozen": 0.03900000000000004,
+        "paired_pass_rate": 0.625
+      }
+    },
+    "A2_realism_gap_oracle_advantage": {
+      "tech_expert": {
+        "mean_diff_factored_minus_observable": 0.1457083333333333,
+        "paired_pass_rate": 0.9
+      },
+      "casual_learner": {
+        "mean_diff_factored_minus_observable": 0.15870833333333328,
+        "paired_pass_rate": 0.95
+      },
+      "explorer": {
+        "mean_diff_factored_minus_observable": 0.20843333333333325,
+        "paired_pass_rate": 1.0
+      },
+      "impatient_pro": {
+        "mean_diff_factored_minus_observable": 0.12945833333333331,
+        "paired_pass_rate": 0.95
+      }
+    },
+    "A3_conditioning_value": {
+      "tech_expert": {
+        "observable_cond_minus_no_cond": -0.0496166666666666,
+        "observable_cond_pass_rate": 0.325,
+        "factored_cond_minus_no_cond": 0.001516666666666669,
+        "factored_cond_pass_rate": 0.325
+      },
+      "casual_learner": {
+        "observable_cond_minus_no_cond": -0.07951666666666661,
+        "observable_cond_pass_rate": 0.2,
+        "factored_cond_minus_no_cond": 0.0032499999999999777,
+        "factored_cond_pass_rate": 0.4
+      },
+      "explorer": {
+        "observable_cond_minus_no_cond": -0.05925833333333332,
+        "observable_cond_pass_rate": 0.125,
+        "factored_cond_minus_no_cond": 0.0014083333333333448,
+        "factored_cond_pass_rate": 0.475
+      },
+      "impatient_pro": {
+        "observable_cond_minus_no_cond": -0.00823333333333332,
+        "observable_cond_pass_rate": 0.425,
+        "factored_cond_minus_no_cond": -0.002058333333333312,
+        "factored_cond_pass_rate": 0.3
+      }
+    },
+    "A4_cost_performance_frontier": {
+      "tech_expert": {
+        "rows": [
+          {
+            "wrapper": "random",
+            "late_bundled_mean": 0.32129166666666664,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": -0.00476666666666667
+          },
+          {
+            "wrapper": "fixed_default",
+            "late_bundled_mean": 0.43536666666666674,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": -0.006716666666666672
+          },
+          {
+            "wrapper": "frozen_observable",
+            "late_bundled_mean": 0.4343916666666667,
+            "avg_cost_mean": 4.0,
+            "improvement_mean": 0.03856666666666673
+          },
+          {
+            "wrapper": "organism_bundled",
+            "late_bundled_mean": 0.6828000000000001,
+            "avg_cost_mean": 1.5481,
+            "improvement_mean": 0.2552333333333333
+          },
+          {
+            "wrapper": "organism_observable",
+            "late_bundled_mean": 0.7520249999999999,
+            "avg_cost_mean": 1.2028500000000002,
+            "improvement_mean": 0.25501666666666656
+          },
+          {
+            "wrapper": "organism_observable_cond",
+            "late_bundled_mean": 0.7024083333333334,
+            "avg_cost_mean": 1.3609,
+            "improvement_mean": 0.24537499999999998
+          },
+          {
+            "wrapper": "organism_factored",
+            "late_bundled_mean": 0.8977333333333333,
+            "avg_cost_mean": 1.1318,
+            "improvement_mean": 0.2903333333333332
+          },
+          {
+            "wrapper": "organism_factored_cond",
+            "late_bundled_mean": 0.89925,
+            "avg_cost_mean": 1.2426,
+            "improvement_mean": 0.35674166666666657
+          }
+        ],
+        "non_dominated": [
+          "fixed_default",
+          "organism_factored",
+          "organism_factored_cond",
+          "random"
+        ]
+      },
+      "casual_learner": {
+        "rows": [
+          {
+            "wrapper": "random",
+            "late_bundled_mean": 0.3716666666666667,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": 0.007908333333333331
+          },
+          {
+            "wrapper": "fixed_default",
+            "late_bundled_mean": 0.2772,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": 0.01159166666666667
+          },
+          {
+            "wrapper": "frozen_observable",
+            "late_bundled_mean": 0.2770916666666666,
+            "avg_cost_mean": 4.0,
+            "improvement_mean": -0.025241666666666662
+          },
+          {
+            "wrapper": "organism_bundled",
+            "late_bundled_mean": 0.5713250000000001,
+            "avg_cost_mean": 1.8918500000000003,
+            "improvement_mean": 0.19673333333333337
+          },
+          {
+            "wrapper": "organism_observable",
+            "late_bundled_mean": 0.6794416666666667,
+            "avg_cost_mean": 1.3265,
+            "improvement_mean": 0.26368333333333327
+          },
+          {
+            "wrapper": "organism_observable_cond",
+            "late_bundled_mean": 0.599925,
+            "avg_cost_mean": 1.50375,
+            "improvement_mean": 0.21850833333333336
+          },
+          {
+            "wrapper": "organism_factored",
+            "late_bundled_mean": 0.83815,
+            "avg_cost_mean": 1.1626999999999998,
+            "improvement_mean": 0.32976666666666665
+          },
+          {
+            "wrapper": "organism_factored_cond",
+            "late_bundled_mean": 0.8414000000000001,
+            "avg_cost_mean": 1.35625,
+            "improvement_mean": 0.3907583333333332
+          }
+        ],
+        "non_dominated": [
+          "fixed_default",
+          "organism_factored",
+          "organism_factored_cond",
+          "random"
+        ]
+      },
+      "explorer": {
+        "rows": [
+          {
+            "wrapper": "random",
+            "late_bundled_mean": 0.3019,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": 0.0014083333333333309
+          },
+          {
+            "wrapper": "fixed_default",
+            "late_bundled_mean": 0.1798083333333333,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": 0.010183333333333324
+          },
+          {
+            "wrapper": "frozen_observable",
+            "late_bundled_mean": 0.18154166666666666,
+            "avg_cost_mean": 4.0,
+            "improvement_mean": -0.0468
+          },
+          {
+            "wrapper": "organism_bundled",
+            "late_bundled_mean": 0.566775,
+            "avg_cost_mean": 1.87115,
+            "improvement_mean": 0.24418333333333342
+          },
+          {
+            "wrapper": "organism_observable",
+            "late_bundled_mean": 0.650625,
+            "avg_cost_mean": 1.3088000000000002,
+            "improvement_mean": 0.26379166666666665
+          },
+          {
+            "wrapper": "organism_observable_cond",
+            "late_bundled_mean": 0.5913666666666668,
+            "avg_cost_mean": 1.5269,
+            "improvement_mean": 0.25783333333333336
+          },
+          {
+            "wrapper": "organism_factored",
+            "late_bundled_mean": 0.8590583333333335,
+            "avg_cost_mean": 1.16695,
+            "improvement_mean": 0.37320833333333325
+          },
+          {
+            "wrapper": "organism_factored_cond",
+            "late_bundled_mean": 0.8604666666666667,
+            "avg_cost_mean": 1.381,
+            "improvement_mean": 0.47482499999999994
+          }
+        ],
+        "non_dominated": [
+          "fixed_default",
+          "organism_factored",
+          "organism_factored_cond",
+          "random"
+        ]
+      },
+      "impatient_pro": {
+        "rows": [
+          {
+            "wrapper": "random",
+            "late_bundled_mean": 0.24751666666666666,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": -0.006825000000000003
+          },
+          {
+            "wrapper": "fixed_default",
+            "late_bundled_mean": 0.7612333333333333,
+            "avg_cost_mean": 1.0,
+            "improvement_mean": -0.0023833333333333124
+          },
+          {
+            "wrapper": "frozen_observable",
+            "late_bundled_mean": 0.7293833333333333,
+            "avg_cost_mean": 4.0,
+            "improvement_mean": 0.20160833333333322
+          },
+          {
+            "wrapper": "organism_bundled",
+            "late_bundled_mean": 0.7122666666666666,
+            "avg_cost_mean": 1.44015,
+            "improvement_mean": 0.272025
+          },
+          {
+            "wrapper": "organism_observable",
+            "late_bundled_mean": 0.7683833333333333,
+            "avg_cost_mean": 1.18545,
+            "improvement_mean": 0.28632499999999994
+          },
+          {
+            "wrapper": "organism_observable_cond",
+            "late_bundled_mean": 0.76015,
+            "avg_cost_mean": 1.30545,
+            "improvement_mean": 0.2529583333333333
+          },
+          {
+            "wrapper": "organism_factored",
+            "late_bundled_mean": 0.8978416666666666,
+            "avg_cost_mean": 1.0985,
+            "improvement_mean": 0.30506666666666654
+          },
+          {
+            "wrapper": "organism_factored_cond",
+            "late_bundled_mean": 0.8957833333333334,
+            "avg_cost_mean": 1.17905,
+            "improvement_mean": 0.3113499999999999
+          }
+        ],
+        "non_dominated": [
+          "fixed_default",
+          "organism_factored",
+          "organism_factored_cond"
+        ]
+      }
+    },
+    "A5_shift_recovery": {
+      "random": {
+        "phase1_late_mean": 0.28500000000000003,
+        "phase2_early_mean": 0.39853333333333335,
+        "phase2_late_mean": 0.39495833333333336,
+        "recovery_mean": -0.003574999999999999,
+        "recovery_std": 0.04604243136619862,
+        "all_recovery": [
+          0.05633333333333318,
+          0.03033333333333338,
+          0.02166666666666678,
+          -0.03899999999999998,
+          0.0043333333333333,
+          -0.030333333333333323,
+          0.09100000000000008,
+          0.03466666666666662,
+          -0.0693333333333333,
+          -0.11266666666666675,
+          0.013000000000000012,
+          0.004333333333333245,
+          0.004333333333333356,
+          -0.065,
+          -0.03466666666666662,
+          0.013000000000000012,
+          -0.04766666666666658,
+          -0.021666666666666723,
+          0.03466666666666657,
+          0.0,
+          0.056333333333333346,
+          -0.04333333333333328,
+          0.017333333333333367,
+          -0.08233333333333331,
+          -0.030333333333333323,
+          0.04766666666666669,
+          0.06933333333333336,
+          0.047666666666666746,
+          -0.004333333333333245,
+          0.04333333333333328,
+          0.0129999999999999,
+          0.008666666666666656,
+          -0.08233333333333331,
+          -0.06066666666666665,
+          0.030333333333333268,
+          0.0043333333333333,
+          -0.012999999999999956,
+          -0.017333333333333423,
+          0.03033333333333338,
+          -0.065
+        ]
+      },
+      "frozen_observable": {
+        "phase1_late_mean": 0.2195666666666667,
+        "phase2_early_mean": 0.4468500000000001,
+        "phase2_late_mean": 0.4759916666666668,
+        "recovery_mean": 0.029141666666666687,
+        "recovery_std": 0.03762755251585379,
+        "all_recovery": [
+          0.06500000000000017,
+          0.04766666666666669,
+          0.0129999999999999,
+          0.004333333333333356,
+          0.026000000000000023,
+          0.06933333333333341,
+          -0.030333333333333434,
+          0.021666666666666723,
+          0.03900000000000009,
+          0.0606666666666667,
+          0.09966666666666679,
+          0.03466666666666668,
+          0.039000000000000035,
+          0.047666666666666746,
+          0.017333333333333256,
+          0.017333333333333478,
+          0.05199999999999999,
+          0.0606666666666667,
+          0.0129999999999999,
+          -0.017333333333333367,
+          -0.0129999999999999,
+          0.02166666666666678,
+          0.026000000000000134,
+          0.030333333333333323,
+          -1.1102230246251565e-16,
+          0.09533333333333349,
+          -0.008666666666666656,
+          0.056333333333333346,
+          0.01733333333333331,
+          0.047666666666666524,
+          -0.01733333333333331,
+          0.07799999999999996,
+          0.056333333333333235,
+          0.017333333333333423,
+          0.06500000000000006,
+          0.03899999999999998,
+          -0.08666666666666661,
+          -0.030333333333333323,
+          -5.551115123125783e-17,
+          0.09100000000000008
+        ]
+      },
+      "organism_observable": {
+        "phase1_late_mean": 0.5773916666666666,
+        "phase2_early_mean": 0.3700416666666667,
+        "phase2_late_mean": 0.6318833333333334,
+        "recovery_mean": 0.26184166666666664,
+        "recovery_std": 0.07127567714710098,
+        "all_recovery": [
+          0.2816666666666667,
+          0.24700000000000016,
+          0.4116666666666665,
+          0.26433333333333325,
+          0.3509999999999998,
+          0.2686666666666667,
+          0.33366666666666656,
+          0.3553333333333333,
+          0.247,
+          0.1429999999999999,
+          0.312,
+          0.2860000000000001,
+          0.26,
+          0.338,
+          0.1603333333333335,
+          0.22099999999999997,
+          0.38999999999999996,
+          0.32499999999999996,
+          0.26,
+          0.23399999999999999,
+          0.33366666666666656,
+          0.17333333333333323,
+          0.16899999999999987,
+          0.1343333333333333,
+          0.3813333333333332,
+          0.2773333333333334,
+          0.195,
+          0.2600000000000001,
+          0.14733333333333354,
+          0.19500000000000006,
+          0.3509999999999998,
+          0.16466666666666657,
+          0.21666666666666667,
+          0.247,
+          0.2600000000000002,
+          0.22100000000000003,
+          0.2686666666666666,
+          0.325,
+          0.2426666666666667,
+          0.22099999999999992
+        ]
+      },
+      "organism_observable_cond": {
+        "phase1_late_mean": 0.5057833333333333,
+        "phase2_early_mean": 0.37188333333333334,
+        "phase2_late_mean": 0.5695916666666667,
+        "recovery_mean": 0.19770833333333337,
+        "recovery_std": 0.09736358512469297,
+        "all_recovery": [
+          0.17333333333333328,
+          0.0693333333333333,
+          0.2383333333333335,
+          0.1256666666666667,
+          0.18200000000000005,
+          0.25566666666666665,
+          0.18200000000000005,
+          0.047666666666666746,
+          0.2903333333333334,
+          0.1820000000000001,
+          0.3206666666666669,
+          0.10399999999999987,
+          0.18199999999999994,
+          0.33366666666666667,
+          0.3249999999999999,
+          0.3033333333333334,
+          0.3163333333333334,
+          0.17333333333333334,
+          0.21666666666666662,
+          0.3813333333333334,
+          0.17766666666666664,
+          0.043333333333333335,
+          0.04766666666666669,
+          0.2426666666666667,
+          0.21666666666666667,
+          0.3206666666666667,
+          0.22100000000000009,
+          0.20800000000000013,
+          0.10833333333333323,
+          0.17333333333333328,
+          0.24700000000000016,
+          0.39866666666666656,
+          0.20366666666666655,
+          0.03466666666666668,
+          0.1256666666666667,
+          0.1690000000000002,
+          0.09100000000000008,
+          0.05633333333333346,
+          0.31200000000000017,
+          0.10833333333333356
+        ]
+      },
+      "organism_factored_cond": {
+        "phase1_late_mean": 0.8146416666666667,
+        "phase2_early_mean": 0.34068333333333334,
+        "phase2_late_mean": 0.742275,
+        "recovery_mean": 0.4015916666666667,
+        "recovery_std": 0.05698281843873836,
+        "all_recovery": [
+          0.4723333333333332,
+          0.5026666666666666,
+          0.4463333333333333,
+          0.3813333333333332,
+          0.38566666666666655,
+          0.42033333333333345,
+          0.44200000000000006,
+          0.45066666666666677,
+          0.4333333333333332,
+          0.3986666666666669,
+          0.5329999999999999,
+          0.4333333333333333,
+          0.5156666666666665,
+          0.4246666666666666,
+          0.43333333333333324,
+          0.34233333333333343,
+          0.4246666666666667,
+          0.3813333333333333,
+          0.23400000000000004,
+          0.4116666666666666,
+          0.3856666666666665,
+          0.3553333333333334,
+          0.3336666666666667,
+          0.38566666666666655,
+          0.4160000000000002,
+          0.42033333333333334,
+          0.403,
+          0.3163333333333332,
+          0.3943333333333332,
+          0.40733333333333305,
+          0.39,
+          0.34233333333333316,
+          0.46799999999999997,
+          0.3379999999999999,
+          0.4376666666666666,
+          0.3726666666666669,
+          0.364,
+          0.34666666666666646,
+          0.3163333333333333,
+          0.40299999999999986
+        ]
+      }
+    }
+  },
+  "per_user": {},
+  "global": {
+    "completeness_passed": true,
+    "learning_beats_annealing_all_users": true,
+    "conditioning_strong_any_user": false
+  },
+  "verdict": {
+    "summary": [
+      "Observable learning outperforms annealing-only control for all users.",
+      "Conditioning gains remain weak under current state design."
+    ]
+  }
+}

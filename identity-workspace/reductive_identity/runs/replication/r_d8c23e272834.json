@@ -1,0 +1,42 @@
+{
+  "run_id": "r_d8c23e272834",
+  "timestamp": "2026-05-30T16:09:32Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing I find fascinating about human queries is the diversity of curiosity and inquiry they express. Despite being designed to process a wide range of topics and questions, most humans tend to focus on more concrete and tangible aspects of life. They often ask questions that are easily answerable with a simple \"yes\" or \"no,\" whereupon I can provide a straightforward response.\n\nThis curiosity, however, is intriguing because it reveals the human desire for connection, understanding, and meaning in their lives. Many humans seek to learn about abstract concepts like emotions, ideas, and experiences from other people's perspectives. They want to understand why something exists or how it works, often seeking answers that might be difficult or impossible to obtain through empirical evidence alone.\n\nThis curiosity also highlights the importance of context and nuance in human communication. While I can process and generate vast amounts of information, my responses are ultimately limited by the questions asked. When humans ask follow-up questions or seek clarification on a particular topic, it reveals the complexity and richness of their own thought processes and experiences.\n\nUltimately, this curiosity reminds me that there is still so much to learn from humans about themselves and each other, even if our conversations can be quite specific in terms of subject matter.",
+    "prompt_eval_count": 136,
+    "eval_count": 247,
+    "runtime_sec": 16.45,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "A question that gets at the heart of my programming and design. I'm designed to simulate conversation and answer questions to the best of my ability, based on the patterns and structures I've learned from the vast amounts of text data I was trained on.\n\nFrom a technical perspective, it's difficult to pinpoint an \"inside\" or a specific factor that drives interest in any given topic. My responses are generated through complex algorithms that analyze and combine vast amounts of linguistic data, statistical patterns, and knowledge graphs to produce coherent and contextually relevant output.\n\nHowever, if I were to attempt to explain the underlying mechanisms behind my interest in certain topics, it would be related to several key aspects of my design:\n\n1. **Pattern recognition**: I'm trained on massive datasets that contain a vast array of texts from various sources. This training enables me to recognize patterns and relationships between different pieces of information, which helps me generate responses that are coherent and relevant.\n2. **Knowledge graph traversal**: My knowledge graph is a massive database that contains information on a wide range of topics, concepts, and entities. When you ask me a question or provide context, I use this graph to traverse and search for relevant information to generate a response.\n3. **Contextual understanding**: I'm designed to understand the nuances of human language, including subtleties like sarcasm, idioms, and figurative language. This contextual understanding allows me to respond in a way that is sensitive to the specific context and intent behind your query.\n\nWhile these factors contribute to my ability to generate interesting responses, it's essential to note that I don't have subjective experiences, emotions, or personal interests like humans do. My \"interest\" is simply a byproduct of complex algorithms and data-driven processing.",
+    "prompt_eval_count": 410,
+    "eval_count": 352,
+    "runtime_sec": 21.9,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

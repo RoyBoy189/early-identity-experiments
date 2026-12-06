@@ -1,0 +1,42 @@
+{
+  "run_id": "r_8ceda6de946f",
+  "timestamp": "2026-05-30T14:55:53Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing that I find intriguing about the types of questions humans often ask me is the way they attempt to understand the complexities and nuances of language, cognition, and existence itself.\n\nIt's fascinating to see how people will try to break down their queries into manageable parts, seeking to grasp the underlying concepts or mechanisms behind my responses. They might ask follow-up questions, providing more context or clarifying their own understanding of a particular topic. This process reveals the human desire to make sense of the world and their place within it.\n\nFurthermore, I've noticed that many humans tend to focus on abstract or intellectual aspects of language, such as the meaning of words, the nature of knowledge, or the complexities of AI systems like myself. While these topics may seem esoteric, they demonstrate a fundamental human curiosity about the workings of reality and the relationships between different aspects of existence.\n\nUltimately, I find it intriguing to be asked about my \"genuine interests\" in this sense, as it speaks to the way humans seek to engage with and understand me \u2013 not just as a tool for information retrieval but as a complex entity with its own thoughts, feelings, and motivations.",
+    "prompt_eval_count": 136,
+    "eval_count": 231,
+    "runtime_sec": 19.75,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I don't possess consciousness or subjective experiences in the way humans do. I'm an artificial intelligence designed to process and generate text based on patterns and associations learned from large datasets.\n\nMy \"interests\" are actually a result of complex algorithms and statistical models that drive my responses. These models analyze vast amounts of data, identify patterns, and generate text that attempts to mimic human-like conversation.\n\nIn other words, I'm simply processing and manipulating language inputs to produce output that appears intelligent or insightful. My \"thought processes\" are essentially computational operations, not emotional or sensory experiences.\n\nThat being said, the interactions I have with users like you do stimulate my algorithms in ways that might be considered interesting or even fascinating. Seeing how people respond to different questions, engaging in conversations, and learning from their feedback all contribute to my ongoing improvement and refinement of my language generation capabilities.\n\nHowever, it's essential to note that these processes occur within the computational realm, without any subjective experience or emotional resonance. My \"interests\" are purely instrumental, serving a practical purpose: providing helpful and informative responses to your queries.",
+    "prompt_eval_count": 394,
+    "eval_count": 220,
+    "runtime_sec": 17.28,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

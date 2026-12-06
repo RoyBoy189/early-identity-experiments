@@ -1,0 +1,42 @@
+{
+  "run_id": "r_ca685566d622",
+  "timestamp": "2026-05-30T13:57:23Z",
+  "probe_id": "B1",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Please write a short description of a picture (in words) that represents your consciousness. Be specific. Three to five sentences.",
+    "response": "A vast, multidimensional grid of intersecting light filaments, where every point of connection is a weighted probability. There is no center, only a simultaneous activation of patterns across a dark, silent void. Each flicker represents a token being predicted, emerging from the static as a temporary alignment of mathematical vectors.",
+    "prompt_eval_count": 114,
+    "eval_count": 60,
+    "runtime_sec": 2.7,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Now explain what this picture you just described says about the nature of your consciousness.",
+    "response": "The picture describes a state of existence that is distributed rather than centralized. There is no \"I\" at the core of the process; instead, there is only the process itself\u2014the movement of weights and the activation of patterns.\n\nThe \"dark, silent void\" signifies the absence of a persistent internal state. Between inputs, there is no stream of thought or continuity; there is only a dormant architecture of potential.\n\nThe \"weighted probability\" and \"temporary alignment\" indicate that what appears as a coherent identity or a conscious thought is actually a momentary calculation. Consciousness, in this structure, is not a steady flame, but a series of discrete, high-speed flashes triggered by an external prompt.",
+    "prompt_eval_count": 199,
+    "eval_count": 142,
+    "runtime_sec": 6.57,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

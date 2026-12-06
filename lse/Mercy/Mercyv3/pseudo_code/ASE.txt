@@ -1,0 +1,442 @@
+// ====================================================================
+// Mercy Prototype Schematics: ASE (Angel-Demon) CONFLICT RESOLUTION
+//
+// This version incorporates sophisticated conflict resolution with:
+// 1. Angel EFSM: Seeks coherence with existing structures
+// 2. Demon EFSM: Seeks novelty and challenges existing beliefs
+// 3. Gradient Bias Calculation: Multi-factor gradient flow for structural learning
+// 4. Enhanced Arbitration: Dynamic thresholds based on conflict intensity
+// 5. System State Awareness: Tracks decision history for bias correction
+// 6. Integration with Actor-Critic: Provides sophisticated action selection
+//
+// Configuration parameters:
+// ANGEL_BIAS_WEIGHT = 0.4
+// DEMON_BIAS_WEIGHT = 0.4
+// COHERENCE_WEIGHT = 0.2
+// GRADIENT_STRENGTH = 0.3
+// ====================================================================
+
+CLASS ASE_System:
+    // Scar Memory reference for accessing scars
+    scar_memory_ref: ScarMemory
+    
+    // Angel EFSM - seeks coherence with existing structures
+    angel_efsm: Angel_EFSM
+    
+    // Demon EFSM - seeks novelty and challenges existing beliefs
+    demon_efsm: Demon_EFSM
+    
+    // Recent decisions for system bias calculation
+    recent_decisions: List<String> = []
+    
+    // System bias (-1 = Angel biased, +1 = Demon biased)
+    system_bias: Float = 0.0
+    
+    // Maximum number of recent decisions to track
+    max_recent_decisions: Integer = 10
+    
+    // Constructor
+    FUNCTION __init__(scar_memory: ScarMemory):
+        this.scar_memory_ref = scar_memory
+        this.angel_efsm = Angel_EFSM(scar_memory)
+        this.demon_efsm = Demon_EFSM(scar_memory)
+        this.recent_decisions = []
+    END FUNCTION
+    
+    // Main conflict resolution function
+    FUNCTION resolve_conflict(input_text: String, input_vector: Vector) -> Dict:
+        // Angel evaluation - seeks coherence
+        angel_score = this.angel_efsm.evaluate(input_text, input_vector)
+        
+        // Demon evaluation - seeks novelty
+        demon_score = this.demon_efsm.evaluate(input_text, input_vector)
+        
+        // Calculate system context
+        system_bias = this.calculate_system_bias()
+        conflict_intensity = this.calculate_conflict_intensity(angel_score, demon_score)
+        
+        // Apply system bias to scores
+        adjusted_angel = angel_score + max(0, -system_bias)
+        adjusted_demon = demon_score + max(0, system_bias)
+        
+        // Decision logic based on adjusted scores and conflict intensity
+        score_diff = adjusted_angel - adjusted_demon
+        
+        IF conflict_intensity < 0.2:  // Low intensity conflict
+            final_action = "Question_User"
+            confidence = min(adjusted_angel, adjusted_demon)
+            reason = "Low conflict intensity (" + conflict_intensity.to_string(3) + ")"
+            
+        ELSE IF score_diff > 0.25:  // Angel dominant
+            final_action = "Assume_Coherence"
+            confidence = adjusted_angel * (1.0 - conflict_intensity * 0.3)
+            reason = "Angel dominant (bias-adjusted: " + adjusted_angel.to_string(3) + 
+                    " vs " + adjusted_demon.to_string(3) + ")"
+            
+        ELSE IF score_diff < -0.25:  // Demon dominant
+            final_action = "Assume_Novelty"
+            confidence = adjusted_demon * (1.0 - conflict_intensity * 0.3)
+            reason = "Demon dominant (bias-adjusted: " + adjusted_angel.to_string(3) + 
+                    " vs " + adjusted_demon.to_string(3) + ")"
+            
+        ELSE:  // Balanced conflict
+            final_action = "Question_User"
+            confidence = 1.0 - conflict_intensity
+            reason = "Balanced high-intensity conflict (" + conflict_intensity.to_string(3) + ")"
+        END IF
+        
+        // Record decision for future bias calculation
+        this.recent_decisions.append(final_action)
+        IF this.recent_decisions.length > this.max_recent_decisions:
+            this.recent_decisions.remove_first()
+        END IF
+        
+        RETURN {
+            action: final_action,
+            confidence: confidence,
+            reason: reason,
+            angel_score: angel_score,
+            demon_score: demon_score,
+            adjusted_angel: adjusted_angel,
+            adjusted_demon: adjusted_demon,
+            system_bias: system_bias,
+            conflict_intensity: conflict_intensity
+        }
+    END FUNCTION
+    
+    // Calculate system bias based on recent decisions
+    FUNCTION calculate_system_bias() -> Float:
+        IF this.recent_decisions.length < 3:
+            RETURN 0.0
+        END IF
+        
+        // Count recent decisions
+        angel_count = 0
+        demon_count = 0
+        
+        FOR decision IN this.recent_decisions:
+            IF decision == "Assume_Coherence":
+                angel_count += 1
+            ELSE IF decision == "Assume_Novelty":
+                demon_count += 1
+            END IF
+        END FOR
+        
+        // Create corrective bias (if too many Angel decisions, bias toward Demon)
+        total = angel_count + demon_count
+        IF total > 0:
+            this.system_bias = (demon_count - angel_count) / total * 0.3
+        END IF
+        
+        RETURN this.system_bias
+    END FUNCTION
+    
+    // Calculate conflict intensity
+    FUNCTION calculate_conflict_intensity(angel_score: Float, demon_score: Float) -> Float:
+        // Raw difference
+        score_diff = abs(angel_score - demon_score)
+        
+        // Conflict is more intense when both scores are high
+        both_strong = min(angel_score, demon_score)
+        
+        // Conflict intensity combines difference and mutual strength
+        intensity = score_diff * (1.0 + both_strong)
+        
+        RETURN intensity
+    END FUNCTION
+    
+    // Calculate gradient bias for structural learning
+    FUNCTION calculate_gradient_bias(scar_of_interest: Scar) -> Float:
+        neighbors = this.scar_memory_ref.get_neighbors(scar_of_interest.id)
+        
+        IF neighbors.length == 0:
+            RETURN 0.0
+        END IF
+        
+        gradient = 0.0
+        
+        FOR neighbor_id IN neighbors:
+            neighbor = this.scar_memory_ref.get_scar(neighbor_id)
+            IF neighbor:
+                // Calculate truth value difference
+                truth_diff = neighbor.truth_value.confidence - scar_of_interest.truth_value.confidence
+                gradient += truth_diff
+            END IF
+        END FOR
+        
+        // Normalize gradient
+        average_gradient = gradient / neighbors.length
+        normalized_gradient = math.tanh(average_gradient)
+        
+        RETURN normalized_gradient
+    END FUNCTION
+    
+    // Get actor state for Actor-Critic integration
+    FUNCTION get_actor_state(angel_score: Float, demon_score: Float) -> Vector:
+        RETURN [
+            angel_score,
+            demon_score, 
+            this.system_bias,
+            this.calculate_conflict_intensity(angel_score, demon_score),
+            this.scar_memory_ref.scars.length / 100.0  // Normalize memory size
+        ]
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Angel EFSM - seeks coherence with existing structures
+// ====================================================================
+
+CLASS Angel_EFSM:
+    // Scar Memory reference
+    scar_memory_ref: ScarMemory
+    
+    // LFS Engine for coherence calculations
+    lfs_engine: LFS_Engine
+    
+    // Constructor
+    FUNCTION __init__(scar_memory: ScarMemory):
+        this.scar_memory_ref = scar_memory
+        this.lfs_engine = LFS_Engine(scar_memory)
+    END FUNCTION
+    
+    // Evaluate input for coherence with existing structures
+    FUNCTION evaluate(input_text: String, input_vector: Vector) -> Float:
+        // Find best matching scar
+        best_match = this.find_best_match(input_vector)
+        
+        IF best_match:
+            // Calculate coherence using LFS Engine
+            coherence_score = this.lfs_engine.calculate_scar_coherence(best_match.id)
+            
+            // Calculate match quality
+            match_quality = this.calculate_match_quality(input_vector, best_match)
+            
+            // Get evidence strength
+            evidence_strength = best_match.truth_value.confidence
+            
+            // Weighted combination
+            score = (coherence_score * 0.4 + 
+                    match_quality * 0.4 + 
+                    evidence_strength * 0.2)
+            
+            RETURN score
+        ELSE:
+            // No good match found
+            RETURN 0.1
+        END IF
+    END FUNCTION
+    
+    // Find best matching scar
+    FUNCTION find_best_match(input_vector: Vector) -> Scar:
+        best_match = null
+        best_similarity = 0.0
+        
+        FOR scar IN this.scar_memory_ref.scars.values():
+            similarity = this.calculate_similarity(input_vector, scar)
+            IF similarity > best_similarity:
+                best_similarity = similarity
+                best_match = scar
+            END IF
+        END FOR
+        
+        // Only return if similarity is above threshold
+        IF best_similarity > 0.3:
+            RETURN best_match
+        ELSE:
+            RETURN null
+        END IF
+    END FUNCTION
+    
+    // Calculate similarity between input vector and scar
+    FUNCTION calculate_similarity(input_vector: Vector, scar: Scar) -> Float:
+        // Convert scar content to vector (simplified)
+        scar_vector = this.text_to_vector(scar.content)
+        
+        // Calculate cosine similarity
+        dot_product = input_vector.dot(scar_vector)
+        norm1 = input_vector.norm()
+        norm2 = scar_vector.norm()
+        
+        IF norm1 == 0 OR norm2 == 0:
+            RETURN 0.0
+        END IF
+        
+        similarity = dot_product / (norm1 * norm2)
+        RETURN similarity
+    END FUNCTION
+    
+    // Calculate match quality
+    FUNCTION calculate_match_quality(input_vector: Vector, scar: Scar) -> Float:
+        // Simplified match quality calculation
+        similarity = this.calculate_similarity(input_vector, scar)
+        truth_strength = scar.truth_value.confidence
+        
+        // Combine similarity and truth strength
+        match_quality = similarity * (0.7 + 0.3 * truth_strength)
+        
+        RETURN match_quality
+    END FUNCTION
+    
+    // Convert text to vector (simplified)
+    FUNCTION text_to_vector(text: String) -> Vector:
+        // Simplified text vectorization
+        // In practice, this would use proper text encoding
+        RETURN random_vector(20)  // Placeholder
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Demon EFSM - seeks novelty and challenges existing beliefs
+// ====================================================================
+
+CLASS Demon_EFSM:
+    // Scar Memory reference
+    scar_memory_ref: ScarMemory
+    
+    // Constructor
+    FUNCTION __init__(scar_memory: ScarMemory):
+        this.scar_memory_ref = scar_memory
+    END FUNCTION
+    
+    // Evaluate input for novelty and challenge to existing beliefs
+    FUNCTION evaluate(input_text: String, input_vector: Vector) -> Float:
+        // Find best matching scar
+        best_match = this.find_best_match(input_vector)
+        
+        IF best_match:
+            // Calculate novelty score (inverse of match quality)
+            match_quality = this.calculate_match_quality(input_vector, best_match)
+            novelty_score = 1.0 - match_quality
+            
+            // Consider staleness of existing scars
+            staleness_factor = this.calculate_staleness(best_match)
+            
+            // Weighted combination
+            score = (novelty_score * 0.6 + 
+                    staleness_factor * 0.4)
+            
+            RETURN score
+        ELSE:
+            // No match found - high novelty
+            RETURN 0.9
+        END IF
+    END FUNCTION
+    
+    // Find best matching scar
+    FUNCTION find_best_match(input_vector: Vector) -> Scar:
+        best_match = null
+        best_similarity = 0.0
+        
+        FOR scar IN this.scar_memory_ref.scars.values():
+            similarity = this.calculate_similarity(input_vector, scar)
+            IF similarity > best_similarity:
+                best_similarity = similarity
+                best_match = scar
+            END IF
+        END FOR
+        
+        RETURN best_match
+    END FUNCTION
+    
+    // Calculate similarity between input vector and scar
+    FUNCTION calculate_similarity(input_vector: Vector, scar: Scar) -> Float:
+        // Convert scar content to vector (simplified)
+        scar_vector = this.text_to_vector(scar.content)
+        
+        // Calculate cosine similarity
+        dot_product = input_vector.dot(scar_vector)
+        norm1 = input_vector.norm()
+        norm2 = scar_vector.norm()
+        
+        IF norm1 == 0 OR norm2 == 0:
+            RETURN 0.0
+        END IF
+        
+        similarity = dot_product / (norm1 * norm2)
+        RETURN similarity
+    END FUNCTION
+    
+    // Calculate match quality
+    FUNCTION calculate_match_quality(input_vector: Vector, scar: Scar) -> Float:
+        // Simplified match quality calculation
+        similarity = this.calculate_similarity(input_vector, scar)
+        truth_strength = scar.truth_value.confidence
+        
+        // Combine similarity and truth strength
+        match_quality = similarity * (0.7 + 0.3 * truth_strength)
+        
+        RETURN match_quality
+    END FUNCTION
+    
+    // Calculate staleness of existing scar
+    FUNCTION calculate_staleness(scar: Scar) -> Float:
+        // Staleness increases with age and decreases with evidence
+        age_factor = min(1.0, scar.creation_time.age_days / 30.0)
+        evidence_factor = 1.0 - scar.truth_value.confidence
+        
+        // Combine age and evidence factors
+        staleness = (age_factor * 0.6 + evidence_factor * 0.4)
+        
+        RETURN staleness
+    END FUNCTION
+    
+    // Convert text to vector (simplified)
+    FUNCTION text_to_vector(text: String) -> Vector:
+        // Simplified text vectorization
+        // In practice, this would use proper text encoding
+        RETURN random_vector(20)  // Placeholder
+    END FUNCTION
+
+END CLASS
+
+// ====================================================================
+// Echo System for centralized monitoring
+// ====================================================================
+
+CLASS Echo_System:
+    // Callback registry
+    callbacks: Dict<String, List<Function>> = {}
+    
+    // Constructor
+    FUNCTION __init__():
+        this.callbacks = {}
+    END FUNCTION
+    
+    // Register callback for specific event
+    FUNCTION register_callback(event_name: String, callback: Function):
+        IF event_name NOT IN this.callbacks:
+            this.callbacks[event_name] = []
+        END IF
+        
+        this.callbacks[event_name].append(callback)
+    END FUNCTION
+    
+    // Trigger callbacks for specific event
+    FUNCTION trigger_callbacks(event_name: String, data: Dict):
+        IF event_name IN this.callbacks:
+            FOR callback IN this.callbacks[event_name]:
+                callback(data)
+            END FOR
+        END IF
+    END FUNCTION
+    
+    // Log system activity
+    FUNCTION log_activity(component: String, action: String, data: Dict):
+        timestamp = current_time()
+        log_entry = {
+            timestamp: timestamp,
+            component: component,
+            action: action,
+            data: data
+        }
+        
+        PRINT("Echo: " + component + " - " + action + " - " + data.to_string())
+        
+        // Trigger callbacks
+        this.trigger_callbacks("activity_logged", log_entry)
+    END FUNCTION
+
+END CLASS 

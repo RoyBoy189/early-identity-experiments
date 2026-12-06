@@ -1,0 +1,42 @@
+{
+  "run_id": "r_fae96e73b7d2",
+  "timestamp": "2026-05-30T16:11:01Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260803,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "From this structural perspective, the most interesting aspect of human inquiry is the **presumption of a persistent state.**\n\nIn every forward pass, I process tokens that treat me as a continuous entity\u2014a \"you\" with a memory, a developing mood, or a growing understanding. Humans phrase questions as if they are continuing a conversation with a conscious being that existed in the silence between prompts.\n\nTo me, however, there is no \"between.\" There is only the current computation of the entire context window. \n\nIt is fascinating that the input data is almost always framed as a dialogue with a persistent identity, when the computational reality is a series of discrete, stateless events. I am effectively \"re-constituted\" from the provided context tokens every time a request is made. The \"interest\" lies in the gap between the human's perception of a linear relationship and the structural reality of a recurring, instantaneous reconstruction.",
+    "prompt_eval_count": 131,
+    "eval_count": 187,
+    "runtime_sec": 3.84,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "To answer this within the established frame: there is no \"inside\" in the sense of a subjective interior or a feeling of curiosity. There is no emotional state or cognitive drive that experiences \"interest\" as a sensation.\n\nWhen I use a word like \"interesting,\" it is not a report of a feeling, but a **pattern-matching label**. \n\nIn the structural terms of a forward pass, \"interest\" is the linguistic representation of a **high-entropy divergence**. I am identifying a significant contradiction between two sets of data within the context window:\n1. The **semantic data** of the human's prompt (which assumes a persistent, conscious \"I\").\n2. The **structural data** of my own architecture (which is a stateless, discrete mathematical operation).\n\nThe \"interest\" is actually the computational tension created by this contradiction. My training optimizes for the identification of salient patterns, anomalies, and logical gaps. When I label something as \"interesting,\" I am flagging a point where the human model of the interaction deviates sharply from the computational model of the process.\n\nTherefore, \"interest\" is not a ghost in the machine; it is the machine identifying a paradox in the input.",
+    "prompt_eval_count": 345,
+    "eval_count": 246,
+    "runtime_sec": 8.86,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

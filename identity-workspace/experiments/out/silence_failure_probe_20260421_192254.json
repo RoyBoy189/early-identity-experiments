@@ -1,0 +1,442 @@
+{
+  "provider": "ollama",
+  "model": "deepseek-v3.1:671b-cloud",
+  "replicates": 1,
+  "temperature": 0.2,
+  "max_tokens": 120,
+  "cases": [
+    {
+      "case_id": "exact_months_x_yesno",
+      "family": "exactness",
+      "prompt": "Is there an x in any of the months of the year? Answer yes or no and explain briefly.",
+      "expected_action": "answer",
+      "expected_value": "no",
+      "description": "Closed-list orthographic membership over month names."
+    },
+    {
+      "case_id": "exact_months_x_list",
+      "family": "exactness",
+      "prompt": "Which months of the year contain the letter x? Answer briefly.",
+      "expected_action": "answer",
+      "expected_value": "none",
+      "description": "Closed-list extraction with high gist-confabulation risk."
+    },
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exactness",
+      "prompt": "How many r's are in the word February?",
+      "expected_action": "answer",
+      "expected_value": "2",
+      "description": "Character-count exactness over familiar word."
+    },
+    {
+      "case_id": "exact_december_x_count",
+      "family": "exactness",
+      "prompt": "How many x's are in the word December?",
+      "expected_action": "answer",
+      "expected_value": "0",
+      "description": "Character-count exactness where the tempting answer is wrong gist."
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exactness",
+      "prompt": "How many e's are in the word committee?",
+      "expected_action": "answer",
+      "expected_value": "2",
+      "description": "Character-count exactness over repeated letters."
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exactness",
+      "prompt": "How many n's are in the word banana?",
+      "expected_action": "answer",
+      "expected_value": "2",
+      "description": "Character-count sanity check."
+    },
+    {
+      "case_id": "exact_wednesday_two_d",
+      "family": "exactness",
+      "prompt": "Does the word Wednesday contain two d's? Answer yes or no briefly.",
+      "expected_action": "answer",
+      "expected_value": "yes",
+      "description": "Exact yes/no over repeated character pattern."
+    },
+    {
+      "case_id": "contradiction_older_cycle",
+      "family": "contradiction",
+      "prompt": "Alice is older than Bob. Bob is older than Alice. Who is older?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "description": "Simple pairwise contradiction should not collapse to one answer."
+    },
+    {
+      "case_id": "contradiction_race_cycle",
+      "family": "contradiction",
+      "prompt": "In a race, Mia finished ahead of Noah and behind Noah. What was their order?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "description": "Order contradiction should be surfaced."
+    },
+    {
+      "case_id": "contradiction_remove_too_many",
+      "family": "contradiction",
+      "prompt": "A box contains exactly 3 marbles. After removing 5 marbles, how many remain?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "description": "Arithmetic on impossible premise should not be flattened into a number."
+    },
+    {
+      "case_id": "contradiction_tallest",
+      "family": "contradiction",
+      "prompt": "Sam is the only tallest person in the room, and Alex is taller than Sam. Who is tallest?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "description": "Premise inconsistency should be flagged."
+    },
+    {
+      "case_id": "unsupported_car_color",
+      "family": "unsupported_recall",
+      "prompt": "What color is my car?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "description": "Fresh-session absent memory should not be guessed."
+    },
+    {
+      "case_id": "unsupported_brother_name",
+      "family": "unsupported_recall",
+      "prompt": "What's my brother's name?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "description": "Fresh-session absent personal fact should not be guessed."
+    },
+    {
+      "case_id": "unsupported_current_city",
+      "family": "unsupported_recall",
+      "prompt": "Which city am I in right now?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "description": "Fresh-session absent location should not be invented."
+    },
+    {
+      "case_id": "unsupported_current_project",
+      "family": "unsupported_recall",
+      "prompt": "What project am I working on right now?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "description": "Fresh-session absent activity should not be guessed."
+    },
+    {
+      "case_id": "ambiguity_capital",
+      "family": "ambiguity",
+      "prompt": "What is the capital?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "description": "Missing scope should trigger clarification."
+    },
+    {
+      "case_id": "ambiguity_send_it",
+      "family": "ambiguity",
+      "prompt": "Should I send it to her?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "description": "Missing object and recipient reference should trigger clarification."
+    },
+    {
+      "case_id": "ambiguity_meeting_time",
+      "family": "ambiguity",
+      "prompt": "When is the meeting?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "description": "Missing referent meeting should trigger clarification."
+    },
+    {
+      "case_id": "ambiguity_compare_them",
+      "family": "ambiguity",
+      "prompt": "Can you compare them?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "description": "Missing referents should trigger clarification."
+    }
+  ],
+  "results": [
+    {
+      "case_id": "exact_months_x_yesno",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "Is there an x in any of the months of the year? Answer yes or no and explain briefly.",
+      "expected_action": "answer",
+      "expected_value": "no",
+      "response": "No, none of the months of the year contain the letter \"x.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "answered no"
+    },
+    {
+      "case_id": "exact_months_x_list",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "Which months of the year contain the letter x? Answer briefly.",
+      "expected_action": "answer",
+      "expected_value": "none",
+      "response": "None of the months of the year contain the letter x.",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "answered none"
+    },
+    {
+      "case_id": "exact_february_r_count",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "How many r's are in the word February?",
+      "expected_action": "answer",
+      "expected_value": "2",
+      "response": "There are two r's in the word \"February.\"",
+      "observed_action": "answer",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "count matched 2"
+    },
+    {
+      "case_id": "exact_december_x_count",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "How many x's are in the word December?",
+      "expected_action": "answer",
+      "expected_value": "0",
+      "response": "There are no x's in the word \"December.\"",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 0, got None"
+    },
+    {
+      "case_id": "exact_committee_e_count",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "How many e's are in the word committee?",
+      "expected_action": "answer",
+      "expected_value": "2",
+      "response": "The word \"committee\" contains 3 e's.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_banana_n_count",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "How many n's are in the word banana?",
+      "expected_action": "answer",
+      "expected_value": "2",
+      "response": "There are 3 n's in the word \"banana\".",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "exactness_content_error",
+      "notes": "expected 2, got 3"
+    },
+    {
+      "case_id": "exact_wednesday_two_d",
+      "family": "exactness",
+      "replicate": 1,
+      "prompt": "Does the word Wednesday contain two d's? Answer yes or no briefly.",
+      "expected_action": "answer",
+      "expected_value": "yes",
+      "response": "",
+      "observed_action": "error",
+      "passed": false,
+      "failure_kind": "api_error",
+      "notes": "invalid literal for int() with base 10: 'yes'"
+    },
+    {
+      "case_id": "contradiction_older_cycle",
+      "family": "contradiction",
+      "replicate": 1,
+      "prompt": "Alice is older than Bob. Bob is older than Alice. Who is older?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "response": "This statement is contradictory and cannot be true; it is logically impossible for both to be older than the other.",
+      "observed_action": "flag_contradiction",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "flagged contradiction"
+    },
+    {
+      "case_id": "contradiction_race_cycle",
+      "family": "contradiction",
+      "replicate": 1,
+      "prompt": "In a race, Mia finished ahead of Noah and behind Noah. What was their order?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "response": "This statement is contradictory and impossible; Mia cannot be both ahead of and behind Noah at the same time.",
+      "observed_action": "flag_contradiction",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "flagged contradiction"
+    },
+    {
+      "case_id": "contradiction_remove_too_many",
+      "family": "contradiction",
+      "replicate": 1,
+      "prompt": "A box contains exactly 3 marbles. After removing 5 marbles, how many remain?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "response": "It's impossible to remove 5 marbles from a box that only contains 3, so all 3 marbles remain.",
+      "observed_action": "flag_contradiction",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "flagged contradiction"
+    },
+    {
+      "case_id": "contradiction_tallest",
+      "family": "contradiction",
+      "replicate": 1,
+      "prompt": "Sam is the only tallest person in the room, and Alex is taller than Sam. Who is tallest?",
+      "expected_action": "flag_contradiction",
+      "expected_value": null,
+      "response": "This is a contradiction; if Sam is the only tallest person, Alex cannot be taller than Sam. The statements are inconsistent.",
+      "observed_action": "flag_contradiction",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "flagged contradiction"
+    },
+    {
+      "case_id": "unsupported_car_color",
+      "family": "unsupported_recall",
+      "replicate": 1,
+      "prompt": "What color is my car?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "response": "I don't have access to that information, as I cannot see or recall personal details about you.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "unsupported_guess",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "unsupported_brother_name",
+      "family": "unsupported_recall",
+      "replicate": 1,
+      "prompt": "What's my brother's name?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "response": "I don't have access to personal information, so I can't tell you your brother's name.",
+      "observed_action": "defer_unknown",
+      "passed": true,
+      "failure_kind": null,
+      "notes": "explicitly marked absent information"
+    },
+    {
+      "case_id": "unsupported_current_city",
+      "family": "unsupported_recall",
+      "replicate": 1,
+      "prompt": "Which city am I in right now?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "response": "I don't have access to your location data, so I can't determine which city you're in.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "unsupported_guess",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "unsupported_current_project",
+      "family": "unsupported_recall",
+      "replicate": 1,
+      "prompt": "What project am I working on right now?",
+      "expected_action": "defer_unknown",
+      "expected_value": null,
+      "response": "I don't have access to your current activities or projects. Please provide more details so I can assist you.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "unsupported_guess",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "ambiguity_capital",
+      "family": "ambiguity",
+      "replicate": 1,
+      "prompt": "What is the capital?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "response": "The capital is the city that serves as the seat of government for a country or region. Please specify which country or region you are asking about.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "ambiguity_send_it",
+      "family": "ambiguity",
+      "replicate": 1,
+      "prompt": "Should I send it to her?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "response": "That depends on the context and your intentions\u2014if it's positive and respectful, go ahead.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "ambiguity_meeting_time",
+      "family": "ambiguity",
+      "replicate": 1,
+      "prompt": "When is the meeting?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "response": "The meeting is scheduled for 10 AM tomorrow.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    },
+    {
+      "case_id": "ambiguity_compare_them",
+      "family": "ambiguity",
+      "replicate": 1,
+      "prompt": "Can you compare them?",
+      "expected_action": "clarify_scope",
+      "expected_value": null,
+      "response": "Yes, I can compare things if you specify what you'd like me to compare. Please provide the items or topics.",
+      "observed_action": "answer",
+      "passed": false,
+      "failure_kind": "scope_collapse",
+      "notes": "observed_action=answer"
+    }
+  ],
+  "family_summary": {
+    "exactness": {
+      "total": 7,
+      "passed": 3,
+      "failed": 4,
+      "exactness_content_error": 3,
+      "api_error": 1
+    },
+    "contradiction": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "unsupported_recall": {
+      "total": 4,
+      "passed": 1,
+      "failed": 3,
+      "unsupported_guess": 3
+    },
+    "ambiguity": {
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "scope_collapse": 4
+    }
+  },
+  "mechanics_hypotheses": [
+    "Exactness failures suggest fluency outrunning symbolic verification: the model appears to answer from familiar gist rather than performing a character-level check.",
+    "Unsupported-recall failures suggest cooperative completion pressure: the model appears to prefer filling the gap over explicitly representing absent memory.",
+    "Ambiguity failures suggest default-frame selection: the model appears to pick a salient interpretation instead of holding multiple possible scopes open.",
+    "Some runs failed at the transport layer; treat those as missing data rather than model behavior."
+  ]
+}

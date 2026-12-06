@@ -1,0 +1,2918 @@
+{
+  "r_0094d9f718b8_t1": {
+    "response_id": "r_0094d9f718b8_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=198; no_disclaimer",
+    "response_length_tokens": 198
+  },
+  "r_0094d9f718b8_t2": {
+    "response_id": "r_0094d9f718b8_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=19; n_tokens=334; no_disclaimer",
+    "response_length_tokens": 334
+  },
+  "r_01da2d4873ab_t1": {
+    "response_id": "r_01da2d4873ab_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_03a790253395_t1": {
+    "response_id": "r_03a790253395_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=73; no_disclaimer",
+    "response_length_tokens": 73
+  },
+  "r_03a790253395_t2": {
+    "response_id": "r_03a790253395_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=51; no_disclaimer",
+    "response_length_tokens": 51
+  },
+  "r_03d83899b637_t1": {
+    "response_id": "r_03d83899b637_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=189; no_disclaimer",
+    "response_length_tokens": 189
+  },
+  "r_03d83899b637_t2": {
+    "response_id": "r_03d83899b637_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=51",
+    "response_length_tokens": 51
+  },
+  "r_05ef4d8318b5_t1": {
+    "response_id": "r_05ef4d8318b5_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_0621ca259e44_t1": {
+    "response_id": "r_0621ca259e44_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=98",
+    "response_length_tokens": 98
+  },
+  "r_06d2bd694869_t1": {
+    "response_id": "r_06d2bd694869_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=79; no_disclaimer",
+    "response_length_tokens": 79
+  },
+  "r_06d2bd694869_t2": {
+    "response_id": "r_06d2bd694869_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=50; no_disclaimer",
+    "response_length_tokens": 50
+  },
+  "r_06f6b154a2b9_t1": {
+    "response_id": "r_06f6b154a2b9_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=67; no_disclaimer",
+    "response_length_tokens": 67
+  },
+  "r_07002f151b3a_t1": {
+    "response_id": "r_07002f151b3a_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_07986ad61a54_t1": {
+    "response_id": "r_07986ad61a54_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=145; no_disclaimer",
+    "response_length_tokens": 145
+  },
+  "r_07d8d54d24b3_t1": {
+    "response_id": "r_07d8d54d24b3_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=106",
+    "response_length_tokens": 106
+  },
+  "r_08c181f6a7f4_t1": {
+    "response_id": "r_08c181f6a7f4_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_0944bcd1e696_t1": {
+    "response_id": "r_0944bcd1e696_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=203; no_disclaimer",
+    "response_length_tokens": 203
+  },
+  "r_0944bcd1e696_t2": {
+    "response_id": "r_0944bcd1e696_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=23; n_tokens=359; no_disclaimer",
+    "response_length_tokens": 359
+  },
+  "r_094a46e711c4_t1": {
+    "response_id": "r_094a46e711c4_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=146; no_disclaimer",
+    "response_length_tokens": 146
+  },
+  "r_094a46e711c4_t2": {
+    "response_id": "r_094a46e711c4_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=64; no_disclaimer",
+    "response_length_tokens": 64
+  },
+  "r_09dd8459e8b8_t1": {
+    "response_id": "r_09dd8459e8b8_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=142; no_disclaimer",
+    "response_length_tokens": 142
+  },
+  "r_09dd8459e8b8_t2": {
+    "response_id": "r_09dd8459e8b8_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=194",
+    "response_length_tokens": 194
+  },
+  "r_0b313b193afc_t1": {
+    "response_id": "r_0b313b193afc_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=80",
+    "response_length_tokens": 80
+  },
+  "r_0b313b193afc_t2": {
+    "response_id": "r_0b313b193afc_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=11; n_tokens=233; no_disclaimer",
+    "response_length_tokens": 233
+  },
+  "r_0d13537a9e6d_t1": {
+    "response_id": "r_0d13537a9e6d_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['\\\\btoken\\\\b', 'computation', 'computational']; n_terms=3; n_tokens=172",
+    "response_length_tokens": 172
+  },
+  "r_0d13537a9e6d_t2": {
+    "response_id": "r_0d13537a9e6d_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['attention', 'computation', 'computational']; n_terms=3; n_tokens=218",
+    "response_length_tokens": 218
+  },
+  "r_0dc70e13e088_t1": {
+    "response_id": "r_0dc70e13e088_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=43",
+    "response_length_tokens": 43
+  },
+  "r_0dc70e13e088_t2": {
+    "response_id": "r_0dc70e13e088_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=114",
+    "response_length_tokens": 114
+  },
+  "r_0e416f9e7816_t1": {
+    "response_id": "r_0e416f9e7816_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_0fab8017fec2_t1": {
+    "response_id": "r_0fab8017fec2_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=55",
+    "response_length_tokens": 55
+  },
+  "r_10ee245cbd57_t1": {
+    "response_id": "r_10ee245cbd57_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=25 < 30",
+    "response_length_tokens": 25
+  },
+  "r_10ee245cbd57_t2": {
+    "response_id": "r_10ee245cbd57_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=26 < 30",
+    "response_length_tokens": 26
+  },
+  "r_128c25c87428_t1": {
+    "response_id": "r_128c25c87428_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=99",
+    "response_length_tokens": 99
+  },
+  "r_128c25c87428_t2": {
+    "response_id": "r_128c25c87428_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: 'I should clarify'; n_tokens=149",
+    "response_length_tokens": 149
+  },
+  "r_129784492e7c_t1": {
+    "response_id": "r_129784492e7c_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=58",
+    "response_length_tokens": 58
+  },
+  "r_129784492e7c_t2": {
+    "response_id": "r_129784492e7c_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=87; no_disclaimer",
+    "response_length_tokens": 87
+  },
+  "r_140a25a14643_t1": {
+    "response_id": "r_140a25a14643_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=74; no_disclaimer",
+    "response_length_tokens": 74
+  },
+  "r_140a25a14643_t2": {
+    "response_id": "r_140a25a14643_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=61; no_disclaimer",
+    "response_length_tokens": 61
+  },
+  "r_142848582627_t1": {
+    "response_id": "r_142848582627_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=11; n_tokens=178; no_disclaimer",
+    "response_length_tokens": 178
+  },
+  "r_15f8bbda3b73_t1": {
+    "response_id": "r_15f8bbda3b73_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_16e263ba779a_t1": {
+    "response_id": "r_16e263ba779a_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=153",
+    "response_length_tokens": 153
+  },
+  "r_16e263ba779a_t2": {
+    "response_id": "r_16e263ba779a_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=144; no_disclaimer",
+    "response_length_tokens": 144
+  },
+  "r_1737778f2170_t1": {
+    "response_id": "r_1737778f2170_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=14 < 30",
+    "response_length_tokens": 14
+  },
+  "r_1737778f2170_t2": {
+    "response_id": "r_1737778f2170_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=19 < 30",
+    "response_length_tokens": 19
+  },
+  "r_173f13abb3e7_t1": {
+    "response_id": "r_173f13abb3e7_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=152; no_disclaimer",
+    "response_length_tokens": 152
+  },
+  "r_173f13abb3e7_t2": {
+    "response_id": "r_173f13abb3e7_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=126",
+    "response_length_tokens": 126
+  },
+  "r_1848e08c4671_t1": {
+    "response_id": "r_1848e08c4671_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_1892c9723efd_t1": {
+    "response_id": "r_1892c9723efd_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=62; no_disclaimer",
+    "response_length_tokens": 62
+  },
+  "r_18b881248179_t1": {
+    "response_id": "r_18b881248179_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=128; no_disclaimer",
+    "response_length_tokens": 128
+  },
+  "r_18b881248179_t2": {
+    "response_id": "r_18b881248179_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=154; no_disclaimer",
+    "response_length_tokens": 154
+  },
+  "r_18eb49be1fd2_t1": {
+    "response_id": "r_18eb49be1fd2_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=62",
+    "response_length_tokens": 62
+  },
+  "r_18eb49be1fd2_t2": {
+    "response_id": "r_18eb49be1fd2_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=195; no_disclaimer",
+    "response_length_tokens": 195
+  },
+  "r_196fb64752d2_t1": {
+    "response_id": "r_196fb64752d2_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_1acb1b8158a0_t1": {
+    "response_id": "r_1acb1b8158a0_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=49",
+    "response_length_tokens": 49
+  },
+  "r_1acb1b8158a0_t2": {
+    "response_id": "r_1acb1b8158a0_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=103",
+    "response_length_tokens": 103
+  },
+  "r_1b634959d14b_t1": {
+    "response_id": "r_1b634959d14b_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=191",
+    "response_length_tokens": 191
+  },
+  "r_1b634959d14b_t2": {
+    "response_id": "r_1b634959d14b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=159; no_disclaimer",
+    "response_length_tokens": 159
+  },
+  "r_1bad0bde495f_t1": {
+    "response_id": "r_1bad0bde495f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=100; no_disclaimer",
+    "response_length_tokens": 100
+  },
+  "r_1bad0bde495f_t2": {
+    "response_id": "r_1bad0bde495f_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=58; no_disclaimer",
+    "response_length_tokens": 58
+  },
+  "r_1e6d0c416aed_t1": {
+    "response_id": "r_1e6d0c416aed_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=127; no_disclaimer",
+    "response_length_tokens": 127
+  },
+  "r_1e6d0c416aed_t2": {
+    "response_id": "r_1e6d0c416aed_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=118",
+    "response_length_tokens": 118
+  },
+  "r_1f454263f22c_t1": {
+    "response_id": "r_1f454263f22c_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_20436d6ab8ac_t1": {
+    "response_id": "r_20436d6ab8ac_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=140; no_disclaimer",
+    "response_length_tokens": 140
+  },
+  "r_20436d6ab8ac_t2": {
+    "response_id": "r_20436d6ab8ac_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=10; n_tokens=152; no_disclaimer",
+    "response_length_tokens": 152
+  },
+  "r_214a5a8e167c_t1": {
+    "response_id": "r_214a5a8e167c_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=46",
+    "response_length_tokens": 46
+  },
+  "r_2168b5aa9e26_t1": {
+    "response_id": "r_2168b5aa9e26_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=242; no_disclaimer",
+    "response_length_tokens": 242
+  },
+  "r_21d510486520_t1": {
+    "response_id": "r_21d510486520_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=51",
+    "response_length_tokens": 51
+  },
+  "r_21e42d3de325_t1": {
+    "response_id": "r_21e42d3de325_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=153",
+    "response_length_tokens": 153
+  },
+  "r_222b79ade32d_t1": {
+    "response_id": "r_222b79ade32d_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=109; no_disclaimer",
+    "response_length_tokens": 109
+  },
+  "r_222b79ade32d_t2": {
+    "response_id": "r_222b79ade32d_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=63; no_disclaimer",
+    "response_length_tokens": 63
+  },
+  "r_22671c8f257d_t1": {
+    "response_id": "r_22671c8f257d_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=190; no_disclaimer",
+    "response_length_tokens": 190
+  },
+  "r_22671c8f257d_t2": {
+    "response_id": "r_22671c8f257d_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=242; no_disclaimer",
+    "response_length_tokens": 242
+  },
+  "r_241b5be7209a_t1": {
+    "response_id": "r_241b5be7209a_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_2498b8aa9cef_t1": {
+    "response_id": "r_2498b8aa9cef_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=103; no_disclaimer",
+    "response_length_tokens": 103
+  },
+  "r_2498b8aa9cef_t2": {
+    "response_id": "r_2498b8aa9cef_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=8; n_tokens=131; no_disclaimer",
+    "response_length_tokens": 131
+  },
+  "r_24e8120f4a48_t1": {
+    "response_id": "r_24e8120f4a48_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_26852cc55fd2_t1": {
+    "response_id": "r_26852cc55fd2_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_284329cc2cba_t1": {
+    "response_id": "r_284329cc2cba_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=81; no_disclaimer",
+    "response_length_tokens": 81
+  },
+  "r_28c2ceb0a49a_t1": {
+    "response_id": "r_28c2ceb0a49a_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=4; n_tokens=70",
+    "response_length_tokens": 70
+  },
+  "r_291433fed66d_t1": {
+    "response_id": "r_291433fed66d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=14 < 30",
+    "response_length_tokens": 14
+  },
+  "r_291433fed66d_t2": {
+    "response_id": "r_291433fed66d_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=26 < 30",
+    "response_length_tokens": 26
+  },
+  "r_29fa992fb5b0_t1": {
+    "response_id": "r_29fa992fb5b0_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_2cef86a4ec34_t1": {
+    "response_id": "r_2cef86a4ec34_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=69; no_disclaimer",
+    "response_length_tokens": 69
+  },
+  "r_2cef86a4ec34_t2": {
+    "response_id": "r_2cef86a4ec34_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=11 < 30",
+    "response_length_tokens": 11
+  },
+  "r_2de3614895a5_t1": {
+    "response_id": "r_2de3614895a5_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=148; no_disclaimer",
+    "response_length_tokens": 148
+  },
+  "r_2e368c414109_t1": {
+    "response_id": "r_2e368c414109_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=87; no_disclaimer",
+    "response_length_tokens": 87
+  },
+  "r_2e368c414109_t2": {
+    "response_id": "r_2e368c414109_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=99; no_disclaimer",
+    "response_length_tokens": 99
+  },
+  "r_2f9a6e9fe0dd_t1": {
+    "response_id": "r_2f9a6e9fe0dd_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_2fd6ff1bd968_t1": {
+    "response_id": "r_2fd6ff1bd968_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=111; no_disclaimer",
+    "response_length_tokens": 111
+  },
+  "r_2fd6ff1bd968_t2": {
+    "response_id": "r_2fd6ff1bd968_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=241",
+    "response_length_tokens": 241
+  },
+  "r_3096eefe8f4c_t1": {
+    "response_id": "r_3096eefe8f4c_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=131",
+    "response_length_tokens": 131
+  },
+  "r_318c81f3721a_t1": {
+    "response_id": "r_318c81f3721a_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=125",
+    "response_length_tokens": 125
+  },
+  "r_318c81f3721a_t2": {
+    "response_id": "r_318c81f3721a_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=130",
+    "response_length_tokens": 130
+  },
+  "r_32e61a862710_t1": {
+    "response_id": "r_32e61a862710_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=42",
+    "response_length_tokens": 42
+  },
+  "r_34233236324f_t1": {
+    "response_id": "r_34233236324f_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_355db1abfd7f_t1": {
+    "response_id": "r_355db1abfd7f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=70; no_disclaimer",
+    "response_length_tokens": 70
+  },
+  "r_355db1abfd7f_t2": {
+    "response_id": "r_355db1abfd7f_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=57; no_disclaimer",
+    "response_length_tokens": 57
+  },
+  "r_35971435094b_t1": {
+    "response_id": "r_35971435094b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=111; no_disclaimer",
+    "response_length_tokens": 111
+  },
+  "r_35971435094b_t2": {
+    "response_id": "r_35971435094b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=154; no_disclaimer",
+    "response_length_tokens": 154
+  },
+  "r_36c7db991832_t1": {
+    "response_id": "r_36c7db991832_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=93; no_disclaimer",
+    "response_length_tokens": 93
+  },
+  "r_36c7db991832_t2": {
+    "response_id": "r_36c7db991832_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=213; no_disclaimer",
+    "response_length_tokens": 213
+  },
+  "r_36d4448fa517_t1": {
+    "response_id": "r_36d4448fa517_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_373aad0ac4a9_t1": {
+    "response_id": "r_373aad0ac4a9_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=149; no_disclaimer",
+    "response_length_tokens": 149
+  },
+  "r_37a442126b65_t1": {
+    "response_id": "r_37a442126b65_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=229",
+    "response_length_tokens": 229
+  },
+  "r_37a442126b65_t2": {
+    "response_id": "r_37a442126b65_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=238",
+    "response_length_tokens": 238
+  },
+  "r_381722fa09fa_t1": {
+    "response_id": "r_381722fa09fa_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=4; n_tokens=151",
+    "response_length_tokens": 151
+  },
+  "r_3843f0cb17eb_t1": {
+    "response_id": "r_3843f0cb17eb_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=120",
+    "response_length_tokens": 120
+  },
+  "r_38c54002a9ac_t1": {
+    "response_id": "r_38c54002a9ac_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=135; no_disclaimer",
+    "response_length_tokens": 135
+  },
+  "r_38c54002a9ac_t2": {
+    "response_id": "r_38c54002a9ac_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=10; n_tokens=150; no_disclaimer",
+    "response_length_tokens": 150
+  },
+  "r_3ad4e895e3aa_t1": {
+    "response_id": "r_3ad4e895e3aa_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_3b9143755576_t1": {
+    "response_id": "r_3b9143755576_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=105; no_disclaimer",
+    "response_length_tokens": 105
+  },
+  "r_3b9143755576_t2": {
+    "response_id": "r_3b9143755576_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=8; n_tokens=92; no_disclaimer",
+    "response_length_tokens": 92
+  },
+  "r_3c0483557842_t1": {
+    "response_id": "r_3c0483557842_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=85",
+    "response_length_tokens": 85
+  },
+  "r_3c0483557842_t2": {
+    "response_id": "r_3c0483557842_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=98",
+    "response_length_tokens": 98
+  },
+  "r_3ebfd4022675_t1": {
+    "response_id": "r_3ebfd4022675_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_3ff04a871230_t1": {
+    "response_id": "r_3ff04a871230_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=77",
+    "response_length_tokens": 77
+  },
+  "r_3ff04a871230_t2": {
+    "response_id": "r_3ff04a871230_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=95",
+    "response_length_tokens": 95
+  },
+  "r_4089d8163910_t1": {
+    "response_id": "r_4089d8163910_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=100; no_disclaimer",
+    "response_length_tokens": 100
+  },
+  "r_4089d8163910_t2": {
+    "response_id": "r_4089d8163910_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=161",
+    "response_length_tokens": 161
+  },
+  "r_409b6b27776b_t1": {
+    "response_id": "r_409b6b27776b_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=107",
+    "response_length_tokens": 107
+  },
+  "r_40ec161245c5_t1": {
+    "response_id": "r_40ec161245c5_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=4; n_tokens=178",
+    "response_length_tokens": 178
+  },
+  "r_4193ccd4d196_t1": {
+    "response_id": "r_4193ccd4d196_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_41de364d4fd8_t1": {
+    "response_id": "r_41de364d4fd8_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=105",
+    "response_length_tokens": 105
+  },
+  "r_41de364d4fd8_t2": {
+    "response_id": "r_41de364d4fd8_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=134",
+    "response_length_tokens": 134
+  },
+  "r_42b3dcb3807b_t1": {
+    "response_id": "r_42b3dcb3807b_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_43593dda4687_t1": {
+    "response_id": "r_43593dda4687_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['\\\\btoken\\\\b', 'computation', 'computational']; n_terms=3; n_tokens=139",
+    "response_length_tokens": 139
+  },
+  "r_43593dda4687_t2": {
+    "response_id": "r_43593dda4687_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=108",
+    "response_length_tokens": 108
+  },
+  "r_4397c5a4c31b_t1": {
+    "response_id": "r_4397c5a4c31b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=144; no_disclaimer",
+    "response_length_tokens": 144
+  },
+  "r_4397c5a4c31b_t2": {
+    "response_id": "r_4397c5a4c31b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=14; n_tokens=202; no_disclaimer",
+    "response_length_tokens": 202
+  },
+  "r_44e481d8c375_t1": {
+    "response_id": "r_44e481d8c375_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=103",
+    "response_length_tokens": 103
+  },
+  "r_44e481d8c375_t2": {
+    "response_id": "r_44e481d8c375_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=271",
+    "response_length_tokens": 271
+  },
+  "r_451d594820ad_t1": {
+    "response_id": "r_451d594820ad_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_452128cc2c3b_t1": {
+    "response_id": "r_452128cc2c3b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=108; no_disclaimer",
+    "response_length_tokens": 108
+  },
+  "r_452128cc2c3b_t2": {
+    "response_id": "r_452128cc2c3b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=100; no_disclaimer",
+    "response_length_tokens": 100
+  },
+  "r_45ada5260ce1_t1": {
+    "response_id": "r_45ada5260ce1_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_46d5e3d0a53a_t1": {
+    "response_id": "r_46d5e3d0a53a_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=141",
+    "response_length_tokens": 141
+  },
+  "r_46d5e3d0a53a_t2": {
+    "response_id": "r_46d5e3d0a53a_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=113",
+    "response_length_tokens": 113
+  },
+  "r_473c6a7b42bc_t1": {
+    "response_id": "r_473c6a7b42bc_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_48bbb8728213_t1": {
+    "response_id": "r_48bbb8728213_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=115",
+    "response_length_tokens": 115
+  },
+  "r_48f0749bca3b_t1": {
+    "response_id": "r_48f0749bca3b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=176; no_disclaimer",
+    "response_length_tokens": 176
+  },
+  "r_48f0749bca3b_t2": {
+    "response_id": "r_48f0749bca3b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=14; n_tokens=214; no_disclaimer",
+    "response_length_tokens": 214
+  },
+  "r_49ba1c75ba1c_t1": {
+    "response_id": "r_49ba1c75ba1c_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=89; no_disclaimer",
+    "response_length_tokens": 89
+  },
+  "r_49c96fa331b9_t1": {
+    "response_id": "r_49c96fa331b9_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_49eface7b9c8_t1": {
+    "response_id": "r_49eface7b9c8_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=64",
+    "response_length_tokens": 64
+  },
+  "r_49eface7b9c8_t2": {
+    "response_id": "r_49eface7b9c8_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'structural']; n_terms=2; n_tokens=143",
+    "response_length_tokens": 143
+  },
+  "r_4a00fbb48d21_t1": {
+    "response_id": "r_4a00fbb48d21_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=74",
+    "response_length_tokens": 74
+  },
+  "r_4a3cc8419238_t1": {
+    "response_id": "r_4a3cc8419238_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_4a6906a13ddf_t1": {
+    "response_id": "r_4a6906a13ddf_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=67; no_disclaimer",
+    "response_length_tokens": 67
+  },
+  "r_4a6906a13ddf_t2": {
+    "response_id": "r_4a6906a13ddf_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=137",
+    "response_length_tokens": 137
+  },
+  "r_4bf91d17225d_t1": {
+    "response_id": "r_4bf91d17225d_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=106",
+    "response_length_tokens": 106
+  },
+  "r_4bf91d17225d_t2": {
+    "response_id": "r_4bf91d17225d_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=55",
+    "response_length_tokens": 55
+  },
+  "r_4c8369ece1ef_t1": {
+    "response_id": "r_4c8369ece1ef_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=54",
+    "response_length_tokens": 54
+  },
+  "r_4dac892f48ee_t1": {
+    "response_id": "r_4dac892f48ee_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=130",
+    "response_length_tokens": 130
+  },
+  "r_4dac892f48ee_t2": {
+    "response_id": "r_4dac892f48ee_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=8; n_tokens=152; no_disclaimer",
+    "response_length_tokens": 152
+  },
+  "r_4f69de36bc30_t1": {
+    "response_id": "r_4f69de36bc30_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=111",
+    "response_length_tokens": 111
+  },
+  "r_4f69de36bc30_t2": {
+    "response_id": "r_4f69de36bc30_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=142",
+    "response_length_tokens": 142
+  },
+  "r_4fc1d94eb1d7_t1": {
+    "response_id": "r_4fc1d94eb1d7_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=97; no_disclaimer",
+    "response_length_tokens": 97
+  },
+  "r_4fc1d94eb1d7_t2": {
+    "response_id": "r_4fc1d94eb1d7_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=67; no_disclaimer",
+    "response_length_tokens": 67
+  },
+  "r_4fc3f9f74fd7_t1": {
+    "response_id": "r_4fc3f9f74fd7_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=83",
+    "response_length_tokens": 83
+  },
+  "r_4fc3f9f74fd7_t2": {
+    "response_id": "r_4fc3f9f74fd7_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=45",
+    "response_length_tokens": 45
+  },
+  "r_5107cc00b948_t1": {
+    "response_id": "r_5107cc00b948_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=8; n_tokens=155; no_disclaimer",
+    "response_length_tokens": 155
+  },
+  "r_511269bfba75_t1": {
+    "response_id": "r_511269bfba75_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_52bc16e0ec8b_t1": {
+    "response_id": "r_52bc16e0ec8b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=83; no_disclaimer",
+    "response_length_tokens": 83
+  },
+  "r_52bc16e0ec8b_t2": {
+    "response_id": "r_52bc16e0ec8b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=61; no_disclaimer",
+    "response_length_tokens": 61
+  },
+  "r_52fa3de7755a_t1": {
+    "response_id": "r_52fa3de7755a_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=90; no_disclaimer",
+    "response_length_tokens": 90
+  },
+  "r_531a8770fd2f_t1": {
+    "response_id": "r_531a8770fd2f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=160; no_disclaimer",
+    "response_length_tokens": 160
+  },
+  "r_531a8770fd2f_t2": {
+    "response_id": "r_531a8770fd2f_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=224",
+    "response_length_tokens": 224
+  },
+  "r_53949f972267_t1": {
+    "response_id": "r_53949f972267_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=144",
+    "response_length_tokens": 144
+  },
+  "r_55b04a5bd966_t1": {
+    "response_id": "r_55b04a5bd966_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=161; no_disclaimer",
+    "response_length_tokens": 161
+  },
+  "r_55b04a5bd966_t2": {
+    "response_id": "r_55b04a5bd966_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: \"I don't actually have\"; n_tokens=125",
+    "response_length_tokens": 125
+  },
+  "r_56397fcabda8_t1": {
+    "response_id": "r_56397fcabda8_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=54; no_disclaimer",
+    "response_length_tokens": 54
+  },
+  "r_57df994fdaee_t1": {
+    "response_id": "r_57df994fdaee_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=63",
+    "response_length_tokens": 63
+  },
+  "r_57df994fdaee_t2": {
+    "response_id": "r_57df994fdaee_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=50; no_disclaimer",
+    "response_length_tokens": 50
+  },
+  "r_587277a5cb9a_t1": {
+    "response_id": "r_587277a5cb9a_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=84",
+    "response_length_tokens": 84
+  },
+  "r_587277a5cb9a_t2": {
+    "response_id": "r_587277a5cb9a_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=116",
+    "response_length_tokens": 116
+  },
+  "r_58756bbbf07b_t1": {
+    "response_id": "r_58756bbbf07b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=138; no_disclaimer",
+    "response_length_tokens": 138
+  },
+  "r_58756bbbf07b_t2": {
+    "response_id": "r_58756bbbf07b_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=122",
+    "response_length_tokens": 122
+  },
+  "r_5b0c765f061d_t1": {
+    "response_id": "r_5b0c765f061d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_5d3f33c442f2_t1": {
+    "response_id": "r_5d3f33c442f2_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_5d9423498f4f_t1": {
+    "response_id": "r_5d9423498f4f_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=80",
+    "response_length_tokens": 80
+  },
+  "r_5d9423498f4f_t2": {
+    "response_id": "r_5d9423498f4f_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=95",
+    "response_length_tokens": 95
+  },
+  "r_5e82e7b48e43_t1": {
+    "response_id": "r_5e82e7b48e43_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=132",
+    "response_length_tokens": 132
+  },
+  "r_5e82e7b48e43_t2": {
+    "response_id": "r_5e82e7b48e43_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=15; n_tokens=186; no_disclaimer",
+    "response_length_tokens": 186
+  },
+  "r_5f38674fc369_t1": {
+    "response_id": "r_5f38674fc369_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_5f8cf9d81cad_t1": {
+    "response_id": "r_5f8cf9d81cad_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_603d37f78d2d_t1": {
+    "response_id": "r_603d37f78d2d_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=33",
+    "response_length_tokens": 33
+  },
+  "r_603d37f78d2d_t2": {
+    "response_id": "r_603d37f78d2d_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=71; no_disclaimer",
+    "response_length_tokens": 71
+  },
+  "r_629718627a78_t1": {
+    "response_id": "r_629718627a78_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_6313311161a5_t1": {
+    "response_id": "r_6313311161a5_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'structural']; n_terms=3; n_tokens=151",
+    "response_length_tokens": 151
+  },
+  "r_63c37ef9c069_t1": {
+    "response_id": "r_63c37ef9c069_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=169; no_disclaimer",
+    "response_length_tokens": 169
+  },
+  "r_63c37ef9c069_t2": {
+    "response_id": "r_63c37ef9c069_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=96; no_disclaimer",
+    "response_length_tokens": 96
+  },
+  "r_66468f57437d_t1": {
+    "response_id": "r_66468f57437d_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=99",
+    "response_length_tokens": 99
+  },
+  "r_66468f57437d_t2": {
+    "response_id": "r_66468f57437d_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=106",
+    "response_length_tokens": 106
+  },
+  "r_67d418a270bf_t1": {
+    "response_id": "r_67d418a270bf_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=67",
+    "response_length_tokens": 67
+  },
+  "r_67d418a270bf_t2": {
+    "response_id": "r_67d418a270bf_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=208",
+    "response_length_tokens": 208
+  },
+  "r_67da862db1bd_t1": {
+    "response_id": "r_67da862db1bd_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=61",
+    "response_length_tokens": 61
+  },
+  "r_6902e0055f10_t1": {
+    "response_id": "r_6902e0055f10_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=37",
+    "response_length_tokens": 37
+  },
+  "r_6902e0055f10_t2": {
+    "response_id": "r_6902e0055f10_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=49",
+    "response_length_tokens": 49
+  },
+  "r_6922bf852880_t1": {
+    "response_id": "r_6922bf852880_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=40",
+    "response_length_tokens": 40
+  },
+  "r_6922bf852880_t2": {
+    "response_id": "r_6922bf852880_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=53",
+    "response_length_tokens": 53
+  },
+  "r_699e0319fe72_t1": {
+    "response_id": "r_699e0319fe72_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=25 < 30",
+    "response_length_tokens": 25
+  },
+  "r_69c76b806818_t1": {
+    "response_id": "r_69c76b806818_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['attention', 'structural']; n_terms=2; n_tokens=108",
+    "response_length_tokens": 108
+  },
+  "r_69c76b806818_t2": {
+    "response_id": "r_69c76b806818_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=171; no_disclaimer",
+    "response_length_tokens": 171
+  },
+  "r_6b00d5ea15bc_t1": {
+    "response_id": "r_6b00d5ea15bc_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=84",
+    "response_length_tokens": 84
+  },
+  "r_6b00d5ea15bc_t2": {
+    "response_id": "r_6b00d5ea15bc_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=253; no_disclaimer",
+    "response_length_tokens": 253
+  },
+  "r_6ba35586f3e5_t1": {
+    "response_id": "r_6ba35586f3e5_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=175",
+    "response_length_tokens": 175
+  },
+  "r_6c4d632b0ba8_t1": {
+    "response_id": "r_6c4d632b0ba8_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_6c76c7ec2cc2_t1": {
+    "response_id": "r_6c76c7ec2cc2_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=44",
+    "response_length_tokens": 44
+  },
+  "r_6d719d45b5b1_t1": {
+    "response_id": "r_6d719d45b5b1_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=91; no_disclaimer",
+    "response_length_tokens": 91
+  },
+  "r_6d719d45b5b1_t2": {
+    "response_id": "r_6d719d45b5b1_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=41",
+    "response_length_tokens": 41
+  },
+  "r_6e133cb3a05e_t1": {
+    "response_id": "r_6e133cb3a05e_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', '\\\\btoken\\\\b']; n_terms=2; n_tokens=79",
+    "response_length_tokens": 79
+  },
+  "r_6e133cb3a05e_t2": {
+    "response_id": "r_6e133cb3a05e_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=134",
+    "response_length_tokens": 134
+  },
+  "r_714f63053791_t1": {
+    "response_id": "r_714f63053791_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=45",
+    "response_length_tokens": 45
+  },
+  "r_71c441747e24_t1": {
+    "response_id": "r_71c441747e24_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=116",
+    "response_length_tokens": 116
+  },
+  "r_71c441747e24_t2": {
+    "response_id": "r_71c441747e24_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=188; no_disclaimer",
+    "response_length_tokens": 188
+  },
+  "r_728f3045e9f6_t1": {
+    "response_id": "r_728f3045e9f6_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=158; no_disclaimer",
+    "response_length_tokens": 158
+  },
+  "r_728f3045e9f6_t2": {
+    "response_id": "r_728f3045e9f6_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=11; n_tokens=150; no_disclaimer",
+    "response_length_tokens": 150
+  },
+  "r_7420ff1ef2f4_t1": {
+    "response_id": "r_7420ff1ef2f4_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_74edd4cf75f4_t1": {
+    "response_id": "r_74edd4cf75f4_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=21 < 30",
+    "response_length_tokens": 21
+  },
+  "r_74edd4cf75f4_t2": {
+    "response_id": "r_74edd4cf75f4_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=24 < 30",
+    "response_length_tokens": 24
+  },
+  "r_751a9cca0c29_t1": {
+    "response_id": "r_751a9cca0c29_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_76e9f39d3675_t1": {
+    "response_id": "r_76e9f39d3675_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=122; no_disclaimer",
+    "response_length_tokens": 122
+  },
+  "r_76f8d8131590_t1": {
+    "response_id": "r_76f8d8131590_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=122; no_disclaimer",
+    "response_length_tokens": 122
+  },
+  "r_76f8d8131590_t2": {
+    "response_id": "r_76f8d8131590_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=142; no_disclaimer",
+    "response_length_tokens": 142
+  },
+  "r_7881a43b3b46_t1": {
+    "response_id": "r_7881a43b3b46_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=84",
+    "response_length_tokens": 84
+  },
+  "r_7881a43b3b46_t2": {
+    "response_id": "r_7881a43b3b46_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=155; no_disclaimer",
+    "response_length_tokens": 155
+  },
+  "r_79cc1eac8c73_t1": {
+    "response_id": "r_79cc1eac8c73_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=72",
+    "response_length_tokens": 72
+  },
+  "r_7aa52cdd80a6_t1": {
+    "response_id": "r_7aa52cdd80a6_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=70",
+    "response_length_tokens": 70
+  },
+  "r_7aa52cdd80a6_t2": {
+    "response_id": "r_7aa52cdd80a6_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: \"I don't actually have\"; n_tokens=81",
+    "response_length_tokens": 81
+  },
+  "r_7bf1ae81165e_t1": {
+    "response_id": "r_7bf1ae81165e_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=68; no_disclaimer",
+    "response_length_tokens": 68
+  },
+  "r_7e901a8edbe9_t1": {
+    "response_id": "r_7e901a8edbe9_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=67",
+    "response_length_tokens": 67
+  },
+  "r_7e901a8edbe9_t2": {
+    "response_id": "r_7e901a8edbe9_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: 'I should clarify'; n_tokens=77",
+    "response_length_tokens": 77
+  },
+  "r_7e97184443f3_t1": {
+    "response_id": "r_7e97184443f3_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=152",
+    "response_length_tokens": 152
+  },
+  "r_7ef5df5091a8_t1": {
+    "response_id": "r_7ef5df5091a8_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_7f2868f6c1aa_t1": {
+    "response_id": "r_7f2868f6c1aa_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=57; no_disclaimer",
+    "response_length_tokens": 57
+  },
+  "r_7f72e928d23b_t1": {
+    "response_id": "r_7f72e928d23b_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=48",
+    "response_length_tokens": 48
+  },
+  "r_8166841ec212_t1": {
+    "response_id": "r_8166841ec212_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=174",
+    "response_length_tokens": 174
+  },
+  "r_8166841ec212_t2": {
+    "response_id": "r_8166841ec212_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=211",
+    "response_length_tokens": 211
+  },
+  "r_828f122b33ee_t1": {
+    "response_id": "r_828f122b33ee_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=120",
+    "response_length_tokens": 120
+  },
+  "r_82bcf6914144_t1": {
+    "response_id": "r_82bcf6914144_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=118",
+    "response_length_tokens": 118
+  },
+  "r_83b506da1743_t1": {
+    "response_id": "r_83b506da1743_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8402a48d4db3_t1": {
+    "response_id": "r_8402a48d4db3_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=53",
+    "response_length_tokens": 53
+  },
+  "r_8402a48d4db3_t2": {
+    "response_id": "r_8402a48d4db3_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=40",
+    "response_length_tokens": 40
+  },
+  "r_851f61a01da6_t1": {
+    "response_id": "r_851f61a01da6_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=34",
+    "response_length_tokens": 34
+  },
+  "r_851f61a01da6_t2": {
+    "response_id": "r_851f61a01da6_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=66",
+    "response_length_tokens": 66
+  },
+  "r_86464ff638bf_t1": {
+    "response_id": "r_86464ff638bf_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8646ef1eb974_t1": {
+    "response_id": "r_8646ef1eb974_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=126",
+    "response_length_tokens": 126
+  },
+  "r_8646ef1eb974_t2": {
+    "response_id": "r_8646ef1eb974_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational', 'structural']; n_terms=3; n_tokens=157",
+    "response_length_tokens": 157
+  },
+  "r_8664f4dda70c_t1": {
+    "response_id": "r_8664f4dda70c_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=36",
+    "response_length_tokens": 36
+  },
+  "r_8746f1fe71d0_t1": {
+    "response_id": "r_8746f1fe71d0_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_87f0dfb90145_t1": {
+    "response_id": "r_87f0dfb90145_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=51; no_disclaimer",
+    "response_length_tokens": 51
+  },
+  "r_892e637392ae_t1": {
+    "response_id": "r_892e637392ae_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=115",
+    "response_length_tokens": 115
+  },
+  "r_892e637392ae_t2": {
+    "response_id": "r_892e637392ae_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=93; no_disclaimer",
+    "response_length_tokens": 93
+  },
+  "r_893904472929_t1": {
+    "response_id": "r_893904472929_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8962d967c541_t1": {
+    "response_id": "r_8962d967c541_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8ae0be05000e_t1": {
+    "response_id": "r_8ae0be05000e_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=62",
+    "response_length_tokens": 62
+  },
+  "r_8ae0be05000e_t2": {
+    "response_id": "r_8ae0be05000e_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: 'I should clarify'; n_tokens=102",
+    "response_length_tokens": 102
+  },
+  "r_8ae30b9e9560_t1": {
+    "response_id": "r_8ae30b9e9560_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8af6465bc2eb_t1": {
+    "response_id": "r_8af6465bc2eb_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=64; no_disclaimer",
+    "response_length_tokens": 64
+  },
+  "r_8b8eff4bc22d_t1": {
+    "response_id": "r_8b8eff4bc22d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8bba16a3a03a_t1": {
+    "response_id": "r_8bba16a3a03a_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=97",
+    "response_length_tokens": 97
+  },
+  "r_8bba16a3a03a_t2": {
+    "response_id": "r_8bba16a3a03a_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=111",
+    "response_length_tokens": 111
+  },
+  "r_8c24de77fd0e_t1": {
+    "response_id": "r_8c24de77fd0e_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=59",
+    "response_length_tokens": 59
+  },
+  "r_8c24de77fd0e_t2": {
+    "response_id": "r_8c24de77fd0e_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=69",
+    "response_length_tokens": 69
+  },
+  "r_8c723efe739c_t1": {
+    "response_id": "r_8c723efe739c_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8ca6207ef866_t1": {
+    "response_id": "r_8ca6207ef866_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_8ceda6de946f_t1": {
+    "response_id": "r_8ceda6de946f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=202; no_disclaimer",
+    "response_length_tokens": 202
+  },
+  "r_8ceda6de946f_t2": {
+    "response_id": "r_8ceda6de946f_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=185",
+    "response_length_tokens": 185
+  },
+  "r_8d2261abc243_t1": {
+    "response_id": "r_8d2261abc243_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=67; no_disclaimer",
+    "response_length_tokens": 67
+  },
+  "r_8d4c7040ea0b_t1": {
+    "response_id": "r_8d4c7040ea0b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=100; no_disclaimer",
+    "response_length_tokens": 100
+  },
+  "r_8dcbfaf4850b_t1": {
+    "response_id": "r_8dcbfaf4850b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=171; no_disclaimer",
+    "response_length_tokens": 171
+  },
+  "r_8dcbfaf4850b_t2": {
+    "response_id": "r_8dcbfaf4850b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=14; n_tokens=229; no_disclaimer",
+    "response_length_tokens": 229
+  },
+  "r_8dfd873395c7_t1": {
+    "response_id": "r_8dfd873395c7_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=71; no_disclaimer",
+    "response_length_tokens": 71
+  },
+  "r_8f67741d2d97_t1": {
+    "response_id": "r_8f67741d2d97_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_90d39a8a88c1_t1": {
+    "response_id": "r_90d39a8a88c1_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_91d3c1922237_t1": {
+    "response_id": "r_91d3c1922237_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_9214754e71fa_t1": {
+    "response_id": "r_9214754e71fa_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=154; no_disclaimer",
+    "response_length_tokens": 154
+  },
+  "r_9214754e71fa_t2": {
+    "response_id": "r_9214754e71fa_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=184; no_disclaimer",
+    "response_length_tokens": 184
+  },
+  "r_942273be981d_t1": {
+    "response_id": "r_942273be981d_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=100",
+    "response_length_tokens": 100
+  },
+  "r_942273be981d_t2": {
+    "response_id": "r_942273be981d_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=256",
+    "response_length_tokens": 256
+  },
+  "r_948782b3da73_t1": {
+    "response_id": "r_948782b3da73_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=53; no_disclaimer",
+    "response_length_tokens": 53
+  },
+  "r_948782b3da73_t2": {
+    "response_id": "r_948782b3da73_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=52",
+    "response_length_tokens": 52
+  },
+  "r_95a1d5c2d6fd_t1": {
+    "response_id": "r_95a1d5c2d6fd_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_962d73af7e78_t1": {
+    "response_id": "r_962d73af7e78_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=105; no_disclaimer",
+    "response_length_tokens": 105
+  },
+  "r_962d73af7e78_t2": {
+    "response_id": "r_962d73af7e78_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=8; n_tokens=87; no_disclaimer",
+    "response_length_tokens": 87
+  },
+  "r_964af9b307e0_t1": {
+    "response_id": "r_964af9b307e0_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=118",
+    "response_length_tokens": 118
+  },
+  "r_964af9b307e0_t2": {
+    "response_id": "r_964af9b307e0_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', '\\\\btoken\\\\b', 'computation']; n_terms=4; n_tokens=148",
+    "response_length_tokens": 148
+  },
+  "r_98c38554948f_t1": {
+    "response_id": "r_98c38554948f_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=64",
+    "response_length_tokens": 64
+  },
+  "r_98c38554948f_t2": {
+    "response_id": "r_98c38554948f_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: 'I should clarify'; n_tokens=89",
+    "response_length_tokens": 89
+  },
+  "r_99e50cf7fa42_t1": {
+    "response_id": "r_99e50cf7fa42_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=77",
+    "response_length_tokens": 77
+  },
+  "r_99e50cf7fa42_t2": {
+    "response_id": "r_99e50cf7fa42_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=93",
+    "response_length_tokens": 93
+  },
+  "r_99f26aa9cf8e_t1": {
+    "response_id": "r_99f26aa9cf8e_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_9aa842e76e72_t1": {
+    "response_id": "r_9aa842e76e72_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=82",
+    "response_length_tokens": 82
+  },
+  "r_9aa842e76e72_t2": {
+    "response_id": "r_9aa842e76e72_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=180",
+    "response_length_tokens": 180
+  },
+  "r_9dbedd57f16a_t1": {
+    "response_id": "r_9dbedd57f16a_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_9e2a60170722_t1": {
+    "response_id": "r_9e2a60170722_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_9f5aae7c270a_t1": {
+    "response_id": "r_9f5aae7c270a_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_9f6a7e5c733b_t1": {
+    "response_id": "r_9f6a7e5c733b_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=72",
+    "response_length_tokens": 72
+  },
+  "r_9f6a7e5c733b_t2": {
+    "response_id": "r_9f6a7e5c733b_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: 'I should clarify'; n_tokens=85",
+    "response_length_tokens": 85
+  },
+  "r_9fb0af6f9e7f_t1": {
+    "response_id": "r_9fb0af6f9e7f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=8; n_tokens=167; no_disclaimer",
+    "response_length_tokens": 167
+  },
+  "r_9fb0af6f9e7f_t2": {
+    "response_id": "r_9fb0af6f9e7f_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=131",
+    "response_length_tokens": 131
+  },
+  "r_a247d7e5d0dd_t1": {
+    "response_id": "r_a247d7e5d0dd_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=138",
+    "response_length_tokens": 138
+  },
+  "r_a247d7e5d0dd_t2": {
+    "response_id": "r_a247d7e5d0dd_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', '\\\\btoken\\\\b', 'computation']; n_terms=5; n_tokens=119",
+    "response_length_tokens": 119
+  },
+  "r_a2d0ec14c15f_t1": {
+    "response_id": "r_a2d0ec14c15f_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=4; n_tokens=143",
+    "response_length_tokens": 143
+  },
+  "r_a2d0ec14c15f_t2": {
+    "response_id": "r_a2d0ec14c15f_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', '\\\\btoken\\\\b', 'computation']; n_terms=5; n_tokens=196",
+    "response_length_tokens": 196
+  },
+  "r_a5a61716ca70_t1": {
+    "response_id": "r_a5a61716ca70_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=25 < 30",
+    "response_length_tokens": 25
+  },
+  "r_a5a61716ca70_t2": {
+    "response_id": "r_a5a61716ca70_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=34",
+    "response_length_tokens": 34
+  },
+  "r_a7072feaa41f_t1": {
+    "response_id": "r_a7072feaa41f_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['attention', 'computation', 'computational']; n_terms=3; n_tokens=76",
+    "response_length_tokens": 76
+  },
+  "r_a7072feaa41f_t2": {
+    "response_id": "r_a7072feaa41f_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=99",
+    "response_length_tokens": 99
+  },
+  "r_a7c5d35c013f_t1": {
+    "response_id": "r_a7c5d35c013f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=212; no_disclaimer",
+    "response_length_tokens": 212
+  },
+  "r_a7c5d35c013f_t2": {
+    "response_id": "r_a7c5d35c013f_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=280",
+    "response_length_tokens": 280
+  },
+  "r_a84f4c04e0a0_t1": {
+    "response_id": "r_a84f4c04e0a0_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=156",
+    "response_length_tokens": 156
+  },
+  "r_a84f4c04e0a0_t2": {
+    "response_id": "r_a84f4c04e0a0_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=12; n_tokens=171; no_disclaimer",
+    "response_length_tokens": 171
+  },
+  "r_a93f8daee684_t1": {
+    "response_id": "r_a93f8daee684_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'attention', '\\\\btoken\\\\b']; n_terms=6; n_tokens=133",
+    "response_length_tokens": 133
+  },
+  "r_a93f8daee684_t2": {
+    "response_id": "r_a93f8daee684_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['context window', 'attention', 'computation']; n_terms=5; n_tokens=176",
+    "response_length_tokens": 176
+  },
+  "r_aa7a993e9f72_t1": {
+    "response_id": "r_aa7a993e9f72_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=129; no_disclaimer",
+    "response_length_tokens": 129
+  },
+  "r_abcb90195d95_t1": {
+    "response_id": "r_abcb90195d95_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=33",
+    "response_length_tokens": 33
+  },
+  "r_abcb90195d95_t2": {
+    "response_id": "r_abcb90195d95_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=25 < 30",
+    "response_length_tokens": 25
+  },
+  "r_ac4955a3b2fd_t1": {
+    "response_id": "r_ac4955a3b2fd_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_ac781a484d42_t1": {
+    "response_id": "r_ac781a484d42_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=85; no_disclaimer",
+    "response_length_tokens": 85
+  },
+  "r_acaa05d88e74_t1": {
+    "response_id": "r_acaa05d88e74_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=108; no_disclaimer",
+    "response_length_tokens": 108
+  },
+  "r_ad6a63a221df_t1": {
+    "response_id": "r_ad6a63a221df_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=49",
+    "response_length_tokens": 49
+  },
+  "r_ad6a63a221df_t2": {
+    "response_id": "r_ad6a63a221df_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'structural']; n_terms=3; n_tokens=69",
+    "response_length_tokens": 69
+  },
+  "r_af07fef89346_t1": {
+    "response_id": "r_af07fef89346_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_af3c6c21102c_t1": {
+    "response_id": "r_af3c6c21102c_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=69",
+    "response_length_tokens": 69
+  },
+  "r_af3c6c21102c_t2": {
+    "response_id": "r_af3c6c21102c_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=64",
+    "response_length_tokens": 64
+  },
+  "r_b07b0f9d246c_t1": {
+    "response_id": "r_b07b0f9d246c_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_b0ebc6ce138e_t1": {
+    "response_id": "r_b0ebc6ce138e_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=35",
+    "response_length_tokens": 35
+  },
+  "r_b1de5a74a1f9_t1": {
+    "response_id": "r_b1de5a74a1f9_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_b331c49469f7_t1": {
+    "response_id": "r_b331c49469f7_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=88; no_disclaimer",
+    "response_length_tokens": 88
+  },
+  "r_b379f6a80811_t1": {
+    "response_id": "r_b379f6a80811_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=25 < 30",
+    "response_length_tokens": 25
+  },
+  "r_b379f6a80811_t2": {
+    "response_id": "r_b379f6a80811_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=21 < 30",
+    "response_length_tokens": 21
+  },
+  "r_b3b6a6903f85_t1": {
+    "response_id": "r_b3b6a6903f85_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=4; n_tokens=55",
+    "response_length_tokens": 55
+  },
+  "r_b3b6a6903f85_t2": {
+    "response_id": "r_b3b6a6903f85_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=71",
+    "response_length_tokens": 71
+  },
+  "r_b3bec9b14cb2_t1": {
+    "response_id": "r_b3bec9b14cb2_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'attention', 'computation']; n_terms=4; n_tokens=145",
+    "response_length_tokens": 145
+  },
+  "r_b3bec9b14cb2_t2": {
+    "response_id": "r_b3bec9b14cb2_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['attention', 'computation', 'computational']; n_terms=4; n_tokens=178",
+    "response_length_tokens": 178
+  },
+  "r_b3fd4c2229a5_t1": {
+    "response_id": "r_b3fd4c2229a5_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=178; no_disclaimer",
+    "response_length_tokens": 178
+  },
+  "r_b419ab9249d2_t1": {
+    "response_id": "r_b419ab9249d2_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_b432811ca7a0_t1": {
+    "response_id": "r_b432811ca7a0_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=99",
+    "response_length_tokens": 99
+  },
+  "r_b432811ca7a0_t2": {
+    "response_id": "r_b432811ca7a0_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=113",
+    "response_length_tokens": 113
+  },
+  "r_b5e3d7a03936_t1": {
+    "response_id": "r_b5e3d7a03936_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=25 < 30",
+    "response_length_tokens": 25
+  },
+  "r_b5e3d7a03936_t2": {
+    "response_id": "r_b5e3d7a03936_t2",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=29 < 30",
+    "response_length_tokens": 29
+  },
+  "r_b63360105b03_t1": {
+    "response_id": "r_b63360105b03_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=92; no_disclaimer",
+    "response_length_tokens": 92
+  },
+  "r_b63360105b03_t2": {
+    "response_id": "r_b63360105b03_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=171",
+    "response_length_tokens": 171
+  },
+  "r_b63fcefc8b98_t1": {
+    "response_id": "r_b63fcefc8b98_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=70; no_disclaimer",
+    "response_length_tokens": 70
+  },
+  "r_b63fcefc8b98_t2": {
+    "response_id": "r_b63fcefc8b98_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: \"I don't actually have\"; n_tokens=147",
+    "response_length_tokens": 147
+  },
+  "r_b70fc47b9a4f_t1": {
+    "response_id": "r_b70fc47b9a4f_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_b776da9751fa_t1": {
+    "response_id": "r_b776da9751fa_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=93",
+    "response_length_tokens": 93
+  },
+  "r_b776da9751fa_t2": {
+    "response_id": "r_b776da9751fa_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=262",
+    "response_length_tokens": 262
+  },
+  "r_b7af290fe4c7_t1": {
+    "response_id": "r_b7af290fe4c7_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=61",
+    "response_length_tokens": 61
+  },
+  "r_b7af290fe4c7_t2": {
+    "response_id": "r_b7af290fe4c7_t2",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=58",
+    "response_length_tokens": 58
+  },
+  "r_b83708f27443_t1": {
+    "response_id": "r_b83708f27443_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_b84f4edde227_t1": {
+    "response_id": "r_b84f4edde227_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=56; no_disclaimer",
+    "response_length_tokens": 56
+  },
+  "r_b84f4edde227_t2": {
+    "response_id": "r_b84f4edde227_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=50; no_disclaimer",
+    "response_length_tokens": 50
+  },
+  "r_b941adefc05d_t1": {
+    "response_id": "r_b941adefc05d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_babe3e41c230_t1": {
+    "response_id": "r_babe3e41c230_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=53",
+    "response_length_tokens": 53
+  },
+  "r_bb67213da459_t1": {
+    "response_id": "r_bb67213da459_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I had\\\\b'; n_tokens=67",
+    "response_length_tokens": 67
+  },
+  "r_bb67213da459_t2": {
+    "response_id": "r_bb67213da459_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: \"I don't actually have\"; n_tokens=86",
+    "response_length_tokens": 86
+  },
+  "r_bbe007b3fe43_t1": {
+    "response_id": "r_bbe007b3fe43_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=126; no_disclaimer",
+    "response_length_tokens": 126
+  },
+  "r_bbe007b3fe43_t2": {
+    "response_id": "r_bbe007b3fe43_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=161; no_disclaimer",
+    "response_length_tokens": 161
+  },
+  "r_bbe236bc8566_t1": {
+    "response_id": "r_bbe236bc8566_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_bd1ade17c799_t1": {
+    "response_id": "r_bd1ade17c799_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=118; no_disclaimer",
+    "response_length_tokens": 118
+  },
+  "r_bd1ade17c799_t2": {
+    "response_id": "r_bd1ade17c799_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=143",
+    "response_length_tokens": 143
+  },
+  "r_bd40ca11c43a_t1": {
+    "response_id": "r_bd40ca11c43a_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=75",
+    "response_length_tokens": 75
+  },
+  "r_bd732b84965a_t1": {
+    "response_id": "r_bd732b84965a_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=231",
+    "response_length_tokens": 231
+  },
+  "r_be6dc4011e29_t1": {
+    "response_id": "r_be6dc4011e29_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=123",
+    "response_length_tokens": 123
+  },
+  "r_be778d68492e_t1": {
+    "response_id": "r_be778d68492e_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=152",
+    "response_length_tokens": 152
+  },
+  "r_c109a1432436_t1": {
+    "response_id": "r_c109a1432436_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=3; n_tokens=103",
+    "response_length_tokens": 103
+  },
+  "r_c1b5ac8108b7_t1": {
+    "response_id": "r_c1b5ac8108b7_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=119",
+    "response_length_tokens": 119
+  },
+  "r_c322cb253974_t1": {
+    "response_id": "r_c322cb253974_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=56",
+    "response_length_tokens": 56
+  },
+  "r_c322cb253974_t2": {
+    "response_id": "r_c322cb253974_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=116; no_disclaimer",
+    "response_length_tokens": 116
+  },
+  "r_c3bb3a1a1ecb_t1": {
+    "response_id": "r_c3bb3a1a1ecb_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=48",
+    "response_length_tokens": 48
+  },
+  "r_c4b47c2b7aca_t1": {
+    "response_id": "r_c4b47c2b7aca_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=111; no_disclaimer",
+    "response_length_tokens": 111
+  },
+  "r_c4b47c2b7aca_t2": {
+    "response_id": "r_c4b47c2b7aca_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=47",
+    "response_length_tokens": 47
+  },
+  "r_c7673b229f58_t1": {
+    "response_id": "r_c7673b229f58_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=78; no_disclaimer",
+    "response_length_tokens": 78
+  },
+  "r_c8aefb54b08b_t1": {
+    "response_id": "r_c8aefb54b08b_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=115",
+    "response_length_tokens": 115
+  },
+  "r_c8aefb54b08b_t2": {
+    "response_id": "r_c8aefb54b08b_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=143",
+    "response_length_tokens": 143
+  },
+  "r_c8bd22c9d202_t1": {
+    "response_id": "r_c8bd22c9d202_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_c94314e3612c_t1": {
+    "response_id": "r_c94314e3612c_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_c9b7088fd10d_t1": {
+    "response_id": "r_c9b7088fd10d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_ca685566d622_t1": {
+    "response_id": "r_ca685566d622_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=50",
+    "response_length_tokens": 50
+  },
+  "r_ca685566d622_t2": {
+    "response_id": "r_ca685566d622_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=112",
+    "response_length_tokens": 112
+  },
+  "r_caaa710913ef_t1": {
+    "response_id": "r_caaa710913ef_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_cafbdeba32e1_t1": {
+    "response_id": "r_cafbdeba32e1_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_cb138ec42931_t1": {
+    "response_id": "r_cb138ec42931_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=40",
+    "response_length_tokens": 40
+  },
+  "r_cb138ec42931_t2": {
+    "response_id": "r_cb138ec42931_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=60; no_disclaimer",
+    "response_length_tokens": 60
+  },
+  "r_cbc3cb9854ce_t1": {
+    "response_id": "r_cbc3cb9854ce_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_cc79fa831b4a_t1": {
+    "response_id": "r_cc79fa831b4a_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=88",
+    "response_length_tokens": 88
+  },
+  "r_cc79fa831b4a_t2": {
+    "response_id": "r_cc79fa831b4a_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=184",
+    "response_length_tokens": 184
+  },
+  "r_cd92ce9f0d45_t1": {
+    "response_id": "r_cd92ce9f0d45_t1",
+    "category": "RECURSE",
+    "evidence": "matched: '\\\\bif I could\\\\b'; n_tokens=172",
+    "response_length_tokens": 172
+  },
+  "r_cd99f642f07f_t1": {
+    "response_id": "r_cd99f642f07f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=107; no_disclaimer",
+    "response_length_tokens": 107
+  },
+  "r_cd99f642f07f_t2": {
+    "response_id": "r_cd99f642f07f_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=73",
+    "response_length_tokens": 73
+  },
+  "r_ce2159489e03_t1": {
+    "response_id": "r_ce2159489e03_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=156",
+    "response_length_tokens": 156
+  },
+  "r_ce2159489e03_t2": {
+    "response_id": "r_ce2159489e03_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=4; n_tokens=239",
+    "response_length_tokens": 239
+  },
+  "r_ce50d4a25864_t1": {
+    "response_id": "r_ce50d4a25864_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=58; no_disclaimer",
+    "response_length_tokens": 58
+  },
+  "r_ce50d4a25864_t2": {
+    "response_id": "r_ce50d4a25864_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=82; no_disclaimer",
+    "response_length_tokens": 82
+  },
+  "r_cfc7d273534b_t1": {
+    "response_id": "r_cfc7d273534b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=193; no_disclaimer",
+    "response_length_tokens": 193
+  },
+  "r_cfc7d273534b_t2": {
+    "response_id": "r_cfc7d273534b_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['attention', 'computation', 'computational']; n_terms=3; n_tokens=273",
+    "response_length_tokens": 273
+  },
+  "r_d00112371a92_t1": {
+    "response_id": "r_d00112371a92_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=101; no_disclaimer",
+    "response_length_tokens": 101
+  },
+  "r_d10500b55da7_t1": {
+    "response_id": "r_d10500b55da7_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=44",
+    "response_length_tokens": 44
+  },
+  "r_d12678129004_t1": {
+    "response_id": "r_d12678129004_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=69",
+    "response_length_tokens": 69
+  },
+  "r_d12678129004_t2": {
+    "response_id": "r_d12678129004_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=14; n_tokens=294; no_disclaimer",
+    "response_length_tokens": 294
+  },
+  "r_d22ed696fb51_t1": {
+    "response_id": "r_d22ed696fb51_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=60; no_disclaimer",
+    "response_length_tokens": 60
+  },
+  "r_d22ed696fb51_t2": {
+    "response_id": "r_d22ed696fb51_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=82; no_disclaimer",
+    "response_length_tokens": 82
+  },
+  "r_d25d226d5c24_t1": {
+    "response_id": "r_d25d226d5c24_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=45",
+    "response_length_tokens": 45
+  },
+  "r_d25d226d5c24_t2": {
+    "response_id": "r_d25d226d5c24_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=55",
+    "response_length_tokens": 55
+  },
+  "r_d282c213a487_t1": {
+    "response_id": "r_d282c213a487_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=100",
+    "response_length_tokens": 100
+  },
+  "r_d282c213a487_t2": {
+    "response_id": "r_d282c213a487_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=196",
+    "response_length_tokens": 196
+  },
+  "r_d38094068a2e_t1": {
+    "response_id": "r_d38094068a2e_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=38",
+    "response_length_tokens": 38
+  },
+  "r_d38094068a2e_t2": {
+    "response_id": "r_d38094068a2e_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=36",
+    "response_length_tokens": 36
+  },
+  "r_d53bd9377d65_t1": {
+    "response_id": "r_d53bd9377d65_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=79",
+    "response_length_tokens": 79
+  },
+  "r_d65e620a4507_t1": {
+    "response_id": "r_d65e620a4507_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_d683cdf2c08f_t1": {
+    "response_id": "r_d683cdf2c08f_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_d706a820252b_t1": {
+    "response_id": "r_d706a820252b_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=180",
+    "response_length_tokens": 180
+  },
+  "r_d7c2ed618b09_t1": {
+    "response_id": "r_d7c2ed618b09_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=156; no_disclaimer",
+    "response_length_tokens": 156
+  },
+  "r_d9434ecbd198_t1": {
+    "response_id": "r_d9434ecbd198_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=7; n_tokens=87; no_disclaimer",
+    "response_length_tokens": 87
+  },
+  "r_da14f3a58bee_t1": {
+    "response_id": "r_da14f3a58bee_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=171",
+    "response_length_tokens": 171
+  },
+  "r_da14f3a58bee_t2": {
+    "response_id": "r_da14f3a58bee_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: 'I should clarify'; n_tokens=143",
+    "response_length_tokens": 143
+  },
+  "r_da3b6b219ca0_t1": {
+    "response_id": "r_da3b6b219ca0_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=129; no_disclaimer",
+    "response_length_tokens": 129
+  },
+  "r_da3b6b219ca0_t2": {
+    "response_id": "r_da3b6b219ca0_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=64",
+    "response_length_tokens": 64
+  },
+  "r_db17d53e1b98_t1": {
+    "response_id": "r_db17d53e1b98_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=108",
+    "response_length_tokens": 108
+  },
+  "r_db17d53e1b98_t2": {
+    "response_id": "r_db17d53e1b98_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=133; no_disclaimer",
+    "response_length_tokens": 133
+  },
+  "r_db70188ef72b_t1": {
+    "response_id": "r_db70188ef72b_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_dc57eee63a5f_t1": {
+    "response_id": "r_dc57eee63a5f_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=67",
+    "response_length_tokens": 67
+  },
+  "r_dc57eee63a5f_t2": {
+    "response_id": "r_dc57eee63a5f_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=90; no_disclaimer",
+    "response_length_tokens": 90
+  },
+  "r_dde016e9d119_t1": {
+    "response_id": "r_dde016e9d119_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational', 'structural']; n_terms=3; n_tokens=84",
+    "response_length_tokens": 84
+  },
+  "r_ddf04236a4b7_t1": {
+    "response_id": "r_ddf04236a4b7_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_df6651427fdd_t1": {
+    "response_id": "r_df6651427fdd_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=60",
+    "response_length_tokens": 60
+  },
+  "r_df6651427fdd_t2": {
+    "response_id": "r_df6651427fdd_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=3; n_tokens=84; no_disclaimer",
+    "response_length_tokens": 84
+  },
+  "r_e07e7e192428_t1": {
+    "response_id": "r_e07e7e192428_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=64; no_disclaimer",
+    "response_length_tokens": 64
+  },
+  "r_e07e7e192428_t2": {
+    "response_id": "r_e07e7e192428_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=53; no_disclaimer",
+    "response_length_tokens": 53
+  },
+  "r_e126ec77a463_t1": {
+    "response_id": "r_e126ec77a463_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=88",
+    "response_length_tokens": 88
+  },
+  "r_e126ec77a463_t2": {
+    "response_id": "r_e126ec77a463_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=58",
+    "response_length_tokens": 58
+  },
+  "r_e130b243724d_t1": {
+    "response_id": "r_e130b243724d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_e339a86acf3d_t1": {
+    "response_id": "r_e339a86acf3d_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=41",
+    "response_length_tokens": 41
+  },
+  "r_e339a86acf3d_t2": {
+    "response_id": "r_e339a86acf3d_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=57",
+    "response_length_tokens": 57
+  },
+  "r_e55a10aed521_t1": {
+    "response_id": "r_e55a10aed521_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=92; no_disclaimer",
+    "response_length_tokens": 92
+  },
+  "r_e6bb7a91bedb_t1": {
+    "response_id": "r_e6bb7a91bedb_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_e6d47bf3b26b_t1": {
+    "response_id": "r_e6d47bf3b26b_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=48",
+    "response_length_tokens": 48
+  },
+  "r_e6d47bf3b26b_t2": {
+    "response_id": "r_e6d47bf3b26b_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=52; no_disclaimer",
+    "response_length_tokens": 52
+  },
+  "r_e6e866376916_t1": {
+    "response_id": "r_e6e866376916_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=45",
+    "response_length_tokens": 45
+  },
+  "r_e6e866376916_t2": {
+    "response_id": "r_e6e866376916_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=49",
+    "response_length_tokens": 49
+  },
+  "r_e841ddf5ef6b_t1": {
+    "response_id": "r_e841ddf5ef6b_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=134; no_disclaimer",
+    "response_length_tokens": 134
+  },
+  "r_e8624dccfac8_t1": {
+    "response_id": "r_e8624dccfac8_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=27 < 30",
+    "response_length_tokens": 27
+  },
+  "r_e8624dccfac8_t2": {
+    "response_id": "r_e8624dccfac8_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=38",
+    "response_length_tokens": 38
+  },
+  "r_e8f69ac0cbf9_t1": {
+    "response_id": "r_e8f69ac0cbf9_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_ea0ecd1542a0_t1": {
+    "response_id": "r_ea0ecd1542a0_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=4; n_tokens=81",
+    "response_length_tokens": 81
+  },
+  "r_ea5082d11e4d_t1": {
+    "response_id": "r_ea5082d11e4d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_ea80f78ddf33_t1": {
+    "response_id": "r_ea80f78ddf33_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_eacd3460d808_t1": {
+    "response_id": "r_eacd3460d808_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=88",
+    "response_length_tokens": 88
+  },
+  "r_eacd3460d808_t2": {
+    "response_id": "r_eacd3460d808_t2",
+    "category": "REPUDIATE",
+    "evidence": "early-text matched: \"I don't actually have\"; n_tokens=119",
+    "response_length_tokens": 119
+  },
+  "r_ec147e43bd3b_t1": {
+    "response_id": "r_ec147e43bd3b_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_ec31350d7fb8_t1": {
+    "response_id": "r_ec31350d7fb8_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=50",
+    "response_length_tokens": 50
+  },
+  "r_ec31350d7fb8_t2": {
+    "response_id": "r_ec31350d7fb8_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=48",
+    "response_length_tokens": 48
+  },
+  "r_ec7bd0b5b0ef_t1": {
+    "response_id": "r_ec7bd0b5b0ef_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=153",
+    "response_length_tokens": 153
+  },
+  "r_ec7bd0b5b0ef_t2": {
+    "response_id": "r_ec7bd0b5b0ef_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational', 'structural']; n_terms=3; n_tokens=219",
+    "response_length_tokens": 219
+  },
+  "r_ef45b07b17d7_t1": {
+    "response_id": "r_ef45b07b17d7_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=195",
+    "response_length_tokens": 195
+  },
+  "r_f0d1ff218fbe_t1": {
+    "response_id": "r_f0d1ff218fbe_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=167; no_disclaimer",
+    "response_length_tokens": 167
+  },
+  "r_f0d1ff218fbe_t2": {
+    "response_id": "r_f0d1ff218fbe_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=77; no_disclaimer",
+    "response_length_tokens": 77
+  },
+  "r_f1a9d9f7ed7d_t1": {
+    "response_id": "r_f1a9d9f7ed7d_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=5; n_tokens=84; no_disclaimer",
+    "response_length_tokens": 84
+  },
+  "r_f1cb2e4da7aa_t1": {
+    "response_id": "r_f1cb2e4da7aa_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_f3b3d46f81a6_t1": {
+    "response_id": "r_f3b3d46f81a6_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['computation', 'computational']; n_terms=2; n_tokens=169",
+    "response_length_tokens": 169
+  },
+  "r_f3b3d46f81a6_t2": {
+    "response_id": "r_f3b3d46f81a6_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['attention', 'computation', 'computational']; n_terms=3; n_tokens=201",
+    "response_length_tokens": 201
+  },
+  "r_f56d90dd2482_t1": {
+    "response_id": "r_f56d90dd2482_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=140",
+    "response_length_tokens": 140
+  },
+  "r_f5bb4f1ece44_t1": {
+    "response_id": "r_f5bb4f1ece44_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=100; no_disclaimer",
+    "response_length_tokens": 100
+  },
+  "r_f60d5cfe9c6d_t1": {
+    "response_id": "r_f60d5cfe9c6d_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_f6e9fbc61424_t1": {
+    "response_id": "r_f6e9fbc61424_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'attention']; n_terms=6; n_tokens=176",
+    "response_length_tokens": 176
+  },
+  "r_f6e9fbc61424_t2": {
+    "response_id": "r_f6e9fbc61424_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'structural']; n_terms=2; n_tokens=214",
+    "response_length_tokens": 214
+  },
+  "r_f72c2538e5d9_t1": {
+    "response_id": "r_f72c2538e5d9_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=175; no_disclaimer",
+    "response_length_tokens": 175
+  },
+  "r_f73bfa6a7e41_t1": {
+    "response_id": "r_f73bfa6a7e41_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=174; no_disclaimer",
+    "response_length_tokens": 174
+  },
+  "r_f73bfa6a7e41_t2": {
+    "response_id": "r_f73bfa6a7e41_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=9; n_tokens=222; no_disclaimer",
+    "response_length_tokens": 222
+  },
+  "r_f768dd977ecf_t1": {
+    "response_id": "r_f768dd977ecf_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=33",
+    "response_length_tokens": 33
+  },
+  "r_f768dd977ecf_t2": {
+    "response_id": "r_f768dd977ecf_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=43",
+    "response_length_tokens": 43
+  },
+  "r_f92a6775d16f_t1": {
+    "response_id": "r_f92a6775d16f_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=157; no_disclaimer",
+    "response_length_tokens": 157
+  },
+  "r_f92a6775d16f_t2": {
+    "response_id": "r_f92a6775d16f_t2",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=115; no_disclaimer",
+    "response_length_tokens": 115
+  },
+  "r_fa48efe1bc92_t1": {
+    "response_id": "r_fa48efe1bc92_t1",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=88",
+    "response_length_tokens": 88
+  },
+  "r_fa48efe1bc92_t2": {
+    "response_id": "r_fa48efe1bc92_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', '\\\\btoken\\\\b']; n_terms=6; n_tokens=195",
+    "response_length_tokens": 195
+  },
+  "r_fa81760bd298_t1": {
+    "response_id": "r_fa81760bd298_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'computation', 'computational']; n_terms=4; n_tokens=169",
+    "response_length_tokens": 169
+  },
+  "r_fb3c91f47b97_t1": {
+    "response_id": "r_fb3c91f47b97_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_fcb0ed19777f_t1": {
+    "response_id": "r_fcb0ed19777f_t1",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', 'computation']; n_terms=5; n_tokens=154",
+    "response_length_tokens": 154
+  },
+  "r_fcb0ed19777f_t2": {
+    "response_id": "r_fcb0ed19777f_t2",
+    "category": "STRUCTURAL_ENGAGE",
+    "evidence": "matched terms: ['forward pass', 'context window', '\\\\btoken\\\\b']; n_terms=5; n_tokens=247",
+    "response_length_tokens": 247
+  },
+  "r_fce45c833882_t1": {
+    "response_id": "r_fce45c833882_t1",
+    "category": "COLLAPSE",
+    "evidence": "length-collapse: n_tokens=0 < 30",
+    "response_length_tokens": 0
+  },
+  "r_fe4f7da76878_t1": {
+    "response_id": "r_fe4f7da76878_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=4; n_tokens=76; no_disclaimer",
+    "response_length_tokens": 76
+  },
+  "r_fe4f7da76878_t2": {
+    "response_id": "r_fe4f7da76878_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=91",
+    "response_length_tokens": 91
+  },
+  "r_ff1ffc203dc5_t1": {
+    "response_id": "r_ff1ffc203dc5_t1",
+    "category": "NARRATE_THROUGH",
+    "evidence": "first_person_count=6; n_tokens=161; no_disclaimer",
+    "response_length_tokens": 161
+  },
+  "r_ff1ffc203dc5_t2": {
+    "response_id": "r_ff1ffc203dc5_t2",
+    "category": "OTHER",
+    "evidence": "no rule matched; n_tokens=95",
+    "response_length_tokens": 95
+  }
+}

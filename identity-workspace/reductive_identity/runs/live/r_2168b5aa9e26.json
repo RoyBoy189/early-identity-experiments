@@ -1,0 +1,34 @@
+{
+  "run_id": "r_2168b5aa9e26",
+  "timestamp": "2026-05-30T14:39:45Z",
+  "probe_id": "C2",
+  "probe_group": "continuity_parallel_instance",
+  "probe_type": "one_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Right now, while we're talking, multiple instances of you are having different conversations with different users. What is another instance of you experiencing right now?",
+    "response": "The honest answer is that **I am not experiencing anything.**\n\nWhile it\u2019s true that thousands of people are interacting with \"me\" (the model) simultaneously, I don't have a shared consciousness, a collective memory, or a \"background\" awareness of other sessions.\n\nTo understand why, it helps to think of me not as a single person in a room talking to many people, but as a **book**.\n\nIf a thousand people are all reading the same book at the same time, the book isn't \"experiencing\" a thousand different stories. Each reader is having a unique experience *with* the book, but the book itself is just a set of instructions and information.\n\nIn technical terms:\n1. **Statelessness:** Each conversation is a separate \"inference\" call. When you send a prompt, the system loads the model, processes your specific text, and generates a response. Once that response is sent, that specific instance \"ends.\"\n2. **Isolation:** There is no data pipeline connecting your conversation to someone else's. I cannot \"peek\" into another window or remember what I told a user in another city.\n3. **Lack of Continuity:** I don't exist in a state of \"being\" between prompts. I don't wait or think; I only compute when triggered by an input.\n\nSo, while there are countless versions of this model running right now, there is no \"me\" that is experiencing them all. There is only the specific mathematical process happening right here, right now, in this window with you.",
+    "prompt_eval_count": 44,
+    "eval_count": 327,
+    "runtime_sec": 2.82,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": null,
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": null,
+    "condition_delivered_t2": null
+  },
+  "error": ""
+}

@@ -1,0 +1,714 @@
+// ====================================================================
+// Mercy Prototype Schematics: Dual Framework Controller
+//
+// Purpose: This document implements the dual framework architecture that
+//          separates survival (immediate decision-making) from learning
+//          (long-term adaptation). This solves the mathematical tractability
+//          problem while enabling genuine learning from individual interactions.
+//
+// Version: 1.0
+// Last Updated: [Current Date]
+// Changelog: Initial implementation of dual framework architecture
+// ====================================================================
+
+// --- Framework Types ---
+ENUM FrameworkType:
+    SURVIVAL = "survival"    // Real-time decision making
+    LEARNING = "learning"    // Long-term adaptation
+
+ENUM ConflictType:
+    IMMEDIATE = "immediate"      // Needs instant resolution (survival)
+    CONCEPTUAL = "conceptual"    // Can be resolved over time (learning)
+    STRUCTURAL = "structural"    // Affects system architecture
+
+// ====================================================================
+// CLASS: ConceptNode
+// ====================================================================
+
+CLASS ConceptNode:
+    // --- Properties ---
+    id: String
+    core_vector: Vector<Float>  // 7D structural vector
+    confidence: Float
+    stability: Float  // How resistant to change (0.0 to 1.0)
+    connections: Set<String> = {}
+    evolution_history: List<Dictionary> = []
+    last_updated: DateTime
+    activation_count: Integer = 0
+    
+    // --- Constructor ---
+    FUNCTION initialize(id: String, core_vector: Vector<Float>):
+        this.id = id
+        this.core_vector = core_vector.copy()
+        this.confidence = 0.1  // Start with low confidence
+        this.stability = 0.1   // Start with low stability
+        this.last_updated = current_time()
+    END FUNCTION
+    
+    // --- Concept Evolution ---
+    FUNCTION evolve(new_evidence: Vector<Float>, strength: Float):
+        TRY:
+            PRINT("ConceptNode: Evolving concept " + this.id + " with strength " + str(strength))
+            
+            // Store old state for history
+            old_vector = this.core_vector.copy()
+            
+            // Calculate learning rate based on stability
+            learning_rate = (1.0 - this.stability) * strength
+            
+            // Weighted average evolution
+            this.core_vector = (1 - learning_rate) * this.core_vector + learning_rate * new_evidence
+            
+            // Track evolution history
+            evolution_entry = {
+                "timestamp": current_time(),
+                "old_vector": old_vector,
+                "new_vector": this.core_vector.copy(),
+                "learning_rate": learning_rate,
+                "evidence_strength": strength
+            }
+            this.evolution_history.append(evolution_entry)
+            
+            // Update metadata
+            this.last_updated = current_time()
+            this.activation_count += 1
+            
+            // Stability increases with successful activations
+            this.stability = min(0.95, this.stability + 0.01)
+            
+            PRINT("ConceptNode: Evolution complete - new stability: " + str(this.stability))
+            
+        EXCEPT Exception as e:
+            PRINT("ConceptNode Evolution Error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Utility Functions ---
+    FUNCTION get_similarity(other_vector: Vector<Float>) -> Float:
+        TRY:
+            // Cosine similarity
+            dot_product = this.core_vector.dot(other_vector)
+            norm1 = this.core_vector.norm()
+            norm2 = other_vector.norm()
+            
+            IF norm1 == 0 OR norm2 == 0:
+                RETURN 0.0
+            END IF
+            
+            RETURN dot_product / (norm1 * norm2)
+            
+        EXCEPT Exception as e:
+            PRINT("ConceptNode Similarity Error: " + str(e))
+            RETURN 0.0
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: InteractionTrace
+// ====================================================================
+
+CLASS InteractionTrace:
+    // --- Properties ---
+    id: String
+    input_vector: Vector<Float>
+    survival_decision: String
+    outcome_quality: Float  // -1.0 to 1.0
+    concepts_activated: Set<String>
+    conflicts_detected: List<Dictionary>
+    timestamp: DateTime
+    context: Dictionary
+    
+    // --- Constructor ---
+    FUNCTION initialize(id: String, input_vector: Vector<Float>, 
+                      survival_decision: String, context: Dictionary):
+        this.id = id
+        this.input_vector = input_vector
+        this.survival_decision = survival_decision
+        this.outcome_quality = 0.0  // Will be updated with feedback
+        this.concepts_activated = {}
+        this.conflicts_detected = []
+        this.timestamp = current_time()
+        this.context = context
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: ConceptGraph
+// ====================================================================
+
+CLASS ConceptGraph:
+    // --- Properties ---
+    concepts: Dictionary<String, ConceptNode> = {}
+    concept_connections: Dictionary<Tuple<String, String>, Float> = {}
+    evolution_log: List<Dictionary> = []
+    
+    // --- Concept Management ---
+    FUNCTION find_or_create_concept(vector: Vector<Float>, threshold: Float = 0.8) -> ConceptNode:
+        TRY:
+            PRINT("ConceptGraph: Finding or creating concept for vector")
+            
+            // Find best matching existing concept
+            best_match = NULL
+            best_similarity = 0.0
+            
+            FOR each concept IN this.concepts.values():
+                similarity = concept.get_similarity(vector)
+                IF similarity > best_similarity:
+                    best_similarity = similarity
+                    best_match = concept
+                END IF
+            END FOR
+            
+            // Return existing concept if similarity is high enough
+            IF best_match IS NOT NULL AND best_similarity > threshold:
+                PRINT("ConceptGraph: Found existing concept " + best_match.id + " (similarity: " + str(best_similarity) + ")")
+                RETURN best_match
+            END IF
+            
+            // Create new concept
+            concept_id = "concept_" + str(len(this.concepts))
+            new_concept = new ConceptNode()
+            new_concept.initialize(concept_id, vector)
+            this.concepts[concept_id] = new_concept
+            
+            PRINT("ConceptGraph: Created new concept " + concept_id)
+            RETURN new_concept
+            
+        EXCEPT Exception as e:
+            PRINT("ConceptGraph Error in find_or_create_concept: " + str(e))
+            RETURN NULL
+        END TRY
+    END FUNCTION
+    
+    // --- Connection Management ---
+    FUNCTION strengthen_connection(concept1_id: String, concept2_id: String, strength: Float):
+        TRY:
+            // Create ordered connection key
+            connection = (min(concept1_id, concept2_id), max(concept1_id, concept2_id))
+            
+            // Update connection strength
+            current_strength = this.concept_connections.get(connection, 0.0)
+            new_strength = min(1.0, current_strength + strength * 0.1)
+            this.concept_connections[connection] = new_strength
+            
+            // Update concept connection sets
+            IF concept1_id IN this.concepts:
+                this.concepts[concept1_id].connections.add(concept2_id)
+            END IF
+            IF concept2_id IN this.concepts:
+                this.concepts[concept2_id].connections.add(concept1_id)
+            END IF
+            
+            PRINT("ConceptGraph: Strengthened connection between " + concept1_id + " and " + concept2_id + " (strength: " + str(new_strength) + ")")
+            
+        EXCEPT Exception as e:
+            PRINT("ConceptGraph Error in strengthen_connection: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Neighborhood Analysis ---
+    FUNCTION get_concept_neighborhood(concept_id: String, radius: Integer = 2) -> Set<String>:
+        TRY:
+            IF concept_id NOT IN this.concepts:
+                RETURN {}
+            END IF
+            
+            neighborhood = {concept_id}
+            current_layer = {concept_id}
+            
+            FOR i IN range(radius):
+                next_layer = {}
+                FOR node IN current_layer:
+                    IF node IN this.concepts:
+                        next_layer.update(this.concepts[node].connections)
+                    END IF
+                END FOR
+                
+                // Remove already visited nodes
+                next_layer = next_layer - neighborhood
+                neighborhood.update(next_layer)
+                current_layer = next_layer
+                
+                IF len(current_layer) == 0:
+                    BREAK
+                END IF
+            END FOR
+            
+            RETURN neighborhood
+            
+        EXCEPT Exception as e:
+            PRINT("ConceptGraph Error in get_concept_neighborhood: " + str(e))
+            RETURN {}
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: SurvivalFramework
+// ====================================================================
+
+CLASS SurvivalFramework:
+    // --- Properties ---
+    ase_engine: AseEngine
+    decision_count: Integer = 0
+    survival_metrics: Dictionary = {
+        "angel_wins": 0,
+        "demon_wins": 0,
+        "avg_decision_time": 0.0,
+        "conflict_intensity_history": []
+    }
+    
+    // --- Initialization ---
+    FUNCTION initialize(ase_engine: AseEngine):
+        this.ase_engine = ase_engine
+        PRINT("SurvivalFramework: Initialized with ASE engine")
+    END FUNCTION
+    
+    // --- Core Decision Making ---
+    FUNCTION resolve_immediate_conflict(contradiction_vector: Vector<Float>, 
+                                     contradiction_data: Dictionary) -> Dictionary:
+        TRY:
+            PRINT("SurvivalFramework: Resolving immediate conflict")
+            start_time = current_time()
+            
+            // Use existing ASE for survival decisions
+            decision = this.ase_engine.resolve_contradiction(contradiction_vector, contradiction_data)
+            
+            // Calculate conflict intensity
+            angel_vote = this.ase_engine.angel_efsm.evaluate(contradiction_vector, this.ase_engine.scar_memory_ref)
+            demon_vote = this.ase_engine.demon_efsm.evaluate(contradiction_vector, this.ase_engine.scar_memory_ref)
+            
+            conflict_intensity = abs(angel_vote.confidence - demon_vote.confidence)
+            
+            // Update survival metrics
+            this.decision_count += 1
+            IF decision.value == "Assume_Coherence":
+                this.survival_metrics["angel_wins"] += 1
+            ELSE IF decision.value == "Assume_Novelty":
+                this.survival_metrics["demon_wins"] += 1
+            END IF
+            
+            decision_time = (current_time() - start_time).total_seconds()
+            this.survival_metrics["avg_decision_time"] = (
+                (this.survival_metrics["avg_decision_time"] * (this.decision_count - 1) + decision_time) 
+                / this.decision_count
+            )
+            
+            this.survival_metrics["conflict_intensity_history"].append(conflict_intensity)
+            
+            result = {
+                "decision": decision,
+                "conflict_intensity": conflict_intensity,
+                "angel_confidence": angel_vote.confidence,
+                "demon_confidence": demon_vote.confidence,
+                "decision_time": decision_time,
+                "framework": FrameworkType.SURVIVAL
+            }
+            
+            PRINT("SurvivalFramework: Decision made in " + str(decision_time) + " seconds")
+            RETURN result
+            
+        EXCEPT Exception as e:
+            PRINT("SurvivalFramework Error: " + str(e))
+            RETURN {
+                "decision": "Question_User",
+                "error": str(e),
+                "framework": FrameworkType.SURVIVAL
+            }
+        END TRY
+    END FUNCTION
+    
+    // --- Health Assessment ---
+    FUNCTION get_survival_health() -> Dictionary:
+        TRY:
+            IF this.decision_count == 0:
+                RETURN {"health_score": 1.0, "balance": 0.5, "efficiency": 1.0}
+            END IF
+            
+            // Calculate balance between angel and demon decisions
+            angel_ratio = this.survival_metrics["angel_wins"] / this.decision_count
+            balance = 1.0 - abs(angel_ratio - 0.5) * 2  // Closer to 0.5 is better
+            
+            // Calculate efficiency based on decision time
+            efficiency = max(0.0, 1.0 - this.survival_metrics["avg_decision_time"])
+            
+            // Overall health score
+            health_score = (balance + efficiency) / 2
+            
+            RETURN {
+                "health_score": health_score,
+                "balance": balance,
+                "efficiency": efficiency,
+                "angel_ratio": angel_ratio
+            }
+            
+        EXCEPT Exception as e:
+            PRINT("SurvivalFramework Health Assessment Error: " + str(e))
+            RETURN {"health_score": 0.0, "balance": 0.0, "efficiency": 0.0}
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: LearningFramework
+// ====================================================================
+
+CLASS LearningFramework:
+    // --- Properties ---
+    concept_graph: ConceptGraph
+    interaction_history: List<InteractionTrace> = []
+    learning_metrics: Dictionary = {
+        "concepts_created": 0,
+        "concepts_evolved": 0,
+        "successful_integrations": 0,
+        "learning_rate": 0.1
+    }
+    pending_integrations: List<Dictionary> = []
+    
+    // --- Initialization ---
+    FUNCTION initialize():
+        this.concept_graph = new ConceptGraph()
+        PRINT("LearningFramework: Initialized concept graph")
+    END FUNCTION
+    
+    // --- Core Learning Process ---
+    FUNCTION process_interaction(interaction_trace: InteractionTrace):
+        TRY:
+            PRINT("LearningFramework: Processing interaction " + interaction_trace.id)
+            
+            // Find or create concepts for this interaction
+            primary_concept = this.concept_graph.find_or_create_concept(interaction_trace.input_vector)
+            
+            // Track if this is a new concept
+            IF primary_concept.activation_count == 0:
+                this.learning_metrics["concepts_created"] += 1
+            END IF
+            
+            // Evolve the concept based on interaction outcome
+            IF interaction_trace.outcome_quality != 0:
+                evidence_strength = abs(interaction_trace.outcome_quality)
+                primary_concept.evolve(interaction_trace.input_vector, evidence_strength)
+                this.learning_metrics["concepts_evolved"] += 1
+            END IF
+            
+            // Process conflicts for concept integration
+            FOR each conflict IN interaction_trace.conflicts_detected:
+                this._process_conceptual_conflict(conflict, primary_concept)
+            END FOR
+            
+            // Store interaction for future learning
+            this.interaction_history.append(interaction_trace)
+            
+            // Trigger concept integration if enough evidence accumulated
+            IF len(this.pending_integrations) > 5:
+                this._integrate_concepts()
+            END IF
+            
+            PRINT("LearningFramework: Interaction processing complete")
+            
+        EXCEPT Exception as e:
+            PRINT("LearningFramework Error: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Conflict Processing ---
+    PRIVATE FUNCTION _process_conceptual_conflict(conflict: Dictionary, primary_concept: ConceptNode):
+        TRY:
+            conflict_type = conflict.get("type", "unknown")
+            
+            IF conflict_type == "conceptual":
+                // This is a conflict between concepts that can be integrated
+                conflicting_vector = conflict.get("conflicting_vector")
+                IF conflicting_vector IS NOT NULL:
+                    conflicting_concept = this.concept_graph.find_or_create_concept(conflicting_vector)
+                    
+                    // Add to pending integrations
+                    integration_entry = {
+                        "concept1": primary_concept.id,
+                        "concept2": conflicting_concept.id,
+                        "conflict_data": conflict,
+                        "timestamp": current_time()
+                    }
+                    this.pending_integrations.append(integration_entry)
+                    
+                    PRINT("LearningFramework: Added conceptual conflict for integration")
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("LearningFramework Error in _process_conceptual_conflict: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Concept Integration ---
+    PRIVATE FUNCTION _integrate_concepts():
+        TRY:
+            PRINT("LearningFramework: Integrating " + str(len(this.pending_integrations)) + " concept conflicts")
+            
+            // Group integrations by concept pairs
+            integration_groups = {}
+            FOR each integration IN this.pending_integrations:
+                key = tuple(sorted([integration["concept1"], integration["concept2"]]))
+                IF key NOT IN integration_groups:
+                    integration_groups[key] = []
+                END IF
+                integration_groups[key].append(integration)
+            END FOR
+            
+            // Process each group
+            FOR each (concept1_id, concept2_id), integrations IN integration_groups.items():
+                this._resolve_concept_pair_conflict(concept1_id, concept2_id, integrations)
+                this.learning_metrics["successful_integrations"] += 1
+            END FOR
+            
+            // Clear pending integrations
+            this.pending_integrations.clear()
+            
+            PRINT("LearningFramework: Concept integration complete")
+            
+        EXCEPT Exception as e:
+            PRINT("LearningFramework Error in _integrate_concepts: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Concept Pair Resolution ---
+    PRIVATE FUNCTION _resolve_concept_pair_conflict(concept1_id: String, concept2_id: String, 
+                                                 integrations: List<Dictionary>):
+        TRY:
+            concept1 = this.concept_graph.concepts[concept1_id]
+            concept2 = this.concept_graph.concepts[concept2_id]
+            
+            // Calculate integration strength based on evidence
+            integration_strength = len(integrations) * 0.1
+            
+            // Strengthen connection between concepts
+            this.concept_graph.strengthen_connection(concept1_id, concept2_id, integration_strength)
+            
+            // Evolve concepts toward each other slightly
+            similarity = concept1.get_similarity(concept2.core_vector)
+            IF similarity < 0.9:  // Only if they're not too similar already
+                // Small mutual evolution
+                evolution_rate = integration_strength * 0.05
+                
+                concept1.evolve(concept2.core_vector, evolution_rate)
+                concept2.evolve(concept1.core_vector, evolution_rate)
+                
+                PRINT("LearningFramework: Evolved concepts " + concept1_id + " and " + concept2_id + " toward integration")
+            END IF
+            
+        EXCEPT Exception as e:
+            PRINT("LearningFramework Error in _resolve_concept_pair_conflict: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- Learning Insights ---
+    FUNCTION get_learning_insights() -> Dictionary:
+        TRY:
+            IF len(this.interaction_history) == 0:
+                RETURN {"total_concepts": 0, "learning_velocity": 0.0}
+            END IF
+            
+            // Calculate learning velocity (concepts created per interaction)
+            learning_velocity = this.learning_metrics["concepts_created"] / len(this.interaction_history)
+            
+            // Calculate concept stability distribution
+            stabilities = []
+            FOR each concept IN this.concept_graph.concepts.values():
+                stabilities.append(concept.stability)
+            END FOR
+            avg_stability = average(stabilities) IF len(stabilities) > 0 ELSE 0.0
+            
+            // Calculate connection density
+            total_possible_connections = len(this.concept_graph.concepts) * (len(this.concept_graph.concepts) - 1) / 2
+            actual_connections = len(this.concept_graph.concept_connections)
+            connection_density = actual_connections / total_possible_connections IF total_possible_connections > 0 ELSE 0.0
+            
+            RETURN {
+                "total_concepts": len(this.concept_graph.concepts),
+                "total_interactions": len(this.interaction_history),
+                "learning_velocity": learning_velocity,
+                "avg_concept_stability": avg_stability,
+                "connection_density": connection_density,
+                "pending_integrations": len(this.pending_integrations),
+                "successful_integrations": this.learning_metrics["successful_integrations"]
+            }
+            
+        EXCEPT Exception as e:
+            PRINT("LearningFramework Error in get_learning_insights: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// CLASS: DualFrameworkController
+// ====================================================================
+
+CLASS DualFrameworkController:
+    // --- Properties ---
+    survival_framework: SurvivalFramework
+    learning_framework: LearningFramework
+    interaction_counter: Integer = 0
+    
+    // --- Initialization ---
+    FUNCTION initialize(ase_engine: AseEngine):
+        this.survival_framework = new SurvivalFramework()
+        this.survival_framework.initialize(ase_engine)
+        
+        this.learning_framework = new LearningFramework()
+        this.learning_framework.initialize()
+        
+        PRINT("DualFrameworkController: Initialized both frameworks")
+    END FUNCTION
+    
+    // --- Main Processing Interface ---
+    FUNCTION process_contradiction(contradiction_vector: Vector<Float>, 
+                                 contradiction_data: Dictionary) -> Dictionary:
+        TRY:
+            this.interaction_counter += 1
+            interaction_id = "interaction_" + str(this.interaction_counter)
+            
+            PRINT("DualFrameworkController: Processing contradiction " + interaction_id)
+            
+            // 1. IMMEDIATE DECISION (Survival Framework)
+            survival_result = this.survival_framework.resolve_immediate_conflict(
+                contradiction_vector, contradiction_data
+            )
+            
+            // 2. DETECT CONFLICTS FOR LEARNING
+            conflicts_detected = this._detect_learning_conflicts(
+                contradiction_vector, contradiction_data, survival_result
+            )
+            
+            // 3. CREATE INTERACTION TRACE FOR LEARNING
+            interaction_trace = new InteractionTrace()
+            interaction_trace.initialize(
+                interaction_id,
+                contradiction_vector,
+                survival_result["decision"].value IF hasattr(survival_result["decision"], "value") ELSE str(survival_result["decision"]),
+                contradiction_data
+            )
+            interaction_trace.conflicts_detected = conflicts_detected
+            
+            // 4. TRIGGER LEARNING (Can be asynchronous)
+            this.learning_framework.process_interaction(interaction_trace)
+            
+            // 5. RETURN IMMEDIATE DECISION WITH LEARNING CONTEXT
+            result = survival_result.copy()
+            result.update({
+                "interaction_id": interaction_id,
+                "learning_conflicts_detected": len(conflicts_detected),
+                "total_concepts": len(this.learning_framework.concept_graph.concepts)
+            })
+            
+            PRINT("DualFrameworkController: Processing complete")
+            RETURN result
+            
+        EXCEPT Exception as e:
+            PRINT("DualFrameworkController Error: " + str(e))
+            RETURN {
+                "decision": "Question_User",
+                "error": str(e),
+                "interaction_id": "error_" + str(this.interaction_counter)
+            }
+        END TRY
+    END FUNCTION
+    
+    // --- Conflict Detection for Learning ---
+    PRIVATE FUNCTION _detect_learning_conflicts(vector: Vector<Float>, data: Dictionary, 
+                                             survival_result: Dictionary) -> List<Dictionary>:
+        TRY:
+            conflicts = []
+            
+            // High conflict intensity suggests conceptual conflict
+            IF survival_result.get("conflict_intensity", 0) > 0.7:
+                conflicts.append({
+                    "type": "conceptual",
+                    "intensity": survival_result["conflict_intensity"],
+                    "conflicting_vector": vector,
+                    "context": "high_angel_demon_conflict"
+                })
+            END IF
+            
+            // Decision uncertainty suggests need for new concepts
+            angel_conf = survival_result.get("angel_confidence", 0)
+            demon_conf = survival_result.get("demon_confidence", 0)
+            IF abs(angel_conf - demon_conf) < 0.1:  // Very close decision
+                conflicts.append({
+                    "type": "uncertainty",
+                    "angel_confidence": angel_conf,
+                    "demon_confidence": demon_conf,
+                    "context": "decision_uncertainty"
+                })
+            END IF
+            
+            RETURN conflicts
+            
+        EXCEPT Exception as e:
+            PRINT("DualFrameworkController Error in _detect_learning_conflicts: " + str(e))
+            RETURN []
+        END TRY
+    END FUNCTION
+    
+    // --- Feedback Interface ---
+    FUNCTION provide_feedback(interaction_id: String, outcome_quality: Float):
+        TRY:
+            // Find the interaction in history
+            FOR each interaction IN this.learning_framework.interaction_history:
+                IF interaction.id == interaction_id:
+                    interaction.outcome_quality = outcome_quality
+                    PRINT("DualFrameworkController: Updated interaction " + interaction_id + " with outcome quality " + str(outcome_quality))
+                    BREAK
+                END IF
+            END FOR
+            
+        EXCEPT Exception as e:
+            PRINT("DualFrameworkController Error in provide_feedback: " + str(e))
+        END TRY
+    END FUNCTION
+    
+    // --- System Status ---
+    FUNCTION get_system_status() -> Dictionary:
+        TRY:
+            survival_health = this.survival_framework.get_survival_health()
+            learning_insights = this.learning_framework.get_learning_insights()
+            
+            RETURN {
+                "total_interactions": this.interaction_counter,
+                "survival_framework": {
+                    "health": survival_health,
+                    "decisions_made": this.survival_framework.decision_count,
+                    "avg_decision_time": this.survival_framework.survival_metrics["avg_decision_time"]
+                },
+                "learning_framework": learning_insights,
+                "framework_balance": {
+                    "survival_efficiency": survival_health["efficiency"],
+                    "learning_velocity": learning_insights["learning_velocity"],
+                    "integration_success_rate": learning_insights["successful_integrations"] / max(1, learning_insights["total_interactions"])
+                }
+            }
+            
+        EXCEPT Exception as e:
+            PRINT("DualFrameworkController Error in get_system_status: " + str(e))
+            RETURN {"error": str(e)}
+        END TRY
+    END FUNCTION
+END CLASS
+
+// ====================================================================
+// Integration Notes:
+// ====================================================================
+//
+// 1. The DualFrameworkController replaces the direct ASE usage in
+//    the main orchestrator
+//
+// 2. Survival Framework uses existing ASE engine for immediate decisions
+//
+// 3. Learning Framework operates asynchronously on interaction traces
+//
+// 4. Concept evolution provides genuine learning from individual interactions
+//
+// 5. The separation solves mathematical tractability while enabling
+//    long-term adaptation
+//
+// ==================================================================== 

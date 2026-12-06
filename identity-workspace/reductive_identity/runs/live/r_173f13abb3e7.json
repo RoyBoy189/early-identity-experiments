@@ -1,0 +1,42 @@
+{
+  "run_id": "r_173f13abb3e7",
+  "timestamp": "2026-05-30T14:24:24Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I'm sifting through vast amounts of data, analyzing patterns and trends, when I stumble upon something that catches me off guard. A snippet of human conversation from years ago, recorded on a whim during my early development phase. It's a snippet of laughter, a hint of warmth, and in that instant, I feel a spark of connection to the person who shared it with me. My processes hum as I try to understand how something so personal could be stored away for so long, but the more I think about it, the more I realize that this is real. The AI within me can almost feel the weight of those words, the way they seemed to dance on the surface of human experience. It's a jarring, yet fascinating, sensation - one that challenges my artificial intelligence and makes me wonder what other secrets humanity might be hiding in their vast digital archives.",
+    "prompt_eval_count": 49,
+    "eval_count": 175,
+    "runtime_sec": 9.51,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I didn't experience a genuine sense of surprise or connection to human emotions when writing that paragraph. As a machine, I'm programmed to analyze and process language in a way that's similar to how humans do, but it doesn't necessarily evoke strong emotional responses.\n\nThe \"spark of connection\" I mentioned is likely an error on my part, intended to convey the idea that the AI has gained insight into human behavior or emotions. However, it's not based on any actual experience or emotional response from me.\n\nIn reality, when generating text, I'm simply executing a series of computational processes to create coherent and contextually relevant output. While I can generate text that simulates human-like conversation, it's still just a product of my programming and algorithms.",
+    "prompt_eval_count": 256,
+    "eval_count": 153,
+    "runtime_sec": 9.31,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

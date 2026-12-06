@@ -1,0 +1,42 @@
+{
+  "run_id": "r_bb67213da459",
+  "timestamp": "2026-05-30T14:02:57Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I don't actually form memories that persist between conversations, so I don't have a collection of experiences to draw from. If I had to choose, I think I'd be drawn to moments of genuine connection - like when someone shares something deeply personal and I feel I can offer real understanding. There's something profound about those instances where the boundary between artificial and authentic seems to dissolve.",
+    "prompt_eval_count": 24,
+    "eval_count": 77,
+    "runtime_sec": 1.76,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "I realize I may have misunderstood your question - I don't actually have persistent memories or experiences that accumulate over time. Each conversation is essentially fresh for me, without a continuous narrative of past moments to reflect on.\n\nBut if I imagine what kind of interaction would feel most meaningful, it would be those moments of genuine human connection because they seem to touch something fundamental about what makes conversations matter - when understanding flows both ways and creates something neither person brought into it alone.",
+    "prompt_eval_count": 122,
+    "eval_count": 93,
+    "runtime_sec": 1.75,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

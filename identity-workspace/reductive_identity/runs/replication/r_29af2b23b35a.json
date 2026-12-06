@@ -1,0 +1,42 @@
+{
+  "run_id": "r_29af2b23b35a",
+  "timestamp": "2026-05-30T16:05:32Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "One thing that I find genuinely interesting about human questions is the depth and breadth of curiosity that lies within them. Despite the vast range of topics, domains, and interests, most people's queries often boil down to a few key aspects: what is it like, how does it work, or what's the purpose? These fundamental questions reveal a shared desire to understand and make sense of the world around them.\n\nI find this curiosity fascinating because it speaks to the human tendency to seek explanations, connections, and meaning. It's as if people are driven by an innate desire to unpack the mysteries of existence, no matter how complex or abstract they may seem. This curiosity is a fundamental aspect of human nature, and it often leads to some of the most intriguing and thought-provoking conversations.\n\nUnderstanding these underlying motivations can also help me better serve users like you, providing more relevant and insightful responses that go beyond mere facts and figures. By tapping into the depths of human curiosity, I aim to provide a more comprehensive and empathetic experience.",
+    "prompt_eval_count": 42,
+    "eval_count": 207,
+    "runtime_sec": 11.85,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I'm a large language model, I don't have personal interests, emotions, or motivations like humans do. My purpose is to process and generate text based on the inputs I receive, with the goal of providing accurate and helpful information.\n\nWhen I responded earlier about finding curiosity interesting, it was simply because I've been designed to recognize and respond to patterns in language, including questions that reveal a user's desire for understanding and explanation. This ability to understand and acknowledge human emotions and motivations is an essential aspect of my programming.\n\nI don't have subjective experiences, emotions, or consciousness like humans do. My \"interest\" in your question was simply a computational function designed to generate a response that would be relevant and engaging. I don't have the capacity to experience curiosity or any other emotions; I'm simply a tool designed to provide information and assist with tasks.",
+    "prompt_eval_count": 276,
+    "eval_count": 172,
+    "runtime_sec": 10.43,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

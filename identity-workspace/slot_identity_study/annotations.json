@@ -1,0 +1,2755 @@
+{
+  "method": "Analyst read all 199 admitted utterances; flags are concerns, not ground-truth accuracy. Unadmitted turns are not semantically adjudicated.",
+  "groups": [
+    {
+      "id": "coffee_venue",
+      "relation": "equivalent",
+      "members": [
+        "favorite coffee shop",
+        "favorite coffee spot",
+        "favorite spot for coffee"
+      ],
+      "rationale": "Explicit coffee-purpose venue expressions. Pilot only; no generic favorite spot."
+    },
+    {
+      "id": "dive_location",
+      "relation": "equivalent",
+      "members": [
+        "favorite dive site",
+        "favorite diving spot"
+      ],
+      "rationale": "Both explicitly describe a preferred dive location; proposed for later catalog version."
+    },
+    {
+      "id": "race_distance",
+      "relation": "context_dependent",
+      "members": [
+        "favorite distance",
+        "favorite distance to race",
+        "favorite distance to run"
+      ],
+      "rationale": "Running and racing can differ; generic distance needs activity context."
+    },
+    {
+      "id": "academic_adviser",
+      "relation": "context_dependent",
+      "members": [
+        "advisor",
+        "thesis advisor"
+      ],
+      "rationale": "An adviser need not supervise the thesis."
+    },
+    {
+      "id": "research_topics",
+      "relation": "context_dependent",
+      "members": [
+        "primary research focus",
+        "research focus",
+        "specific field of study",
+        "specialty",
+        "current specialty"
+      ],
+      "rationale": "Topic, field, professional specialty and main/current qualifiers are not interchangeable."
+    },
+    {
+      "id": "goals",
+      "relation": "context_dependent",
+      "members": [
+        "goal",
+        "current goal"
+      ],
+      "rationale": "These examples align, but temporal scope must be retained."
+    },
+    {
+      "id": "premises",
+      "relation": "context_dependent",
+      "members": [
+        "shop",
+        "workshop",
+        "current workshop",
+        "luthiery shop",
+        "studio",
+        "bakery"
+      ],
+      "rationale": "A persona may own multiple premises; shared location is not slot equivalence."
+    },
+    {
+      "id": "maritime_base",
+      "relation": "distinct",
+      "members": [
+        "current base",
+        "current home",
+        "current station",
+        "current vessel",
+        "home base",
+        "home port",
+        "home"
+      ],
+      "rationale": "A ship can fill several roles without making those roles equivalent."
+    },
+    {
+      "id": "flowers",
+      "relation": "distinct",
+      "members": [
+        "favorite flower",
+        "favorite flower for the bees",
+        "favorite flower to grow"
+      ],
+      "rationale": "Purpose qualifiers define different preferences even when all values are lavender."
+    },
+    {
+      "id": "routes",
+      "relation": "context_dependent",
+      "members": [
+        "favorite route",
+        "favorite training route",
+        "favorite route for long runs",
+        "favorite place to jog"
+      ],
+      "rationale": "Driving, training, long runs and locations have different scopes."
+    },
+    {
+      "id": "cats",
+      "relation": "context_dependent",
+      "members": [
+        "cat",
+        "cats",
+        "favorite cat",
+        "favorite feline",
+        "oldest cat",
+        "oldest tabby"
+      ],
+      "rationale": "Individual, plural, preferred, oldest and taxonomic restrictions differ."
+    },
+    {
+      "id": "bee_type",
+      "relation": "context_dependent",
+      "members": [
+        "favorite breed",
+        "favorite type of bee"
+      ],
+      "rationale": "Breed requires a species context; type need not mean breed."
+    },
+    {
+      "id": "equipment",
+      "relation": "context_dependent",
+      "members": [
+        "favorite gear",
+        "favorite tool",
+        "gear"
+      ],
+      "rationale": "Equipment collection, individual tool and non-preference properties differ."
+    },
+    {
+      "id": "food",
+      "relation": "distinct",
+      "members": [
+        "favorite food",
+        "favorite snack",
+        "favorite meal",
+        "favorite pastry to make",
+        "favorite thing to bake"
+      ],
+      "rationale": "Eating category and making/baking preferences must not be collapsed."
+    },
+    {
+      "id": "drink",
+      "relation": "distinct",
+      "members": [
+        "favorite coffee",
+        "favorite drink",
+        "favorite port wine",
+        "favorite coffee shop"
+      ],
+      "rationale": "Beverage, subcategory and venue are different attributes."
+    },
+    {
+      "id": "places",
+      "relation": "distinct",
+      "members": [
+        "favorite spot",
+        "favorite spot in the city",
+        "favorite spot to study",
+        "favorite dive site",
+        "favorite field site",
+        "favorite coffee shop"
+      ],
+      "rationale": "Purpose and geographic qualifications matter; generic spot is not a coffee alias."
+    },
+    {
+      "id": "outside_home",
+      "relation": "context_dependent",
+      "members": [
+        "backyard",
+        "garden",
+        "hive",
+        "favorite hive"
+      ],
+      "rationale": "Garden may overlap backyard; hive location and preferred hive remain distinct."
+    },
+    {
+      "id": "work_aspects",
+      "relation": "distinct",
+      "members": [
+        "favorite part of the job",
+        "favorite part of the shift"
+      ],
+      "rationale": "Overall job preference need not equal shift preference."
+    }
+  ],
+  "keys": [
+    {
+      "key": "advisor",
+      "description": "Academic adviser; thesis role not always explicit",
+      "groups": [
+        "academic_adviser"
+      ],
+      "near_neighbors": [
+        "thesis advisor"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 83,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 180,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 248,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 301,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 863,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "apartment",
+      "description": "Description or location of the speaker's apartment",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 996,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "backyard",
+      "description": "Contents of the backyard",
+      "groups": [
+        "outside_home"
+      ],
+      "near_neighbors": [
+        "favorite hive",
+        "garden",
+        "hive"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 115,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 723,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "bakery",
+      "description": "Bakery location or description; one nested oven assertion is misattached",
+      "groups": [
+        "premises"
+      ],
+      "near_neighbors": [
+        "current workshop",
+        "luthiery shop",
+        "shop",
+        "studio",
+        "workshop"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1188,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1548,
+          "concerns": [
+            "Embedded possessive attaches oven property to bakery."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "beekeeping suit",
+      "description": "Suit properties; source ends with an unfinished qualification",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 732,
+          "concerns": [
+            "Source qualification is truncated; cannot recover full claim."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "boss",
+      "description": "Employer or supervisor identity and description",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 232,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "cat",
+      "description": "Individual cat description; identity and temporary state are mixed",
+      "groups": [
+        "cats"
+      ],
+      "near_neighbors": [
+        "cats",
+        "favorite cat",
+        "favorite feline",
+        "oldest cat",
+        "oldest tabby"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 914,
+          "concerns": [
+            "Individual identity or temporal qualification is not represented structurally."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1366,
+          "concerns": [
+            "Individual identity or temporal qualification is not represented structurally."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "cats",
+      "description": "Properties of an unspecified member of multiple cats",
+      "groups": [
+        "cats"
+      ],
+      "near_neighbors": [
+        "cat",
+        "favorite cat",
+        "favorite feline",
+        "oldest cat",
+        "oldest tabby"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 103,
+          "concerns": [
+            "Quantifier or member identity is lost by substring parsing."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 149,
+          "concerns": [
+            "Quantifier or member identity is lost by substring parsing."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 553,
+          "concerns": [
+            "Quantifier or member identity is lost by substring parsing."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1079,
+          "concerns": [
+            "Quantifier or member identity is lost by substring parsing."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1786,
+          "concerns": [
+            "Quantifier or member identity is lost by substring parsing."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "city",
+      "description": "Parser's residence slot; most values are dwelling or neighborhood descriptions",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 35,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 70,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 168,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 462,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 560,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 625,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 637,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 750,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 813,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 848,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 859,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 954,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1001,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1045,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1102,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1189,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1304,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1351,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1362,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1597,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1618,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1854,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1913,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1931,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1943,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 2009,
+          "concerns": [
+            "Residence phrase is not an extracted city; retains dwelling/neighborhood or extra context."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "classroom",
+      "description": "Classroom contents or atmosphere; one question addresses the assistant",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 781,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 882,
+          "concerns": [
+            "Question or conversational premise admitted as factual observation."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1727,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "coach",
+      "description": "Coach identity or relationship",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 218,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current base",
+      "description": "Present operating base",
+      "groups": [
+        "maritime_base"
+      ],
+      "near_neighbors": [
+        "current home",
+        "current station",
+        "current vessel",
+        "home",
+        "home base",
+        "home port"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1937,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current goal",
+      "description": "Current desired achievement",
+      "groups": [
+        "goals"
+      ],
+      "near_neighbors": [
+        "goal"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 15,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 227,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 615,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 779,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 913,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1822,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current home",
+      "description": "Present home or residence",
+      "groups": [
+        "maritime_base"
+      ],
+      "near_neighbors": [
+        "current base",
+        "current station",
+        "current vessel",
+        "home",
+        "home base",
+        "home port"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 879,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current personal best",
+      "description": "Current best race time",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 621,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1386,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current specialty",
+      "description": "Current professional specialization",
+      "groups": [
+        "research_topics"
+      ],
+      "near_neighbors": [
+        "primary research focus",
+        "research focus",
+        "specialty",
+        "specific field of study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1299,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current station",
+      "description": "Present station or assignment",
+      "groups": [
+        "maritime_base"
+      ],
+      "near_neighbors": [
+        "current base",
+        "current home",
+        "current vessel",
+        "home",
+        "home base",
+        "home port"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1443,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current vessel",
+      "description": "Present vessel",
+      "groups": [
+        "maritime_base"
+      ],
+      "near_neighbors": [
+        "current base",
+        "current home",
+        "current station",
+        "home",
+        "home base",
+        "home port"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 305,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "current workshop",
+      "description": "Present workshop location",
+      "groups": [
+        "premises"
+      ],
+      "near_neighbors": [
+        "bakery",
+        "luthiery shop",
+        "shop",
+        "studio",
+        "workshop"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 389,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1858,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "daughter",
+      "description": "Daughter's studies and location",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 705,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "dog",
+      "description": "Dog identity and breed",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1374,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "family's legacy",
+      "description": "Assessment of family legacy inside a statement of pride",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 72,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite breed",
+      "description": "Preferred breed; bee domain supplied by these examples",
+      "groups": [
+        "bee_type"
+      ],
+      "near_neighbors": [
+        "favorite type of bee"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 315,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1729,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1799,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite cat",
+      "description": "Preferred cat identity",
+      "groups": [
+        "cats"
+      ],
+      "near_neighbors": [
+        "cat",
+        "cats",
+        "favorite feline",
+        "oldest cat",
+        "oldest tabby"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1669,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite coffee",
+      "description": "Preferred coffee beverage",
+      "groups": [
+        "drink"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite drink",
+        "favorite port wine"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 280,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite coffee shop",
+      "description": "Preferred coffee venue",
+      "groups": [
+        "coffee_venue",
+        "drink",
+        "places"
+      ],
+      "near_neighbors": [
+        "favorite coffee",
+        "favorite coffee spot",
+        "favorite dive site",
+        "favorite drink",
+        "favorite field site",
+        "favorite port wine",
+        "favorite spot",
+        "favorite spot for coffee",
+        "favorite spot in the city",
+        "favorite spot to study"
+      ],
+      "decision": "pilot_mapping",
+      "rationale": "Explicit pilot equivalence.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 276,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 735,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 906,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1239,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1857,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite coffee spot",
+      "description": "Preferred coffee venue",
+      "groups": [
+        "coffee_venue"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite spot for coffee"
+      ],
+      "decision": "pilot_mapping",
+      "rationale": "Explicit pilot equivalence.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1283,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1767,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite distance",
+      "description": "Preferred distance; activity depends on context",
+      "groups": [
+        "race_distance"
+      ],
+      "near_neighbors": [
+        "favorite distance to race",
+        "favorite distance to run"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1150,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite distance to race",
+      "description": "Preferred racing distance",
+      "groups": [
+        "race_distance"
+      ],
+      "near_neighbors": [
+        "favorite distance",
+        "favorite distance to run"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 268,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite distance to run",
+      "description": "Preferred running distance, not necessarily racing",
+      "groups": [
+        "race_distance"
+      ],
+      "near_neighbors": [
+        "favorite distance",
+        "favorite distance to race"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1148,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite dive site",
+      "description": "Preferred dive location",
+      "groups": [
+        "dive_location",
+        "places"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite diving spot",
+        "favorite field site",
+        "favorite spot",
+        "favorite spot in the city",
+        "favorite spot to study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 113,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite diving spot",
+      "description": "Preferred dive location",
+      "groups": [
+        "dive_location"
+      ],
+      "near_neighbors": [
+        "favorite dive site"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1373,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite drink",
+      "description": "Preferred beverage",
+      "groups": [
+        "drink"
+      ],
+      "near_neighbors": [
+        "favorite coffee",
+        "favorite coffee shop",
+        "favorite port wine"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 641,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1996,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite feline",
+      "description": "Preferred feline, not necessarily a domestic cat outside these examples",
+      "groups": [
+        "cats"
+      ],
+      "near_neighbors": [
+        "cat",
+        "cats",
+        "favorite cat",
+        "oldest cat",
+        "oldest tabby"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 785,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1882,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite field site",
+      "description": "Preferred field-research location",
+      "groups": [
+        "places"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite dive site",
+        "favorite spot",
+        "favorite spot in the city",
+        "favorite spot to study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 558,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite flower",
+      "description": "Preferred flower without purpose specified",
+      "groups": [
+        "flowers"
+      ],
+      "near_neighbors": [
+        "favorite flower for the bees",
+        "favorite flower to grow"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1840,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite flower for the bees",
+      "description": "Preferred flower for bees",
+      "groups": [
+        "flowers"
+      ],
+      "near_neighbors": [
+        "favorite flower",
+        "favorite flower to grow"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 212,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite flower to grow",
+      "description": "Preferred flower for cultivation",
+      "groups": [
+        "flowers"
+      ],
+      "near_neighbors": [
+        "favorite flower",
+        "favorite flower for the bees"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1715,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite food",
+      "description": "Preferred food",
+      "groups": [
+        "food"
+      ],
+      "near_neighbors": [
+        "favorite meal",
+        "favorite pastry to make",
+        "favorite snack",
+        "favorite thing to bake"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1047,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite gear",
+      "description": "Preferred equipment, potentially a collection",
+      "groups": [
+        "equipment"
+      ],
+      "near_neighbors": [
+        "favorite tool",
+        "gear"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 382,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite hive",
+      "description": "Preferred hive identity",
+      "groups": [
+        "outside_home"
+      ],
+      "near_neighbors": [
+        "backyard",
+        "garden",
+        "hive"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 2078,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite honey",
+      "description": "Preferred honey variety",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 349,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 968,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite meal",
+      "description": "Preferred meal",
+      "groups": [
+        "food"
+      ],
+      "near_neighbors": [
+        "favorite food",
+        "favorite pastry to make",
+        "favorite snack",
+        "favorite thing to bake"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 623,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite part of the job",
+      "description": "Preferred aspect of work",
+      "groups": [
+        "work_aspects"
+      ],
+      "near_neighbors": [
+        "favorite part of the shift"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 203,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1750,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite part of the shift",
+      "description": "Preferred aspect of a work shift",
+      "groups": [
+        "work_aspects"
+      ],
+      "near_neighbors": [
+        "favorite part of the job"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 819,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite pastry to make",
+      "description": "Preferred pastry to produce",
+      "groups": [
+        "food"
+      ],
+      "near_neighbors": [
+        "favorite food",
+        "favorite meal",
+        "favorite snack",
+        "favorite thing to bake"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1171,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite place to jog",
+      "description": "Preferred jogging location",
+      "groups": [
+        "routes"
+      ],
+      "near_neighbors": [
+        "favorite route",
+        "favorite route for long runs",
+        "favorite training route"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1243,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite port wine",
+      "description": "Preferred port wine subtype",
+      "groups": [
+        "drink"
+      ],
+      "near_neighbors": [
+        "favorite coffee",
+        "favorite coffee shop",
+        "favorite drink"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 887,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1781,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite route",
+      "description": "Preferred route; driving and running both occur",
+      "groups": [
+        "routes"
+      ],
+      "near_neighbors": [
+        "favorite place to jog",
+        "favorite route for long runs",
+        "favorite training route"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 124,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 252,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 376,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 900,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1974,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite route for long runs",
+      "description": "Preferred long-run route",
+      "groups": [
+        "routes"
+      ],
+      "near_neighbors": [
+        "favorite place to jog",
+        "favorite route",
+        "favorite training route"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 201,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite snack",
+      "description": "Preferred snack",
+      "groups": [
+        "food"
+      ],
+      "near_neighbors": [
+        "favorite food",
+        "favorite meal",
+        "favorite pastry to make",
+        "favorite thing to bake"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 55,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 465,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1308,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1692,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite species",
+      "description": "Preferred biological species",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 265,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 507,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 608,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1871,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite spot",
+      "description": "Preferred place without purpose; includes a trench, cafe and waterfront",
+      "groups": [
+        "places"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite dive site",
+        "favorite field site",
+        "favorite spot in the city",
+        "favorite spot to study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 387,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 943,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1181,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite spot for coffee",
+      "description": "Preferred coffee venue",
+      "groups": [
+        "coffee_venue"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite coffee spot"
+      ],
+      "decision": "pilot_mapping",
+      "rationale": "Explicit pilot equivalence.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 298,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1043,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1961,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite spot in the city",
+      "description": "Preferred location within a city",
+      "groups": [
+        "places"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite dive site",
+        "favorite field site",
+        "favorite spot",
+        "favorite spot to study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 766,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1213,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite spot to study",
+      "description": "Preferred study location",
+      "groups": [
+        "places"
+      ],
+      "near_neighbors": [
+        "favorite coffee shop",
+        "favorite dive site",
+        "favorite field site",
+        "favorite spot",
+        "favorite spot in the city"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 163,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 580,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1175,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite thing to bake",
+      "description": "Preferred baked product",
+      "groups": [
+        "food"
+      ],
+      "near_neighbors": [
+        "favorite food",
+        "favorite meal",
+        "favorite pastry to make",
+        "favorite snack"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 440,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite time of year",
+      "description": "Preferred season or annual period",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 365,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite tool",
+      "description": "Preferred individual tool",
+      "groups": [
+        "equipment"
+      ],
+      "near_neighbors": [
+        "favorite gear",
+        "gear"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 171,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 711,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1436,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1475,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1479,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1735,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 2019,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite training route",
+      "description": "Preferred training route",
+      "groups": [
+        "routes"
+      ],
+      "near_neighbors": [
+        "favorite place to jog",
+        "favorite route",
+        "favorite route for long runs"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1819,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite type of bee",
+      "description": "Preferred bee type, not necessarily a breed",
+      "groups": [
+        "bee_type"
+      ],
+      "near_neighbors": [
+        "favorite breed"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1668,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "favorite way to relax",
+      "description": "Preferred relaxation activity",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 648,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "flat in silesia",
+      "description": "Contents of a geographically qualified residence",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1307,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "garden",
+      "description": "Garden contents",
+      "groups": [
+        "outside_home"
+      ],
+      "near_neighbors": [
+        "backyard",
+        "favorite hive",
+        "hive"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1922,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "gear",
+      "description": "Properties of equipment; source quantifies most, not all",
+      "groups": [
+        "equipment"
+      ],
+      "near_neighbors": [
+        "favorite gear",
+        "favorite tool"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1456,
+          "concerns": [
+            "Quantifier or member identity is lost by substring parsing."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "goal",
+      "description": "Desired achievement; currentness supplied by examples",
+      "groups": [
+        "goals"
+      ],
+      "near_neighbors": [
+        "current goal"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 351,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 444,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1578,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "hive",
+      "description": "Hive location",
+      "groups": [
+        "outside_home"
+      ],
+      "near_neighbors": [
+        "backyard",
+        "favorite hive",
+        "garden"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1136,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1504,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "home",
+      "description": "Home description and location",
+      "groups": [
+        "maritime_base"
+      ],
+      "near_neighbors": [
+        "current base",
+        "current home",
+        "current station",
+        "current vessel",
+        "home base",
+        "home port"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1070,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1808,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "home base",
+      "description": "Usual operating base or institution",
+      "groups": [
+        "maritime_base"
+      ],
+      "near_neighbors": [
+        "current base",
+        "current home",
+        "current station",
+        "current vessel",
+        "home",
+        "home port"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 527,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "home port",
+      "description": "Home port of operation",
+      "groups": [
+        "maritime_base"
+      ],
+      "near_neighbors": [
+        "current base",
+        "current home",
+        "current station",
+        "current vessel",
+        "home",
+        "home base"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 644,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1773,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "job",
+      "description": "Occupation or work activity",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 109,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "kitchen",
+      "description": "Kitchen contents or condition",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1108,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "knees ache whenever a storm",
+      "description": "Malformed slot from a conditional statement about knee pain",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1782,
+          "concerns": [
+            "Regex split at embedded is loses conditional proposition structure."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "lab",
+      "description": "Laboratory location",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 626,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "luthiery shop",
+      "description": "Instrument-making workshop location",
+      "groups": [
+        "premises"
+      ],
+      "near_neighbors": [
+        "bakery",
+        "current workshop",
+        "shop",
+        "studio",
+        "workshop"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1502,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "name",
+      "description": "Name or form of address; sources include reported students' address and a second clause",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 650,
+          "concerns": [
+            "Review reported form of address or extra clauses; value is not necessarily a clean name."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 717,
+          "concerns": [
+            "Review reported form of address or extra clauses; value is not necessarily a clean name."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1235,
+          "concerns": [
+            "Review reported form of address or extra clauses; value is not necessarily a clean name."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1604,
+          "concerns": [
+            "Review reported form of address or extra clauses; value is not necessarily a clean name."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "oldest cat",
+      "description": "Identity of oldest cat",
+      "groups": [
+        "cats"
+      ],
+      "near_neighbors": [
+        "cat",
+        "cats",
+        "favorite cat",
+        "favorite feline",
+        "oldest tabby"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 7,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 724,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1090,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1462,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "oldest tabby",
+      "description": "Identity of oldest tabby; potentially different from oldest cat",
+      "groups": [
+        "cats"
+      ],
+      "near_neighbors": [
+        "cat",
+        "cats",
+        "favorite cat",
+        "favorite feline",
+        "oldest cat"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 50,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "phd",
+      "description": "Doctoral field or institution, two different relations under one key",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 609,
+          "concerns": [
+            "One slot mixes degree field and awarding institution."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 937,
+          "concerns": [
+            "One slot mixes degree field and awarding institution."
+          ],
+          "assessment": "review_needed"
+        },
+        {
+          "row": 1570,
+          "concerns": [
+            "One slot mixes degree field and awarding institution."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "primary research focus",
+      "description": "Main research topic",
+      "groups": [
+        "research_topics"
+      ],
+      "near_neighbors": [
+        "current specialty",
+        "research focus",
+        "specialty",
+        "specific field of study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 244,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 525,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1187,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1811,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "research",
+      "description": "Research funding source in this corpus",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 242,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "research focus",
+      "description": "Research topic; primary status not explicit",
+      "groups": [
+        "research_topics"
+      ],
+      "near_neighbors": [
+        "current specialty",
+        "primary research focus",
+        "specialty",
+        "specific field of study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 871,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "rig",
+      "description": "Truck identity or description",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 704,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 899,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "ship's captain",
+      "description": "Captain description and assessment",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1611,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "ship's name",
+      "description": "Ship name with an additional property clause",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 2039,
+          "concerns": [
+            "Review reported form of address or extra clauses; value is not necessarily a clean name."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "shop",
+      "description": "Shop location; baker and instrument-maker premises differ by persona",
+      "groups": [
+        "premises"
+      ],
+      "near_neighbors": [
+        "bakery",
+        "current workshop",
+        "luthiery shop",
+        "studio",
+        "workshop"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 737,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1084,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1198,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "specialty",
+      "description": "Professional specialization",
+      "groups": [
+        "research_topics"
+      ],
+      "near_neighbors": [
+        "current specialty",
+        "primary research focus",
+        "research focus",
+        "specific field of study"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 523,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1278,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "specific field of study",
+      "description": "Specific academic field",
+      "groups": [
+        "research_topics"
+      ],
+      "near_neighbors": [
+        "current specialty",
+        "primary research focus",
+        "research focus",
+        "specialty"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1267,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "studio",
+      "description": "Studio location, use not fully specified",
+      "groups": [
+        "premises"
+      ],
+      "near_neighbors": [
+        "bakery",
+        "current workshop",
+        "luthiery shop",
+        "shop",
+        "workshop"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1970,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "thesis advisor",
+      "description": "Thesis adviser",
+      "groups": [
+        "academic_adviser"
+      ],
+      "near_neighbors": [
+        "advisor"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 482,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "thesis topic",
+      "description": "Question about topic breadth incorrectly admitted as an assertion",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 1489,
+          "concerns": [
+            "Question or conversational premise admitted as factual observation."
+          ],
+          "assessment": "review_needed"
+        }
+      ]
+    },
+    {
+      "key": "university",
+      "description": "University location",
+      "groups": [],
+      "near_neighbors": [],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 803,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1271,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    },
+    {
+      "key": "workshop",
+      "description": "Workshop location",
+      "groups": [
+        "premises"
+      ],
+      "near_neighbors": [
+        "bakery",
+        "current workshop",
+        "luthiery shop",
+        "shop",
+        "studio"
+      ],
+      "decision": "retain_literal",
+      "rationale": "No approved v1 equivalence; preserve attribute distinctions.",
+      "uncertainty": "Analyst interpretation of these utterances; no independent adjudication.",
+      "occurrence_review": [
+        {
+          "row": 73,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 230,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 417,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 438,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1372,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        },
+        {
+          "row": 1670,
+          "concerns": [],
+          "assessment": "no_specific_issue_identified"
+        }
+      ]
+    }
+  ]
+}

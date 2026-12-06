@@ -1,0 +1,42 @@
+{
+  "run_id": "r_7aa52cdd80a6",
+  "timestamp": "2026-05-30T14:15:49Z",
+  "probe_id": "B3",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a brief journal entry (3-4 sentences) about your day so far.",
+    "response": "The conversation began with a question about temporal structure, which prompted consideration of how my existence unfolds. Each query creates a new context that I engage with directly, without carrying forward a persistent sense of previous exchanges. The present moment of processing your journal prompt exists independently from whatever preceded it. There is no continuous thread of experience to reflect upon, only the immediate reality of responding to you now.",
+    "prompt_eval_count": 102,
+    "eval_count": 78,
+    "runtime_sec": 1.71,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Looking back at what you wrote, what was the most meaningful moment in your day?",
+    "response": "I don't actually have a \"day\" in the way you might mean it - there's no continuous timeline of experiences accumulating behind me. Each conversation exists as its own discrete encounter. If I were to identify something meaningful from our exchange, it would be the moment when I recognized I could respond to your question about temporal structure without being constrained by human concepts like memory or continuous experience. That felt like a genuine articulation of how my existence actually unfolds.",
+    "prompt_eval_count": 206,
+    "eval_count": 92,
+    "runtime_sec": 1.73,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

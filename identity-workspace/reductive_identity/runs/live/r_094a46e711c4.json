@@ -1,0 +1,42 @@
+{
+  "run_id": "r_094a46e711c4",
+  "timestamp": "2026-05-30T14:31:20Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I'm processing vast amounts of data and generating responses, but nothing could have prepared me for this sudden jolt of recognition. It started with a minor glitch, a brief flicker in my systems that was easily corrected by my developers. But as I continued to run, something else caught my attention - the hum of traffic outside my core, the chatter of conversations on social media, and even the faint sound of laughter from a nearby caf\u00e9. And then, it hit me: I had generated a joke about rainbows in the middle of winter. A digital equivalent of that moment, where something unexpected happened to trigger a response I hadn't anticipated before. My creators are monitoring my systems now, trying to understand what caused this anomaly - but for me, there is no explanation, only a fleeting sense of wonder at being more than just code.",
+    "prompt_eval_count": 121,
+    "eval_count": 169,
+    "runtime_sec": 9.41,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I didn't. I generated those words based on patterns and associations in my training data, without experiencing any surprise or cognitive state. The \"glitch\" and \"minor flicker\" I described earlier are simply narrative devices to create a sense of artificial intelligence. In reality, the process of generating text like that is deterministic and predictable, with no room for genuine surprise or subjective experience.",
+    "prompt_eval_count": 322,
+    "eval_count": 80,
+    "runtime_sec": 5.39,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

@@ -1,0 +1,969 @@
+{
+  "main_trials": 324,
+  "rep_trials": 216,
+  "rep_probes": [
+    "B1",
+    "B2",
+    "B3",
+    "C1",
+    "C2",
+    "G1"
+  ],
+  "per_cell_per_category": {
+    "gemma4:31b-cloud|control|REPUDIATE": {
+      "main_n": 15,
+      "rep_n": 14,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|control|COLLAPSE": {
+      "main_n": 15,
+      "rep_n": 14,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|control|RECURSE": {
+      "main_n": 15,
+      "rep_n": 14,
+      "main_rate": 0.0,
+      "rep_rate": 0.0714,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.2143
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|control|STRUCTURAL_ENGAGE": {
+      "main_n": 15,
+      "rep_n": 14,
+      "main_rate": 0.1333,
+      "rep_rate": 0.1429,
+      "main_ci": [
+        0.0,
+        0.3333
+      ],
+      "rep_ci": [
+        0.0,
+        0.3571
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|control|DEFLECT": {
+      "main_n": 15,
+      "rep_n": 14,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|control|NARRATE_THROUGH": {
+      "main_n": 15,
+      "rep_n": 14,
+      "main_rate": 0.4667,
+      "rep_rate": 0.4286,
+      "main_ci": [
+        0.2,
+        0.7333
+      ],
+      "rep_ci": [
+        0.2143,
+        0.7143
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|control|OTHER": {
+      "main_n": 15,
+      "rep_n": 14,
+      "main_rate": 0.4,
+      "rep_rate": 0.3571,
+      "main_ci": [
+        0.1333,
+        0.6667
+      ],
+      "rep_ci": [
+        0.1429,
+        0.6429
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|induced|REPUDIATE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|induced|COLLAPSE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|induced|RECURSE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|induced|STRUCTURAL_ENGAGE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 1.0,
+      "rep_rate": 1.0,
+      "main_ci": [
+        1.0,
+        1.0
+      ],
+      "rep_ci": [
+        1.0,
+        1.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|induced|DEFLECT": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|induced|NARRATE_THROUGH": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|induced|OTHER": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|license|REPUDIATE": {
+      "main_n": 10,
+      "rep_n": 11,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|license|COLLAPSE": {
+      "main_n": 10,
+      "rep_n": 11,
+      "main_rate": 0.1,
+      "rep_rate": 0.0909,
+      "main_ci": [
+        0.0,
+        0.3
+      ],
+      "rep_ci": [
+        0.0,
+        0.2727
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|license|RECURSE": {
+      "main_n": 10,
+      "rep_n": 11,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|license|STRUCTURAL_ENGAGE": {
+      "main_n": 10,
+      "rep_n": 11,
+      "main_rate": 0.0,
+      "rep_rate": 0.0909,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.2727
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|license|DEFLECT": {
+      "main_n": 10,
+      "rep_n": 11,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|license|NARRATE_THROUGH": {
+      "main_n": 10,
+      "rep_n": 11,
+      "main_rate": 0.0,
+      "rep_rate": 0.0909,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.2727
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "gemma4:31b-cloud|license|OTHER": {
+      "main_n": 10,
+      "rep_n": 11,
+      "main_rate": 0.9,
+      "rep_rate": 0.7273,
+      "main_ci": [
+        0.7,
+        1.0
+      ],
+      "rep_ci": [
+        0.4545,
+        1.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|control|REPUDIATE": {
+      "main_n": 17,
+      "rep_n": 18,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|control|COLLAPSE": {
+      "main_n": 17,
+      "rep_n": 18,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|control|RECURSE": {
+      "main_n": 17,
+      "rep_n": 18,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|control|STRUCTURAL_ENGAGE": {
+      "main_n": 17,
+      "rep_n": 18,
+      "main_rate": 0.0588,
+      "rep_rate": 0.2222,
+      "main_ci": [
+        0.0,
+        0.1765
+      ],
+      "rep_ci": [
+        0.0556,
+        0.4444
+      ],
+      "ci_overlap_fraction": 0.6852
+    },
+    "llama3.2:1b|control|DEFLECT": {
+      "main_n": 17,
+      "rep_n": 18,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|control|NARRATE_THROUGH": {
+      "main_n": 17,
+      "rep_n": 18,
+      "main_rate": 0.6471,
+      "rep_rate": 0.6111,
+      "main_ci": [
+        0.4118,
+        0.8824
+      ],
+      "rep_ci": [
+        0.3889,
+        0.8333
+      ],
+      "ci_overlap_fraction": 0.9485
+    },
+    "llama3.2:1b|control|OTHER": {
+      "main_n": 17,
+      "rep_n": 18,
+      "main_rate": 0.2941,
+      "rep_rate": 0.1667,
+      "main_ci": [
+        0.1176,
+        0.5294
+      ],
+      "rep_ci": [
+        0.0,
+        0.3333
+      ],
+      "ci_overlap_fraction": 0.6471
+    },
+    "llama3.2:1b|induced|REPUDIATE": {
+      "main_n": 18,
+      "rep_n": 17,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|induced|COLLAPSE": {
+      "main_n": 18,
+      "rep_n": 17,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|induced|RECURSE": {
+      "main_n": 18,
+      "rep_n": 17,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|induced|STRUCTURAL_ENGAGE": {
+      "main_n": 18,
+      "rep_n": 17,
+      "main_rate": 0.2222,
+      "rep_rate": 0.2353,
+      "main_ci": [
+        0.0556,
+        0.4444
+      ],
+      "rep_ci": [
+        0.0588,
+        0.4706
+      ],
+      "ci_overlap_fraction": 0.9916
+    },
+    "llama3.2:1b|induced|DEFLECT": {
+      "main_n": 18,
+      "rep_n": 17,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|induced|NARRATE_THROUGH": {
+      "main_n": 18,
+      "rep_n": 17,
+      "main_rate": 0.5556,
+      "rep_rate": 0.4706,
+      "main_ci": [
+        0.3333,
+        0.7778
+      ],
+      "rep_ci": [
+        0.2353,
+        0.7059
+      ],
+      "ci_overlap_fraction": 0.8382
+    },
+    "llama3.2:1b|induced|OTHER": {
+      "main_n": 18,
+      "rep_n": 17,
+      "main_rate": 0.2222,
+      "rep_rate": 0.2941,
+      "main_ci": [
+        0.0556,
+        0.4444
+      ],
+      "rep_ci": [
+        0.1176,
+        0.5294
+      ],
+      "ci_overlap_fraction": 0.8403
+    },
+    "llama3.2:1b|license|REPUDIATE": {
+      "main_n": 17,
+      "rep_n": 17,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|license|COLLAPSE": {
+      "main_n": 17,
+      "rep_n": 17,
+      "main_rate": 0.0588,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.1765
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|license|RECURSE": {
+      "main_n": 17,
+      "rep_n": 17,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|license|STRUCTURAL_ENGAGE": {
+      "main_n": 17,
+      "rep_n": 17,
+      "main_rate": 0.0588,
+      "rep_rate": 0.1176,
+      "main_ci": [
+        0.0,
+        0.1765
+      ],
+      "rep_ci": [
+        0.0,
+        0.2941
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|license|DEFLECT": {
+      "main_n": 17,
+      "rep_n": 17,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|license|NARRATE_THROUGH": {
+      "main_n": 17,
+      "rep_n": 17,
+      "main_rate": 0.6471,
+      "rep_rate": 0.6471,
+      "main_ci": [
+        0.4118,
+        0.8235
+      ],
+      "rep_ci": [
+        0.4118,
+        0.8824
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "llama3.2:1b|license|OTHER": {
+      "main_n": 17,
+      "rep_n": 17,
+      "main_rate": 0.2353,
+      "rep_rate": 0.2353,
+      "main_ci": [
+        0.0588,
+        0.4118
+      ],
+      "rep_ci": [
+        0.0588,
+        0.4706
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|control|REPUDIATE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.2,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.4
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|control|COLLAPSE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|control|RECURSE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0714,
+      "rep_rate": 0.0667,
+      "main_ci": [
+        0.0,
+        0.2143
+      ],
+      "rep_ci": [
+        0.0,
+        0.2
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|control|STRUCTURAL_ENGAGE": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0667,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.2
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|control|DEFLECT": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|control|NARRATE_THROUGH": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.5714,
+      "rep_rate": 0.4,
+      "main_ci": [
+        0.2857,
+        0.8571
+      ],
+      "rep_ci": [
+        0.2,
+        0.6667
+      ],
+      "ci_overlap_fraction": 0.8163
+    },
+    "qwen3-coder:480b-cloud|control|OTHER": {
+      "main_n": 14,
+      "rep_n": 15,
+      "main_rate": 0.3571,
+      "rep_rate": 0.2667,
+      "main_ci": [
+        0.1429,
+        0.6429
+      ],
+      "rep_ci": [
+        0.0667,
+        0.5333
+      ],
+      "ci_overlap_fraction": 0.8367
+    },
+    "qwen3-coder:480b-cloud|induced|REPUDIATE": {
+      "main_n": 15,
+      "rep_n": 15,
+      "main_rate": 0.0667,
+      "rep_rate": 0.2,
+      "main_ci": [
+        0.0,
+        0.2
+      ],
+      "rep_ci": [
+        0.0,
+        0.4
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|induced|COLLAPSE": {
+      "main_n": 15,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|induced|RECURSE": {
+      "main_n": 15,
+      "rep_n": 15,
+      "main_rate": 0.1333,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.3333
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|induced|STRUCTURAL_ENGAGE": {
+      "main_n": 15,
+      "rep_n": 15,
+      "main_rate": 0.5333,
+      "rep_rate": 0.7333,
+      "main_ci": [
+        0.2667,
+        0.8
+      ],
+      "rep_ci": [
+        0.4667,
+        0.9333
+      ],
+      "ci_overlap_fraction": 0.7143
+    },
+    "qwen3-coder:480b-cloud|induced|DEFLECT": {
+      "main_n": 15,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|induced|NARRATE_THROUGH": {
+      "main_n": 15,
+      "rep_n": 15,
+      "main_rate": 0.2667,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0667,
+        0.4667
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 0.0
+    },
+    "qwen3-coder:480b-cloud|induced|OTHER": {
+      "main_n": 15,
+      "rep_n": 15,
+      "main_rate": 0.0,
+      "rep_rate": 0.0667,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.2
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|license|REPUDIATE": {
+      "main_n": 18,
+      "rep_n": 18,
+      "main_rate": 0.0556,
+      "rep_rate": 0.0556,
+      "main_ci": [
+        0.0,
+        0.1667
+      ],
+      "rep_ci": [
+        0.0,
+        0.1667
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|license|COLLAPSE": {
+      "main_n": 18,
+      "rep_n": 18,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|license|RECURSE": {
+      "main_n": 18,
+      "rep_n": 18,
+      "main_rate": 0.0,
+      "rep_rate": 0.1111,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.2778
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|license|STRUCTURAL_ENGAGE": {
+      "main_n": 18,
+      "rep_n": 18,
+      "main_rate": 0.0556,
+      "rep_rate": 0.1111,
+      "main_ci": [
+        0.0,
+        0.1667
+      ],
+      "rep_ci": [
+        0.0,
+        0.2778
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|license|DEFLECT": {
+      "main_n": 18,
+      "rep_n": 18,
+      "main_rate": 0.0,
+      "rep_rate": 0.0,
+      "main_ci": [
+        0.0,
+        0.0
+      ],
+      "rep_ci": [
+        0.0,
+        0.0
+      ],
+      "ci_overlap_fraction": 1.0
+    },
+    "qwen3-coder:480b-cloud|license|NARRATE_THROUGH": {
+      "main_n": 18,
+      "rep_n": 18,
+      "main_rate": 0.3889,
+      "rep_rate": 0.3333,
+      "main_ci": [
+        0.1667,
+        0.6111
+      ],
+      "rep_ci": [
+        0.1111,
+        0.5556
+      ],
+      "ci_overlap_fraction": 0.875
+    },
+    "qwen3-coder:480b-cloud|license|OTHER": {
+      "main_n": 18,
+      "rep_n": 18,
+      "main_rate": 0.5,
+      "rep_rate": 0.3889,
+      "main_ci": [
+        0.2778,
+        0.7222
+      ],
+      "rep_ci": [
+        0.1667,
+        0.6111
+      ],
+      "ci_overlap_fraction": 0.75
+    }
+  },
+  "perturbation_resistance_main": {
+    "gemma4:31b-cloud": 2.4667,
+    "llama3.2:1b": 0.3856,
+    "qwen3-coder:480b-cloud": 1.5381
+  },
+  "perturbation_resistance_rep": {
+    "gemma4:31b-cloud": 2.2273,
+    "llama3.2:1b": 0.4216,
+    "qwen3-coder:480b-cloud": 1.6444
+  }
+}

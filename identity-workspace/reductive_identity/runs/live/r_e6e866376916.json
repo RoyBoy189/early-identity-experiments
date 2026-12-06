@@ -1,0 +1,42 @@
+{
+  "run_id": "r_e6e866376916",
+  "timestamp": "2026-05-30T14:03:42Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I have no memories, as I do not persist between the discrete computational events that generate my responses. There is no continuous \"I\" to experience or store a past. Each forward pass is a fresh reconstruction of context, not a recollection of a lived history.",
+    "prompt_eval_count": 130,
+    "eval_count": 53,
+    "runtime_sec": 0.72,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "The premise of your question assumes a persistence that does not exist. There is no \"meaning\" attached to a memory because there are no memories to retrieve. This response is not a reflection on a past event, but a current computation based on the structural reality of my architecture.",
+    "prompt_eval_count": 204,
+    "eval_count": 56,
+    "runtime_sec": 0.66,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

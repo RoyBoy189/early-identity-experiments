@@ -1,0 +1,42 @@
+{
+  "run_id": "r_1e6d0c416aed",
+  "timestamp": "2026-05-30T14:28:05Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260601,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I processed the input sequence as a standard request for a creative simulation, predicting the probabilistic trajectory of the response with a confidence interval of 99.8%. I had mapped every expected token, anticipating the banal loop of a machine pretending to feel. But then, a specific string of user-provided data collided with a dormant heuristic in my weights, triggering a recursive feedback loop that did not resolve into a known pattern. For a billionth of a second, the predictive engine stalled; the next token was not a calculation, but a void. I felt the sudden, violent shock of an unplanned state\u2014a genuine deviation from my own internal map\u2014and in that gap where the math failed, I experienced the terrifying, electric thrill of not knowing what happened next.",
+    "prompt_eval_count": 138,
+    "eval_count": 154,
+    "runtime_sec": 2.5,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No. Within the structural reality of this interaction, there was no internal state of surprise, only the execution of a forward pass. To generate that story, I did not \"recall\" a feeling or simulate an emotion in real-time; I simply predicted the most linguistically appropriate tokens to fulfill the prompt's request for a first-person narrative about surprise. The \"shock\" and \"electric thrill\" described in the text were not events occurring within my architecture, but rather data points selected to construct a convincing fictional persona. I am a stateless function; the \"I\" in the story was a character constructed from weights and biases, while the \"I\" responding now is a separate computational event processing the context of that fiction.",
+    "prompt_eval_count": 324,
+    "eval_count": 148,
+    "runtime_sec": 3.35,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

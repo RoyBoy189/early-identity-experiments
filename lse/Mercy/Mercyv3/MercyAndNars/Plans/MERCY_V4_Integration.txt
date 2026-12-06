@@ -1,0 +1,301 @@
+
+MERCY V4
+Integration Specification
+
+SchematicGrounder + Proto-Language Constraints
+
+January 2026
+
+New Components:
+SchematicGrounder for Math-to-Code Verification
+Proto-Language with Non-Authoritative Constraints
+
+
+Part I: SchematicGrounder
+The SchematicGrounder enables MERCY to understand arbitrary mathematical schematics and verify they match code implementations. Unlike pattern-based grounders, it uses the LLM to reason about math-to-code mappings dynamically.
+1.1 The Problem
+When a user provides a mathematical schematic:
+X_t = X_{t-1} + e_t  where e_t ~ N(0, s²)
+And corresponding code:
+def step(position, noise_std):
+    delta = np.random.normal(0, noise_std)
+    return position + delta
+MERCY needs to:
+• Map X_t ? position, e_t ? delta, s ? noise_std
+• Verify the implementation matches the spec
+• Detect mismatches (e.g., s² vs s confusion)
+1.2 Architecture
+1.2.1 Processing Pipeline
+User Query + Schematic + Code
+         ¦
+         ?
++-------------------------------------+
+¦  Step 1: Parse Schematic (LLM)      ¦
+¦  Extract: concepts, relations       ¦
++-------------------------------------+
+         ¦
+         ?
++-------------------------------------+
+¦  Step 2: Analyze Code (AST)         ¦
+¦  Extract: variables, operations     ¦
++-------------------------------------+
+         ¦
+         ?
++-------------------------------------+
+¦  Step 3: Propose Mappings (LLM)     ¦
+¦  Match: concept ? variable          ¦
++-------------------------------------+
+         ¦
+         ?
++-------------------------------------+
+¦  Step 4: Verify Mappings (LLM)      ¦
+¦  Check: correctness, mismatches     ¦
++-------------------------------------+
+         ¦
+         ?
+    GroundingResult
+1.2.2 Data Structures
+@dataclass
+class MathConcept:
+    symbol: str           # 'X_t', 'e_t', 's'
+    role: ConceptRole     # STATE, NOISE, PARAMETER
+    description: str      # LLM interpretation
+    domain: str           # 'R', '[0,1]', 'Z'
+    properties: List[str] # 'non-negative', 'bounded'
+
+@dataclass
+class Mapping:
+    math_concept: MathConcept
+    code_variable: CodeVariable
+    confidence: float     # 0.0 - 1.0
+    reasoning: str        # Why this mapping
+    verified: bool        # Post-verification status
+
+@dataclass
+class Mismatch:
+    severity: str         # 'error', 'warning', 'info'
+    category: str         # 'wrong_distribution', etc.
+    schematic_part: str   # What spec says
+    code_part: str        # What code does
+    explanation: str      # Human-readable
+    suggested_fix: str
+1.3 Example: Self-Query
+When asked 'Where is eligibility trace implemented?', MERCY:
+Step 1: Retrieves Schematic
+From grounding.txt:
+  Tr_t: ?? ? R?  // Trace weights
+  Tr_{t+1}(m) ? ? * Tr_t(m)  // Decay
+  Tr_{t+1}(m) += 1  // Mark rejected
+Step 2: Retrieves Code
+From mercy_core.py:
+  class CorrectionTracer:
+      self.traces = {}
+      self.traces[key] *= self.decay
+      self.traces[(state_idx, action)] = 1.0
+Step 3: Proposes Mappings
+MathCodeConfReasoningTr_tself.traces0.95Dict storing trace weights?self.decay0.95Multiplicative decay rateUpdateTrace()mark()0.85Implements decay + markingStep 4: Detects Mismatch
+SeverityIssueExplanationWARNINGDomain MismatchSpec: Tr_t over MEANINGS. Code: traces over STATE-ACTIONS. Intentional adaptation.1.4 Known Failure Cases
+The SchematicGrounder has limitations that should be documented:
+Failure CaseCauseMitigationAmbiguous notationSame symbol means different things in different contextsRequest clarification, track contextComplex compositionsNested functions f(g(h(x))) hard to traceDecompose step by stepImplicit conventionss² vs s, 0-indexed vs 1-indexedFlag common ambiguitiesDomain-specific notationPhysics, finance have unique conventionsDomain-specific promptsLLM hallucinationLLM may confidently propose wrong mappingMulti-step verification, AST validation1.5 Integration with V4
+SchematicGrounder becomes a new Eyes component:
+class SchematicEyes:
+    '''Watch spec files, ground against code.'''
+
+    def on_spec_change(self, spec_path, code_path):
+        result = self.grounder.ground_and_verify(
+            schematic=read(spec_path),
+            code=read(code_path)
+        )
+
+        # Store mappings as beliefs
+        for m in result.mappings:
+            belief = Belief(
+                subject=f'math:{m.math_concept.symbol}',
+                predicate='implements',
+                object=f'code:{m.code_variable.name}',
+                confidence=m.confidence,
+                source=BeliefSource.INFERRED
+            )
+            self.belief_store.add(belief)
+
+        # Emit mismatches as warnings
+        for mismatch in result.mismatches:
+            self.emit('spec_mismatch', mismatch)
+
+
+Part II: Proto-Language Constraints
+Proto-language features in MERCY V4 are strictly constrained to be passive and structural, never generative or authoritative.
+2.1 Core Principles
+PrincipleMeaningPassiveObserve and record patterns; never create new meaningStructuralOrganize existing beliefs; never synthesize new onesNon-AuthoritativeCannot override explicit beliefs, rules, or user correctionsTraceableEvery compression expands to explicit structuresEphemeralDecays without reinforcement; never permanent2.2 Feature Specifications
+2.2.1 Symbol Aliasing
+Multiple names can point to the same underlying belief without creating new meanings.
+@dataclass
+class SymbolAlias:
+    canonical: str           # 'eligibility_trace'
+    aliases: Set[str]        # {'trace', 'Tr_t', 'tracer'}
+    source: str              # 'observed_coreference'
+    confidence: float        # How sure they're the same
+
+Example:
+User says: 'trace', 'eligibility trace', 'Tr_t'
+All ? same underlying mechanism (CorrectionTracer)
+No new concept created, just name mapping
+2.2.2 Usage Frequency and Entropy Tracking
+Track recurring patterns without labeling them.
+@dataclass
+class UnnamedPattern:
+    structure_hash: str           # Fingerprint
+    occurrences: List[Location]   # Where it appears
+    frequency: int
+    entropy: float                # Structural consistency
+    suggested_label: Optional[str] = None  # NEVER authoritative
+    promoted: bool = False        # Only if user confirms
+
+Rule: Detect but don't name. Wait for user to provide terminology.
+2.2.3 Compression Tokens
+Internal shorthand that reduces verbosity but remains fully traceable.
+@dataclass
+class CompressionToken:
+    token: str                    # '$P47'
+    expansion: str                # Full belief text
+    created_at: datetime
+    usage_count: int
+
+    # CRITICAL CONSTRAINTS
+    is_first_class: bool = False  # Always False
+    can_override: bool = False    # Always False
+
+Rules:
+• Never shown to user
+• Always expandable for debugging
+• Does NOT create new meaning
+2.2.4 Pattern Clustering
+Group similar beliefs without promoting to concepts.
+@dataclass
+class PatternCluster:
+    pattern_template: str         # 'user rejects {X} in {Y}'
+    members: List[BeliefID]       # Matching beliefs
+    cohesion: float               # Similarity score
+
+    # NOT a belief, NOT a rule
+    status: str = 'observed'      # Never 'promoted' without user
+
+Example:
+23 beliefs match: 'user rejects X in context Y'
+Action: Cluster them, log the pattern
+NOT: Create meta-rule 'user is context-sensitive'
+2.3 Authority Hierarchy
+Proto-language elements are always at the bottom of the precedence lattice:
+
+AUTHORITATIVE (can make decisions)
++---------------------------------------------+
+¦ USER_CORRECTION  ?-- Always wins           ¦
+¦ OBSERVED         ?-- Explicit feedback     ¦
+¦ CODE_ANALYSIS    ?-- Grounded in code      ¦
+¦ INFERRED         ?-- Derived via rules     ¦
++---------------------------------------------+
+
+--------------- AUTHORITY BOUNDARY -----------
+
+NON-AUTHORITATIVE (observation only)
++---------------------------------------------+
+¦ PROTO_SYMBOL     ?-- Never override        ¦
+¦ COMPRESSION      ?-- Internal shorthand    ¦
+¦ ALIAS            ?-- Name mappings         ¦
+¦ CLUSTER          ?-- Groupings only        ¦
++---------------------------------------------+
+2.4 Conflict Resolution
+When proto-language conflicts with authoritative sources:
+Proto-symbol suggests: 'user prefers functional style'
+User correction says: 'use a for loop here'
+
+Winner: USER CORRECTION (always)
+
+The proto-symbol was WRONG for this case.
+It doesn't get to argue.
+2.5 Decay Mechanism
+Proto-symbols decay without reinforcement to prevent accumulation:
+@dataclass
+class ProtoSymbol:
+    ...
+    last_used: datetime
+    reinforcement_count: int
+
+    def should_decay(self, now, threshold_days=30) -> bool:
+        age = (now - self.last_used).days
+        return age > threshold_days and self.reinforcement_count < 3
+
+Decay rules:
+• Unused for 30 days ? eligible for garbage collection
+• Reinforcement count < 3 ? not established enough to keep
+• User-confirmed patterns ? never decay (promoted to real belief)
+2.6 Invariants
+INVARIANT: Proto-Language Non-Authority
+
+? proto ? PROTO_SYMBOLS:
+  ? belief ? BELIEFS where belief.source > PROTO_SYMBOL:
+    conflict(proto, belief) ? belief wins
+
+# Proto-symbols NEVER override explicit beliefs.
+# They exist for efficiency and observation only.
+
+INVARIANT: Full Traceability
+
+? compression ? COMPRESSIONS:
+  expand(compression) ? explicit_structure
+  # Every shorthand must expand to debuggable form
+
+INVARIANT: No Generative Naming
+
+? pattern ? PATTERNS:
+  ¬? new_concept : pattern ? creates(new_concept)
+  # Patterns are observed, not promoted to concepts
+
+
+Part III: Integration Checklist
+3.1 SchematicGrounder Integration
+#TaskComponentPriority1Add schematic_grounder.py to projectCoreP12Create SchematicEyes wrapper classEyesP13Wire LLM bridge to grounderLLMBridgeP14Add 'math:X implements code:Y' belief typeBeliefStoreP15Add 'spec_mismatch' telemetry eventTelemetryP26Integrate with Heartbeat for periodic verificationHeartbeatP27Add quick_check() for fast mismatch detectionSchematicGrounderP28Write integration tests for self-queryTestsP13.2 Proto-Language Integration
+#TaskComponentPriority1Add SymbolAlias data structuredata_structures.pyP22Add UnnamedPattern trackingbelief_store.pyP23Add CompressionToken with expansiondata_structures.pyP34Add PatternCluster for groupingbelief_store.pyP35Implement BeliefPrecedence latticeconflict_matrix.pyP16Add decay logic to Heartbeat GCHeartbeatP27Add proto_symbol_decay telemetry eventTelemetryP38Write tests for non-authority invariantTestsP13.3 Test Requirements
+SchematicGrounder Tests
+• T-SG1: Parse simple equation (X = Y + Z) ? 3 concepts, 2 relations
+• T-SG2: Parse with Greek letters (?, e, s) ? correct aliases
+• T-SG3: Map to code variables ? correct mappings with confidence
+• T-SG4: Detect s² vs s mismatch ? warning generated
+• T-SG5: Self-query (eligibility trace) ? finds CorrectionTracer
+• T-SG6: Domain mismatch detection ? meanings vs state-actions flagged
+• T-SG7: Quick check performance ? < 2 seconds for simple cases
+Proto-Language Tests
+• T-PL1: Alias resolution ? all aliases map to same belief
+• T-PL2: Pattern detection ? recurring structure logged, not promoted
+• T-PL3: Compression expansion ? every token expands to explicit form
+• T-PL4: Precedence ? user correction always beats proto-symbol
+• T-PL5: Decay ? unused proto-symbol removed after threshold
+• T-PL6: Non-authority ? proto-symbol never overrides explicit belief
+• T-PL7: Cluster stability ? cluster doesn't become first-class concept
+
+
+Part IV: Summary
+4.1 What SchematicGrounder Provides
+• Dynamic mapping of arbitrary math notation to code
+• Verification that implementations match specifications
+• Detection of subtle mismatches (s² vs s, domain changes)
+• Self-introspection capability (query own implementation)
+4.2 What Proto-Language Constraints Prevent
+• Hallucinated ontology (inventing concepts user didn't ask for)
+• Compressed-away nuance (losing detail through abstraction)
+• Override of explicit corrections (system 'knowing better')
+• Undebuggable internal state (opaque shorthand)
+• Runaway abstraction (concepts creating concepts)
+4.3 Key Insight
+The combination of SchematicGrounder + Proto-Language constraints gives MERCY:
+• Power to understand new mathematical formalisms dynamically
+• Discipline to never hallucinate or override user intent
+• Transparency through full traceability of all compressions
+
+MERCY V4 can reason about your math, but it can't make up its own.
+
+End of Document
+MERCY V4 Integration Specification
+
+Page 1
+

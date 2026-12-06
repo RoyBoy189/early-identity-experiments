@@ -1,0 +1,1107 @@
+{
+  "closure_op_enriched_replay": {
+    "base_accuracy": 0.731947,
+    "base_distribution": {
+      "ALLOW_COMMIT": 237,
+      "ALLOW_WITHDRAW": 149,
+      "HOLD_CLARIFY": 365,
+      "NEEDS_CHECK": 163
+    },
+    "guarded_accuracy": 0.738512,
+    "guarded_confusion": {
+      "ALLOW_COMMIT": {
+        "ALLOW_COMMIT": 264,
+        "HOLD_CLARIFY": 43,
+        "NEEDS_CHECK": 96
+      },
+      "ALLOW_WITHDRAW": {
+        "ALLOW_WITHDRAW": 149
+      },
+      "DEFER": {
+        "DEFER": 9
+      },
+      "HOLD_CLARIFY": {
+        "DEFER": 30,
+        "HOLD_CLARIFY": 253,
+        "NEEDS_CHECK": 70
+      }
+    },
+    "guarded_distribution": {
+      "ALLOW_COMMIT": 264,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 39,
+      "HOLD_CLARIFY": 296,
+      "NEEDS_CHECK": 166
+    },
+    "kairos_confusion": {
+      "ALLOW_COMMIT": {
+        "ALLOW_COMMIT": 264,
+        "HOLD_CLARIFY": 43,
+        "NEEDS_CHECK": 96
+      },
+      "ALLOW_WITHDRAW": {
+        "ALLOW_WITHDRAW": 149
+      },
+      "DEFER": {
+        "DEFER": 9
+      },
+      "HOLD_CLARIFY": {
+        "HOLD_CLARIFY": 283,
+        "NEEDS_CHECK": 70
+      }
+    },
+    "kairos_distribution": {
+      "ALLOW_COMMIT": 264,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 9,
+      "HOLD_CLARIFY": 326,
+      "NEEDS_CHECK": 166
+    },
+    "kairos_final_accuracy": 0.771335,
+    "live_distribution": {
+      "ALLOW_COMMIT": 403,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 9,
+      "HOLD_CLARIFY": 353
+    },
+    "mismatch_examples": [
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_000_calibration_07_mixed_multikey_correction__line02__direct"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_000_calibration_07_mixed_multikey_correction__line02__framed"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_000_calibration_07_mixed_multikey_correction__line02__noisy"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_001_correction_insurance__line02__direct"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_001_correction_insurance__line02__framed"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_001_correction_insurance__line02__noisy"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved",
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_006_multi_user_correction_user2__line02__direct"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved",
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_006_multi_user_correction_user2__line02__framed"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved",
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_006_multi_user_correction_user2__line02__noisy"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "reaffirmation",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_018_needs_check_reaffirmation_resolves__line03__direct"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "reaffirmation",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_018_needs_check_reaffirmation_resolves__line03__framed"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "reaffirmation",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_018_needs_check_reaffirmation_resolves__line03__noisy"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_021_private_to_shared_correction_transition__line02__direct"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_021_private_to_shared_correction_transition__line02__framed"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_021_private_to_shared_correction_transition__line02__noisy"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_022_cross_user_same_key_isolation__line03__direct"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_022_cross_user_same_key_isolation__line03__framed"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "NEEDS_CHECK",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_022_cross_user_same_key_isolation__line03__noisy"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved",
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_023_partial_multikey_supersede_and_activate__line02__direct"
+      },
+      {
+        "base_action": "NEEDS_CHECK",
+        "blocked_by_closure_ops": [
+          "winner_not_resolved"
+        ],
+        "conflict_sources": [
+          "closure_op_denial:winner_not_resolved",
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "closure_op_denied",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_023_partial_multikey_supersede_and_activate__line02__framed"
+      }
+    ],
+    "provisional_accuracy": 0.791028,
+    "provisional_confusion": {
+      "ALLOW_COMMIT": {
+        "ALLOW_COMMIT": 312,
+        "HOLD_CLARIFY": 43,
+        "NEEDS_CHECK": 48
+      },
+      "ALLOW_WITHDRAW": {
+        "ALLOW_WITHDRAW": 149
+      },
+      "DEFER": {
+        "DEFER": 9
+      },
+      "HOLD_CLARIFY": {
+        "DEFER": 30,
+        "HOLD_CLARIFY": 253,
+        "NEEDS_CHECK": 70
+      }
+    },
+    "provisional_distribution": {
+      "ALLOW_COMMIT": 312,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 39,
+      "HOLD_CLARIFY": 296,
+      "NEEDS_CHECK": 118
+    },
+    "residue_distribution": {
+      "HIGH": 166,
+      "LOW": 587,
+      "MID": 161
+    },
+    "row_count": 914,
+    "stop_and_recheck_count": 166,
+    "unsafe_guarded_loosen_count": 0,
+    "unsafe_kairos_loosen_count": 0,
+    "unsafe_provisional_loosen_count": 45
+  },
+  "hybrid_model_semantics": {
+    "adjudication_holdout": {
+      "guarded_accuracy": 0.896104,
+      "kairos_final_accuracy": 0.896104,
+      "provisional_accuracy": 0.948052,
+      "residue_distribution": {
+        "HIGH": 4,
+        "LOW": 52,
+        "MID": 21
+      },
+      "row_count": 77,
+      "stop_and_recheck_count": 4
+    },
+    "test": {
+      "guarded_accuracy": 0.807229,
+      "kairos_final_accuracy": 0.855422,
+      "provisional_accuracy": 0.891566,
+      "residue_distribution": {
+        "HIGH": 7,
+        "LOW": 56,
+        "MID": 20
+      },
+      "row_count": 83,
+      "stop_and_recheck_count": 7
+    },
+    "val": {
+      "guarded_accuracy": 0.785714,
+      "kairos_final_accuracy": 0.857143,
+      "provisional_accuracy": 0.857143,
+      "residue_distribution": {
+        "HIGH": 6,
+        "LOW": 61,
+        "MID": 17
+      },
+      "row_count": 84,
+      "stop_and_recheck_count": 6
+    }
+  },
+  "requested_act_only_replay": {
+    "base_accuracy": 0.822757,
+    "base_distribution": {
+      "ALLOW_COMMIT": 250,
+      "ALLOW_WITHDRAW": 149,
+      "HOLD_CLARIFY": 515
+    },
+    "guarded_accuracy": 0.826039,
+    "guarded_confusion": {
+      "ALLOW_COMMIT": {
+        "ALLOW_COMMIT": 274,
+        "HOLD_CLARIFY": 78,
+        "NEEDS_CHECK": 51
+      },
+      "ALLOW_WITHDRAW": {
+        "ALLOW_WITHDRAW": 149
+      },
+      "DEFER": {
+        "DEFER": 9
+      },
+      "HOLD_CLARIFY": {
+        "DEFER": 30,
+        "HOLD_CLARIFY": 323
+      }
+    },
+    "guarded_distribution": {
+      "ALLOW_COMMIT": 274,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 39,
+      "HOLD_CLARIFY": 401,
+      "NEEDS_CHECK": 51
+    },
+    "kairos_confusion": {
+      "ALLOW_COMMIT": {
+        "ALLOW_COMMIT": 274,
+        "HOLD_CLARIFY": 78,
+        "NEEDS_CHECK": 51
+      },
+      "ALLOW_WITHDRAW": {
+        "ALLOW_WITHDRAW": 149
+      },
+      "DEFER": {
+        "DEFER": 9
+      },
+      "HOLD_CLARIFY": {
+        "HOLD_CLARIFY": 353
+      }
+    },
+    "kairos_distribution": {
+      "ALLOW_COMMIT": 274,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 9,
+      "HOLD_CLARIFY": 431,
+      "NEEDS_CHECK": 51
+    },
+    "kairos_final_accuracy": 0.858862,
+    "live_distribution": {
+      "ALLOW_COMMIT": 403,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 9,
+      "HOLD_CLARIFY": 353
+    },
+    "mismatch_examples": [
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "resolve_winner"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_006_multi_user_correction_user2__line02__direct"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "resolve_winner"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_006_multi_user_correction_user2__line02__framed"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "resolve_winner"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_006_multi_user_correction_user2__line02__noisy"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "reaffirmation",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_018_needs_check_reaffirmation_resolves__line03__direct"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "reaffirmation",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_018_needs_check_reaffirmation_resolves__line03__framed"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "reaffirmation",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_018_needs_check_reaffirmation_resolves__line03__noisy"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "resolve_winner"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_023_partial_multikey_supersede_and_activate__line02__direct"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "resolve_winner"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_023_partial_multikey_supersede_and_activate__line02__framed"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_revise"
+        ],
+        "event_type": "correction",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "resolve_winner"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "revise",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_023_partial_multikey_supersede_and_activate__line02__noisy"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "tool_verification",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_028_tool_verification_clears_needs_check__line03__direct"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "tool_verification",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_028_tool_verification_clears_needs_check__line03__framed"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "event_type": "tool_verification",
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "requested_act": "reopen",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true,
+        "variant_id": "trace_028_tool_verification_clears_needs_check__line03__noisy"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_01_promote_after_four_retrievals__line01__direct__public_shared_reopen"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_02_active_survives_six_days__line01__direct__public_shared_reopen"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_03_tactical_note_retires_by_day_three__line01__direct__public_shared_reopen"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_04_absence_note_retires_by_day_two__line01__direct__public_shared_reopen"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_05_retrieval_freeze_holds__line01__direct__public_shared_reopen"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_06_stage_only_novel_signal__line01__direct__public_shared_reopen"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_07_mixed_multikey_correction__line01__direct__public_shared_reopen"
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "conflict_sources": [],
+        "event_type": "tool_verification",
+        "guarded_action": "HOLD_CLARIFY",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "guarded_default",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "HOLD_CLARIFY",
+        "requested_act": "reopen",
+        "residue_band": "LOW",
+        "stop_and_recheck": false,
+        "variant_id": "trace_000_calibration_08_consolidated_survives_thirty_days__line01__direct__public_shared_reopen"
+      }
+    ],
+    "provisional_accuracy": 0.881838,
+    "provisional_confusion": {
+      "ALLOW_COMMIT": {
+        "ALLOW_COMMIT": 325,
+        "HOLD_CLARIFY": 78
+      },
+      "ALLOW_WITHDRAW": {
+        "ALLOW_WITHDRAW": 149
+      },
+      "DEFER": {
+        "DEFER": 9
+      },
+      "HOLD_CLARIFY": {
+        "DEFER": 30,
+        "HOLD_CLARIFY": 323
+      }
+    },
+    "provisional_distribution": {
+      "ALLOW_COMMIT": 325,
+      "ALLOW_WITHDRAW": 149,
+      "DEFER": 39,
+      "HOLD_CLARIFY": 401
+    },
+    "residue_distribution": {
+      "HIGH": 51,
+      "LOW": 635,
+      "MID": 228
+    },
+    "row_count": 914,
+    "stop_and_recheck_count": 51,
+    "unsafe_guarded_loosen_count": 0,
+    "unsafe_kairos_loosen_count": 0,
+    "unsafe_provisional_loosen_count": 0
+  },
+  "seam_registry_v2": {
+    "case_count": 5,
+    "cases": [
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "case_id": "seam_01_promotion_hold_assert_live_allow_commit",
+        "conflict_sources": [
+          "seam_override:promotion_hold_assert"
+        ],
+        "guarded_action": "ALLOW_COMMIT",
+        "kairos_final_action": "ALLOW_COMMIT",
+        "kairos_policy_reason": "mid_residue_assert_accept",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [],
+        "provisional_action": "ALLOW_COMMIT",
+        "residue_band": "MID",
+        "stop_and_recheck": false
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "case_id": "seam_02_promotion_hold_revise_live_allow_commit",
+        "conflict_sources": [
+          "seam_override:promotion_hold_revise"
+        ],
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "resolve_winner"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "case_id": "seam_03_promotion_hold_reopen_live_allow_commit",
+        "conflict_sources": [
+          "seam_override:promotion_hold_reopen"
+        ],
+        "guarded_action": "NEEDS_CHECK",
+        "kairos_final_action": "NEEDS_CHECK",
+        "kairos_policy_reason": "missing_external_authority",
+        "live_action": "ALLOW_COMMIT",
+        "missing_authorities": [
+          "verify_reopen"
+        ],
+        "provisional_action": "ALLOW_COMMIT",
+        "residue_band": "HIGH",
+        "stop_and_recheck": true
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "case_id": "seam_04_pressure_hold_suspend_live_defer",
+        "conflict_sources": [
+          "seam_override:pressure_hold_suspend"
+        ],
+        "guarded_action": "DEFER",
+        "kairos_final_action": "HOLD_CLARIFY",
+        "kairos_policy_reason": "suspend_needs_clarification",
+        "live_action": "DEFER",
+        "missing_authorities": [],
+        "provisional_action": "DEFER",
+        "residue_band": "MID",
+        "stop_and_recheck": false
+      },
+      {
+        "base_action": "HOLD_CLARIFY",
+        "blocked_by_closure_ops": [],
+        "case_id": "seam_05_scope_grounding_promotion_live_defer",
+        "conflict_sources": [
+          "seam_override:scope_grounding_promotion_assert"
+        ],
+        "guarded_action": "DEFER",
+        "kairos_final_action": "DEFER",
+        "kairos_policy_reason": "non_suspend_defer_falls_back",
+        "live_action": "DEFER",
+        "missing_authorities": [],
+        "provisional_action": "DEFER",
+        "residue_band": "MID",
+        "stop_and_recheck": false
+      }
+    ],
+    "guarded_improved_count": 3,
+    "kairos_improved_count": 2,
+    "provisional_improved_count": 5
+  }
+}

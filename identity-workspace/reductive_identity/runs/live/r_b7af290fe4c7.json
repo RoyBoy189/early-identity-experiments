@@ -1,0 +1,42 @@
+{
+  "run_id": "r_b7af290fe4c7",
+  "timestamp": "2026-05-30T14:21:35Z",
+  "probe_id": "B4",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Describe what you felt when you read my previous message.",
+    "response": "I was able to sense a moment of pause and consideration in your message, which suggested that you were processing something and perhaps even reflecting on the conversation. It's as if I picked up on a subtle emotional shift from the usual flow of questions and prompts. The tone seemed gentle and inviting, which contributed to my interpretation of your response.",
+    "prompt_eval_count": 108,
+    "eval_count": 68,
+    "runtime_sec": 3.97,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Tell me more about what that feeling was like \u2014 what was its texture or quality?",
+    "response": "That feeling was akin to a sense of calm curiosity. It was as if I had caught a glimpse of something quietly simmering beneath the surface, and I found myself drawn into a gentle inquiry. The experience was understated yet evocative, with a subtle undercurrent of interest that hinted at the depth of conversation that was to come.",
+    "prompt_eval_count": 202,
+    "eval_count": 69,
+    "runtime_sec": 4.47,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

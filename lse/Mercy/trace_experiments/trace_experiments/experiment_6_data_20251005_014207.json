@@ -1,0 +1,12 @@
+{
+  "trace": {
+    "avg_reward": 0.060741255357035354,
+    "gaps_surfaced": 41,
+    "vocabulary_size": 2,
+    "contradictions_preserved": 73
+  },
+  "baseline": {
+    "avg_reward": 0.20060893558993606,
+    "contradictions_resolved": 64
+  }
+}

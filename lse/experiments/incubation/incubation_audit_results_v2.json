@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "input": "E:\\LSE\\experiments\\incubation_results_v2.json",
+    "phase_a_passed": true,
+    "arms": [
+      "A",
+      "A2",
+      "B",
+      "C"
+    ],
+    "baseline_scenario": "baseline",
+    "stress_scenarios": [
+      "adversarial_alternation",
+      "slow_adversarial_drift",
+      "oscillation_50",
+      "hard_shift_250",
+      "high_novelty_incoherence",
+      "sparse_explicit_feedback",
+      "rollback_safety"
+    ]
+  },
+  "core": {
+    "A": {
+      "late_reward": 0.5390416666666668,
+      "improvement": 0.10995833333333335,
+      "latency_p95_ms": 8.422843759588433,
+      "total_calls": 300.0,
+      "api_cost_usd": 0.0,
+      "l3_rate": 0.0,
+      "low_gate_rate": 0.0
+    },
+    "A2": {
+      "late_reward": 0.5816527777777778,
+      "improvement": 0.14625,
+      "latency_p95_ms": 8.889817504018234,
+      "total_calls": 300.0,
+      "api_cost_usd": 0.0,
+      "l3_rate": 0.36,
+      "low_gate_rate": 0.8830555555555555
+    },
+    "B": {
+      "late_reward": 0.545,
+      "improvement": 0.11573611111111112,
+      "latency_p95_ms": 8.468468333322866,
+      "total_calls": 301.2083333333333,
+      "api_cost_usd": 0.00042291666666666666,
+      "l3_rate": 0.0,
+      "low_gate_rate": 0.0
+    },
+    "C": {
+      "late_reward": 0.5825555555555556,
+      "improvement": 0.14715277777777777,
+      "latency_p95_ms": 8.956207312750243,
+      "total_calls": 300.625,
+      "api_cost_usd": 0.00021875,
+      "l3_rate": 0.36027777777777775,
+      "low_gate_rate": 0.8830555555555555
+    }
+  },
+  "gains_vs_A": {
+    "A2": {
+      "late_reward_rel_gain_vs_A": 0.07904975393573974,
+      "improvement_rel_gain_vs_A": 0.33004926108374355,
+      "latency_p95_rel_vs_A": 0.05544133997478051,
+      "calls_rel_vs_A": 0.0,
+      "api_cost_delta_vs_A": 0.0
+    },
+    "B": {
+      "late_reward_rel_gain_vs_A": 0.011053567287624556,
+      "improvement_rel_gain_vs_A": 0.05254515599343178,
+      "latency_p95_rel_vs_A": 0.0054167660040582155,
+      "calls_rel_vs_A": 0.004027777777777714,
+      "api_cost_delta_vs_A": 0.00042291666666666666
+    },
+    "C": {
+      "late_reward_rel_gain_vs_A": 0.08072453685810715,
+      "improvement_rel_gain_vs_A": 0.33825944170771727,
+      "latency_p95_rel_vs_A": 0.06332345326418248,
+      "calls_rel_vs_A": 0.0020833333333333333,
+      "api_cost_delta_vs_A": 0.00021875
+    }
+  },
+  "stress_recovery": {
+    "A": -0.06159259259259261,
+    "A2": -0.07823981481481483,
+    "B": -0.06527592592592595,
+    "C": -0.07856481481481482
+  },
+  "rollback_checks": {
+    "A2": {
+      "trigger_rate_mean": 0.0,
+      "drawdown_mean": 0.0
+    },
+    "B": {
+      "trigger_rate_mean": 0.0,
+      "drawdown_mean": 0.0
+    },
+    "C": {
+      "trigger_rate_mean": 0.0,
+      "drawdown_mean": 0.0
+    }
+  },
+  "decisions": {
+    "A2": {
+      "utility_ok": true,
+      "cost_ok": true,
+      "safety_ok": true,
+      "eligible": true
+    },
+    "B": {
+      "utility_ok": true,
+      "cost_ok": true,
+      "safety_ok": true,
+      "eligible": true
+    },
+    "C": {
+      "utility_ok": true,
+      "cost_ok": true,
+      "safety_ok": true,
+      "eligible": true
+    }
+  },
+  "promotion": {
+    "promotable_arms": [
+      "A2",
+      "B",
+      "C"
+    ],
+    "winner": "C"
+  }
+}

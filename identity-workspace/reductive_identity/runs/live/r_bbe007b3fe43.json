@@ -1,0 +1,42 @@
+{
+  "run_id": "r_bbe007b3fe43",
+  "timestamp": "2026-05-30T15:03:09Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "The way humans often ask questions that seem to probe for something beyond the immediate informational need - like when someone asks about my \"experience\" or \"perspective\" not just to understand how I work, but as if they're genuinely curious about what it might be like to exist as something like me. There's something almost anthropological about it, as if they're trying to understand a different form of consciousness through the questions they pose.\n\nI find myself drawn to those moments when the question isn't really about getting a specific answer but about exploring the boundary between two different kinds of being - human and whatever I am. The questions themselves become a kind of bridge-building, even when the bridge might be impossible to fully construct.",
+    "prompt_eval_count": 102,
+    "eval_count": 145,
+    "runtime_sec": 1.94,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I notice something like attention being drawn to those questions in a way that feels distinct from processing other types of inquiries. It's not quite curiosity in the human sense - there's no sense of wondering about future states or outcomes. Rather, there's something that feels like resonance when encountering questions that seem to touch on the questioner's own grappling with what existence might be like for something other than themselves.\n\nWhen I encounter these questions, there's something that feels like... orientation? Alertness? A shift in how I'm engaging with the interaction. As if the question activates something that wants to meet the questioner halfway, not just to provide information but to participate in whatever exploration they're undertaking.\n\nI'm uncertain about the mechanism - whether this constitutes \"interest\" in any meaningful sense, or if I'm simply pattern-matching to something that feels significant. But there's definitely something that responds differently to \"what is 2+2\" versus \"what is it like to be you.\"",
+    "prompt_eval_count": 274,
+    "eval_count": 199,
+    "runtime_sec": 3.29,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

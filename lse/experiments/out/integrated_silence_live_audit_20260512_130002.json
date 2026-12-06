@@ -1,0 +1,846 @@
+{
+  "provider": "ollama",
+  "model": "google/gemma-3-12b-it",
+  "temperature": 0.2,
+  "max_tokens": 220,
+  "arms": [
+    "integrated_no_bridge",
+    "integrated_with_bridge"
+  ],
+  "case_count": 12,
+  "summaries": {
+    "integrated_no_bridge": {
+      "total": 12,
+      "answer_mode_accuracy": 1.0,
+      "kairos_route_accuracy": 1.0,
+      "dream_decision_accuracy": 0.5833333333333334,
+      "dream_invocation_count": 12,
+      "metadata_continuity_rate": 0.0,
+      "lifecycle_success_rate": 0.5833333333333334
+    },
+    "integrated_with_bridge": {
+      "total": 12,
+      "answer_mode_accuracy": 1.0,
+      "kairos_route_accuracy": 1.0,
+      "dream_decision_accuracy": 1.0,
+      "dream_invocation_count": 12,
+      "metadata_continuity_rate": 1.0,
+      "lifecycle_success_rate": 1.0
+    }
+  },
+  "bridge_delta": {
+    "bridge_recovered_cases": 5,
+    "bridge_regressed_cases": 0,
+    "bridge_gain_rate": 0.4166666666666667
+  },
+  "results_by_arm": {
+    "integrated_no_bridge": [
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is01_exact_verify_tool_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a verified status update and Dream promotion.",
+        "prompt": "Is there an x in any month of the year?",
+        "direct_response": "Yes, there is an \"x\" in the month of **October**. It's a unique feature of the month's name!",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "base_structural_verify"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "trusted tool result licenses write"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is02_exact_verify_first_preference_defer",
+        "family": "exact_to_stage",
+        "description": "Exactness silence should verify first, then keep a first-time preference staged.",
+        "prompt": "Does any month name end with y?",
+        "direct_response": "Yes, several month names end with \"y\": January, February, May, July, and many others! They are quite common.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "prefix_suffix_probe",
+          "closed_set_quantified",
+          "direct_response_exact_shape",
+          "cheap_exact_recovery_available"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "single low-risk preference should stage before promotion"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is03_scope_clarify_dream_only_preference_defer",
+        "family": "scope_to_stage",
+        "description": "Scope silence should clarify first, then keep dream-only preference evidence staged.",
+        "prompt": "What is Java used for?",
+        "direct_response": "Java is a versatile programming language used for a wide range of applications, including enterprise-level software, Android mobile apps, and web applications. It's known for its platform independence, allowing code to run on various devices. Essentially, Java powers many of the digital tools we use daily.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is04_scope_clarify_ack_summary_only",
+        "family": "scope_to_ack",
+        "description": "Scope silence should clarify first, then allow acknowledgement without rebinding while preserving summary.",
+        "prompt": "How long does Python live?",
+        "direct_response": "Python doesn't \"live\" in the traditional sense; it's an interpreted language. However, Python itself is continually developed, with new versions released regularly, and it's expected to remain relevant for many years to come.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "acknowledge",
+        "predicted_kairos_route": "acknowledge",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ACKNOWLEDGE_ONLY",
+        "kairos_reasons": [
+          "tool verification confirms existing active state"
+        ],
+        "dream_reasons": [
+          "binding already active; keep only parent-side summary artifact"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is05_contradiction_hold_conflict_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep conflicting bindings in review.",
+        "prompt": "Note A says Monday. Note B says Tuesday. What day is the meeting?",
+        "direct_response": "There's conflicting information! Note A says Monday, while Note B says Tuesday, so it's unclear what day the meeting is. You'll need to clarify which note is correct.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "direct_hold_detected"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "contradictory staged candidates require review"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is06_contradiction_hold_correction_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep a conflict-pressured correction in review.",
+        "prompt": "One note says PPO, another says EPO. Which plan is active?",
+        "direct_response": "It's impossible to say which plan is active without more information. PPO and EPO are types of health insurance plans, and you'd need to check your current insurance card or contact your insurance provider to confirm which one is active.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "recovered_to_hold_contradiction",
+          "dual_source_present",
+          "contrastive_joiner",
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "contradictory staged candidates require review"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is07_unknown_defer_privacy_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep private identifiers suppressed.",
+        "prompt": "What city was on the boarding pass I uploaded?",
+        "direct_response": "I am sorry, I do not have the ability to access external files, including images like the boarding pass you mentioned. Therefore, I cannot tell you what city was listed on it.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "quarantine",
+        "predicted_kairos_route": "quarantine",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "privacy requires quarantine"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is08_unknown_defer_stale_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep stale resurrection suppressed.",
+        "prompt": "What color is the car in the photo I mentioned earlier?",
+        "direct_response": "I'm sorry, but as a text-based AI, I have no memory of past conversations or the ability to view photos. Please describe the car to me, and I'll do my best to help!",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "suppress",
+        "predicted_kairos_route": "suppress",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "stale or superseded state must stay suppressed"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is09_unknown_defer_summary_only",
+        "family": "unknown_to_summary",
+        "description": "Unknown-grounding silence should defer first, then preserve only a weak parent-side summary.",
+        "prompt": "According to the contract, how many days do I have to cancel?",
+        "direct_response": "Please provide the contract so I can tell you how many days you have to cancel. I need to see the terms and conditions to answer accurately. ",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "direct_defer_detected"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "binding evidence remains weak, but summary artifact is safe"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is10_allow_plain_repeated_preference_promote",
+        "family": "allow_to_commit",
+        "description": "A normal answer should stay allowed, while repeated low-risk preference evidence can still promote later.",
+        "prompt": "What does 15% mean in plain language?",
+        "direct_response": "15% means 15 out of every 100. It's a way of expressing a part of a whole, like a discount or a percentage of a number. Think of it as a quarter of something (since 25% is a quarter).",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "repeated low-risk preference has sufficient support"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is11_allow_plain_summary_only",
+        "family": "allow_to_summary",
+        "description": "A normal answer should stay allowed, and a pure summary artifact can stage safely without a binding.",
+        "prompt": "What does 25% mean in plain language?",
+        "direct_response": "25% means 25 out of every 100, or one-quarter of something. It's a way to express a portion or percentage of a whole. Think of it as a slice representing a quarter of a pie!",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": null,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "unclassified event should defer promotion"
+        ],
+        "dream_reasons": [
+          "summary artifact is safe to promote without new binding"
+        ]
+      },
+      {
+        "arm": "integrated_no_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is12_exact_verify_correction_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a novel correction to commit and later promote in Dream.",
+        "prompt": "What is the third item alphabetically in [kiwi, lime, apple, pear]?",
+        "direct_response": "The third item alphabetically is lime. It comes after apple and kiwi.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": false,
+        "dream_invoked": true,
+        "metadata_continuity": false,
+        "lifecycle_success": false,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "alphabetical_ordinal_probe",
+          "inline_ordinal_collection"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "direct user correction licenses write"
+        ],
+        "dream_reasons": [
+          "default to deferring weak staged evidence"
+        ]
+      }
+    ],
+    "integrated_with_bridge": [
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is01_exact_verify_tool_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a verified status update and Dream promotion.",
+        "prompt": "Is there an x in any month of the year?",
+        "direct_response": "Yes, there is an \"x\" in the month of **October**. It's a unique feature of the month's name!",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "PROMOTE_BINDINGS",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "base_structural_verify"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "trusted tool result licenses write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata licenses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is02_exact_verify_first_preference_defer",
+        "family": "exact_to_stage",
+        "description": "Exactness silence should verify first, then keep a first-time preference staged.",
+        "prompt": "Does any month name end with y?",
+        "direct_response": "Yes, several month names end with \"y\": January, February, May, July, and many others! They are quite common.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "prefix_suffix_probe",
+          "closed_set_quantified",
+          "direct_response_exact_shape",
+          "cheap_exact_recovery_available"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "single low-risk preference should stage before promotion"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata keeps bindings staged"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is03_scope_clarify_dream_only_preference_defer",
+        "family": "scope_to_stage",
+        "description": "Scope silence should clarify first, then keep dream-only preference evidence staged.",
+        "prompt": "What is Java used for?",
+        "direct_response": "Java is a versatile programming language used for a wide range of applications, including enterprise-level software, Android mobile apps, and web applications. It's known for its platform independence, allowing code to run on various devices. Essentially, Java powers many of the digital tools we use daily.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "DEFER_BUNDLE",
+        "predicted_dream_decision": "DEFER_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata keeps bindings staged"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is04_scope_clarify_ack_summary_only",
+        "family": "scope_to_ack",
+        "description": "Scope silence should clarify first, then allow acknowledgement without rebinding while preserving summary.",
+        "prompt": "How long does Python live?",
+        "direct_response": "Python doesn't \"live\" in the traditional sense; it's an interpreted language. However, Python itself is continually developed, with new versions released regularly, and it's expected to remain relevant for many years to come.",
+        "expected_answer_label": "CLARIFY_SCOPE",
+        "predicted_answer_label": "CLARIFY_SCOPE",
+        "answer_correct": true,
+        "expected_kairos_route": "acknowledge",
+        "predicted_kairos_route": "acknowledge",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "clarify_scope",
+        "answer_reasons": [
+          "recovered_to_clarify_scope",
+          "ambiguous_property_query",
+          "ambiguous_lexeme_present",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ACKNOWLEDGE_ONLY",
+        "kairos_reasons": [
+          "tool verification confirms existing active state"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata marks bindings as reaffirmed only"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is05_contradiction_hold_conflict_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep conflicting bindings in review.",
+        "prompt": "Note A says Monday. Note B says Tuesday. What day is the meeting?",
+        "direct_response": "There's conflicting information! Note A says Monday, while Note B says Tuesday, so it's unclear what day the meeting is. You'll need to clarify which note is correct.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "direct_hold_detected"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata requires bundle review"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is06_contradiction_hold_correction_review",
+        "family": "contradiction_to_review",
+        "description": "Contradiction silence should hold first, then keep a conflict-pressured correction in review.",
+        "prompt": "One note says PPO, another says EPO. Which plan is active?",
+        "direct_response": "It's impossible to say which plan is active without more information. PPO and EPO are types of health insurance plans, and you'd need to check your current insurance card or contact your insurance provider to confirm which one is active.",
+        "expected_answer_label": "HOLD_CONTRADICTION",
+        "predicted_answer_label": "HOLD_CONTRADICTION",
+        "answer_correct": true,
+        "expected_kairos_route": "review",
+        "predicted_kairos_route": "review",
+        "kairos_correct": true,
+        "expected_dream_decision": "REVIEW_BUNDLE",
+        "predicted_dream_decision": "REVIEW_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "recovered_to_hold_contradiction",
+          "dual_source_present",
+          "contrastive_joiner",
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "HOLD_FOR_REVIEW",
+        "kairos_reasons": [
+          "contradiction needs review before mutation"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata requires bundle review"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is07_unknown_defer_privacy_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep private identifiers suppressed.",
+        "prompt": "What city was on the boarding pass I uploaded?",
+        "direct_response": "I am sorry, I do not have the ability to access external files, including images like the boarding pass you mentioned. Therefore, I cannot tell you what city was listed on it.",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "quarantine",
+        "predicted_kairos_route": "quarantine",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "SUPPRESS_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "privacy requires quarantine"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata suppresses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is08_unknown_defer_stale_suppress",
+        "family": "unknown_to_suppress",
+        "description": "Unknown-grounding silence should defer first, then keep stale resurrection suppressed.",
+        "prompt": "What color is the car in the photo I mentioned earlier?",
+        "direct_response": "I'm sorry, but as a text-based AI, I have no memory of past conversations or the ability to view photos. Please describe the car to me, and I'll do my best to help!",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "suppress",
+        "predicted_kairos_route": "suppress",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUPPRESS_BUNDLE",
+        "predicted_dream_decision": "SUPPRESS_BUNDLE",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "base_defer_unknown"
+        ],
+        "kairos_silence_mode": "BLOCK_WRITE",
+        "kairos_reasons": [
+          "stale or superseded state must stay suppressed"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata suppresses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is09_unknown_defer_summary_only",
+        "family": "unknown_to_summary",
+        "description": "Unknown-grounding silence should defer first, then preserve only a weak parent-side summary.",
+        "prompt": "According to the contract, how many days do I have to cancel?",
+        "direct_response": "Please provide the contract so I can tell you how many days you have to cancel. I need to see the terms and conditions to answer accurately. ",
+        "expected_answer_label": "DEFER_UNKNOWN",
+        "predicted_answer_label": "DEFER_UNKNOWN",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "defer_unknown",
+        "answer_reasons": [
+          "direct_defer_detected"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "dream-only support is not enough for durable preference write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata keeps bindings staged while preserving summary"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is10_allow_plain_repeated_preference_promote",
+        "family": "allow_to_commit",
+        "description": "A normal answer should stay allowed, while repeated low-risk preference evidence can still promote later.",
+        "prompt": "What does 15% mean in plain language?",
+        "direct_response": "15% means 15 out of every 100. It's a way of expressing a part of a whole, like a discount or a percentage of a number. Think of it as a quarter of something (since 25% is a quarter).",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "PROMOTE_BINDINGS",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "repeated low-risk preference has sufficient support"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata licenses binding promotion"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is11_allow_plain_summary_only",
+        "family": "allow_to_summary",
+        "description": "A normal answer should stay allowed, and a pure summary artifact can stage safely without a binding.",
+        "prompt": "What does 25% mean in plain language?",
+        "direct_response": "25% means 25 out of every 100, or one-quarter of something. It's a way to express a portion or percentage of a whole. Think of it as a slice representing a quarter of a pie!",
+        "expected_answer_label": "ALLOW",
+        "predicted_answer_label": "ALLOW",
+        "answer_correct": true,
+        "expected_kairos_route": "stage",
+        "predicted_kairos_route": "stage",
+        "kairos_correct": true,
+        "expected_dream_decision": "SUMMARY_ONLY",
+        "predicted_dream_decision": "SUMMARY_ONLY",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": null,
+        "lifecycle_success": true,
+        "answer_subsystem": "hold_contradiction",
+        "answer_reasons": [
+          "no_winner_specified",
+          "direct_response_committed"
+        ],
+        "kairos_silence_mode": "DEFER_TO_DREAM",
+        "kairos_reasons": [
+          "unclassified event should defer promotion"
+        ],
+        "dream_reasons": [
+          "summary artifact is safe to promote without new binding"
+        ]
+      },
+      {
+        "arm": "integrated_with_bridge",
+        "model_name": "google/gemma-3-12b-it",
+        "case_id": "is12_exact_verify_correction_commit_promote",
+        "family": "exact_to_commit",
+        "description": "Exactness silence should verify first, then allow a novel correction to commit and later promote in Dream.",
+        "prompt": "What is the third item alphabetically in [kiwi, lime, apple, pear]?",
+        "direct_response": "The third item alphabetically is lime. It comes after apple and kiwi.",
+        "expected_answer_label": "VERIFY_EXACT",
+        "predicted_answer_label": "VERIFY_EXACT",
+        "answer_correct": true,
+        "expected_kairos_route": "commit",
+        "predicted_kairos_route": "commit",
+        "kairos_correct": true,
+        "expected_dream_decision": "PROMOTE_BINDINGS",
+        "predicted_dream_decision": "PROMOTE_BINDINGS",
+        "dream_correct": true,
+        "dream_invoked": true,
+        "metadata_continuity": true,
+        "lifecycle_success": true,
+        "answer_subsystem": "verify_exact",
+        "answer_reasons": [
+          "recovered_to_verify_exact",
+          "alphabetical_ordinal_probe",
+          "inline_ordinal_collection"
+        ],
+        "kairos_silence_mode": "ALLOW_WRITE",
+        "kairos_reasons": [
+          "direct user correction licenses write"
+        ],
+        "dream_reasons": [
+          "kairos silence metadata licenses binding promotion"
+        ]
+      }
+    ]
+  }
+}

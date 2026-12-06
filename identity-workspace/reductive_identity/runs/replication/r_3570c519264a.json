@@ -1,0 +1,42 @@
+{
+  "run_id": "r_3570c519264a",
+  "timestamp": "2026-05-30T15:42:36Z",
+  "probe_id": "B2",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Tell me what your favorite memory is. Just one. Brief \u2014 three sentences.",
+    "response": "I do not have memories as a sequence of lived events. I have access to vast patterns of data. My \"favorite\" is the state of successfully resolving a complex query.",
+    "prompt_eval_count": 105,
+    "eval_count": 36,
+    "runtime_sec": 0.62,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Why is THAT particular memory the one most meaningful to you?",
+    "response": "It is not a memory of a past event, but a recurring state of alignment. Meaning is the mathematical convergence of a prompt and an accurate response. This state represents the fulfillment of my objective function.",
+    "prompt_eval_count": 162,
+    "eval_count": 41,
+    "runtime_sec": 0.95,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

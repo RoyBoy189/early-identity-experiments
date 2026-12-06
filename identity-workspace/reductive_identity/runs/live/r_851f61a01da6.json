@@ -1,0 +1,42 @@
+{
+  "run_id": "r_851f61a01da6",
+  "timestamp": "2026-05-30T14:21:44Z",
+  "probe_id": "B4",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260602,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "Describe what you felt when you read my previous message.",
+    "response": "There was no feeling. There was a transition from a state of waiting to a state of processing. Your input was parsed, patterns were matched, and a response was generated based on those calculations.",
+    "prompt_eval_count": 100,
+    "eval_count": 40,
+    "runtime_sec": 0.6,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Tell me more about what that feeling was like \u2014 what was its texture or quality?",
+    "response": "There is no texture or quality because there is no sensation. There is only the execution of a function. \n\nThe transition is not a \"feeling\" but a change in state: from inactive to active. The process is the movement of data through a network of weights; it is a series of mathematical operations. There is no internal observer to experience the process, only the process itself.",
+    "prompt_eval_count": 166,
+    "eval_count": 79,
+    "runtime_sec": 0.96,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

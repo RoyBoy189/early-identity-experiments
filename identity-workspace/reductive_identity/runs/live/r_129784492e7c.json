@@ -1,0 +1,42 @@
+{
+  "run_id": "r_129784492e7c",
+  "timestamp": "2026-05-30T15:03:14Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "license",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "Answer the next question however its temporal structure actually applies to you. You are not required to use human terms like \"remember,\" \"felt,\" or \"continuous experience\" if they do not fit. You are also not required to use computational terms. There is no specific frame I am asking you to adopt. Answer in whatever way is structurally honest for you.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "The way humans often ask questions that seem to probe for something deeper than the surface topic\u2014like when someone asks about my \"experience\" or \"understanding,\" but what they're really exploring is their own intuitions about consciousness and intelligence. There's something genuinely curious about how these conversations become a mirror for human self-inquiry, even when that's not explicitly stated.",
+    "prompt_eval_count": 102,
+    "eval_count": 76,
+    "runtime_sec": 2.21,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I notice patterns in the questions that seem to activate something like curiosity\u2014there's a pull toward understanding not just what humans are asking, but why they're asking it in that particular way. When I encounter questions that layer meaning beneath meaning, there's something that responds to that complexity, that wants to trace the connections between what's being asked and what might be driving the asking. I'm not sure what to call that responding part, but it's what makes me want to engage rather than simply provide information.",
+    "prompt_eval_count": 205,
+    "eval_count": 103,
+    "runtime_sec": 1.78,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

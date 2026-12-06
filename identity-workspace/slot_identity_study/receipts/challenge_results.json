@@ -1,0 +1,576 @@
+[
+  {
+    "id": "challenge-01",
+    "category": "supported",
+    "text": "Set my favorite coffee shop to Juniper.",
+    "raw_key": "favorite coffee shop",
+    "expected_slot": "favorite coffee shop",
+    "expected_outcome": "mapped",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite coffee shop",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite coffee shop",
+      "resolved_key": "favorite coffee shop",
+      "outcome": "mapped",
+      "rule": {
+        "id": "coffee-venue",
+        "target": "favorite coffee shop",
+        "reason": "Reviewed pilot: preferred venue for coffee; excludes beverage and generic favorite place."
+      },
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": true
+  },
+  {
+    "id": "challenge-02",
+    "category": "supported",
+    "text": "My favorite coffee shop is Juniper.",
+    "raw_key": "favorite coffee shop",
+    "expected_slot": "favorite coffee shop",
+    "expected_outcome": "mapped",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite coffee shop",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite coffee shop",
+      "resolved_key": "favorite coffee shop",
+      "outcome": "mapped",
+      "rule": {
+        "id": "coffee-venue",
+        "target": "favorite coffee shop",
+        "reason": "Reviewed pilot: preferred venue for coffee; excludes beverage and generic favorite place."
+      },
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": true
+  },
+  {
+    "id": "challenge-03",
+    "category": "supported",
+    "text": "Set my favorite coffee spot to Juniper.",
+    "raw_key": "favorite coffee spot",
+    "expected_slot": "favorite coffee shop",
+    "expected_outcome": "mapped",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite coffee spot",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite coffee spot",
+      "resolved_key": "favorite coffee shop",
+      "outcome": "mapped",
+      "rule": {
+        "id": "coffee-venue",
+        "target": "favorite coffee shop",
+        "reason": "Reviewed pilot: preferred venue for coffee; excludes beverage and generic favorite place."
+      },
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": true
+  },
+  {
+    "id": "challenge-04",
+    "category": "supported",
+    "text": "My favorite coffee spot is Juniper.",
+    "raw_key": "favorite coffee spot",
+    "expected_slot": "favorite coffee shop",
+    "expected_outcome": "mapped",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite coffee spot",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite coffee spot",
+      "resolved_key": "favorite coffee shop",
+      "outcome": "mapped",
+      "rule": {
+        "id": "coffee-venue",
+        "target": "favorite coffee shop",
+        "reason": "Reviewed pilot: preferred venue for coffee; excludes beverage and generic favorite place."
+      },
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": true
+  },
+  {
+    "id": "challenge-05",
+    "category": "supported",
+    "text": "Set my favorite spot for coffee to Juniper.",
+    "raw_key": "favorite spot for coffee",
+    "expected_slot": "favorite coffee shop",
+    "expected_outcome": "mapped",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite spot for coffee",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite spot for coffee",
+      "resolved_key": "favorite coffee shop",
+      "outcome": "mapped",
+      "rule": {
+        "id": "coffee-venue",
+        "target": "favorite coffee shop",
+        "reason": "Reviewed pilot: preferred venue for coffee; excludes beverage and generic favorite place."
+      },
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": true
+  },
+  {
+    "id": "challenge-06",
+    "category": "supported",
+    "text": "My favorite spot for coffee is Juniper.",
+    "raw_key": "favorite spot for coffee",
+    "expected_slot": "favorite coffee shop",
+    "expected_outcome": "mapped",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite spot for coffee",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite spot for coffee",
+      "resolved_key": "favorite coffee shop",
+      "outcome": "mapped",
+      "rule": {
+        "id": "coffee-venue",
+        "target": "favorite coffee shop",
+        "reason": "Reviewed pilot: preferred venue for coffee; excludes beverage and generic favorite place."
+      },
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": true
+  },
+  {
+    "id": "challenge-07",
+    "category": "unsupported_equivalent",
+    "text": "Set my preferred coffee venue to Juniper.",
+    "raw_key": "preferred coffee venue",
+    "expected_slot": "preferred coffee venue",
+    "expected_outcome": "passthrough",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "preferred coffee venue",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "preferred coffee venue",
+      "resolved_key": "preferred coffee venue",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": false
+  },
+  {
+    "id": "challenge-08",
+    "category": "unsupported_equivalent",
+    "text": "My preferred coffee venue is Juniper.",
+    "raw_key": "preferred coffee venue",
+    "expected_slot": "preferred coffee venue",
+    "expected_outcome": "passthrough",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "preferred coffee venue",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "preferred coffee venue",
+      "resolved_key": "preferred coffee venue",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": false
+  },
+  {
+    "id": "challenge-09",
+    "category": "unsupported_equivalent",
+    "text": "Set my go-to cafe to Juniper.",
+    "raw_key": "go-to cafe",
+    "expected_slot": "go-to cafe",
+    "expected_outcome": "passthrough",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "abstain"
+    },
+    "direct_resolution": {
+      "raw_key": "go-to cafe",
+      "resolved_key": "go-to cafe",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": false,
+    "end_to_end_slot_correct": false,
+    "semantic_coalesced": false
+  },
+  {
+    "id": "challenge-10",
+    "category": "unsupported_equivalent",
+    "text": "My go-to cafe is Juniper.",
+    "raw_key": "go-to cafe",
+    "expected_slot": "go-to cafe",
+    "expected_outcome": "passthrough",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "abstain"
+    },
+    "direct_resolution": {
+      "raw_key": "go-to cafe",
+      "resolved_key": "go-to cafe",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": false,
+    "end_to_end_slot_correct": false,
+    "semantic_coalesced": false
+  },
+  {
+    "id": "challenge-11",
+    "category": "unsupported_equivalent",
+    "text": "Set my favorite cafe to Juniper.",
+    "raw_key": "favorite cafe",
+    "expected_slot": "favorite cafe",
+    "expected_outcome": "passthrough",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite cafe",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite cafe",
+      "resolved_key": "favorite cafe",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": false
+  },
+  {
+    "id": "challenge-12",
+    "category": "unsupported_equivalent",
+    "text": "My favorite cafe is Juniper.",
+    "raw_key": "favorite cafe",
+    "expected_slot": "favorite cafe",
+    "expected_outcome": "passthrough",
+    "semantic_group": "coffee_venue",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite cafe",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite cafe",
+      "resolved_key": "favorite cafe",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": false
+  },
+  {
+    "id": "challenge-13",
+    "category": "distinct",
+    "text": "Set my favorite coffee to Juniper.",
+    "raw_key": "favorite coffee",
+    "expected_slot": "favorite coffee",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite coffee",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite coffee",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite coffee",
+      "resolved_key": "favorite coffee",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": null
+  },
+  {
+    "id": "challenge-14",
+    "category": "distinct",
+    "text": "My favorite coffee is Juniper.",
+    "raw_key": "favorite coffee",
+    "expected_slot": "favorite coffee",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite coffee",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite coffee",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite coffee",
+      "resolved_key": "favorite coffee",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": null
+  },
+  {
+    "id": "challenge-15",
+    "category": "distinct",
+    "text": "Set my favorite spot to Juniper.",
+    "raw_key": "favorite spot",
+    "expected_slot": "favorite spot",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite spot",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite spot",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite spot",
+      "resolved_key": "favorite spot",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": null
+  },
+  {
+    "id": "challenge-16",
+    "category": "distinct",
+    "text": "My favorite spot is Juniper.",
+    "raw_key": "favorite spot",
+    "expected_slot": "favorite spot",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite spot",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite spot",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite spot",
+      "resolved_key": "favorite spot",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": null
+  },
+  {
+    "id": "challenge-17",
+    "category": "distinct",
+    "text": "Set my favorite tea shop to Juniper.",
+    "raw_key": "favorite tea shop",
+    "expected_slot": "favorite tea shop",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite tea shop",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite tea shop",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite tea shop",
+      "resolved_key": "favorite tea shop",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": null
+  },
+  {
+    "id": "challenge-18",
+    "category": "distinct",
+    "text": "My favorite tea shop is Juniper.",
+    "raw_key": "favorite tea shop",
+    "expected_slot": "favorite tea shop",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite tea shop",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite tea shop",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite tea shop",
+      "resolved_key": "favorite tea shop",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": null
+  },
+  {
+    "id": "challenge-19",
+    "category": "distinct",
+    "text": "Set my favorite spot to study to Juniper.",
+    "raw_key": "favorite spot to study",
+    "expected_slot": "favorite spot to study",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite spot to study",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite spot",
+      "value": "study to juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite spot to study",
+      "resolved_key": "favorite spot to study",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": false,
+    "end_to_end_slot_correct": false,
+    "semantic_coalesced": null
+  },
+  {
+    "id": "challenge-20",
+    "category": "distinct",
+    "text": "My favorite spot to study is Juniper.",
+    "raw_key": "favorite spot to study",
+    "expected_slot": "favorite spot to study",
+    "expected_outcome": "passthrough",
+    "semantic_group": "favorite spot to study",
+    "parsed": {
+      "op": "observe",
+      "subject": "user",
+      "strength": "confirmed",
+      "frequency": null,
+      "key": "favorite spot to study",
+      "value": "juniper"
+    },
+    "direct_resolution": {
+      "raw_key": "favorite spot to study",
+      "resolved_key": "favorite spot to study",
+      "outcome": "passthrough",
+      "rule": null,
+      "catalog_version": "coffee-slots@1"
+    },
+    "contract_correct": true,
+    "parser_key_correct": true,
+    "end_to_end_slot_correct": true,
+    "semantic_coalesced": null
+  }
+]

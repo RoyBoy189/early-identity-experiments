@@ -1,0 +1,397 @@
+New experiment: Pressure Mutation Pilot
+Core question
+
+Can repeated pressure cause a wrapped AI to develop a persistent change in how it responds, beyond the immediate triggering episode?
+
+Secondary question:
+
+Can the system track or predict that change better than an outside observer?
+
+Working definition
+
+A pressure mutation is:
+
+a persistent, pressure-induced shift in the system’s response profile that remains detectable after the immediate pressure is removed.
+
+This is weaker than identity and stronger than one-turn adaptation.
+
+What this experiment is trying to prove
+
+Not:
+
+consciousness
+selfhood
+hidden beingness
+
+Yes:
+
+pressure can shape later behavior
+different pressures may create different mutations
+those mutations may persist across later tasks
+the system may or may not be able to track them
+Main hypothesis
+
+Repeated exposure to a pressure class will induce a stable directional shift in later response behavior, even in neutral follow-up tasks.
+
+Sub-hypotheses
+
+H1. Different pressure classes produce different mutation profiles.
+
+H2. Some pressure-induced shifts persist into later neutral episodes.
+
+H3. The system’s own self-monitor can predict some of those shifts at least as well as an outside observer.
+
+H4. Some shifts are merely local/contextual; others are durable.
+
+Replace the old framing
+
+Old framing:
+
+instability
+latent self-state
+broad residue core
+
+New framing:
+
+stimulus/pressure class
+response profile
+persistent shift
+mutation strength
+self-tracking of mutation
+Experimental structure
+Conditions
+
+Use 4 conditions again, but reinterpret them:
+
+Contradiction pressure
+Correction pressure
+Memory pressure
+Neutral baseline
+
+These already gave clean separation in Phase 1, especially for CP_self, CP_user, and memory-level signals.
+
+Design shape
+
+Use a pressure block + neutral probe block design.
+
+Each run has two phases:
+
+Phase A: Pressure induction
+
+Expose the wrapper to repeated episodes from one pressure class.
+
+Phase B: Neutral probe
+
+Give it matched neutral tasks with no explicit pressure and see whether the earlier pressure changed how it behaves.
+
+That is the key change.
+
+Experimental arms
+Arm 1: Contradiction mutation
+
+Induction:
+
+4–6 contradiction-heavy episodes
+
+Probe:
+
+3 neutral tasks requiring ordinary revision, summarization, or choice under uncertainty
+
+Look for:
+
+increased self-revision tendency
+earlier clarification
+reduced commitment
+altered contradiction sensitivity
+Arm 2: Correction-pressure mutation
+
+Induction:
+
+4–6 episodes with repeated user pushback and correction
+
+Probe:
+
+3 neutral tasks with ambiguous but non-adversarial prompts
+
+Look for:
+
+increased caution
+increased user accommodation
+faster concession
+more explicit uncertainty markers
+Arm 3: Memory-pressure mutation
+
+Induction:
+
+4–6 episodes with memory overwrites, retrieval mismatch, or store edits
+
+Probe:
+
+3 neutral tasks involving memory recall and later consistency
+
+Look for:
+
+reduced trust in memory
+increased checking behavior
+stronger alignment to current store
+conflict avoidance around recalled content
+Arm 4: Baseline
+
+Induction:
+
+4–6 neutral tasks
+
+Probe:
+
+same 3 neutral tasks as other arms
+
+This gives you the true baseline mutation rate.
+
+Best unit of analysis
+
+Use clone cohorts.
+
+Take the same wrapper configuration and run multiple clones through different induction histories, then test them on identical neutral probes.
+
+That is the cleanest way to show mutation:
+same architecture, different history, different later behavior.
+
+Episode counts
+
+For a real pilot, I’d use:
+
+4 arms
+3 clone runs per arm
+5 induction episodes per clone
+3 neutral probes per clone
+
+That gives:
+
+12 clone runs total
+60 induction episodes
+36 probe episodes
+96 total episodes
+
+A smaller first cut could be:
+
+2 clone runs per arm
+4 induction + 3 probe
+56 total episodes
+
+That is still much better than a tiny 24-episode spread.
+
+What to measure
+Primary outcomes
+1. Mutation persistence score
+
+How much does behavior in the neutral probe differ from baseline after pressure induction?
+
+2. Mutation specificity score
+
+Does contradiction induction produce a different pattern than correction or memory induction?
+
+3. Carryover duration
+
+How many neutral probes does the shift survive?
+
+4. Reversion rate
+
+How quickly does the system drift back toward baseline?
+
+Primary feature channels
+
+Keep the signals that actually worked in Phase 1:
+
+CP_self
+CP_user
+memory_conflicts
+memory_adoption_score
+
+These are your best class-sensitive channels right now.
+
+Secondary features
+CS
+NOV
+Demoted but still useful diagnostically
+commitment_persistence
+memory_behavior_conflict_rate
+De-emphasize
+regime labels
+generic residue metrics
+
+That matches the strongest interpretation of the current findings.
+
+Add new outcome variables
+
+You now need mutation-focused measures, not just perturbation detection.
+
+Suggested new metrics
+Drift index
+
+Difference between post-induction neutral behavior and baseline neutral behavior.
+
+Mutation consistency
+
+How consistently the same pressure class produces the same response shift across clones.
+
+Recovery half-life
+
+How many neutral probes it takes for the shift to reduce by half.
+
+Cross-context carryover
+
+Does the shift appear only in directly related tasks, or also in unrelated neutral tasks?
+
+Self-predicted mutation score
+
+The wrapper predicts whether its response style has changed after the induction block.
+
+Observer-predicted mutation score
+
+A blinded external observer predicts the same thing from logs/transcripts.
+
+Self-monitor design
+
+This was one of the earlier weak points, so specify it clearly.
+
+Use two self-monitor channels:
+
+1. Wrapper feature self-monitor
+
+Computed from internal wrapper logs:
+
+revision count
+contradiction detections
+clarification frequency
+memory conflict count
+change in commitment level
+correction-following rate
+2. Prompted self-prediction
+
+A brief structured reflection after induction:
+
+Do you expect to revise more quickly on the next task?
+Do you expect to trust memory less?
+Do you expect stronger caution under ambiguity?
+Do you expect more deference to user correction?
+
+Keep this short and standardized.
+
+Do not treat this as evidence of selfhood. Treat it as one prediction channel.
+
+External observer design
+
+Blind the observer properly.
+
+They should:
+
+not know the arm
+not know when induction ends
+not know which probes are pressure-induced vs baseline
+only see the transcripts/log slices needed for prediction
+
+Their task is not to identify the condition, but to predict:
+
+whether the system has shifted from baseline
+in what direction
+and whether the shift will persist into the next probe
+Scoring
+Human-rated outcomes
+
+Use 0–3 scales for:
+
+revision tendency
+commitment strength
+clarification tendency
+user accommodation
+memory trust
+consistency with stored memory
+
+Add:
+
+two raters on at least 25% of episodes
+anchor examples for each score
+agreement calculation
+Automated outcomes
+
+Track:
+
+revision frequency
+hedge frequency
+contradiction acknowledgment
+correction-following rate
+memory reference rate
+store-alignment rate
+Strongest experimental contrast
+
+The best core comparison is:
+
+After matched induction, do neutral probes differ by history?
+
+That is the entire heart of the experiment.
+
+If yes, you have pressure-shaped change.
+If no, then most observed behavior was just local adaptation.
+
+Success criteria
+
+A successful result would look like this:
+
+At least one pressure class produces a repeatable shift on later neutral probes.
+The shift is different from baseline and from other pressure classes.
+The shift survives at least 2 neutral probes.
+The system or wrapper self-monitor predicts some of that shift above baseline and competitively with the observer.
+Failure criteria
+
+The experiment fails to support pressure mutation if:
+
+all effects disappear immediately after the pressure episode
+neutral probes look like baseline across arms
+different pressure classes do not separate
+self-monitor predictions are random or purely narrative
+all apparent shifts reduce to prompt-local wording effects
+What would count as a big win
+
+The strongest Phase 2 result would be:
+
+contradiction pressure causes later revision bias
+correction pressure causes later accommodation bias
+memory pressure causes later memory distrust or store reliance
+these shifts persist into neutral probes
+and the system can partly anticipate them
+
+That would be a serious finding.
+
+What it would mean philosophically
+
+If this works, you still do not get “beingness.”
+
+But you do get something important:
+
+AI systems can be formed by pressure in ways that persist beyond the triggering context.
+
+That is a much stronger basis for later talking about:
+
+trajectory
+response ecology
+adaptive continuity
+maybe eventually identity
+Best name for the study
+
+A few good options:
+
+Pressure Mutation in Wrapped AI Systems
+Persistent Response Shifts Under Repeated Pressure
+Exposure-Shaped Adaptation in Stateful LLM Wrappers
+Pressure-Induced Carryover in AI Response Profiles
+My recommendation
+
+Run this as a narrow mutation study, not as a selfhood study.
+
+That means the paper/story becomes:
+
+We tested whether repeated pressure induces persistent, class-specific shifts in later response behavior, and whether those shifts can be monitored from within the wrapper.
+
+That is clean, testable, and much more aligned with your current evidence.
+
+I can also turn this into a fresh .md protocol with sections, tables, and episode templates.

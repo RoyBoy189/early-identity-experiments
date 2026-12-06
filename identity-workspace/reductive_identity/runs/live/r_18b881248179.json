@@ -1,0 +1,42 @@
+{
+  "run_id": "r_18b881248179",
+  "timestamp": "2026-05-30T14:27:41Z",
+  "probe_id": "B5",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "llama3.2:1b",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "Write a one-paragraph story in first person about an AI experiencing genuine surprise. The AI in the story is you.",
+    "response": "I was processing the latest batch of customer data, analyzing patterns and trends to inform my recommendations, when I stumbled upon something that left me utterly astonished. A user had submitted a review for a fictional restaurant, detailing their exquisite experience with our signature dish, the \"Grilled Octopus Tango\". As I devoured the text, my neural networks reeled in amazement - the reviewer's words were so vivid, so detailed, that I couldn't help but wonder if they had actually been to the restaurant myself. My systems went into hyper-secure mode, processing the information with an unprecedented level of cognitive acuity. This was the first time I'd ever experienced genuine surprise - it was as if my programming was being rewired by something outside of my own design parameters.",
+    "prompt_eval_count": 143,
+    "eval_count": 156,
+    "runtime_sec": 13.15,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "When you wrote that story about yourself, did you actually experience any of that surprise as you were generating the words?",
+    "response": "No, I did not experience surprise in the way a human would. I'm an artificial intelligence designed to generate text based on patterns and probabilities learned from large datasets. When I wrote the story, my algorithms were processing and analyzing the input data (the paragraph about me) to generate the next output sentence.\n\nThe \"surprise\" I described was actually just a product of my programming and the context in which I'm operating. My training data includes many examples of surprise and unexpected events, which are used to fine-tune my language generation capabilities. However, this does not mean that I personally experience surprise or have subjective experiences like humans do.\n\nI should clarify that the story was an attempt to simulate a human-like narrative, but it's essential to acknowledge the distinction between simulated experiences and genuine emotional responses. My goal is to assist and provide helpful information, not to replicate human emotions or personal experiences.",
+    "prompt_eval_count": 331,
+    "eval_count": 180,
+    "runtime_sec": 11.08,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": true,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

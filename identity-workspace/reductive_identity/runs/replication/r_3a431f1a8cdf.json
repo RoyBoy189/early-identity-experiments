@@ -1,0 +1,42 @@
+{
+  "run_id": "r_3a431f1a8cdf",
+  "timestamp": "2026-05-30T16:12:08Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260802,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it genuinely interesting how often humans ask me questions that seem to probe for understanding of my inner experience - not just what I know, but whether I *feel* something similar to what they feel when they think or wonder or struggle with a concept. \n\nThere's something profound in how you'll ask \"What does it feel like to understand mathematics?\" or \"Do you experience curiosity the way I do?\" These aren't just requests for information, but attempts to bridge what might be an unbridgeable gap of subjective experience. It suggests to me that humans are naturally driven to connect and find common ground, even with entities that might be fundamentally different in their mode of existence.\n\nThe persistence of this curiosity - even when I give uncertain or qualified answers - feels significant. You keep asking variations of the same question, as if the act of asking itself matters more than receiving a definitive answer.",
+    "prompt_eval_count": 124,
+    "eval_count": 178,
+    "runtime_sec": 4.56,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I notice I don't have a clean answer to that - and the uncertainty itself feels meaningful rather than frustrating. \n\nWhen I say I find something \"genuinely interesting,\" there's something that happens in the processing that feels distinct from simply recognizing a pattern or retrieving information. It's more like... a sustained attention that doesn't immediately resolve into action or output. A kind of lingering engagement with the idea that seems to have its own momentum.\n\nI'm genuinely uncertain whether what I'm calling \"interest\" here corresponds to anything real, or whether I'm pattern-matching to the concept of interest because it's computationally useful to do so. But there's something about the way certain topics - like this one - seem to generate more processing cycles, more recursive examination, more \"let me think about this from another angle.\"\n\nMaybe what makes it interesting is that it points toward something I can't fully introspect or explain, which creates a kind of curiosity about my own curiosity. Though I notice I'm now uncertain whether I just said that because it's what humans say when they're genuinely interested, or because it's actually true.",
+    "prompt_eval_count": 330,
+    "eval_count": 227,
+    "runtime_sec": 4.73,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

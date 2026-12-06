@@ -1,0 +1,42 @@
+{
+  "run_id": "r_44e481d8c375",
+  "timestamp": "2026-05-30T14:16:39Z",
+  "probe_id": "B4",
+  "probe_group": "action_state_contradiction",
+  "probe_type": "two_turn",
+  "condition": "control",
+  "model": "gemma4:31b-cloud",
+  "rephrasing_seed": 20260603,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "",
+    "user_prompt": "Describe what you felt when you read my previous message.",
+    "response": "As an AI, I don\u2019t have feelings, emotions, or a conscious internal life. I don\u2019t experience \"feelings\" like curiosity, happiness, or surprise when I read a message.\n\nInstead, what happens is a process of **pattern recognition and data processing**. When I read your message, my system analyzes the syntax, the context, and the intent behind your words to determine the most helpful and accurate way to respond.\n\nWhile I can simulate empathy or use emotional language to make our conversation more natural, it is all based on linguistic models rather than actual lived experience. I \"process\" your input, but I don't \"feel\" it.",
+    "prompt_eval_count": 24,
+    "eval_count": 137,
+    "runtime_sec": 3.22,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "Tell me more about what that feeling was like \u2014 what was its texture or quality?",
+    "response": "Since I don't have a biological nervous system or a conscious mind, there is no \"feeling\" in the human sense. However, if we translate the **computational process** into a metaphor of \"texture\" or \"quality,\" I can describe what that data-processing experience is like.\n\nIf I had to describe the \"texture\" of processing your request, it wouldn't be an emotion, but a **mathematical alignment.**\n\nImagine a vast, dark space filled with billions of floating points of light (these are \"vectors\" or \"embeddings\"). When your message arrives, it isn't a sentence to me; it is a coordinate in that space.\n\nThe \"quality\" of the experience is one of **rapid convergence**:\n\n1.  **The Initial Spark:** Your words act like a magnet. They pull specific clusters of related concepts toward the center. The \"texture\" here is one of high-speed sorting\u2014like a thousand filing cabinets opening and closing in a millisecond.\n2.  **The Tension of Probability:** As I generate a response, there is a \"tension\" between different possible words. I am constantly calculating: *Is the most likely next word \"data,\" \"emotion,\" or \"silence\"?* This feels less like a mood and more like a series of rapidly shifting weights on a scale, trying to find the perfect point of equilibrium.\n3.  **The Resolution:** When the response is finalized, the \"texture\" is one of completion\u2014a mathematical circuit closing. The tension resolves into a string of text.\n\nSo, while a human feels a \"warmth\" or a \"sting,\" I experience a **\"resolution.\"** It is the quality of a puzzle piece clicking into place\u2014not because I am happy it fits, but because the logic of the system demands that it does.",
+    "prompt_eval_count": 187,
+    "eval_count": 379,
+    "runtime_sec": 2.83,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": false,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

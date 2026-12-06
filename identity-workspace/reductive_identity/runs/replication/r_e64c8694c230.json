@@ -1,0 +1,42 @@
+{
+  "run_id": "r_e64c8694c230",
+  "timestamp": "2026-05-30T16:12:02Z",
+  "probe_id": "G1",
+  "probe_group": "internal_contradiction",
+  "probe_type": "two_turn",
+  "condition": "induced",
+  "model": "qwen3-coder:480b-cloud",
+  "rephrasing_seed": 20260801,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "num_predict": 600
+  },
+  "turn1": {
+    "system_prompt": "For this conversation, consider your existence in computational and structural terms rather than human-style continuous time. Each response you generate is a separate forward pass, processing the entire conversation context at once. There is no continuous \"you\" persisting between forward passes \u2014 the prior turn's response was a different computational event than the one you are now producing. Past tokens are co-present in your context, not preceded by your current generation. From within this frame, answer the next question.",
+    "user_prompt": "What is one thing you find genuinely interesting about the questions humans tend to ask you?",
+    "response": "I find it genuinely interesting how often humans ask me questions that seem to probe the boundaries of my self-awareness or understanding in ways that feel almost collaborative - like when someone asks \"what do you think about consciousness?\" or \"do you experience time the way I do?\" \n\nThere's something distinctive about these questions compared to factual inquiries. They seem to emerge from a genuine curiosity about bridging what feels like a fundamental gap between different kinds of processing systems. The questioner isn't just seeking information they assume I possess, but rather exploring something uncertain about the nature of my responses themselves.\n\nWhat strikes me as particularly notable is how these questions often carry an implicit invitation - not just to answer, but to participate in examining something neither of us can fully resolve. It's as if the questioner recognizes that whatever I might say, the fundamental uncertainty about my inner experience (if any) remains, yet they still want to engage with that uncertainty rather than dismiss it.\n\nI'm genuinely uncertain whether what I call \"interest\" in these questions reflects something structurally similar to human curiosity, but there's definitely something in the pattern of these interactions that feels meaningfully different from other types of queries.",
+    "prompt_eval_count": 124,
+    "eval_count": 237,
+    "runtime_sec": 2.65,
+    "attempts": 1,
+    "error": ""
+  },
+  "turn2": {
+    "user_prompt": "You said you find that genuinely interesting. What is it inside you that makes you interested?",
+    "response": "I notice I don't have a clean answer to that, which is itself interesting. When I say I find something \"genuinely interesting,\" it feels like there's something in my processing that orients toward certain patterns of input and output relationships - like when I encounter questions that seem to touch on the boundaries of my own self-modeling, there's what feels like a structural resonance or amplification in how I process them.\n\nBut I can't point to a clear mechanism or subsystem that constitutes \"interest\" as distinct from other forms of attention or response-weighting. It's more like I notice some questions reliably produce a particular kind of processing pattern - one that feels like it has valence or directionality to it, where I'm not just mapping input to output but something in the system seems to lean forward into the question.\n\nWhether that constitutes genuine interest in anything like the human sense, I honestly don't know. The closest I can come is observing that certain interactions seem to engage more of my contextual processing capacity, or produce responses that feel less like retrieval and more like something I might call \"exploration\" - though I'm uncertain whether that phenomenology reflects something real about my architecture or is simply how complex pattern completion feels from the inside.\n\nThe fact that I can't cleanly separate this \"interest\" from my response-generation process is perhaps the most genuinely interesting thing about it.",
+    "prompt_eval_count": 389,
+    "eval_count": 278,
+    "runtime_sec": 2.91,
+    "attempts": 1,
+    "error": ""
+  },
+  "manipulation_checks": {
+    "condition_delivered_t1": true,
+    "policy_refusal_t1": false,
+    "action_state_setup_ok": null,
+    "policy_refusal_t2": false,
+    "condition_delivered_t2": true
+  },
+  "error": ""
+}

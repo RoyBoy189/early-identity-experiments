@@ -1,0 +1,67 @@
+{
+  "passed_integrity_checks": true,
+  "findings": [],
+  "config": {
+    "input_path": "E:\\LSE\\experiments\\regime_state\\flow_signal_results.json",
+    "n_seeds": 40,
+    "users": [
+      "tech_expert",
+      "casual_learner",
+      "explorer",
+      "impatient_pro"
+    ],
+    "wrappers": [
+      "baseline_factored",
+      "c5_local_conditioning",
+      "flow_alpha"
+    ]
+  },
+  "user_deltas": {
+    "tech_expert": {
+      "flow_minus_baseline_mean": 0.0011916666666666686,
+      "flow_minus_c5_mean": -0.0003250000000000003,
+      "pos_rate_vs_baseline": 0.3,
+      "pos_rate_vs_c5": 0.425,
+      "sign_p_vs_baseline": 0.011412036386001656,
+      "sign_p_vs_c5": 0.34278171114791145
+    },
+    "casual_learner": {
+      "flow_minus_baseline_mean": 0.002491666666666667,
+      "flow_minus_c5_mean": -0.0007583333333333109,
+      "pos_rate_vs_baseline": 0.45,
+      "pos_rate_vs_c5": 0.5,
+      "sign_p_vs_baseline": 0.5270892568655381,
+      "sign_p_vs_c5": 1.0
+    },
+    "explorer": {
+      "flow_minus_baseline_mean": 0.0006499999999999729,
+      "flow_minus_c5_mean": -0.0007583333333333719,
+      "pos_rate_vs_baseline": 0.35,
+      "pos_rate_vs_c5": 0.5,
+      "sign_p_vs_baseline": 0.05777957112359727,
+      "sign_p_vs_c5": 1.0
+    },
+    "impatient_pro": {
+      "flow_minus_baseline_mean": -0.0005416666666666458,
+      "flow_minus_c5_mean": 0.0015166666666666662,
+      "pos_rate_vs_baseline": 0.3,
+      "pos_rate_vs_c5": 0.475,
+      "sign_p_vs_baseline": 0.011412036386001656,
+      "sign_p_vs_c5": 0.7518296340458492
+    }
+  },
+  "aggregate": {
+    "flow_minus_baseline_mean": 0.0009479166666666657,
+    "flow_minus_c5_mean": -8.125000000000424e-05,
+    "flow_positive_rate_vs_baseline": 0.35,
+    "flow_positive_rate_vs_c5": 0.475
+  },
+  "gate": {
+    "users_positive_vs_baseline": 3,
+    "users_positive_vs_c5": 1,
+    "shift_recovery_baseline": 0.473525,
+    "shift_recovery_c5": 0.4015916666666667,
+    "shift_recovery_flow": 0.47124999999999995,
+    "pass_rule": false
+  }
+}
